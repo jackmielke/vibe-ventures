@@ -6,24 +6,41 @@ export function Cost() {
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
           <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-            Investment
+            Join Edge Esmeralda
           </span>
         </h2>
-        <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-12"></div>
+        <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-8"></div>
+        
+        <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
+          We're making it super convenient to attend <strong className="text-foreground">Edge Patagonia</strong> while living 
+          with an amazing community of builders, creators, and friends who share your vision.
+        </p>
 
-        <div className="grid md:grid-cols-2 gap-8 mb-12">
-          <div className="bg-card border border-border rounded-2xl p-8 hover:shadow-elegant transition-all duration-300">
-            <div className="text-3xl mb-4">🏠</div>
-            <h3 className="text-2xl font-bold mb-2 text-foreground">Accommodation</h3>
-            <div className="text-4xl font-bold text-primary mb-2">$1,200</div>
-            <p className="text-muted-foreground">per room for the month-long stay</p>
-          </div>
-
-          <div className="bg-card border border-border rounded-2xl p-8 hover:shadow-elegant transition-all duration-300">
-            <div className="text-3xl mb-4">🎫</div>
-            <h3 className="text-2xl font-bold mb-2 text-foreground">Edge Patagonia</h3>
-            <div className="text-4xl font-bold text-secondary mb-2">$1,000</div>
-            <p className="text-muted-foreground">for the Edge Patagonia ticket</p>
+        <div className="bg-card border border-border rounded-2xl p-8 mb-8 max-w-2xl mx-auto">
+          <div className="text-4xl mb-4 text-center">🎯</div>
+          <h3 className="text-2xl font-bold mb-4 text-center text-foreground">What You Get</h3>
+          <div className="space-y-4 text-left">
+            <div className="flex items-start gap-3">
+              <div className="text-lg">🎫</div>
+              <div>
+                <div className="font-semibold text-foreground">Edge Patagonia Ticket - $1,000</div>
+                <div className="text-sm text-muted-foreground">Your pass to the main event</div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="text-lg">🏠</div>
+              <div>
+                <div className="font-semibold text-foreground">Curated Community Living - $1,200</div>
+                <div className="text-sm text-muted-foreground">Month-long stay with like-minded builders</div>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <div className="text-lg">✨</div>
+              <div>
+                <div className="font-semibold text-foreground">The Magic - Priceless</div>
+                <div className="text-sm text-muted-foreground">Deep connections, collaboration, and community</div>
+              </div>
+            </div>
           </div>
         </div>
 
