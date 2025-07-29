@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 
-function ElegantShape({
+export function ElegantShape({
     className,
     delay = 0,
     width = 400,
@@ -185,4 +185,4 @@ function HeroGeometric({
     );
 }
 
-export { HeroGeometric, ElegantShape }
+export { HeroGeometric }
