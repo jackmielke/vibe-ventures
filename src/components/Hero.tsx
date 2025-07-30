@@ -136,7 +136,12 @@ export function Hero() {
           transition={{ delay: 1.2, duration: 1 }}
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
-          <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto">
+          <Button 
+            variant="default" 
+            size="lg" 
+            className="text-lg px-8 py-4 h-auto"
+            onClick={() => window.location.href = '/form'}
+          >
             Apply Now
           </Button>
           <Button 

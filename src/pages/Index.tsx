@@ -5,7 +5,7 @@ import { Included } from "@/components/Included";
 import { WhoIsThisFor } from "@/components/WhoIsThisFor";
 import { Location } from "@/components/Location";
 import { Cost } from "@/components/Cost";
-import ApplicationForm from "@/components/ApplicationForm";
+
 import { Footer } from "@/components/Footer";
 
 const Index = () => {
@@ -18,7 +18,6 @@ const Index = () => {
       <WhoIsThisFor />
       <Location />
       <Cost />
-      <ApplicationForm />
       <Footer />
     </div>
   );

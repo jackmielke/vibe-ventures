@@ -30,7 +30,7 @@ export function Footer() {
                 Edge City Patagonia →
               </a>
               <a 
-                href="#apply" 
+                href="/form" 
                 className="block text-muted-foreground hover:text-primary transition-colors"
               >
                 Apply Now →
