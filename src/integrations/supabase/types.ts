@@ -14,6 +14,53 @@ export type Database = {
   }
   public: {
     Tables: {
+      applications: {
+        Row: {
+          community_id: string | null
+          contribution: string | null
+          created_at: string
+          email: string
+          excited_to_build: string | null
+          full_name: string
+          fun_fact: string | null
+          id: string
+          seeking_experiences: string | null
+          updated_at: string
+        }
+        Insert: {
+          community_id?: string | null
+          contribution?: string | null
+          created_at?: string
+          email: string
+          excited_to_build?: string | null
+          full_name: string
+          fun_fact?: string | null
+          id?: string
+          seeking_experiences?: string | null
+          updated_at?: string
+        }
+        Update: {
+          community_id?: string | null
+          contribution?: string | null
+          created_at?: string
+          email?: string
+          excited_to_build?: string | null
+          full_name?: string
+          fun_fact?: string | null
+          id?: string
+          seeking_experiences?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       communities: {
         Row: {
           created_at: string
