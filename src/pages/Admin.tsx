@@ -133,33 +133,11 @@ const Admin = () => {
         .single();
       
       setCommunitySettings(community || {});
-
-      // Set current experiences from the component
-      const currentExperiences = [
-        "Build a native app",
-        "Build a VR game/experience", 
-        "Vibe launch a token for my projects",
-        "Create content of what we're doing",
-        "Hang out with kids",
-        "Tango dance",
-        "Yoga",
-        "Jiu-jitsu",
-        "Build a social network",
-        "Volunteer with daily community lunches",
-        "Attend a hackathon",
-        "Run a hackathon",
-        "Drawing or exploring art",
-        "Ride a horse",
-        "Fundraise for my startup",
-        "Learn to cook traditional Argentine food",
-        "Creative writing",
-        "Learn/play music",
-        "Live healthy",
-        "Build a hardware project",
-        "Practice meditation in nature",
-        "Build an art installation"
-      ];
-      setExperiences(currentExperiences);
+      
+      // Load experiences from the community
+      if (community?.experiences) {
+        setExperiences(community.experiences);
+      }
     } catch (error) {
       console.error("Error loading data:", error);
       toast({
@@ -199,33 +177,46 @@ const Admin = () => {
     }
   };
 
+  const updateExperiences = async () => {
+    try {
+      const { error } = await supabase
+        .from("communities")
+        .update({
+          experiences: experiences
+        })
+        .eq("name", "Vibe Code Residency");
+
+      if (error) throw error;
+
+      toast({
+        title: "Success",
+        description: "Experiences updated successfully",
+      });
+    } catch (error) {
+      console.error("Error updating experiences:", error);
+      toast({
+        title: "Error",
+        description: "Failed to update experiences",
+        variant: "destructive",
+      });
+    }
+  };
+
   const addExperience = () => {
     if (newExperience.trim()) {
       setExperiences([...experiences, newExperience.trim()]);
       setNewExperience("");
-      toast({
-        title: "Experience Added",
-        description: "Don't forget to update the form component code",
-      });
     }
   };
 
   const removeExperience = (index: number) => {
     setExperiences(experiences.filter((_, i) => i !== index));
-    toast({
-      title: "Experience Removed",
-      description: "Don't forget to update the form component code",
-    });
   };
 
   const editExperience = (index: number, newValue: string) => {
     const updatedExperiences = [...experiences];
     updatedExperiences[index] = newValue;
     setExperiences(updatedExperiences);
-    toast({
-      title: "Experience Updated",
-      description: "Don't forget to update the form component code",
-    });
   };
 
   const handleDragEnd = (event: any) => {
@@ -236,10 +227,6 @@ const Admin = () => {
       const newIndex = experiences.findIndex((_, index) => `experience-${index}` === over.id);
 
       setExperiences(arrayMove(experiences, oldIndex, newIndex));
-      toast({
-        title: "Experience Reordered",
-        description: "Don't forget to update the form component code",
-      });
     }
   };
 
@@ -379,12 +366,9 @@ const Admin = () => {
                   </SortableContext>
                 </DndContext>
 
-                <div className="bg-yellow-50 border border-yellow-200 rounded p-4 mt-4">
-                  <p className="text-sm text-yellow-800">
-                    <strong>Note:</strong> Changes here only preview the list. To actually update the form, 
-                    you'll need to update the code in ApplicationForm.tsx with the new experiences list.
-                  </p>
-                </div>
+                <Button onClick={updateExperiences} className="w-full">
+                  Save Experiences
+                </Button>
               </CardContent>
             </Card>
           </TabsContent>

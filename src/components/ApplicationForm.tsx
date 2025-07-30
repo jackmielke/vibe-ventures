@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -9,30 +9,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/components/ui/use-toast";
-const experienceOptions = [
-  "Build a native app",
-  "Build a VR game/experience",
-  "Vibe launch a token for my projects",
-  "Create content of what we're doing",
-  "Hang out with kids",
-  "Tango dance",
-  "Yoga",
-  "Jiu-jitsu",
-  "Build a social network",
-  "Volunteer with daily community lunches",
-  "Attend a hackathon",
-  "Run a hackathon",
-  "Drawing or exploring art",
-  "Ride a horse",
-  "Fundraise for my startup",
-  "Learn to cook traditional Argentine food",
-  "Creative writing",
-  "Learn/play music",
-  "Live healthy",
-  "Build a hardware project",
-  "Practice meditation in nature",
-  "Build an art installation"
-];
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
@@ -45,9 +21,46 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const {
-    toast
-  } = useToast();
+  const [experienceOptions, setExperienceOptions] = useState<string[]>([]);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const loadExperiences = async () => {
+      try {
+        const { data: community, error } = await supabase
+          .from("communities")
+          .select("experiences")
+          .eq("name", "Vibe Code Residency")
+          .single();
+
+        if (error) throw error;
+        if (community?.experiences) {
+          setExperienceOptions(community.experiences);
+        }
+      } catch (error) {
+        console.error("Error loading experiences:", error);
+        // Fallback to default experiences if loading fails
+        setExperienceOptions([
+          'Live healthy',
+          'Yoga', 
+          'Tango dance',
+          'Volunteer with daily community lunches',
+          'Learn to cook traditional Argentine food',
+          'Creative writing',
+          'Learn/play music',
+          'Drawing or exploring art',
+          'Practice meditation in nature',
+          'Build a native app',
+          'Build a social network',
+          'Create content of what we are doing',
+          'Attend a hackathon',
+          'Build a hardware project'
+        ]);
+      }
+    };
+
+    loadExperiences();
+  }, []);
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {

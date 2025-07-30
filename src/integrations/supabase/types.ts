@@ -71,6 +71,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          experiences: string[] | null
           id: string
           invite_code: string | null
           name: string
@@ -87,6 +88,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          experiences?: string[] | null
           id?: string
           invite_code?: string | null
           name: string
@@ -103,6 +105,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          experiences?: string[] | null
           id?: string
           invite_code?: string | null
           name?: string
