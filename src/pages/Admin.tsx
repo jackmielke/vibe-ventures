@@ -50,7 +50,7 @@ const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: {
     <div
       ref={setNodeRef}
       style={style}
-      className="flex items-center gap-2 p-2 border rounded bg-white"
+      className="flex items-center gap-2 p-2 border rounded bg-card text-card-foreground"
     >
       <div {...attributes} {...listeners} className="cursor-move">
         <GripVertical className="h-4 w-4 text-gray-400" />
