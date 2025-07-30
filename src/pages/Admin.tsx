@@ -167,7 +167,9 @@ const Admin = () => {
 
   const updateCommunitySettings = async () => {
     try {
-      const { error } = await supabase
+      console.log("Attempting to update community settings:", communitySettings);
+      
+      const { data, error } = await supabase
         .from("communities")
         .update({
           agent_name: communitySettings.agent_name,
@@ -176,7 +178,10 @@ const Admin = () => {
           agent_intro_message: communitySettings.agent_intro_message,
           agent_suggested_messages: communitySettings.agent_suggested_messages,
         })
-        .eq("name", "Vibe Code Residency");
+        .eq("name", "Vibe Code Residency")
+        .select();
+
+      console.log("Update result:", { data, error });
 
       if (error) throw error;
 
