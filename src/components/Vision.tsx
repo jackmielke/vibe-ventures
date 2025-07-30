@@ -1,3 +1,5 @@
+import { RollingGallery } from "@/components/ui/rolling-gallery";
+
 export function Vision() {
   return (
     <section className="py-24 px-4">
@@ -17,19 +19,12 @@ export function Vision() {
               Join us in the beautiful mountain town of San Martín de los Andes, where we'll create a vibrant community of technical creators working on projects that push the boundaries of social AI and collective intelligence.
             </p>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              This isn't a structured conference—it's a carefully designed environment for deep connections, serendipitous collaboration and focused building time with the like-minded and like-hearted!
+              This is not a retreat. Nor a structured conference. It's a <strong>living lab for the future of creation</strong>—an experiment in courage, collective intelligence, and nonlinear leaps.
             </p>
           </div>
 
           <div className="lg:col-span-1 relative">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/20">
-              <img 
-                src="/lovable-uploads/e320731f-a0c9-4259-bd7f-624689806a16.png" 
-                alt="A silhouette of a person holding holographic code against the dramatic Patagonian sunset, representing the fusion of technology and natural beauty at VCR"
-                className="w-full h-auto object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
-            </div>
+            <RollingGallery autoplay={true} pauseOnHover={true} />
           </div>
 
           <div className="lg:col-span-1 grid grid-cols-2 gap-4">

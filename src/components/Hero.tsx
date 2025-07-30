@@ -102,7 +102,7 @@ export function Hero() {
           transition={{ delay: 0.8, duration: 1 }}
           className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed"
         >
-          A month-long co-living experience for builders, dreamers, and renegades exploring the edge of what's possible.
+          A month-long co-living experience for <strong>builders, dreamers, and renegades</strong> exploring the edge of what's possible.
         </motion.p>
 
         <motion.div 
