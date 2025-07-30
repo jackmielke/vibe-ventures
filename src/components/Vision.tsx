@@ -1,4 +1,4 @@
-import { RollingGallery } from "@/components/ui/rolling-gallery";
+import { SimpleGallery } from "@/components/ui/simple-gallery";
 
 export function Vision() {
   return (
@@ -24,7 +24,17 @@ export function Vision() {
           </div>
 
           <div className="lg:col-span-1 relative">
-            <RollingGallery autoplay={true} pauseOnHover={true} />
+            <SimpleGallery 
+              images={[
+                "/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png",
+                "/lovable-uploads/46eef445-8fb6-439a-9ff7-7c3a724111c3.png",
+                "/lovable-uploads/263205e6-0b0f-4a54-b38f-9495e0b573d5.png",
+                "/lovable-uploads/b3d9ab84-90d3-4cc3-8fd5-f07ef9113286.png",
+                "/lovable-uploads/78852fb4-4a25-45cc-afef-6a812de2b327.png"
+              ]}
+              autoplay={true}
+              interval={3000}
+            />
           </div>
 
           <div className="lg:col-span-1 grid grid-cols-2 gap-4">
