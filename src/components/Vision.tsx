@@ -19,7 +19,11 @@ export function Vision() {
               Join us in the beautiful mountain town of San Martín de los Andes, where we'll create a vibrant community of technical creators working on projects that push the boundaries of social AI and collective intelligence.
             </p>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              This is not a retreat. Nor a structured conference. It's a <strong>living lab for the future of creation</strong>—an experiment in courage, collective intelligence, and nonlinear leaps.
+              This is not a retreat. Nor a structured conference. It's a <strong>living lab for the future of creation</strong>—an experiment in courage, collective intelligence, and nonlinear leaps. Many of our residents are part of the{" "}
+              <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline">
+                DevConnect
+              </a>{" "}
+              ecosystem.
             </p>
           </div>
 

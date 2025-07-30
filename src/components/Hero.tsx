@@ -82,7 +82,11 @@ export function Hero() {
           <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-accent transition-colors underline">
             edge
           </a>{" "}
-          of what's possible.
+          of what's possible. Connect with fellow creators from{" "}
+          <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline">
+            DevConnect
+          </a>{" "}
+          and beyond.
         </motion.p>
 
         <motion.div initial={{
