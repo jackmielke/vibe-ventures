@@ -22,6 +22,8 @@ type FormData = z.infer<typeof formSchema>;
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [experienceOptions, setExperienceOptions] = useState<string[]>([]);
+  const [newExperience, setNewExperience] = useState("");
+  const [hasAddedExperience, setHasAddedExperience] = useState(false);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -199,6 +201,33 @@ export default function ApplicationForm() {
                         </label>
                       </div>
                     ))}
+                    
+                    {!hasAddedExperience && (
+                      <div className="flex items-center space-x-2 mt-4 p-3 border-2 border-dashed border-muted-foreground/30 rounded-lg">
+                        <Input
+                          placeholder="Add to the list..."
+                          value={newExperience}
+                          onChange={(e) => setNewExperience(e.target.value)}
+                          className="flex-1"
+                        />
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            if (newExperience.trim()) {
+                              setExperienceOptions([...experienceOptions, newExperience.trim()]);
+                              field.onChange([...field.value, newExperience.trim()]);
+                              setNewExperience("");
+                              setHasAddedExperience(true);
+                            }
+                          }}
+                          disabled={!newExperience.trim()}
+                        >
+                          Add to the list
+                        </Button>
+                      </div>
+                    )}
                   </div>
                   <FormMessage />
                 </FormItem>
