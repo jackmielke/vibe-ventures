@@ -41,6 +41,12 @@ export function Footer() {
               >
                 Get in Touch →
               </a>
+              <a 
+                href="/auth" 
+                className="block text-muted-foreground hover:text-primary transition-colors"
+              >
+                Admin Login →
+              </a>
             </div>
           </div>
 

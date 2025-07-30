@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
+import { SponsorForm } from "@/components/SponsorForm";
 
 const Sponsorship = () => {
   return (
@@ -25,7 +26,7 @@ const Sponsorship = () => {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
             <Button 
               variant="default" 
               size="lg" 
@@ -43,6 +44,14 @@ const Sponsorship = () => {
               Back to Home
             </Button>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1, delay: 0.3 }}
+          >
+            <SponsorForm />
+          </motion.div>
         </motion.div>
       </div>
     </div>

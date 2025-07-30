@@ -12,7 +12,8 @@ import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, us
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Edit2, Check, X } from "lucide-react";
+import { GripVertical, Edit2, Check, X, LogOut } from "lucide-react";
+import { Session } from "@supabase/supabase-js";
 
 const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: { 
   experience: string; 
@@ -86,9 +87,9 @@ const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: {
 };
 
 const Admin = () => {
-  const [password, setPassword] = useState("");
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [session, setSession] = useState<Session | null>(null);
   const [applications, setApplications] = useState<any[]>([]);
+  const [sponsors, setSponsors] = useState<any[]>([]);
   const [experiences, setExperiences] = useState<string[]>([]);
   const [newExperience, setNewExperience] = useState("");
   const [communitySettings, setCommunitySettings] = useState<any>({});
@@ -102,17 +103,33 @@ const Admin = () => {
     })
   );
 
-  const handleLogin = () => {
-    if (password === "code") {
-      setIsAuthenticated(true);
-      loadData();
-    } else {
-      toast({
-        title: "Access Denied",
-        description: "Incorrect password",
-        variant: "destructive",
-      });
-    }
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        if (!session) {
+          navigate('/auth');
+        } else {
+          loadData();
+        }
+      }
+    );
+
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      if (!session) {
+        navigate('/auth');
+      } else {
+        loadData();
+      }
+    });
+
+    return () => subscription.unsubscribe();
+  }, [navigate]);
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut();
+    navigate('/auth');
   };
 
   const loadData = async () => {
@@ -124,6 +141,14 @@ const Admin = () => {
         .order("created_at", { ascending: false });
       
       setApplications(apps || []);
+
+      // Load sponsors
+      const { data: sponsorData } = await supabase
+        .from("sponsors")
+        .select("*")
+        .order("created_at", { ascending: false });
+      
+      setSponsors(sponsorData || []);
 
       // Load community settings (assuming Vibe Code Residency community)
       const { data: community, error } = await supabase
@@ -290,32 +315,13 @@ const Admin = () => {
     }
   };
 
-  if (!isAuthenticated) {
+  if (!session) {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Admin Access</CardTitle>
+            <CardTitle>Loading...</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4">
-            <Input
-              type="password"
-              placeholder="Enter admin password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              onKeyPress={(e) => e.key === "Enter" && handleLogin()}
-            />
-            <Button onClick={handleLogin} className="w-full">
-              Login
-            </Button>
-            <Button 
-              variant="outline" 
-              onClick={() => navigate("/")} 
-              className="w-full"
-            >
-              Back to Home
-            </Button>
-          </CardContent>
         </Card>
       </div>
     );
@@ -326,14 +332,21 @@ const Admin = () => {
       <div className="max-w-6xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-          <Button variant="outline" onClick={() => navigate("/")}>
-            Back to Home
-          </Button>
+          <div className="flex gap-2">
+            <Button variant="outline" onClick={() => navigate("/")}>
+              Back to Home
+            </Button>
+            <Button variant="outline" onClick={handleSignOut}>
+              <LogOut className="h-4 w-4 mr-2" />
+              Sign Out
+            </Button>
+          </div>
         </div>
 
         <Tabs defaultValue="applications" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="applications">Applications</TabsTrigger>
+            <TabsTrigger value="sponsors">Sponsors</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="experiences">Experiences</TabsTrigger>
             <TabsTrigger value="community">Community Settings</TabsTrigger>
@@ -388,6 +401,59 @@ const Admin = () => {
             </Card>
           </TabsContent>
 
+          <TabsContent value="sponsors">
+            <Card>
+              <CardHeader>
+                <CardTitle>Sponsor Applications ({sponsors.length})</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {sponsors.map((sponsor) => (
+                    <Card key={sponsor.id} className="p-4">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-start">
+                          <h3 className="font-semibold">{sponsor.company_name}</h3>
+                          <Badge variant="secondary">
+                            {new Date(sponsor.created_at).toLocaleDateString()}
+                          </Badge>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                          <div>
+                            <strong>Contact:</strong> {sponsor.contact_name}
+                          </div>
+                          <div>
+                            <strong>Email:</strong> {sponsor.email}
+                          </div>
+                          {sponsor.phone && (
+                            <div>
+                              <strong>Phone:</strong> {sponsor.phone}
+                            </div>
+                          )}
+                          {sponsor.sponsorship_level && (
+                            <div>
+                              <strong>Level:</strong> {sponsor.sponsorship_level}
+                            </div>
+                          )}
+                        </div>
+                        {sponsor.message && (
+                          <div>
+                            <strong>Message:</strong>
+                            <p className="text-sm mt-1">{sponsor.message}</p>
+                          </div>
+                        )}
+                      </div>
+                    </Card>
+                  ))}
+                  {sponsors.length === 0 && (
+                    <p className="text-center text-muted-foreground py-8">
+                      No sponsor applications yet.
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
           <TabsContent value="analytics">
             <div className="grid gap-6">
               <Card>
@@ -425,10 +491,14 @@ const Admin = () => {
                   <CardTitle>Application Insights</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div className="text-center p-4 border rounded">
                       <div className="text-2xl font-bold text-primary">{applications.length}</div>
                       <div className="text-sm text-muted-foreground">Total Applications</div>
+                    </div>
+                    <div className="text-center p-4 border rounded">
+                      <div className="text-2xl font-bold text-primary">{sponsors.length}</div>
+                      <div className="text-sm text-muted-foreground">Sponsor Applications</div>
                     </div>
                     <div className="text-center p-4 border rounded">
                       <div className="text-2xl font-bold text-primary">
