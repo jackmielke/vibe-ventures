@@ -65,7 +65,9 @@ export type Database = {
         Row: {
           agent_avatar_url: string | null
           agent_instructions: string | null
+          agent_intro_message: string | null
           agent_name: string | null
+          agent_suggested_messages: string[] | null
           created_at: string
           created_by: string | null
           description: string | null
@@ -79,7 +81,9 @@ export type Database = {
         Insert: {
           agent_avatar_url?: string | null
           agent_instructions?: string | null
+          agent_intro_message?: string | null
           agent_name?: string | null
+          agent_suggested_messages?: string[] | null
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -93,7 +97,9 @@ export type Database = {
         Update: {
           agent_avatar_url?: string | null
           agent_instructions?: string | null
+          agent_intro_message?: string | null
           agent_name?: string | null
+          agent_suggested_messages?: string[] | null
           created_at?: string
           created_by?: string | null
           description?: string | null

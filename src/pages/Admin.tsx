@@ -8,6 +8,82 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
+import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { useSortable } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
+import { GripVertical, Edit2, Check, X } from "lucide-react";
+
+const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: { 
+  experience: string; 
+  index: number; 
+  onEdit: (index: number, newValue: string) => void;
+  onRemove: (index: number) => void;
+}) => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [editValue, setEditValue] = useState(experience);
+  
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+  } = useSortable({ id: `experience-${index}` });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  const handleSave = () => {
+    onEdit(index, editValue);
+    setIsEditing(false);
+  };
+
+  const handleCancel = () => {
+    setEditValue(experience);
+    setIsEditing(false);
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="flex items-center gap-2 p-2 border rounded bg-white"
+    >
+      <div {...attributes} {...listeners} className="cursor-move">
+        <GripVertical className="h-4 w-4 text-gray-400" />
+      </div>
+      
+      {isEditing ? (
+        <>
+          <Input
+            value={editValue}
+            onChange={(e) => setEditValue(e.target.value)}
+            className="flex-1"
+          />
+          <Button size="sm" onClick={handleSave}>
+            <Check className="h-4 w-4" />
+          </Button>
+          <Button size="sm" variant="outline" onClick={handleCancel}>
+            <X className="h-4 w-4" />
+          </Button>
+        </>
+      ) : (
+        <>
+          <span className="flex-1">{experience}</span>
+          <Button size="sm" variant="outline" onClick={() => setIsEditing(true)}>
+            <Edit2 className="h-4 w-4" />
+          </Button>
+          <Button size="sm" variant="destructive" onClick={() => onRemove(index)}>
+            Remove
+          </Button>
+        </>
+      )}
+    </div>
+  );
+};
 
 const Admin = () => {
   const [password, setPassword] = useState("");
@@ -18,6 +94,13 @@ const Admin = () => {
   const [communitySettings, setCommunitySettings] = useState<any>({});
   const navigate = useNavigate();
   const { toast } = useToast();
+  
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
 
   const handleLogin = () => {
     if (password === "code") {
@@ -95,6 +178,8 @@ const Admin = () => {
           agent_name: communitySettings.agent_name,
           agent_instructions: communitySettings.agent_instructions,
           agent_avatar_url: communitySettings.agent_avatar_url,
+          agent_intro_message: communitySettings.agent_intro_message,
+          agent_suggested_messages: communitySettings.agent_suggested_messages,
         })
         .eq("name", "Vibe Code Residency");
 
@@ -131,6 +216,31 @@ const Admin = () => {
       title: "Experience Removed",
       description: "Don't forget to update the form component code",
     });
+  };
+
+  const editExperience = (index: number, newValue: string) => {
+    const updatedExperiences = [...experiences];
+    updatedExperiences[index] = newValue;
+    setExperiences(updatedExperiences);
+    toast({
+      title: "Experience Updated",
+      description: "Don't forget to update the form component code",
+    });
+  };
+
+  const handleDragEnd = (event: any) => {
+    const { active, over } = event;
+
+    if (active.id !== over.id) {
+      const oldIndex = experiences.findIndex((_, index) => `experience-${index}` === active.id);
+      const newIndex = experiences.findIndex((_, index) => `experience-${index}` === over.id);
+
+      setExperiences(arrayMove(experiences, oldIndex, newIndex));
+      toast({
+        title: "Experience Reordered",
+        description: "Don't forget to update the form component code",
+      });
+    }
   };
 
   if (!isAuthenticated) {
@@ -246,20 +356,28 @@ const Admin = () => {
                   <Button onClick={addExperience}>Add</Button>
                 </div>
                 
-                <div className="space-y-2">
-                  {experiences.map((exp, index) => (
-                    <div key={index} className="flex justify-between items-center p-2 border rounded">
-                      <span>{exp}</span>
-                      <Button 
-                        variant="destructive" 
-                        size="sm"
-                        onClick={() => removeExperience(index)}
-                      >
-                        Remove
-                      </Button>
+                <DndContext
+                  sensors={sensors}
+                  collisionDetection={closestCenter}
+                  onDragEnd={handleDragEnd}
+                >
+                  <SortableContext
+                    items={experiences.map((_, index) => `experience-${index}`)}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    <div className="space-y-2">
+                      {experiences.map((exp, index) => (
+                        <SortableExperienceItem
+                          key={index}
+                          experience={exp}
+                          index={index}
+                          onEdit={editExperience}
+                          onRemove={removeExperience}
+                        />
+                      ))}
                     </div>
-                  ))}
-                </div>
+                  </SortableContext>
+                </DndContext>
 
                 <div className="bg-yellow-50 border border-yellow-200 rounded p-4 mt-4">
                   <p className="text-sm text-yellow-800">
@@ -312,6 +430,35 @@ const Admin = () => {
                     })}
                     placeholder="https://example.com/avatar.jpg"
                   />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Agent Intro Message</label>
+                  <Textarea
+                    value={communitySettings.agent_intro_message || ""}
+                    onChange={(e) => setCommunitySettings({
+                      ...communitySettings,
+                      agent_intro_message: e.target.value
+                    })}
+                    placeholder="Welcome to our community! How can I help you today?"
+                    className="min-h-[80px]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium mb-2">Agent Suggested Messages</label>
+                  <Textarea
+                    value={communitySettings.agent_suggested_messages?.join('\n') || ""}
+                    onChange={(e) => setCommunitySettings({
+                      ...communitySettings,
+                      agent_suggested_messages: e.target.value.split('\n').filter(msg => msg.trim())
+                    })}
+                    placeholder="How can I get involved?&#10;What events are coming up?&#10;Tell me about the community"
+                    className="min-h-[80px]"
+                  />
+                  <p className="text-xs text-muted-foreground mt-1">
+                    Enter each suggested message on a new line
+                  </p>
                 </div>
 
                 <Button onClick={updateCommunitySettings}>
