@@ -90,14 +90,12 @@ const Admin = () => {
   const [session, setSession] = useState<Session | null>(null);
   const [applications, setApplications] = useState<any[]>([]);
   const [sponsors, setSponsors] = useState<any[]>([]);
+  const [users, setUsers] = useState<any[]>([]);
   const [experiences, setExperiences] = useState<string[]>([]);
   const [newExperience, setNewExperience] = useState("");
   const [communitySettings, setCommunitySettings] = useState<any>({});
-  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
-
-  const adminEmails = ['jack.mielke@example.com', 'mariella.torres@example.com'];
   
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -110,18 +108,9 @@ const Admin = () => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setSession(session);
-        const userIsAdmin = session?.user?.email ? adminEmails.includes(session.user.email) : false;
-        setIsAdmin(userIsAdmin);
         
         if (!session) {
           navigate('/auth');
-        } else if (!userIsAdmin) {
-          navigate('/');
-          toast({
-            title: "Access Denied",
-            description: "You don't have permission to access the admin dashboard.",
-            variant: "destructive",
-          });
         } else {
           loadData();
         }
@@ -130,25 +119,16 @@ const Admin = () => {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
-      const userIsAdmin = session?.user?.email ? adminEmails.includes(session.user.email) : false;
-      setIsAdmin(userIsAdmin);
       
       if (!session) {
         navigate('/auth');
-      } else if (!userIsAdmin) {
-        navigate('/');
-        toast({
-          title: "Access Denied",
-          description: "You don't have permission to access the admin dashboard.",
-          variant: "destructive",
-        });
       } else {
         loadData();
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate, toast]);
+  }, [navigate]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -172,6 +152,14 @@ const Admin = () => {
         .order("created_at", { ascending: false });
       
       setSponsors(sponsorData || []);
+
+      // Load users
+      const { data: userData } = await supabase
+        .from("users")
+        .select("*")
+        .order("created_at", { ascending: false });
+      
+      setUsers(userData || []);
 
       // Load community settings (assuming Vibe Code Residency community)
       const { data: community, error } = await supabase
@@ -367,9 +355,10 @@ const Admin = () => {
         </div>
 
         <Tabs defaultValue="applications" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-6">
             <TabsTrigger value="applications">Applications</TabsTrigger>
             <TabsTrigger value="sponsors">Sponsors</TabsTrigger>
+            <TabsTrigger value="users">Users</TabsTrigger>
             <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="experiences">Experiences</TabsTrigger>
             <TabsTrigger value="community">Community Settings</TabsTrigger>
@@ -470,6 +459,53 @@ const Admin = () => {
                   {sponsors.length === 0 && (
                     <p className="text-center text-muted-foreground py-8">
                       No sponsor applications yet.
+                    </p>
+                  )}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="users">
+            <Card>
+              <CardHeader>
+                <CardTitle>Users ({users.length})</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {users.map((user) => (
+                    <Card key={user.id} className="p-4">
+                      <div className="space-y-2">
+                        <div className="flex justify-between items-start">
+                          <h3 className="font-semibold">{user.name || 'No name provided'}</h3>
+                          <Badge variant="secondary">
+                            {new Date(user.created_at).toLocaleDateString()}
+                          </Badge>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+                          <div>
+                            <strong>Auth User ID:</strong> {user.auth_user_id || 'N/A'}
+                          </div>
+                          <div>
+                            <strong>Username:</strong> {user.username || 'Not set'}
+                          </div>
+                          {user.bio && (
+                            <div className="md:col-span-2">
+                              <strong>Bio:</strong> {user.bio}
+                            </div>
+                          )}
+                          {user.telegram_username && (
+                            <div>
+                              <strong>Telegram:</strong> @{user.telegram_username}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </Card>
+                  ))}
+                  {users.length === 0 && (
+                    <p className="text-center text-muted-foreground py-8">
+                      No users found.
                     </p>
                   )}
                 </div>
