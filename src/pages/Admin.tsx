@@ -484,10 +484,13 @@ const Admin = () => {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
                           <div>
-                            <strong>Auth User ID:</strong> {user.auth_user_id || 'N/A'}
+                            <strong>Email:</strong> {user.email || 'No email provided'}
                           </div>
                           <div>
                             <strong>Username:</strong> {user.username || 'Not set'}
+                          </div>
+                          <div>
+                            <strong>Auth User ID:</strong> {user.auth_user_id || 'N/A'}
                           </div>
                           {user.bio && (
                             <div className="md:col-span-2">
