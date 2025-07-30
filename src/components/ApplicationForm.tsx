@@ -12,6 +12,7 @@ import { useToast } from "@/components/ui/use-toast";
 const experienceOptions = [
   "Build a native app",
   "Build a VR game/experience",
+  "Vibe launch a token for my projects",
   "Hang out with kids",
   "Tango dance",
   "Yoga",
@@ -22,7 +23,23 @@ const experienceOptions = [
   "Run a hackathon",
   "Drawing or exploring art",
   "Ride a horse",
-  "Fundraise for my startup"
+  "Fundraise for my startup",
+  "Learn photography and film Patagonia",
+  "Go hiking or rock climbing",
+  "Stargaze and learn constellations",
+  "Learn to cook traditional Argentine food",
+  "Start a podcast from Patagonia",
+  "Learn Spanish with locals",
+  "Build a hardware/IoT project",
+  "Write a blog or newsletter",
+  "Learn music or play instruments together",
+  "Practice meditation in nature",
+  "Organize community game nights",
+  "Learn about local wildlife and ecology",
+  "Start a creative writing project",
+  "Learn sustainable living practices",
+  "Build an art installation for the space",
+  "Practice public speaking or storytelling"
 ];
 
 const formSchema = z.object({
