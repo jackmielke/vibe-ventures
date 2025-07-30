@@ -91,15 +91,6 @@ export function Hero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 1 }}
-          className="text-xl md:text-2xl text-muted-foreground mb-4 font-light"
-        >
-          Dream, Build, Share 🪄
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 1 }}
           className="text-lg md:text-xl text-foreground/80 mb-8"
         >
           San Martín de los Andes, Argentina
@@ -108,11 +99,27 @@ export function Hero() {
         <motion.p 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.0, duration: 1 }}
-          className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-12 leading-relaxed"
+          transition={{ delay: 0.8, duration: 1 }}
+          className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed"
         >
-          A month-long coliving experience for builders, engineers, founders, and the magically weird focusing on social tech, collective intelligence, and technical vibe coding.
+          A month-long co-living experience for builders, dreamers, and renegades exploring the edge of what's possible.
         </motion.p>
+
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 1.0, duration: 1 }}
+          className="mb-12 max-w-2xl mx-auto"
+        >
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/20">
+            <img 
+              src="/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png" 
+              alt="A silhouette of a person holding holographic code against the dramatic Patagonian sunset"
+              className="w-full h-auto object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
+          </div>
+        </motion.div>
 
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
