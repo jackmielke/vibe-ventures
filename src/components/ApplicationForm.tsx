@@ -8,22 +8,20 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/components/ui/use-toast";
-
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
   seekingExperiences: z.string().min(10, "Please share at least 10 characters"),
-  funFact: z.string().min(5, "Please share something fun!"),
+  funFact: z.string().min(5, "Please share something fun!")
 });
-
 type FormData = z.infer<typeof formSchema>;
-
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
-
+  const {
+    toast
+  } = useToast();
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -32,65 +30,56 @@ export default function ApplicationForm() {
       excitedToBuild: "",
       contribution: "",
       seekingExperiences: "",
-      funFact: "",
-    },
+      funFact: ""
+    }
   });
-
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
-    
     try {
       // First, get the Vibe Code residency community ID
-      const { data: community, error: communityError } = await supabase
-        .from("communities")
-        .select("id")
-        .eq("name", "Vibe Code Residency")
-        .single();
-
+      const {
+        data: community,
+        error: communityError
+      } = await supabase.from("communities").select("id").eq("name", "Vibe Code Residency").single();
       if (communityError) {
         throw new Error("Could not find the Vibe Code community");
       }
 
       // Submit the application
-      const { error } = await supabase
-        .from("applications")
-        .insert({
-          community_id: community.id,
-          full_name: data.fullName,
-          email: data.email,
-          excited_to_build: data.excitedToBuild,
-          contribution: data.contribution,
-          seeking_experiences: data.seekingExperiences,
-          fun_fact: data.funFact,
-        });
-
+      const {
+        error
+      } = await supabase.from("applications").insert({
+        community_id: community.id,
+        full_name: data.fullName,
+        email: data.email,
+        excited_to_build: data.excitedToBuild,
+        contribution: data.contribution,
+        seeking_experiences: data.seekingExperiences,
+        fun_fact: data.funFact
+      });
       if (error) {
         throw error;
       }
-
       toast({
         title: "Application submitted!",
-        description: "Thank you for your interest in the Vibe Code residency. We'll be in touch soon!",
+        description: "Thank you for your interest in the Vibe Code residency. We'll be in touch soon!"
       });
-
       form.reset();
     } catch (error) {
       console.error("Error submitting application:", error);
       toast({
         title: "Error",
         description: "There was an issue submitting your application. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  return (
-    <section className="py-20 px-4">
+  return <section className="py-20 px-4">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4">Apply to Join Us</h2>
+          <h2 className="text-4xl font-bold mb-4">Apply to Join Us 🪄</h2>
           <p className="text-lg text-muted-foreground">
             Ready to push the boundaries of what's possible? Tell us about yourself.
           </p>
@@ -98,117 +87,71 @@ export default function ApplicationForm() {
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
-              control={form.control}
-              name="fullName"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="fullName" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>Full Name</FormLabel>
                   <FormControl>
                     <Input placeholder="Your full name" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
 
-            <FormField
-              control={form.control}
-              name="email"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="email" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
                     <Input type="email" placeholder="your@email.com" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
 
-            <FormField
-              control={form.control}
-              name="excitedToBuild"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="excitedToBuild" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>What are you most excited to build?</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="Tell us about the project or idea that gets you most excited..."
-                      className="min-h-[100px]"
-                      {...field} 
-                    />
+                    <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className="min-h-[100px]" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
 
-            <FormField
-              control={form.control}
-              name="contribution"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="contribution" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>How would you love to contribute to this community?</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="Share your skills, expertise, or unique perspective you'd bring..."
-                      className="min-h-[100px]"
-                      {...field} 
-                    />
+                    <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className="min-h-[100px]" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
 
-            <FormField
-              control={form.control}
-              name="seekingExperiences"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="seekingExperiences" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>What experiences are you seeking here?</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="What do you hope to gain from this residency experience..."
-                      className="min-h-[100px]"
-                      {...field} 
-                    />
+                    <Textarea placeholder="What do you hope to gain from this residency experience..." className="min-h-[100px]" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
 
-            <FormField
-              control={form.control}
-              name="funFact"
-              render={({ field }) => (
-                <FormItem>
+            <FormField control={form.control} name="funFact" render={({
+            field
+          }) => <FormItem>
                   <FormLabel>Share something fun we probably don't know about! (tech, personal, random, whatever's fun 😉)</FormLabel>
                   <FormControl>
-                    <Textarea 
-                      placeholder="Something that makes you unique or just plain interesting..."
-                      className="min-h-[80px]"
-                      {...field} 
-                    />
+                    <Textarea placeholder="Something that makes you unique or just plain interesting..." className="min-h-[80px]" {...field} />
                   </FormControl>
                   <FormMessage />
-                </FormItem>
-              )}
-            />
+                </FormItem>} />
 
-            <Button 
-              type="submit" 
-              className="w-full" 
-              disabled={isSubmitting}
-              size="lg"
-            >
+            <Button type="submit" className="w-full" disabled={isSubmitting} size="lg">
               {isSubmitting ? "Submitting..." : "Submit Application"}
             </Button>
           </form>
         </Form>
       </div>
-    </section>
-  );
+    </section>;
 }
