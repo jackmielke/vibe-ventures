@@ -181,9 +181,13 @@ const Admin = () => {
         .eq("name", "Vibe Code Residency")
         .select();
 
-      console.log("Update result:", { data, error });
+      console.log("Update result - data:", data);
+      console.log("Update result - error:", error);
 
-      if (error) throw error;
+      if (error) {
+        console.error("Update error details:", error);
+        throw error;
+      }
 
       toast({
         title: "Success",
