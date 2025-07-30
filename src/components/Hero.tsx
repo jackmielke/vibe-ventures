@@ -82,11 +82,7 @@ export function Hero() {
           <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-accent transition-colors underline">
             edge
           </a>{" "}
-          of what's possible. Connect with fellow creators from{" "}
-          <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline">
-            DevConnect
-          </a>{" "}
-          and beyond.
+          of what's possible.
         </motion.p>
 
         <motion.div initial={{
@@ -137,9 +133,9 @@ export function Hero() {
       }} transition={{
         delay: 1.4,
         duration: 1
-      }} className="mt-12 text-sm text-muted-foreground">
-          <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
-            edgecity.live/patagonia →
+       }} className="mt-12 text-sm text-muted-foreground">
+          <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+            devconnect.org →
           </a>
         </motion.div>
       </div>

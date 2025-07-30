@@ -7,7 +7,7 @@ export function Vision() {
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
-              The VCR Vision
+              Our Vision
             </span>
           </h2>
           <div className="w-24 h-1 bg-gradient-primary mx-auto mb-8"></div>
