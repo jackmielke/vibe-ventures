@@ -214,13 +214,16 @@ const Admin = () => {
   };
 
   const addExperience = async () => {
+    console.log("Adding experience:", newExperience);
     if (newExperience.trim()) {
       const updatedExperiences = [...experiences, newExperience.trim()];
+      console.log("Updated experiences array:", updatedExperiences);
       setExperiences(updatedExperiences);
       setNewExperience("");
       
       // Auto-save to database
       try {
+        console.log("Attempting to save to database...");
         const { error } = await supabase
           .from("communities")
           .update({
@@ -228,8 +231,12 @@ const Admin = () => {
           })
           .eq("name", "Vibe Code Residency");
 
-        if (error) throw error;
+        if (error) {
+          console.error("Database error:", error);
+          throw error;
+        }
 
+        console.log("Successfully saved to database");
         toast({
           title: "Success",
           description: "Experience added successfully",
