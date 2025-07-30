@@ -22,7 +22,7 @@ const Sponsorship = () => {
           </h1>
           
           <div className="prose prose-lg max-w-3xl mx-auto text-muted-foreground mb-12">
-            <p className="text-xl leading-relaxed">We are inviting sponsors / partners / collaborators to help bring this vision of flourishing technologies to the world and believe deeply in win-win situations where we can form long-term partnerships that do amazing things.</p>
+            <p className="text-xl leading-relaxed">We're inviting visionary partners to join us at the edge of what's possible. This residency is more than a sponsorship—it's a chance to be the founding backer of a frontier experiment in courage, creation, and collective magic.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
