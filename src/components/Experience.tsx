@@ -29,12 +29,6 @@ export function Experience() {
       title: "QR codes everywhere",
       description: "But not boring ones! Interactive experiences throughout",
       color: "primary"
-    },
-    {
-      icon: "🐎",
-      title: "Mate on horses",
-      description: "Traditional Argentine culture meets tech innovation",
-      color: "secondary"
     }
   ];
 

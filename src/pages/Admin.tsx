@@ -283,8 +283,9 @@ const Admin = () => {
         </div>
 
         <Tabs defaultValue="applications" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="applications">Applications</TabsTrigger>
+            <TabsTrigger value="analytics">Analytics</TabsTrigger>
             <TabsTrigger value="experiences">Experiences</TabsTrigger>
             <TabsTrigger value="community">Community Settings</TabsTrigger>
           </TabsList>
@@ -336,6 +337,66 @@ const Admin = () => {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="analytics">
+            <div className="grid gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Experience Popularity</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {(() => {
+                      // Count experiences from applications
+                      const experienceCounts: { [key: string]: number } = {};
+                      applications.forEach(app => {
+                        app.seeking_experiences?.forEach((exp: string) => {
+                          experienceCounts[exp] = (experienceCounts[exp] || 0) + 1;
+                        });
+                      });
+                      
+                      // Sort by popularity
+                      const sortedExperiences = Object.entries(experienceCounts)
+                        .sort(([,a], [,b]) => b - a);
+                      
+                      return sortedExperiences.map(([experience, count]) => (
+                        <div key={experience} className="flex justify-between items-center p-3 border rounded">
+                          <span className="font-medium">{experience}</span>
+                          <Badge variant="secondary">{count} applicant{count !== 1 ? 's' : ''}</Badge>
+                        </div>
+                      ));
+                    })()}
+                  </div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Application Insights</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div className="text-center p-4 border rounded">
+                      <div className="text-2xl font-bold text-primary">{applications.length}</div>
+                      <div className="text-sm text-muted-foreground">Total Applications</div>
+                    </div>
+                    <div className="text-center p-4 border rounded">
+                      <div className="text-2xl font-bold text-primary">
+                        {applications.reduce((acc, app) => acc + (app.seeking_experiences?.length || 0), 0)}
+                      </div>
+                      <div className="text-sm text-muted-foreground">Total Experience Selections</div>
+                    </div>
+                    <div className="text-center p-4 border rounded">
+                      <div className="text-2xl font-bold text-primary">
+                        {Math.round(applications.reduce((acc, app) => acc + (app.seeking_experiences?.length || 0), 0) / applications.length || 0)}
+                      </div>
+                      <div className="text-sm text-muted-foreground">Avg. Experiences per Applicant</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </TabsContent>
 
           <TabsContent value="experiences">
