@@ -55,10 +55,10 @@ export function Cost() {
 
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto">
+            <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = '/form'}>
               Apply for Residency
             </Button>
-            <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto">
+            <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = '/sponsorship'}>
               Explore Sponsorship
             </Button>
           </div>
