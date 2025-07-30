@@ -130,7 +130,7 @@ const Admin = () => {
         .from("communities")
         .select("*")
         .eq("name", "Vibe Code Residency")
-        .maybeSingle();
+        .single();
       
       if (error) throw error;
       
