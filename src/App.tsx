@@ -8,6 +8,7 @@ import Form from "./pages/Form";
 import Admin from "./pages/Admin";
 import Auth from "./pages/Auth";
 import Sponsorship from "./pages/Sponsorship";
+import SecretSponsorship from "./pages/SecretSponsorship";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const App = () => (
           <Route path="/admin" element={<Admin />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/sponsorship" element={<Sponsorship />} />
+          <Route path="/secret-sponsorship" element={<SecretSponsorship />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
