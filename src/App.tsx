@@ -25,7 +25,7 @@ const App = () => (
           <Route path="/admin" element={<Admin />} />
           <Route path="/auth" element={<Auth />} />
           <Route path="/sponsorship" element={<Sponsorship />} />
-          <Route path="/secret-sponsorship" element={<SecretSponsorship />} />
+          <Route path="/co-conspirator" element={<SecretSponsorship />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
