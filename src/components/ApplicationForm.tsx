@@ -10,16 +10,18 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/components/ui/use-toast";
 const experienceOptions = [
-  "Building my own startup from idea to MVP",
-  "Learning from successful entrepreneurs and VCs", 
-  "Developing technical skills in AI/ML or blockchain",
-  "Finding co-founders or technical partners",
-  "Getting mentorship and guidance on product development",
-  "Networking with other ambitious builders",
-  "Testing and validating my business ideas",
-  "Learning about fundraising and investment",
-  "Building a sustainable business model",
-  "Exploring new technologies and innovation"
+  "Build a native app",
+  "Build a VR game/experience",
+  "Hang out with kids",
+  "Tango dance",
+  "Yoga or jujitsu",
+  "Build a social network",
+  "Volunteer with daily community lunches",
+  "Attend a hackathon",
+  "Run a hackathon",
+  "Drawing or exploring art",
+  "Ride a horse",
+  "Fundraise for my startup"
 ];
 
 const formSchema = z.object({
@@ -27,7 +29,8 @@ const formSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
-  seekingExperiences: z.array(z.string()).min(1, "Please select at least one experience")
+  seekingExperiences: z.array(z.string()).min(1, "Please select at least one experience"),
+  anythingElse: z.string().optional()
 });
 type FormData = z.infer<typeof formSchema>;
 export default function ApplicationForm() {
@@ -42,7 +45,8 @@ export default function ApplicationForm() {
       email: "",
       excitedToBuild: "",
       contribution: "",
-      seekingExperiences: []
+      seekingExperiences: [],
+      anythingElse: ""
     }
   });
   const onSubmit = async (data: FormData) => {
@@ -66,7 +70,8 @@ export default function ApplicationForm() {
         email: data.email,
         excited_to_build: data.excitedToBuild,
         contribution: data.contribution,
-        seeking_experiences: data.seekingExperiences
+        seeking_experiences: data.seekingExperiences,
+        anything_else: data.anythingElse
       });
       if (error) {
         throw error;
@@ -171,6 +176,16 @@ export default function ApplicationForm() {
                 </FormItem>
               )}
             />
+
+            <FormField control={form.control} name="anythingElse" render={({
+            field
+          }) => <FormItem>
+                  <FormLabel>Anything else?</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Tell us anything else you'd like to manifest or experience..." className="min-h-[80px]" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>} />
 
             <Button type="submit" className="w-full" disabled={isSubmitting} size="lg">
               {isSubmitting ? "Submitting..." : "Submit Application"}
