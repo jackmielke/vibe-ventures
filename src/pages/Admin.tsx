@@ -213,10 +213,37 @@ const Admin = () => {
     }
   };
 
-  const addExperience = () => {
+  const addExperience = async () => {
     if (newExperience.trim()) {
-      setExperiences([...experiences, newExperience.trim()]);
+      const updatedExperiences = [...experiences, newExperience.trim()];
+      setExperiences(updatedExperiences);
       setNewExperience("");
+      
+      // Auto-save to database
+      try {
+        const { error } = await supabase
+          .from("communities")
+          .update({
+            experiences: updatedExperiences
+          })
+          .eq("name", "Vibe Code Residency");
+
+        if (error) throw error;
+
+        toast({
+          title: "Success",
+          description: "Experience added successfully",
+        });
+      } catch (error) {
+        console.error("Error adding experience:", error);
+        toast({
+          title: "Error",
+          description: "Failed to add experience",
+          variant: "destructive",
+        });
+        // Revert the local state on error
+        setExperiences(experiences);
+      }
     }
   };
 
