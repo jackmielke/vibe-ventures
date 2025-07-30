@@ -93,8 +93,11 @@ const Admin = () => {
   const [experiences, setExperiences] = useState<string[]>([]);
   const [newExperience, setNewExperience] = useState("");
   const [communitySettings, setCommunitySettings] = useState<any>({});
+  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const adminEmails = ['jack.mielke@example.com', 'mariella.torres@example.com'];
   
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -107,8 +110,18 @@ const Admin = () => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setSession(session);
+        const userIsAdmin = session?.user?.email ? adminEmails.includes(session.user.email) : false;
+        setIsAdmin(userIsAdmin);
+        
         if (!session) {
           navigate('/auth');
+        } else if (!userIsAdmin) {
+          navigate('/');
+          toast({
+            title: "Access Denied",
+            description: "You don't have permission to access the admin dashboard.",
+            variant: "destructive",
+          });
         } else {
           loadData();
         }
@@ -117,15 +130,25 @@ const Admin = () => {
 
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
+      const userIsAdmin = session?.user?.email ? adminEmails.includes(session.user.email) : false;
+      setIsAdmin(userIsAdmin);
+      
       if (!session) {
         navigate('/auth');
+      } else if (!userIsAdmin) {
+        navigate('/');
+        toast({
+          title: "Access Denied",
+          description: "You don't have permission to access the admin dashboard.",
+          variant: "destructive",
+        });
       } else {
         loadData();
       }
     });
 
     return () => subscription.unsubscribe();
-  }, [navigate]);
+  }, [navigate, toast]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
