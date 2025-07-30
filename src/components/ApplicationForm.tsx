@@ -13,6 +13,7 @@ const experienceOptions = [
   "Build a native app",
   "Build a VR game/experience",
   "Vibe launch a token for my projects",
+  "Create content of what we're doing",
   "Hang out with kids",
   "Tango dance",
   "Yoga",
@@ -24,22 +25,13 @@ const experienceOptions = [
   "Drawing or exploring art",
   "Ride a horse",
   "Fundraise for my startup",
-  "Learn photography and film Patagonia",
-  "Go hiking or rock climbing",
-  "Stargaze and learn constellations",
   "Learn to cook traditional Argentine food",
-  "Start a podcast from Patagonia",
-  "Learn Spanish with locals",
-  "Build a hardware/IoT project",
-  "Write a blog or newsletter",
-  "Learn music or play instruments together",
+  "Creative writing",
+  "Learn/play music",
+  "Live healthy",
+  "Build a hardware project",
   "Practice meditation in nature",
-  "Organize community game nights",
-  "Learn about local wildlife and ecology",
-  "Start a creative writing project",
-  "Learn sustainable living practices",
-  "Build an art installation for the space",
-  "Practice public speaking or storytelling"
+  "Build an art installation"
 ];
 
 const formSchema = z.object({
@@ -141,26 +133,6 @@ export default function ApplicationForm() {
                   <FormMessage />
                 </FormItem>} />
 
-            <FormField control={form.control} name="excitedToBuild" render={({
-            field
-          }) => <FormItem>
-                  <FormLabel>What are you most excited to build?</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className="min-h-[100px]" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>} />
-
-            <FormField control={form.control} name="contribution" render={({
-            field
-          }) => <FormItem>
-                  <FormLabel>How would you love to contribute to this community?</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className="min-h-[100px]" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>} />
-
             <FormField
               control={form.control}
               name="seekingExperiences"
@@ -194,6 +166,26 @@ export default function ApplicationForm() {
                 </FormItem>
               )}
             />
+
+            <FormField control={form.control} name="excitedToBuild" render={({
+            field
+          }) => <FormItem>
+                  <FormLabel>What are you most excited to build?</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className="min-h-[100px]" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>} />
+
+            <FormField control={form.control} name="contribution" render={({
+            field
+          }) => <FormItem>
+                  <FormLabel>How would you love to contribute to this community?</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className="min-h-[100px]" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>} />
 
             <FormField control={form.control} name="anythingElse" render={({
             field
