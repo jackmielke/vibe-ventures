@@ -126,17 +126,28 @@ const Admin = () => {
       setApplications(apps || []);
 
       // Load community settings (assuming Vibe Code Residency community)
-      const { data: community } = await supabase
+      const { data: community, error } = await supabase
         .from("communities")
         .select("*")
         .eq("name", "Vibe Code Residency")
-        .single();
+        .maybeSingle();
       
-      setCommunitySettings(community || {});
+      if (error) throw error;
       
-      // Load experiences from the community
-      if (community?.experiences) {
-        setExperiences(community.experiences);
+      if (community) {
+        setCommunitySettings(community);
+        
+        // Load experiences from the community
+        if (community.experiences && community.experiences.length > 0) {
+          setExperiences(community.experiences);
+        }
+      } else {
+        // Community doesn't exist, show a message
+        toast({
+          title: "Warning",
+          description: "Vibe Code Residency community not found in database",
+          variant: "destructive",
+        });
       }
     } catch (error) {
       console.error("Error loading data:", error);

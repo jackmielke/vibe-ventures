@@ -31,11 +31,30 @@ export default function ApplicationForm() {
           .from("communities")
           .select("experiences")
           .eq("name", "Vibe Code Residency")
-          .single();
+          .maybeSingle();
 
         if (error) throw error;
-        if (community?.experiences) {
+        
+        if (community?.experiences && community.experiences.length > 0) {
           setExperienceOptions(community.experiences);
+        } else {
+          // Fallback to default experiences if community doesn't exist or has no experiences
+          setExperienceOptions([
+            'Live healthy',
+            'Yoga', 
+            'Tango dance',
+            'Volunteer with daily community lunches',
+            'Learn to cook traditional Argentine food',
+            'Creative writing',
+            'Learn/play music',
+            'Drawing or exploring art',
+            'Practice meditation in nature',
+            'Build a native app',
+            'Build a social network',
+            'Create content of what we are doing',
+            'Attend a hackathon',
+            'Build a hardware project'
+          ]);
         }
       } catch (error) {
         console.error("Error loading experiences:", error);
@@ -76,12 +95,18 @@ export default function ApplicationForm() {
     setIsSubmitting(true);
     try {
       // First, get the Vibe Code residency community ID
-      const {
-        data: community,
-        error: communityError
-      } = await supabase.from("communities").select("id").eq("name", "Vibe Code Residency").single();
+      const { data: community, error: communityError } = await supabase
+        .from("communities")
+        .select("id")
+        .eq("name", "Vibe Code Residency")
+        .maybeSingle();
+      
       if (communityError) {
-        throw new Error("Could not find the Vibe Code community");
+        throw communityError;
+      }
+      
+      if (!community) {
+        throw new Error("Vibe Code Residency community not found. Please contact support.");
       }
 
       // Submit the application
