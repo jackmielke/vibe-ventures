@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       applications: {
         Row: {
+          anything_else: string | null
           community_id: string | null
           contribution: string | null
           created_at: string
@@ -27,6 +28,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          anything_else?: string | null
           community_id?: string | null
           contribution?: string | null
           created_at?: string
@@ -38,6 +40,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          anything_else?: string | null
           community_id?: string | null
           contribution?: string | null
           created_at?: string
