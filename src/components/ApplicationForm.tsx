@@ -6,15 +6,28 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/components/ui/use-toast";
+const experienceOptions = [
+  "Building my own startup from idea to MVP",
+  "Learning from successful entrepreneurs and VCs", 
+  "Developing technical skills in AI/ML or blockchain",
+  "Finding co-founders or technical partners",
+  "Getting mentorship and guidance on product development",
+  "Networking with other ambitious builders",
+  "Testing and validating my business ideas",
+  "Learning about fundraising and investment",
+  "Building a sustainable business model",
+  "Exploring new technologies and innovation"
+];
+
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
-  seekingExperiences: z.string().min(10, "Please share at least 10 characters"),
-  funFact: z.string().min(5, "Please share something fun!")
+  seekingExperiences: z.array(z.string()).min(1, "Please select at least one experience")
 });
 type FormData = z.infer<typeof formSchema>;
 export default function ApplicationForm() {
@@ -29,8 +42,7 @@ export default function ApplicationForm() {
       email: "",
       excitedToBuild: "",
       contribution: "",
-      seekingExperiences: "",
-      funFact: ""
+      seekingExperiences: []
     }
   });
   const onSubmit = async (data: FormData) => {
@@ -54,8 +66,7 @@ export default function ApplicationForm() {
         email: data.email,
         excited_to_build: data.excitedToBuild,
         contribution: data.contribution,
-        seeking_experiences: data.seekingExperiences,
-        fun_fact: data.funFact
+        seeking_experiences: data.seekingExperiences
       });
       if (error) {
         throw error;
@@ -127,25 +138,39 @@ export default function ApplicationForm() {
                   <FormMessage />
                 </FormItem>} />
 
-            <FormField control={form.control} name="seekingExperiences" render={({
-            field
-          }) => <FormItem>
+            <FormField
+              control={form.control}
+              name="seekingExperiences"
+              render={({ field }) => (
+                <FormItem>
                   <FormLabel>What experiences are you seeking here?</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="What do you hope to gain from this residency experience..." className="min-h-[100px]" {...field} />
-                  </FormControl>
+                  <div className="grid grid-cols-1 gap-3 mt-3">
+                    {experienceOptions.map((option) => (
+                      <div key={option} className="flex items-center space-x-2">
+                        <Checkbox
+                          id={option}
+                          checked={field.value?.includes(option)}
+                          onCheckedChange={(checked) => {
+                            if (checked) {
+                              field.onChange([...field.value, option]);
+                            } else {
+                              field.onChange(field.value?.filter((value: string) => value !== option));
+                            }
+                          }}
+                        />
+                        <label
+                          htmlFor={option}
+                          className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                        >
+                          {option}
+                        </label>
+                      </div>
+                    ))}
+                  </div>
                   <FormMessage />
-                </FormItem>} />
-
-            <FormField control={form.control} name="funFact" render={({
-            field
-          }) => <FormItem>
-                  <FormLabel>Share something fun we probably don't know about! (tech, personal, random, whatever's fun 😉)</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Something that makes you unique or just plain interesting..." className="min-h-[80px]" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>} />
+                </FormItem>
+              )}
+            />
 
             <Button type="submit" className="w-full" disabled={isSubmitting} size="lg">
               {isSubmitting ? "Submitting..." : "Submit Application"}

@@ -22,9 +22,8 @@ export type Database = {
           email: string
           excited_to_build: string | null
           full_name: string
-          fun_fact: string | null
           id: string
-          seeking_experiences: string | null
+          seeking_experiences: string[] | null
           updated_at: string
         }
         Insert: {
@@ -34,9 +33,8 @@ export type Database = {
           email: string
           excited_to_build?: string | null
           full_name: string
-          fun_fact?: string | null
           id?: string
-          seeking_experiences?: string | null
+          seeking_experiences?: string[] | null
           updated_at?: string
         }
         Update: {
@@ -46,9 +44,8 @@ export type Database = {
           email?: string
           excited_to_build?: string | null
           full_name?: string
-          fun_fact?: string | null
           id?: string
-          seeking_experiences?: string | null
+          seeking_experiences?: string[] | null
           updated_at?: string
         }
         Relationships: [
