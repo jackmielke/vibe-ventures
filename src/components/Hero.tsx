@@ -133,7 +133,10 @@ export function Hero() {
       }} transition={{
         delay: 1.4,
         duration: 1
-       }} className="mt-12 text-sm text-muted-foreground">
+       }} className="mt-12 text-sm text-muted-foreground space-x-6">
+          <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+            edgecity.live/patagonia →
+          </a>
           <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
             devconnect.org →
           </a>
