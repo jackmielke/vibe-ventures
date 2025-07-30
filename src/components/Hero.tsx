@@ -102,7 +102,16 @@ export function Hero() {
           transition={{ delay: 0.8, duration: 1 }}
           className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed"
         >
-          A month-long co-living experience for <strong>builders, dreamers, and renegades</strong> exploring the edge of what's possible.
+          A month-long co-living experience for <strong>builders, dreamers, and renegades</strong> exploring the{" "}
+          <a 
+            href="https://www.edgecity.live/patagonia" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-primary hover:text-accent transition-colors underline"
+          >
+            edge
+          </a>{" "}
+          of what's possible.
         </motion.p>
 
         <motion.div 
@@ -130,7 +139,15 @@ export function Hero() {
           <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto">
             Apply Now
           </Button>
-          <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto">
+          <Button 
+            variant="outline" 
+            size="lg" 
+            className="text-lg px-8 py-4 h-auto"
+            onClick={() => {
+              const visionSection = document.querySelector('[data-section="vision"]');
+              visionSection?.scrollIntoView({ behavior: 'smooth' });
+            }}
+          >
             Learn More
           </Button>
         </motion.div>

@@ -2,7 +2,7 @@ import { RollingGallery } from "@/components/ui/rolling-gallery";
 
 export function Vision() {
   return (
-    <section className="py-24 px-4">
+    <section className="py-24 px-4" data-section="vision">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">

@@ -8,6 +8,11 @@ import {
 } from "framer-motion";
 
 const IMGS: string[] = [
+  "/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png",
+  "/lovable-uploads/46eef445-8fb6-439a-9ff7-7c3a724111c3.png",
+  "/lovable-uploads/263205e6-0b0f-4a54-b38f-9495e0b573d5.png",
+  "/lovable-uploads/b3d9ab84-90d3-4cc3-8fd5-f07ef9113286.png",
+  "/lovable-uploads/78852fb4-4a25-45cc-afef-6a812de2b327.png",
   "https://images.unsplash.com/photo-1528181304800-259b08848526?q=80&w=3870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   "https://images.unsplash.com/photo-1506665531195-3566af2b4dfa?q=80&w=3870&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?q=80&w=3456&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
