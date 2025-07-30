@@ -132,17 +132,23 @@ const Admin = () => {
         .eq("name", "Vibe Code Residency")
         .single();
       
-      if (error) throw error;
+      if (error) {
+        console.error("Error loading community:", error);
+        throw error;
+      }
       
       if (community) {
+        console.log("Loaded community:", community);
         setCommunitySettings(community);
         
         // Load experiences from the community
         if (community.experiences && community.experiences.length > 0) {
+          console.log("Setting experiences:", community.experiences);
           setExperiences(community.experiences);
         }
       } else {
         // Community doesn't exist, show a message
+        console.error("Community not found");
         toast({
           title: "Warning",
           description: "Vibe Code Residency community not found in database",
