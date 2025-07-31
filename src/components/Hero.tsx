@@ -70,10 +70,11 @@ export function Hero() {
       }} transition={{
         delay: 1.0,
         duration: 1
-      }} className="mb-12 max-w-2xl mx-auto">
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/20">
-            <img src="/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png" alt="A silhouette of a person holding holographic code against the dramatic Patagonian sunset" className="w-full h-auto object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent"></div>
+      }} className="mb-12 max-w-3xl mx-auto">
+          <div className="relative rounded-3xl overflow-hidden shadow-xl border border-white/20 bg-gradient-to-br from-blue-50/80 to-emerald-50/80 backdrop-blur-sm">
+            <img src="/lovable-uploads/58937e9b-8eba-45d4-94c2-bf0508af370c.png" alt="Beautiful daytime view of San Martín de los Andes with the pristine lake surrounded by mountains and vibrant autumn colors" className="w-full h-auto object-cover mix-blend-overlay" />
+            <div className="absolute inset-0 bg-gradient-to-t from-white/10 via-transparent to-blue-100/20"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-emerald-200/20 via-transparent to-blue-200/10"></div>
           </div>
         </motion.div>
 
