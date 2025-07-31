@@ -35,7 +35,28 @@ export default {
 			transitionTimingFunction: {
 				'smooth': 'var(--transition-smooth)',
 			},
+			fontFamily: {
+				'serif': ['Playfair Display', 'serif'],
+				'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+			},
 			colors: {
+				'stone-grey': {
+					DEFAULT: 'hsl(var(--stone-grey))',
+					light: 'hsl(var(--stone-grey-light))',
+					dark: 'hsl(var(--stone-grey-dark))',
+				},
+				'lake-teal': {
+					DEFAULT: 'hsl(var(--lake-teal))',
+					light: 'hsl(var(--lake-teal-light))',
+				},
+				'twilight-navy': {
+					DEFAULT: 'hsl(var(--twilight-navy))',
+					light: 'hsl(var(--twilight-navy-light))',
+				},
+				'warm-ochre': {
+					DEFAULT: 'hsl(var(--warm-ochre))',
+					light: 'hsl(var(--warm-ochre-light))',
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

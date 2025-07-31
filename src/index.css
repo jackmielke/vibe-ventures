@@ -26,6 +26,17 @@
     --ring: 217 91% 60%;
     --radius: 0.75rem;
 
+    /* Patagonian Color Palette */
+    --stone-grey: 30 5% 50%;
+    --stone-grey-light: 30 5% 70%;
+    --stone-grey-dark: 30 5% 30%;
+    --lake-teal: 180 30% 45%;
+    --lake-teal-light: 180 30% 65%;
+    --twilight-navy: 220 40% 25%;
+    --twilight-navy-light: 220 40% 40%;
+    --warm-ochre: 35 60% 60%;
+    --warm-ochre-light: 35 60% 75%;
+
     /* Beautiful light mode gradients */
     --gradient-primary: linear-gradient(135deg, hsl(217 91% 60%), hsl(200 85% 70%));
     --gradient-secondary: linear-gradient(135deg, hsl(279 100% 75%), hsl(295 85% 80%));
