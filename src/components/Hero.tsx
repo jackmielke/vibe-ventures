@@ -20,8 +20,8 @@ export function Hero() {
         <ElegantShape delay={0.7} width={150} height={40} rotate={-25} gradient="from-primary/[0.1]" className="left-[20%] md:left-[25%] top-[5%] md:top-[10%]" />
       </div>
       
-      <div className="relative z-10 text-center px-4 max-w-6xl mx-auto">
-
+      <div className="relative z-10 px-4 max-w-5xl mx-auto pt-20 md:pt-24">
+        
         <motion.h1 initial={{
         opacity: 0,
         y: 30
@@ -31,14 +31,24 @@ export function Hero() {
       }} transition={{
         delay: 0.4,
         duration: 1
-      }} className="text-6xl md:text-8xl lg:text-9xl font-bold mb-6 leading-tight">
+      }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-center">
           <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
-            Vibe Code
+            Vibe Code Residency
           </span>
-          <br />
-          <span className="text-foreground">Residency</span>
         </motion.h1>
 
+        <motion.p initial={{
+        opacity: 0,
+        y: 30
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        delay: 0.6,
+        duration: 1
+      }} className="text-xl md:text-2xl text-center text-foreground max-w-4xl mx-auto mb-4 leading-relaxed font-medium">
+          A residency inside a village of world-builders
+        </motion.p>
 
         <motion.p initial={{
         opacity: 0,
@@ -49,12 +59,8 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-lg md:text-xl text-white max-w-3xl mx-auto mb-8 leading-relaxed">
-          A month-long co-living experience for <strong>builders, dreamers, and renegades</strong> exploring the{" "}
-          <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="text-primary hover:text-accent transition-colors underline">
-            edge
-          </a>{" "}
-          of what's possible.
+      }} className="text-base md:text-lg text-center text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
+          10 residents. 30 days. A living lab for tech, courage, and collective magic.
         </motion.p>
 
         <motion.div initial={{
