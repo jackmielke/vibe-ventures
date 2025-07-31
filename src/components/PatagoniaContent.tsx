@@ -72,7 +72,7 @@ export function PatagoniaContent() {
                 The <em>Puelches</em>, nomadic people of this land, returned each winter to rest, trade, and regenerate before continuing their journey.
               </p>
               <p className="text-lg font-medium text-lake-teal">
-                We arrive into that legacy. As travelers. We come not to shape this place, but to be shaped by it. <em>Held.</em> Not imposing—only received.
+                We arrive into that legacy. As travelers. We come not to shape this place, but to be shaped by it.
               </p>
             </div>
           </motion.div>
