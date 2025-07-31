@@ -1,25 +1,23 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-
 const SecretSponsorship = () => {
-  return (
-    <div className="min-h-screen relative overflow-hidden">
+  return <div className="min-h-screen relative overflow-hidden">
       {/* Hero Background */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-        style={{
-          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&w=2070&auto=format')`
-        }}
-      />
+      <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{
+      backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&w=2070&auto=format')`
+    }} />
       
       {/* Content */}
       <div className="relative z-10 container mx-auto px-4 py-24">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="max-w-4xl mx-auto text-white"
-        >
+        <motion.div initial={{
+        opacity: 0,
+        y: 30
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        duration: 1
+      }} className="max-w-4xl mx-auto text-white">
           {/* Header */}
           <div className="text-center mb-16">
             <p className="text-lg font-medium mb-4 opacity-90">VibeCode Residency Patagonia</p>
@@ -32,12 +30,16 @@ const SecretSponsorship = () => {
           </div>
 
           {/* Key Points */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.2 }}
-            className="mb-20"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          y: 30
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 1,
+          delay: 0.2
+        }} className="mb-20">
             <ul className="space-y-4 text-lg max-w-2xl">
               <li className="flex items-start">
                 <span className="mr-3 text-2xl">•</span>
@@ -55,14 +57,18 @@ const SecretSponsorship = () => {
           </motion.div>
 
           {/* Main Sponsor Section */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4 }}
-            className="mb-20"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          y: 30
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 1,
+          delay: 0.4
+        }} className="mb-20">
             <div className="border-t border-white/30 pt-8">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">Anchor Sponsor</h2>
+              <h2 className="text-4xl md:text-5xl font-bold mb-4">Founding Sponsor</h2>
               <p className="text-3xl md:text-4xl font-bold mb-8 text-accent">$75K+</p>
               
               <ul className="space-y-4 text-lg">
@@ -87,12 +93,16 @@ const SecretSponsorship = () => {
           </motion.div>
 
           {/* Other Sponsor Tiers */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.6 }}
-            className="mb-16"
-          >
+          <motion.div initial={{
+          opacity: 0,
+          y: 30
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 1,
+          delay: 0.6
+        }} className="mb-16">
             <div className="border-t border-white/30 pt-8">
               <h2 className="text-3xl md:text-4xl font-bold mb-12">Other Ways to Join Us</h2>
               
@@ -119,25 +129,22 @@ const SecretSponsorship = () => {
           </motion.div>
 
           {/* CTA */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="text-center"
-          >
-            <Button 
-              variant="default" 
-              size="lg" 
-              className="text-lg px-12 py-6 h-auto bg-white text-primary hover:bg-white/90"
-              onClick={() => window.location.href = 'mailto:hello@edgecity.live?subject=Founding Partnership - Vibe Code Residency'}
-            >
+          <motion.div initial={{
+          opacity: 0,
+          y: 30
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 1,
+          delay: 0.8
+        }} className="text-center">
+            <Button variant="default" size="lg" className="text-lg px-12 py-6 h-auto bg-white text-primary hover:bg-white/90" onClick={() => window.location.href = 'mailto:hello@edgecity.live?subject=Founding Partnership - Vibe Code Residency'}>
               Join the Frontier
             </Button>
           </motion.div>
         </motion.div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default SecretSponsorship;
