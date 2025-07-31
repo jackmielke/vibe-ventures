@@ -20,7 +20,7 @@ const SecretSponsorship = () => {
       }} className="max-w-4xl mx-auto text-white">
           {/* Header */}
           <div className="text-center mb-16">
-            <p className="text-lg font-medium mb-4 opacity-90">VibeCode Residency Patagonia</p>
+            <p className="text-lg font-medium mb-4 opacity-90">Vibe Code Residency Patagonia</p>
             <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
               A frontier lab for brave creators, built at the edge of the world.
             </h1>
