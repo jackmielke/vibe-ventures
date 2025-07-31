@@ -6,7 +6,7 @@ export function Cost() {
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
           <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-            Join Edge Esmeralda
+            Join Edge Patagonia
           </span>
         </h2>
         <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-8"></div>

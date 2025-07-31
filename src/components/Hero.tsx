@@ -92,13 +92,24 @@ export function Hero() {
         }} transition={{
           delay: 1.1,
           duration: 1
-        }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-card/30 backdrop-blur-sm text-sm text-primary mb-6">
+        }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-card/30 backdrop-blur-sm text-sm text-primary mb-4">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
             </span>
-            October 18 - November 15, 2025 • 📍 San Martín de los Andes, Argentina
+            October 18 - November 15, 2025
           </motion.div>
+          
+          <motion.div initial={{
+          opacity: 0,
+          y: 30
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          delay: 1.2,
+          duration: 1
+        }} className="text-sm text-muted-foreground">📍 San Martín de los Andes, Argentina</motion.div>
         </motion.div>
 
         <motion.div initial={{
@@ -108,7 +119,7 @@ export function Hero() {
         opacity: 1,
         y: 0
       }} transition={{
-        delay: 1.2,
+        delay: 1.3,
         duration: 1
       }} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = '/form'}>
