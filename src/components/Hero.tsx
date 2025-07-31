@@ -46,9 +46,7 @@ export function Hero() {
       }} transition={{
         delay: 0.6,
         duration: 1
-      }} className="text-xl md:text-2xl text-center text-foreground max-w-4xl mx-auto mb-4 leading-relaxed font-medium">
-          A residency inside a village of world-builders
-        </motion.p>
+      }} className="text-xl md:text-2xl text-center text-foreground max-w-4xl mx-auto mb-4 leading-relaxed font-medium">Build at the edge of the known world...</motion.p>
 
         <motion.p initial={{
         opacity: 0,
@@ -145,7 +143,7 @@ export function Hero() {
       }} transition={{
         delay: 1.4,
         duration: 1
-       }} className="mt-12 text-sm text-muted-foreground space-x-6">
+      }} className="mt-12 text-sm text-muted-foreground space-x-6">
           <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
             edgecity.live/patagonia →
           </a>
