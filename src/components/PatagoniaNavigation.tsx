@@ -15,11 +15,11 @@ export function PatagoniaNavigation() {
   return (
     <>
       {/* Fixed Navigation Bar */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-stone-grey/20">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm border-b border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Logo/Brand */}
-            <div className="text-xl font-serif font-semibold text-twilight-navy">
+            <div className="text-xl font-serif font-semibold text-white">
               Vibe Code Residency
             </div>
 
@@ -31,8 +31,8 @@ export function PatagoniaNavigation() {
                   href={item.href}
                   className={`font-medium transition-colors ${
                     item.isActive
-                      ? "text-lake-teal border-b-2 border-lake-teal pb-1"
-                      : "text-stone-grey hover:text-twilight-navy"
+                      ? "text-white border-b-2 border-white pb-1"
+                      : "text-white/70 hover:text-white"
                   }`}
                 >
                   {item.name}
@@ -45,7 +45,7 @@ export function PatagoniaNavigation() {
               variant="outline"
               size="sm"
               onClick={() => setIsOpen(!isOpen)}
-              className="md:hidden bg-white/60 border-stone-grey/30 hover:bg-white/80"
+              className="md:hidden bg-white/10 border-white/20 hover:bg-white/20 text-white"
             >
               {isOpen ? <X size={20} /> : <Menu size={20} />}
             </Button>

@@ -48,15 +48,16 @@ export function PatagoniaContent() {
   ];
 
   return (
-    <div className="relative">
+    <div className="relative bg-white">
       {/* Section 1: Land of Refuge */}
-      <section className="py-16 px-6 bg-gradient-to-b from-white via-white to-lake-teal/5">
+      <section className="py-16 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-stone-grey/10"
           >
             <div className="inline-flex items-center gap-3 mb-8">
               <Mountain className="text-stone-grey" size={24} />
@@ -80,54 +81,57 @@ export function PatagoniaContent() {
       </section>
 
       {/* Section 2: Spring Awakening */}
-      <section className="-mt-8 py-20 px-6 bg-gradient-to-b from-lake-teal/5 via-warm-ochre/5 to-twilight-navy/8">
+      <section className="py-20 px-6 bg-stone-grey/5">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-stone-grey/10"
           >
-            <div className="inline-flex items-center gap-3 mb-8">
-              <Sunrise className="text-warm-ochre" size={24} />
-              <span className="text-warm-ochre font-medium tracking-wider text-sm uppercase">Spring Awakening</span>
-            </div>
-            
-            <h2 className="font-serif text-3xl md:text-5xl text-twilight-navy mb-8">
-              A Liminal Season
-            </h2>
-            
-            <div className="text-lg text-stone-grey leading-relaxed max-w-3xl mx-auto space-y-6">
-              <p>
-                Our time together—<strong>mid‑October to mid‑November 2025</strong>—coincides with Patagonia's spring: snowmelt rivers swell, buds unfurl, birds return.
-              </p>
-              
-              <div className="bg-white/60 backdrop-blur-sm rounded-2xl p-8 mt-12">
-                <p className="font-serif text-xl text-twilight-navy mb-4">Above us, celestial choreography unfolds:</p>
-                <div className="space-y-3 text-stone-grey">
-                  <p>• A Hunter's Supermoon</p>
-                  <p>• Orionid and Leonid meteor showers</p>
-                  <p>• culminating in the Beaver Supermoon, the brightest of 2025</p>
-                </div>
+            <div className="text-center mb-16">
+              <div className="inline-flex items-center gap-3 mb-8">
+                <Sunrise className="text-warm-ochre" size={24} />
+                <span className="text-warm-ochre font-medium tracking-wider text-sm uppercase">Spring Awakening</span>
               </div>
               
-              <p className="text-xl font-medium text-lake-teal italic mt-8">
-                This season is a portal of emergence—mirroring new ideas, new selves, new collective forms.
-              </p>
+              <h2 className="font-serif text-3xl md:text-5xl text-twilight-navy mb-8">
+                A Liminal Season
+              </h2>
+              
+              <div className="text-lg text-stone-grey leading-relaxed max-w-3xl mx-auto space-y-6">
+                <p>
+                  Our time together—<strong>mid‑October to mid‑November 2025</strong>—coincides with Patagonia's spring: snowmelt rivers swell, buds unfurl, birds return.
+                </p>
+                
+                <div className="bg-twilight-navy/5 backdrop-blur-sm rounded-2xl p-8 mt-12">
+                  <p className="font-serif text-xl text-twilight-navy mb-4">Above us, celestial choreography unfolds:</p>
+                  <div className="space-y-3 text-stone-grey">
+                    <p>• A Hunter's Supermoon</p>
+                    <p>• Orionid and Leonid meteor showers</p>
+                    <p>• culminating in the Beaver Supermoon, the brightest of 2025</p>
+                  </div>
+                </div>
+                
+                <p className="text-xl font-medium text-lake-teal italic mt-8">
+                  This season is a portal of emergence—mirroring new ideas, new selves, new collective forms.
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Section 3: Why This Land */}
-      <section className="-mt-8 py-18 px-6 bg-gradient-to-b from-twilight-navy/8 via-stone-grey/8 to-white">
+      <section className="py-18 px-6 bg-white">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-stone-grey/10"
           >
             <h2 className="font-serif text-3xl md:text-5xl text-twilight-navy mb-10">
               Why This Land, This Body, This Moment
@@ -142,7 +146,7 @@ export function PatagoniaContent() {
                 Darwin needed to stand in the Galápagos to feel the hum of evolution.
               </p>
               
-              <div className="bg-white/40 backdrop-blur-sm rounded-2xl p-8 my-12">
+              <div className="bg-lake-teal/5 backdrop-blur-sm rounded-2xl p-8 my-12">
                 <p className="text-lg leading-relaxed">
                   The Andes pulse with geological memory—volcanic rock, glacial lakes, wind‑carved peaks. 
                   Altitude and awe sharpen focus; vastness softens mental chatter.
@@ -158,13 +162,14 @@ export function PatagoniaContent() {
       </section>
 
       {/* Section 4: The Residency as Portal */}
-      <section className="-mt-8 py-18 px-6 bg-gradient-to-b from-white via-lake-teal/5 to-twilight-navy/5">
+      <section className="py-18 px-6 bg-stone-grey/5">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-stone-grey/10"
           >
             <div className="inline-flex items-center gap-3 mb-8">
               <Star className="text-lake-teal" size={24} />
@@ -199,7 +204,7 @@ export function PatagoniaContent() {
       </section>
 
       {/* Celestial Calendar */}
-      <section className="-mt-6 py-20 px-6 bg-gradient-to-b from-twilight-navy/5 via-stone-grey-dark/8 to-lake-teal/8">
+      <section className="py-20 px-6 bg-white">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -227,7 +232,7 @@ export function PatagoniaContent() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-white/60 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-stone-grey/20 hover:border-lake-teal/40 transition-all duration-300"
+                className="bg-white/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-stone-grey/20 hover:border-lake-teal/40 transition-all duration-300 shadow-lg"
               >
                 <div className="flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
                   <div className="flex items-center gap-4 md:w-1/4">
@@ -256,13 +261,14 @@ export function PatagoniaContent() {
       </section>
 
       {/* Call to Action */}
-      <section className="-mt-6 py-20 px-6 bg-gradient-to-b from-lake-teal/8 to-twilight-navy/5">
+      <section className="py-20 px-6 bg-stone-grey/5">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
+            className="bg-white/70 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-lg border border-stone-grey/10"
           >
             <h2 className="font-serif text-4xl md:text-6xl text-twilight-navy mb-8 leading-tight">
               Enter the Unknown.<br />

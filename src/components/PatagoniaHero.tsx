@@ -14,7 +14,7 @@ export function PatagoniaHero() {
       {/* Hero Image */}
       <div className="absolute inset-0">
         <img 
-          src="/lovable-uploads/e3c370d8-fc98-4b41-a87a-3dd1428afb41.png" 
+          src="/lovable-uploads/bfb1fcfe-1f37-41e9-a2ac-f29cd99a479e.png"
           alt="Sweeping vista of Lake Lácar and the Andes mountains at dawn in San Martín de los Andes" 
           className="w-full h-full object-cover object-center"
         />
