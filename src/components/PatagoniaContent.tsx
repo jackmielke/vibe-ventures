@@ -50,7 +50,7 @@ export function PatagoniaContent() {
   return (
     <div className="relative">
       {/* Section 1: Land of Refuge */}
-      <section className="py-24 px-6 bg-gradient-to-b from-white to-stone-grey-light/10">
+      <section className="py-16 px-6 bg-gradient-to-b from-white via-white to-lake-teal/5">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -80,7 +80,7 @@ export function PatagoniaContent() {
       </section>
 
       {/* Section 2: Spring Awakening */}
-      <section className="py-24 px-6 bg-gradient-to-b from-lake-teal/5 to-warm-ochre/5">
+      <section className="-mt-8 py-20 px-6 bg-gradient-to-b from-lake-teal/5 via-warm-ochre/5 to-twilight-navy/8">
         <div className="max-w-4xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -121,7 +121,7 @@ export function PatagoniaContent() {
       </section>
 
       {/* Section 3: Why This Land */}
-      <section className="py-24 px-6 bg-gradient-to-b from-twilight-navy/10 to-stone-grey/5">
+      <section className="-mt-8 py-18 px-6 bg-gradient-to-b from-twilight-navy/8 via-stone-grey/8 to-white">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -129,7 +129,7 @@ export function PatagoniaContent() {
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <h2 className="font-serif text-3xl md:text-5xl text-twilight-navy mb-12">
+            <h2 className="font-serif text-3xl md:text-5xl text-twilight-navy mb-10">
               Why This Land, This Body, This Moment
             </h2>
             
@@ -158,7 +158,7 @@ export function PatagoniaContent() {
       </section>
 
       {/* Section 4: The Residency as Portal */}
-      <section className="py-24 px-6 bg-gradient-to-b from-white to-lake-teal/10">
+      <section className="-mt-8 py-18 px-6 bg-gradient-to-b from-white via-lake-teal/5 to-twilight-navy/5">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -199,7 +199,7 @@ export function PatagoniaContent() {
       </section>
 
       {/* Celestial Calendar */}
-      <section className="py-24 px-6 bg-gradient-to-b from-twilight-navy/5 to-stone-grey-dark/10">
+      <section className="-mt-6 py-20 px-6 bg-gradient-to-b from-twilight-navy/5 via-stone-grey-dark/8 to-lake-teal/8">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -256,7 +256,7 @@ export function PatagoniaContent() {
       </section>
 
       {/* Call to Action */}
-      <section className="py-24 px-6 bg-gradient-to-b from-lake-teal/10 to-twilight-navy/5">
+      <section className="-mt-6 py-20 px-6 bg-gradient-to-b from-lake-teal/8 to-twilight-navy/5">
         <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
