@@ -19,7 +19,7 @@ export function Hero() {
         delay: 0.4,
         duration: 1
       }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-center">
-          <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-400 via-emerald-400 to-green-400 bg-clip-text text-transparent">
             Vibe Code Residency
           </span>
         </motion.h1>
