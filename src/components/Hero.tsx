@@ -10,7 +10,7 @@ export function Hero() {
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: "url('/lovable-uploads/42b2cf64-7fd2-4c4a-be6f-04034d11c372.png')"
+          backgroundImage: "url('/lovable-uploads/39c72db2-36d9-4cad-ab4c-212ddc29a7a3.png')"
         }}
       />
       
