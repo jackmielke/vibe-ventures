@@ -97,84 +97,63 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center">
         
-        {/* Main Title - Enchanted Typography */}
+        {/* Main Title - Bold and Commanding */}
         <motion.div 
-          initial={{ opacity: 0, scale: 0.8, y: 30 }}
+          initial={{ opacity: 0, scale: 0.9, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-          className="mb-4 text-center"
+          transition={{ delay: 0.3, duration: 1, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="mb-8 text-center"
         >
           <motion.h1 
-            className="font-display text-white text-6xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight"
+            className="font-sans text-white text-5xl md:text-7xl lg:text-8xl font-black leading-tight tracking-wide"
             style={{
-              textShadow: '0 0 30px hsl(45 100% 85% / 0.5), 0 0 60px hsl(45 100% 85% / 0.3)',
+              textShadow: '0 0 20px hsl(45 100% 85% / 0.3), 0 0 40px hsl(45 100% 85% / 0.2)',
             }}
-            animate={{
-              textShadow: [
-                '0 0 30px hsl(45 100% 85% / 0.5), 0 0 60px hsl(45 100% 85% / 0.3)',
-                '0 0 40px hsl(45 100% 85% / 0.7), 0 0 80px hsl(45 100% 85% / 0.4)',
-                '0 0 30px hsl(45 100% 85% / 0.5), 0 0 60px hsl(45 100% 85% / 0.3)',
-              ]
-            }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5, duration: 1 }}
           >
             <span className="block">VIBE CODE</span>
+            <span className="block">RESIDENCY</span>
           </motion.h1>
           
           <motion.div 
-            className="font-display text-white/90 text-3xl md:text-4xl lg:text-5xl font-medium italic relative"
+            className="font-sans text-white/85 text-2xl md:text-3xl lg:text-4xl font-light mt-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.8, duration: 1 }}
-          >
-            <span className="relative">
-              Residency
-              {/* Decorative underline */}
-              <motion.div
-                className="absolute -bottom-2 left-1/2 w-24 h-0.5 bg-gradient-to-r from-transparent via-yellow-400 to-transparent"
-                initial={{ scaleX: 0, x: "-50%" }}
-                animate={{ scaleX: 1, x: "-50%" }}
-                transition={{ delay: 1.2, duration: 0.8 }}
-              />
-            </span>
-          </motion.div>
-          
-          <motion.div 
-            className="font-sans text-white/80 text-lg md:text-xl lg:text-2xl font-light italic mt-2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1 }}
           >
             Patagonia
           </motion.div>
         </motion.div>
 
-        {/* Magical Subtitle Text */}
+        {/* Sub-headline */}
         <motion.p 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.4, duration: 1.2 }}
-          className="font-sans text-xl md:text-2xl lg:text-3xl text-white/95 max-w-4xl mx-auto mb-3 md:mb-4 leading-relaxed font-light"
+          transition={{ delay: 1.0, duration: 1.2 }}
+          className="font-sans text-xl md:text-2xl lg:text-3xl text-white/95 max-w-5xl mx-auto mb-6 leading-relaxed font-light"
         >
-          ✨ Your invitation to the edge of the world.
+          What happens when you give a handful of bold, fully‑alive creators 30 days in Patagonia's shoulder season—on land that's always been a refuge for travelers—to build, dream, and stir good trouble?
+        </motion.p>
+
+        <motion.p 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.3, duration: 1.2 }}
+          className="font-sans text-lg md:text-xl lg:text-2xl text-white/90 max-w-4xl mx-auto mb-8 leading-relaxed font-medium"
+        >
+          You get a living lab for courage, tech, and audacious imagination.
         </motion.p>
 
         <motion.p 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.6, duration: 1.2 }}
-          className="font-sans text-lg md:text-xl lg:text-2xl text-white/90 max-w-3xl mx-auto mb-4 md:mb-6 leading-relaxed font-light"
+          className="font-sans text-base md:text-lg lg:text-xl text-white/85 max-w-4xl mx-auto mb-12 leading-relaxed font-light italic"
         >
-          A month-long portal for dreamers, builders, and the wildly brave.
-        </motion.p>
-
-        <motion.p 
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.8, duration: 1.2 }}
-          className="font-sans text-base md:text-lg lg:text-xl text-white/85 max-w-3xl mx-auto mb-8 md:mb-12 leading-relaxed font-light"
-        >
-          10 souls. 30 days. One living lab of magic, tech, and collective courage.
+          We're calling in the ones who can't not create—<br />
+          who thrive at the intersection of play, wild ideas, and collective magic.
         </motion.p>
 
         {/* Date and Location Info with Shimmer */}
@@ -207,67 +186,73 @@ export function Hero() {
           <div className="font-sans text-sm text-white/80">📍 San Martín de los Andes, Argentina</div>
         </motion.div>
 
-        {/* Enchanted CTA Buttons */}
+        {/* Artifact-style CTA Buttons */}
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2.3, duration: 1.2 }}
-          className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-8"
+          transition={{ delay: 1.9, duration: 1.2 }}
+          className="flex flex-col sm:flex-row gap-8 justify-center items-center mb-8"
         >
           <motion.div
             whileHover={{ 
-              scale: 1.05,
-              boxShadow: "0 0 40px hsl(45 100% 85% / 0.6)",
+              scale: 1.02,
+              boxShadow: "0 0 30px hsl(45 100% 70% / 0.4), 0 0 60px hsl(45 100% 70% / 0.2)",
             }}
             whileTap={{ scale: 0.98 }}
-            className="relative group"
+            className="relative group flex flex-col items-center"
           >
             <Button 
               variant="default" 
               size="lg" 
-              className="relative text-lg px-10 py-6 h-auto font-sans font-semibold w-full sm:w-auto
-                bg-gradient-to-r from-yellow-400 to-orange-400 text-black border-2 border-yellow-400/50
-                hover:from-yellow-300 hover:to-orange-300 transition-all duration-300
-                shadow-glow overflow-hidden"
+              className="relative text-lg px-12 py-5 h-auto font-sans font-bold w-full sm:w-auto
+                bg-gradient-to-br from-yellow-400 via-orange-400 to-yellow-500 text-black rounded-2xl
+                border border-yellow-300/40 shadow-lg hover:shadow-xl
+                transition-all duration-300 overflow-hidden"
               onClick={() => window.location.href = '/form'}
             >
-              <span className="relative z-10">Accept Your Invitation</span>
-              {/* Magical shimmer on hover */}
+              <span className="relative z-10">Apply to Join</span>
+              {/* Artifact shimmer on hover */}
               <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/40 to-transparent"
                 initial={{ x: "-100%", skewX: -15 }}
                 whileHover={{ x: "200%" }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.8 }}
               />
             </Button>
+            <div className="text-sm text-white/70 mt-3 text-center font-sans">
+              10 residents · 30 days · Applications open now
+            </div>
           </motion.div>
           
           <motion.div
             whileHover={{ 
-              scale: 1.05,
-              boxShadow: "0 0 40px hsl(280 100% 70% / 0.4)",
+              scale: 1.02,
+              boxShadow: "0 0 30px hsl(280 100% 70% / 0.3), 0 0 60px hsl(280 100% 70% / 0.15)",
             }}
             whileTap={{ scale: 0.98 }}
-            className="relative group"
+            className="relative group flex flex-col items-center"
           >
             <Button 
               variant="outline" 
               size="lg" 
-              className="relative text-lg px-10 py-6 h-auto font-sans font-semibold w-full sm:w-auto
-                border-2 border-purple-400/50 text-white bg-purple-500/10 backdrop-blur-sm
-                hover:bg-purple-500/20 hover:border-purple-400/70 transition-all duration-300
-                overflow-hidden"
+              className="relative text-lg px-12 py-5 h-auto font-sans font-bold w-full sm:w-auto
+                border-2 border-purple-400/60 text-white bg-purple-500/15 backdrop-blur-sm rounded-2xl
+                hover:bg-purple-500/25 hover:border-purple-400/80 transition-all duration-300
+                shadow-lg hover:shadow-xl overflow-hidden"
               onClick={() => window.location.href = '/founding-partners'}
             >
-              <span className="relative z-10">Co‑Conspire With Us</span>
-              {/* Magical shimmer on hover */}
+              <span className="relative z-10">Fuel the Experiment</span>
+              {/* Artifact shimmer on hover */}
               <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/20 to-transparent"
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/25 to-transparent"
                 initial={{ x: "-100%", skewX: -15 }}
                 whileHover={{ x: "200%" }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.8 }}
               />
             </Button>
+            <div className="text-sm text-white/70 mt-3 text-center font-sans">
+              Partner or sponsor this residency
+            </div>
           </motion.div>
         </motion.div>
 
