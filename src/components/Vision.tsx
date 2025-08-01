@@ -2,7 +2,18 @@ import { SimpleGallery } from "@/components/ui/simple-gallery";
 
 export function Vision() {
   return (
-    <section className="py-24 px-4" data-section="vision">
+    <section className="relative py-24 px-4 overflow-hidden" data-section="vision">
+      {/* Parallax mountain background */}
+      <div 
+        className="absolute inset-0 opacity-5"
+        style={{
+          backgroundImage: "url('/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed',
+          transform: 'translateZ(0)', // Force hardware acceleration
+        }}
+      ></div>
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -37,7 +48,7 @@ export function Vision() {
                 "/lovable-uploads/78852fb4-4a25-45cc-afef-6a812de2b327.png"
               ]}
               autoplay={true}
-              interval={3000}
+              interval={2000}
             />
           </div>
 

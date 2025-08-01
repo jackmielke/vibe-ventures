@@ -48,27 +48,6 @@ export function Hero() {
           10 residents. 30 days. A living lab for tech, courage, and collective magic.
         </motion.p>
 
-        <motion.div initial={{
-        opacity: 0,
-        scale: 0.95
-      }} animate={{
-        opacity: 1,
-        scale: 1
-      }} transition={{
-        delay: 1.5,
-        duration: 1
-      }} className="mb-8 md:mb-12 max-w-2xl mx-auto">
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700 aspect-[4/3]">
-            <img 
-              src="/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png" 
-              alt="A silhouette of a person holding holographic code against the dramatic Patagonian sunset" 
-              className="w-full h-full object-cover"
-              loading="eager"
-              decoding="async"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
-          </div>
-        </motion.div>
 
         <motion.div initial={{
         opacity: 0,
