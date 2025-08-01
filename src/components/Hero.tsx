@@ -6,7 +6,7 @@ import { AuroraBackground } from "@/components/ui/aurora-background";
 
 export function Hero() {
   return (
-    <AuroraBackground className="min-h-screen">
+    <AuroraBackground className="min-h-screen bg-white">
       <div className="relative z-10 px-4 max-w-5xl mx-auto pt-20 md:pt-24">
         
         <motion.h1 initial={{
@@ -19,7 +19,7 @@ export function Hero() {
         delay: 0.4,
         duration: 1
       }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight text-center">
-          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-accent to-primary bg-clip-text text-transparent">
             Vibe Code Residency
           </span>
         </motion.h1>
@@ -33,7 +33,7 @@ export function Hero() {
       }} transition={{
         delay: 0.6,
         duration: 1
-      }} className="text-xl md:text-2xl text-center text-slate-800 max-w-4xl mx-auto mb-4 leading-relaxed font-medium">Build at the edge of the known world...</motion.p>
+      }} className="text-xl md:text-2xl text-center text-foreground max-w-4xl mx-auto mb-4 leading-relaxed font-medium">Build at the edge of the known world...</motion.p>
 
         <motion.p initial={{
         opacity: 0,
@@ -44,7 +44,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-base md:text-lg text-center text-slate-600 max-w-3xl mx-auto mb-8 leading-relaxed">
+      }} className="text-base md:text-lg text-center text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
           10 residents. 30 days. A living lab for tech, courage, and collective magic.
         </motion.p>
 
@@ -73,7 +73,7 @@ export function Hero() {
       }} transition={{
         delay: 1.0,
         duration: 1
-      }} className="mb-6">
+      }} className="mb-6 text-center">
           <motion.div initial={{
           opacity: 0,
           y: 30
@@ -83,10 +83,10 @@ export function Hero() {
         }} transition={{
           delay: 1.1,
           duration: 1
-        }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-blue-200 bg-white/80 backdrop-blur-sm text-sm text-blue-600 mb-4">
+        }} className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 backdrop-blur-sm text-sm text-primary mb-4">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
             </span>
             October 18 - November 15, 2025
           </motion.div>
@@ -100,7 +100,7 @@ export function Hero() {
         }} transition={{
           delay: 1.2,
           duration: 1
-        }} className="text-sm text-slate-600">📍 San Martín de los Andes, Argentina</motion.div>
+        }} className="text-sm text-muted-foreground">📍 San Martín de los Andes, Argentina</motion.div>
         </motion.div>
 
         <motion.div initial={{
@@ -113,10 +113,10 @@ export function Hero() {
         delay: 1.3,
         duration: 1
       }} className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto bg-slate-900 text-white hover:bg-slate-800" onClick={() => window.location.href = '/form'}>
+          <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto bg-primary hover:bg-primary/90 text-primary-foreground" onClick={() => window.location.href = '/form'}>
             Apply to Join
           </Button>
-          <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto border-slate-300 text-slate-700 hover:bg-slate-100" onClick={() => window.location.href = '/founding-partners'}>
+          <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto border-primary/20 text-primary hover:bg-primary/5" onClick={() => window.location.href = '/founding-partners'}>
             Partner With Us
           </Button>
         </motion.div>
@@ -130,13 +130,15 @@ export function Hero() {
       }} transition={{
         delay: 1.4,
         duration: 1
-      }} className="mt-12 text-sm text-slate-600 space-x-6">
-          <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">
-            edgecity.live/patagonia →
-          </a>
-          <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="hover:text-blue-600 transition-colors">
-            devconnect.org →
-          </a>
+      }} className="mt-12 text-center">
+          <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-center text-sm text-muted-foreground">
+            <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+              edgecity.live/patagonia →
+            </a>
+            <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+              devconnect.org →
+            </a>
+          </div>
         </motion.div>
       </div>
     </AuroraBackground>
