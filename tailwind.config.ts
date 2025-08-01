@@ -1,7 +1,3 @@
-const {
-  default: flattenColorPalette,
-} = require("tailwindcss/lib/util/flattenColorPalette");
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -35,28 +31,7 @@ export default {
 			transitionTimingFunction: {
 				'smooth': 'var(--transition-smooth)',
 			},
-			fontFamily: {
-				'serif': ['Playfair Display', 'serif'],
-				'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-			},
 			colors: {
-				'stone-grey': {
-					DEFAULT: 'hsl(var(--stone-grey))',
-					light: 'hsl(var(--stone-grey-light))',
-					dark: 'hsl(var(--stone-grey-dark))',
-				},
-				'lake-teal': {
-					DEFAULT: 'hsl(var(--lake-teal))',
-					light: 'hsl(var(--lake-teal-light))',
-				},
-				'twilight-navy': {
-					DEFAULT: 'hsl(var(--twilight-navy))',
-					light: 'hsl(var(--twilight-navy-light))',
-				},
-				'warm-ochre': {
-					DEFAULT: 'hsl(var(--warm-ochre))',
-					light: 'hsl(var(--warm-ochre-light))',
-				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -122,34 +97,13 @@ export default {
 					to: {
 						height: '0'
 					}
-				},
-				aurora: {
-					from: {
-						backgroundPosition: "50% 50%, 50% 50%",
-					},
-					to: {
-						backgroundPosition: "350% 50%, 350% 50%",
-					},
-				},
+				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out',
-				aurora: "aurora 60s linear infinite",
+				'accordion-up': 'accordion-up 0.2s ease-out'
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate"), addVariablesForColors],
+	plugins: [require("tailwindcss-animate")],
 } satisfies Config;
-
-// This plugin adds each Tailwind color as a global CSS variable, e.g. var(--gray-200).
-function addVariablesForColors({ addBase, theme }: any) {
-  let allColors = flattenColorPalette(theme("colors"));
-  let newVars = Object.fromEntries(
-    Object.entries(allColors).map(([key, val]) => [`--${key}`, val])
-  );
-
-  addBase({
-    ":root": newVars,
-  });
-}
