@@ -3,8 +3,14 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
+import { SimpleGallery } from "@/components/ui/simple-gallery";
+import patagoniaEpic from "@/assets/patagonia-mountains-epic.jpg";
+import patagoniaNight from "@/assets/patagonia-starry-night.jpg";
+import patagoniaSunrise from "@/assets/patagonia-sunrise-lake.jpg";
 
 export function Hero() {
+  const epicImages = [patagoniaEpic, patagoniaNight, patagoniaSunrise];
+
   return (
     <AuroraBackground className="min-h-screen bg-black dark">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
@@ -20,7 +26,15 @@ export function Hero() {
         duration: 1
       }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 leading-tight text-center">
           <span className="bg-gradient-to-r from-blue-400 via-emerald-400 to-green-400 bg-clip-text text-transparent">
-            Vibe Code Residency
+            <a 
+              href="https://www.edgecity.live/patagonia" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="italic font-black hover:scale-105 transition-transform duration-300 hover:drop-shadow-[0_0_20px_rgba(59,130,246,0.5)]"
+            >
+              Edge
+            </a>{" "}
+            Code Residency
           </span>
         </motion.h1>
 
@@ -55,18 +69,17 @@ export function Hero() {
         opacity: 1,
         scale: 1
       }} transition={{
-        delay: 1.5,
+        delay: 1.2,
         duration: 1
-      }} className="mb-8 md:mb-12 max-w-2xl mx-auto">
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700 aspect-[4/3]">
-            <img 
-              src="/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png" 
-              alt="A silhouette of a person holding holographic code against the dramatic Patagonian sunset" 
-              className="w-full h-full object-cover"
-              loading="eager"
-              decoding="async"
+      }} className="mb-8 md:mb-12 max-w-4xl mx-auto">
+          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-700/50 shadow-blue-500/10">
+            <SimpleGallery 
+              images={epicImages} 
+              autoplay={true} 
+              interval={4000}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20 pointer-events-none"></div>
           </div>
         </motion.div>
 
