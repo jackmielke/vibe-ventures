@@ -25,6 +25,7 @@ export type Database = {
           full_name: string
           id: string
           seeking_experiences: string[] | null
+          suggested_experience: string | null
           updated_at: string
         }
         Insert: {
@@ -37,6 +38,7 @@ export type Database = {
           full_name: string
           id?: string
           seeking_experiences?: string[] | null
+          suggested_experience?: string | null
           updated_at?: string
         }
         Update: {
@@ -49,6 +51,7 @@ export type Database = {
           full_name?: string
           id?: string
           seeking_experiences?: string[] | null
+          suggested_experience?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -71,9 +74,17 @@ export type Database = {
           created_at: string
           created_by: string | null
           description: string | null
+          event_date_time: string | null
+          event_description: string | null
+          event_end_date_time: string | null
+          event_image_url: string | null
+          event_location: string | null
+          event_questions: Json | null
+          event_status: string | null
           experiences: string[] | null
           id: string
           invite_code: string | null
+          is_event: boolean | null
           name: string
           privacy_level: string
           thumbnail_url: string | null
@@ -88,9 +99,17 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          event_date_time?: string | null
+          event_description?: string | null
+          event_end_date_time?: string | null
+          event_image_url?: string | null
+          event_location?: string | null
+          event_questions?: Json | null
+          event_status?: string | null
           experiences?: string[] | null
           id?: string
           invite_code?: string | null
+          is_event?: boolean | null
           name: string
           privacy_level?: string
           thumbnail_url?: string | null
@@ -105,9 +124,17 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           description?: string | null
+          event_date_time?: string | null
+          event_description?: string | null
+          event_end_date_time?: string | null
+          event_image_url?: string | null
+          event_location?: string | null
+          event_questions?: Json | null
+          event_status?: string | null
           experiences?: string[] | null
           id?: string
           invite_code?: string | null
+          is_event?: boolean | null
           name?: string
           privacy_level?: string
           thumbnail_url?: string | null
@@ -118,23 +145,35 @@ export type Database = {
       community_members: {
         Row: {
           community_id: string
+          group_name: string | null
           id: string
           joined_at: string
+          notes: string | null
+          questionnaire_completed: boolean | null
           role: string
+          rsvp_status: string | null
           user_id: string
         }
         Insert: {
           community_id: string
+          group_name?: string | null
           id?: string
           joined_at?: string
+          notes?: string | null
+          questionnaire_completed?: boolean | null
           role?: string
+          rsvp_status?: string | null
           user_id: string
         }
         Update: {
           community_id?: string
+          group_name?: string | null
           id?: string
           joined_at?: string
+          notes?: string | null
+          questionnaire_completed?: boolean | null
           role?: string
+          rsvp_status?: string | null
           user_id?: string
         }
         Relationships: [
@@ -207,6 +246,73 @@ export type Database = {
           },
         ]
       }
+      messages: {
+        Row: {
+          chat_type: string | null
+          community_id: string | null
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          message_type: string | null
+          metadata: Json | null
+          reply_to_message_id: string | null
+          sender_id: string | null
+          topic_name: string | null
+          updated_at: string
+        }
+        Insert: {
+          chat_type?: string | null
+          community_id?: string | null
+          content: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          message_type?: string | null
+          metadata?: Json | null
+          reply_to_message_id?: string | null
+          sender_id?: string | null
+          topic_name?: string | null
+          updated_at?: string
+        }
+        Update: {
+          chat_type?: string | null
+          community_id?: string | null
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          message_type?: string | null
+          metadata?: Json | null
+          reply_to_message_id?: string | null
+          sender_id?: string | null
+          topic_name?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_reply_to_message_id_fkey"
+            columns: ["reply_to_message_id"]
+            isOneToOne: false
+            referencedRelation: "messages"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sponsors: {
         Row: {
           company_name: string
@@ -243,6 +349,27 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       users: {
         Row: {
           auth_user_id: string | null
@@ -251,8 +378,17 @@ export type Database = {
           created_at: string
           email: string | null
           id: string
+          instagram_handle: string | null
+          intentions: string | null
+          interests_skills: string[] | null
           name: string | null
+          original_item_id: number | null
+          phone_number: string | null
+          phone_verified: boolean | null
+          profile_picture_url: string | null
+          source_url: string | null
           telegram_username: string | null
+          twitter_handle: string | null
           updated_at: string
           username: string | null
         }
@@ -263,8 +399,17 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          instagram_handle?: string | null
+          intentions?: string | null
+          interests_skills?: string[] | null
           name?: string | null
+          original_item_id?: number | null
+          phone_number?: string | null
+          phone_verified?: boolean | null
+          profile_picture_url?: string | null
+          source_url?: string | null
           telegram_username?: string | null
+          twitter_handle?: string | null
           updated_at?: string
           username?: string | null
         }
@@ -275,8 +420,17 @@ export type Database = {
           created_at?: string
           email?: string | null
           id?: string
+          instagram_handle?: string | null
+          intentions?: string | null
+          interests_skills?: string[] | null
           name?: string | null
+          original_item_id?: number | null
+          phone_number?: string | null
+          phone_verified?: boolean | null
+          profile_picture_url?: string | null
+          source_url?: string | null
           telegram_username?: string | null
+          twitter_handle?: string | null
           updated_at?: string
           username?: string | null
         }
@@ -284,7 +438,27 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      conversations: {
+        Row: {
+          chat_type: string | null
+          community_id: string | null
+          conversation_id: string | null
+          last_message_at: string | null
+          message_count: number | null
+          participant_count: number | null
+          started_at: string | null
+          topic_name: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Functions: {
       has_role: {
@@ -297,7 +471,7 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "member"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -424,6 +598,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "member"],
+    },
   },
 } as const
