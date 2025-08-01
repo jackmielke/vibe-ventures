@@ -20,41 +20,18 @@ export function Hero() {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center">
         
-        {/* Main Badge/Logo */}
+        {/* Main Title */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.3, duration: 0.8 }}
-          className="mb-12 relative"
+          className="mb-12 text-center"
         >
-          {/* Badge Container */}
-          <div className="relative bg-white/95 backdrop-blur-sm rounded-2xl p-8 md:p-12 shadow-2xl border border-white/20 max-w-sm mx-auto">
-            {/* Orange dot */}
-            <div className="absolute top-6 right-6 w-4 h-4 bg-orange-400 rounded-full shadow-lg"></div>
-            
-            {/* Main Title */}
-            <h1 className="text-black text-2xl md:text-3xl font-bold mb-4 leading-tight">
-              VIBE CODE<br />RESIDENCY
-            </h1>
-            
-            {/* Mountain Icon/Graphic */}
-            <div className="mb-6">
-              <svg viewBox="0 0 120 60" className="w-24 h-12 mx-auto">
-                <path 
-                  d="M10 50 L30 20 L50 35 L70 15 L90 25 L110 50" 
-                  stroke="black" 
-                  strokeWidth="3" 
-                  fill="none"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-            
-            {/* Subtitle */}
-            <div className="text-black/70 text-lg font-medium italic">
-              Patagonia
-            </div>
+          <h1 className="text-white text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+            VIBE CODE RESIDENCY
+          </h1>
+          <div className="text-white/80 text-xl md:text-2xl font-medium italic">
+            Patagonia
           </div>
         </motion.div>
 
