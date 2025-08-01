@@ -16,27 +16,81 @@ export const SponsorForm = () => {
     message: ""
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const {
-    toast
-  } = useToast();
+  const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
+  const { toast } = useToast();
+  const sanitizeInput = (value: string) => {
+    // Basic HTML sanitization
+    return value
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/<[^>]*>?/gm, '')
+      .trim();
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const {
-      name,
-      value
-    } = e.target;
+    const { name, value } = e.target;
+    const sanitizedValue = sanitizeInput(value);
+    
     setFormData(prev => ({
       ...prev,
-      [name]: value
+      [name]: sanitizedValue
     }));
   };
+  const validateForm = () => {
+    const errors = [];
+    
+    if (!formData.company_name.trim()) errors.push("Company name is required");
+    if (!formData.contact_name.trim()) errors.push("Contact name is required");
+    if (!formData.email.trim()) errors.push("Email is required");
+    
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (formData.email && !emailRegex.test(formData.email)) {
+      errors.push("Please enter a valid email address");
+    }
+    
+    // Phone validation (if provided)
+    if (formData.phone && formData.phone.length > 0) {
+      const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+      if (!phoneRegex.test(formData.phone.replace(/[\s\-\(\)]/g, ''))) {
+        errors.push("Please enter a valid phone number");
+      }
+    }
+    
+    return errors;
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Rate limiting - prevent rapid submissions
+    const now = Date.now();
+    if (now - lastSubmitTime < 5000) { // 5 second cooldown
+      toast({
+        title: "Please wait",
+        description: "Please wait a few seconds before submitting again.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    // Validate form
+    const validationErrors = validateForm();
+    if (validationErrors.length > 0) {
+      toast({
+        title: "Validation Error",
+        description: validationErrors.join(", "),
+        variant: "destructive"
+      });
+      return;
+    }
+    
     setIsSubmitting(true);
+    setLastSubmitTime(now);
+    
     try {
-      const {
-        error
-      } = await supabase.from("sponsors").insert([formData]);
+      const { error } = await supabase.from("sponsors").insert([formData]);
       if (error) throw error;
+      
       toast({
         title: "Thank you!",
         description: "Your sponsorship application has been submitted successfully."

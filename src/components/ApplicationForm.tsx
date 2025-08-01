@@ -24,7 +24,16 @@ export default function ApplicationForm() {
   const [experienceOptions, setExperienceOptions] = useState<string[]>([]);
   const [newExperience, setNewExperience] = useState("");
   const [hasAddedExperience, setHasAddedExperience] = useState(false);
+  const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
   const { toast } = useToast();
+
+  const sanitizeInput = (value: string) => {
+    // Basic HTML sanitization
+    return value
+      .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
+      .replace(/<[^>]*>?/gm, '')
+      .trim();
+  };
 
   useEffect(() => {
     const loadExperiences = async () => {
@@ -94,8 +103,31 @@ export default function ApplicationForm() {
     }
   });
   const onSubmit = async (data: FormData) => {
+    // Rate limiting - prevent rapid submissions
+    const now = Date.now();
+    if (now - lastSubmitTime < 10000) { // 10 second cooldown for applications
+      toast({
+        title: "Please wait",
+        description: "Please wait a few seconds before submitting again.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setIsSubmitting(true);
+    setLastSubmitTime(now);
+    
     try {
+      // Sanitize input data
+      const sanitizedData = {
+        fullName: sanitizeInput(data.fullName),
+        email: sanitizeInput(data.email),
+        excitedToBuild: sanitizeInput(data.excitedToBuild),
+        contribution: sanitizeInput(data.contribution),
+        seekingExperiences: data.seekingExperiences.map(exp => sanitizeInput(exp)),
+        anythingElse: data.anythingElse ? sanitizeInput(data.anythingElse) : undefined
+      };
+
       // First, get the Vibe Code residency community ID
       const { data: community, error: communityError } = await supabase
         .from("communities")
@@ -112,20 +144,20 @@ export default function ApplicationForm() {
       }
 
       // Submit the application
-      const {
-        error
-      } = await supabase.from("applications").insert({
+      const { error } = await supabase.from("applications").insert({
         community_id: community.id,
-        full_name: data.fullName,
-        email: data.email,
-        excited_to_build: data.excitedToBuild,
-        contribution: data.contribution,
-        seeking_experiences: data.seekingExperiences,
-        anything_else: data.anythingElse
+        full_name: sanitizedData.fullName,
+        email: sanitizedData.email,
+        excited_to_build: sanitizedData.excitedToBuild,
+        contribution: sanitizedData.contribution,
+        seeking_experiences: sanitizedData.seekingExperiences,
+        anything_else: sanitizedData.anythingElse
       });
+      
       if (error) {
         throw error;
       }
+      
       toast({
         title: "Application submitted!",
         description: "Thank you for your interest in the Vibe Code residency. We'll be in touch soon!"

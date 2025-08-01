@@ -88,6 +88,8 @@ const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: {
 
 const Admin = () => {
   const [session, setSession] = useState<Session | null>(null);
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [applications, setApplications] = useState<any[]>([]);
   const [sponsors, setSponsors] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
@@ -112,7 +114,7 @@ const Admin = () => {
         if (!session) {
           navigate('/auth');
         } else {
-          loadData();
+          checkAdminStatus();
         }
       }
     );
@@ -123,12 +125,56 @@ const Admin = () => {
       if (!session) {
         navigate('/auth');
       } else {
-        loadData();
+        checkAdminStatus();
       }
     });
 
     return () => subscription.unsubscribe();
   }, [navigate]);
+
+  const checkAdminStatus = async () => {
+    try {
+      setIsLoading(true);
+      
+      // Check if user has admin role
+      const { data: userRoles, error } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', session?.user?.id);
+
+      if (error) {
+        console.error('Error checking admin status:', error);
+        setIsAdmin(false);
+        toast({
+          title: "Access Denied",
+          description: "You don't have permission to access the admin dashboard.",
+          variant: "destructive",
+        });
+        navigate('/');
+        return;
+      }
+
+      const hasAdminRole = userRoles?.some(role => role.role === 'admin');
+      setIsAdmin(hasAdminRole || false);
+      
+      if (hasAdminRole) {
+        loadData();
+      } else {
+        toast({
+          title: "Access Denied",
+          description: "You don't have permission to access the admin dashboard.",
+          variant: "destructive",
+        });
+        navigate('/');
+      }
+    } catch (error) {
+      console.error('Error in checkAdminStatus:', error);
+      setIsAdmin(false);
+      navigate('/');
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -326,13 +372,28 @@ const Admin = () => {
     }
   };
 
-  if (!session) {
+  if (!session || isLoading) {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Loading...</CardTitle>
+            <CardTitle>{!session ? "Redirecting to login..." : "Verifying access..."}</CardTitle>
           </CardHeader>
+        </Card>
+      </div>
+    );
+  }
+
+  if (!isAdmin) {
+    return (
+      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle>Access Denied</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p>You don't have permission to access the admin dashboard.</p>
+          </CardContent>
         </Card>
       </div>
     );
