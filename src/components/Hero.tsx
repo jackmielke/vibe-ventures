@@ -3,10 +3,8 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
-
 export function Hero() {
-  return (
-    <AuroraBackground className="min-h-screen bg-black dark">
+  return <AuroraBackground className="min-h-screen bg-black dark">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
         
         <motion.h1 initial={{
@@ -44,9 +42,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">
-          10 residents. 30 days. A living lab for tech, courage, and collective magic.
-        </motion.p>
+      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">10 residents. 30 days. A living lab for AI, community, and frontier vibes.</motion.p>
 
 
         <motion.div initial={{
@@ -126,6 +122,5 @@ export function Hero() {
           </div>
         </motion.div>
       </div>
-    </AuroraBackground>
-  );
+    </AuroraBackground>;
 }
