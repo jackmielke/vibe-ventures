@@ -34,7 +34,7 @@ export function Vision() {
               <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline">
                 DevConnect
               </a>{" "}
-              ecosystem. We'll definitely host at least one major hackathon during the residency.
+              ecosystem.
             </p>
           </div>
 

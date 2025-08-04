@@ -29,6 +29,12 @@ export function Experience() {
       title: "QR codes everywhere",
       description: "But not boring ones! Interactive experiences throughout",
       color: "primary"
+    },
+    {
+      icon: "🏆",
+      title: "Major hackathon",
+      description: "We're hosting at least one epic hackathon during the residency",
+      color: "secondary"
     }
   ];
 

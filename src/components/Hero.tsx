@@ -119,6 +119,26 @@ export function Hero() {
             <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
               devconnect.org →
             </a>
+            <div 
+              className="text-xs text-slate-500 cursor-pointer hover:text-green-400 transition-colors font-mono"
+              onClick={() => {
+                const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+                let userInput = [];
+                const handleKeydown = (e) => {
+                  userInput.push(e.keyCode);
+                  if (userInput.length > konamiCode.length) userInput.shift();
+                  if (JSON.stringify(userInput) === JSON.stringify(konamiCode)) {
+                    document.body.style.transform = 'rotate(1deg)';
+                    setTimeout(() => document.body.style.transform = '', 2000);
+                    alert('🎉 Welcome to the resistance, fellow coder! 🎉');
+                  }
+                };
+                document.addEventListener('keydown', handleKeydown);
+                setTimeout(() => document.removeEventListener('keydown', handleKeydown), 30000);
+              }}
+            >
+              v2.1.3_beta
+            </div>
           </div>
         </motion.div>
       </div>
