@@ -120,21 +120,120 @@ export function Hero() {
               devconnect.org →
             </a>
             <div 
-              className="text-xs text-slate-500 cursor-pointer hover:text-green-400 transition-colors font-mono"
+              className="text-xs text-slate-500 cursor-pointer hover:text-green-400 transition-colors font-mono select-none"
               onClick={() => {
+                // Immediate chaos mode
+                const body = document.body;
+                const originalOverflow = body.style.overflow;
+                
+                // Create glitch overlay
+                const glitchOverlay = document.createElement('div');
+                glitchOverlay.style.cssText = `
+                  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+                  background: linear-gradient(45deg, rgba(0,255,0,0.1), rgba(255,0,255,0.1));
+                  z-index: 9999; pointer-events: none;
+                  animation: glitchPulse 0.1s infinite;
+                `;
+                
+                // Add glitch animation
+                const style = document.createElement('style');
+                style.textContent = `
+                  @keyframes glitchPulse {
+                    0%, 100% { opacity: 0; transform: translateX(0); }
+                    25% { opacity: 0.8; transform: translateX(-2px); }
+                    50% { opacity: 0.3; transform: translateX(2px); }
+                    75% { opacity: 0.9; transform: translateX(-1px); }
+                  }
+                  @keyframes chaosShake {
+                    0%, 100% { transform: translateX(0) rotate(0deg); }
+                    25% { transform: translateX(-5px) rotate(-1deg); }
+                    50% { transform: translateX(5px) rotate(1deg); }
+                    75% { transform: translateX(-3px) rotate(-0.5deg); }
+                  }
+                `;
+                document.head.appendChild(style);
+                document.body.appendChild(glitchOverlay);
+                
+                // Chaos mode on all elements
+                document.body.style.animation = 'chaosShake 0.1s infinite';
+                
+                // Random messages
+                const messages = [
+                  "🎭 CHAOS MODE ACTIVATED",
+                  "⚡ THE MATRIX HAS YOU",
+                  "🔥 WELCOME TO THE GLITCH",
+                  "🌪️ REALITY.EXE HAS STOPPED WORKING",
+                  "🎪 TRICKSTER ENERGY UNLEASHED",
+                  "🕳️ ENTERING THE VOID...",
+                  "🎮 KONAMI CODE STILL WORKS THO"
+                ];
+                
+                let messageIndex = 0;
+                const showMessage = () => {
+                  const msgDiv = document.createElement('div');
+                  msgDiv.textContent = messages[messageIndex % messages.length];
+                  msgDiv.style.cssText = `
+                    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+                    background: rgba(0,0,0,0.9); color: #00ff00; padding: 20px;
+                    border: 2px solid #00ff00; font-family: monospace; font-size: 18px;
+                    z-index: 10000; border-radius: 10px; text-align: center;
+                    box-shadow: 0 0 20px #00ff00; animation: glitchPulse 0.2s infinite;
+                  `;
+                  document.body.appendChild(msgDiv);
+                  
+                  setTimeout(() => msgDiv.remove(), 800);
+                  messageIndex++;
+                };
+                
+                // Show messages rapidly
+                const messageInterval = setInterval(showMessage, 900);
+                
+                // Color chaos
+                const colors = ['hue-rotate(90deg)', 'hue-rotate(180deg)', 'hue-rotate(270deg)', 'invert(1)', 'contrast(200%)', 'saturate(300%)'];
+                let colorIndex = 0;
+                const colorInterval = setInterval(() => {
+                  document.body.style.filter = colors[colorIndex % colors.length];
+                  colorIndex++;
+                }, 150);
+                
+                // Konami code still active
                 const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
                 let userInput = [];
                 const handleKeydown = (e) => {
                   userInput.push(e.keyCode);
                   if (userInput.length > konamiCode.length) userInput.shift();
                   if (JSON.stringify(userInput) === JSON.stringify(konamiCode)) {
-                    document.body.style.transform = 'rotate(1deg)';
-                    setTimeout(() => document.body.style.transform = '', 2000);
-                    alert('🎉 Welcome to the resistance, fellow coder! 🎉');
+                    // MEGA CHAOS
+                    document.body.style.transform = 'rotate(180deg) scale(1.5)';
+                    setTimeout(() => {
+                      const finalMsg = document.createElement('div');
+                      finalMsg.textContent = "🎉 THE RESISTANCE THANKS YOU, DIGITAL WIZARD! 🎉";
+                      finalMsg.style.cssText = `
+                        position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(180deg);
+                        background: linear-gradient(45deg, #ff0080, #00ff80); color: white; padding: 30px;
+                        font-family: monospace; font-size: 24px; font-weight: bold;
+                        z-index: 10001; border-radius: 20px; text-align: center;
+                        box-shadow: 0 0 50px rgba(255,0,128,0.8);
+                      `;
+                      document.body.appendChild(finalMsg);
+                      setTimeout(() => finalMsg.remove(), 3000);
+                    }, 1000);
                   }
                 };
                 document.addEventListener('keydown', handleKeydown);
-                setTimeout(() => document.removeEventListener('keydown', handleKeydown), 30000);
+                
+                // Clean up after 5 seconds
+                setTimeout(() => {
+                  clearInterval(messageInterval);
+                  clearInterval(colorInterval);
+                  document.removeEventListener('keydown', handleKeydown);
+                  document.body.style.animation = '';
+                  document.body.style.filter = '';
+                  document.body.style.transform = '';
+                  document.body.style.overflow = originalOverflow;
+                  glitchOverlay.remove();
+                  style.remove();
+                }, 5000);
               }}
             >
               v2.1.3_beta
