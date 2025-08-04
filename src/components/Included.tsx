@@ -24,6 +24,11 @@ export function Included() {
       icon: "🧠",
       title: "Brilliant minds",
       description: "A curated community of technical innovators and builders"
+    },
+    {
+      icon: "🎭",
+      title: "Trickster vibes",
+      description: "Hidden easter eggs and delightful chaos sprinkled throughout your experience"
     }
   ];
 

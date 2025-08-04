@@ -41,6 +41,7 @@ export function Vision() {
           <div className="lg:col-span-1 relative">
             <SimpleGallery 
               images={[
+                "/lovable-uploads/0b689b9c-058e-4aa2-a2ae-69b83dce6c98.png",
                 "/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png",
                 "/lovable-uploads/46eef445-8fb6-439a-9ff7-7c3a724111c3.png",
                 "/lovable-uploads/263205e6-0b0f-4a54-b38f-9495e0b573d5.png",
