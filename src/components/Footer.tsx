@@ -1,6 +1,5 @@
 export function Footer() {
-  return (
-    <footer className="py-16 px-4 border-t border-border bg-card/50">
+  return <footer className="py-16 px-4 border-t border-border bg-card/50">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
@@ -21,30 +20,14 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-foreground">Connect</h4>
             <div className="space-y-2">
-              <a 
-                href="https://www.edgecity.live/patagonia" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="block text-muted-foreground hover:text-primary transition-colors"
-              >
+              <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="block text-muted-foreground hover:text-primary transition-colors">
                 Edge City Patagonia →
               </a>
-              <a 
-                href="/form" 
-                className="block text-muted-foreground hover:text-primary transition-colors"
-              >
+              <a href="/form" className="block text-muted-foreground hover:text-primary transition-colors">
                 Apply Now →
               </a>
-              <a 
-                href="#contact" 
-                className="block text-muted-foreground hover:text-primary transition-colors"
-              >
-                Get in Touch →
-              </a>
-              <a 
-                href="/auth" 
-                className="block text-muted-foreground hover:text-primary transition-colors"
-              >
+              
+              <a href="/auth" className="block text-muted-foreground hover:text-primary transition-colors">
                 Admin Login →
               </a>
             </div>
@@ -53,14 +36,9 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-foreground">Focus Areas</h4>
             <div className="flex flex-wrap gap-2">
-              {["AI Agents", "Community Building", "VR/3D", "Collective Intelligence", "Social Tech"].map((tag, index) => (
-                <span 
-                  key={index}
-                  className="px-3 py-1 bg-muted/50 text-muted-foreground text-xs rounded-full border border-border"
-                >
+              {["AI Agents", "Community Building", "VR/3D", "Collective Intelligence", "Social Tech"].map((tag, index) => <span key={index} className="px-3 py-1 bg-muted/50 text-muted-foreground text-xs rounded-full border border-border">
                   {tag}
-                </span>
-              ))}
+                </span>)}
             </div>
           </div>
         </div>
@@ -72,6 +50,5 @@ export function Footer() {
           </p>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 }
