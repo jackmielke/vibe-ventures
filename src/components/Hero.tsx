@@ -42,7 +42,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">10 residents. 30 days. A living lab for AI, community, hackathons, and frontier vibes.</motion.p>
+      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">10 residents. 30 days. A living lab for AI, community, and frontier vibes.</motion.p>
 
 
         <motion.div initial={{
@@ -119,25 +119,23 @@ export function Hero() {
             <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="hover:text-green-400 transition-colors">
               devconnect.org →
             </a>
-            <div 
-              className="text-xs text-slate-500 cursor-pointer hover:text-green-400 transition-colors font-mono select-none"
-              onClick={() => {
-                // Immediate chaos mode
-                const body = document.body;
-                const originalOverflow = body.style.overflow;
-                
-                // Create glitch overlay
-                const glitchOverlay = document.createElement('div');
-                glitchOverlay.style.cssText = `
+            <div className="text-xs text-slate-500 cursor-pointer hover:text-green-400 transition-colors font-mono select-none" onClick={() => {
+            // Immediate chaos mode
+            const body = document.body;
+            const originalOverflow = body.style.overflow;
+
+            // Create glitch overlay
+            const glitchOverlay = document.createElement('div');
+            glitchOverlay.style.cssText = `
                   position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
                   background: linear-gradient(45deg, rgba(0,255,0,0.1), rgba(255,0,255,0.1));
                   z-index: 9999; pointer-events: none;
                   animation: glitchPulse 0.1s infinite;
                 `;
-                
-                // Add glitch animation
-                const style = document.createElement('style');
-                style.textContent = `
+
+            // Add glitch animation
+            const style = document.createElement('style');
+            style.textContent = `
                   @keyframes glitchPulse {
                     0%, 100% { opacity: 0; transform: translateX(0); }
                     25% { opacity: 0.8; transform: translateX(-2px); }
@@ -151,91 +149,80 @@ export function Hero() {
                     75% { transform: translateX(-3px) rotate(-0.5deg); }
                   }
                 `;
-                document.head.appendChild(style);
-                document.body.appendChild(glitchOverlay);
-                
-                // Chaos mode on all elements
-                document.body.style.animation = 'chaosShake 0.1s infinite';
-                
-                // Random messages
-                const messages = [
-                  "🎭 CHAOS MODE ACTIVATED",
-                  "⚡ THE MATRIX HAS YOU",
-                  "🔥 WELCOME TO THE GLITCH",
-                  "🌪️ REALITY.EXE HAS STOPPED WORKING",
-                  "🎪 TRICKSTER ENERGY UNLEASHED",
-                  "🕳️ ENTERING THE VOID...",
-                  "🎮 KONAMI CODE STILL WORKS THO"
-                ];
-                
-                let messageIndex = 0;
-                const showMessage = () => {
-                  const msgDiv = document.createElement('div');
-                  msgDiv.textContent = messages[messageIndex % messages.length];
-                  msgDiv.style.cssText = `
+            document.head.appendChild(style);
+            document.body.appendChild(glitchOverlay);
+
+            // Chaos mode on all elements
+            document.body.style.animation = 'chaosShake 0.1s infinite';
+
+            // Random messages
+            const messages = ["🎭 CHAOS MODE ACTIVATED", "⚡ THE MATRIX HAS YOU", "🔥 WELCOME TO THE GLITCH", "🌪️ REALITY.EXE HAS STOPPED WORKING", "🎪 TRICKSTER ENERGY UNLEASHED", "🕳️ ENTERING THE VOID...", "🎮 KONAMI CODE STILL WORKS THO"];
+            let messageIndex = 0;
+            const showMessage = () => {
+              const msgDiv = document.createElement('div');
+              msgDiv.textContent = messages[messageIndex % messages.length];
+              msgDiv.style.cssText = `
                     position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
                     background: rgba(0,0,0,0.9); color: #00ff00; padding: 20px;
                     border: 2px solid #00ff00; font-family: monospace; font-size: 18px;
                     z-index: 10000; border-radius: 10px; text-align: center;
                     box-shadow: 0 0 20px #00ff00; animation: glitchPulse 0.2s infinite;
                   `;
-                  document.body.appendChild(msgDiv);
-                  
-                  setTimeout(() => msgDiv.remove(), 800);
-                  messageIndex++;
-                };
-                
-                // Show messages rapidly
-                const messageInterval = setInterval(showMessage, 900);
-                
-                // Color chaos
-                const colors = ['hue-rotate(90deg)', 'hue-rotate(180deg)', 'hue-rotate(270deg)', 'invert(1)', 'contrast(200%)', 'saturate(300%)'];
-                let colorIndex = 0;
-                const colorInterval = setInterval(() => {
-                  document.body.style.filter = colors[colorIndex % colors.length];
-                  colorIndex++;
-                }, 150);
-                
-                // Konami code still active
-                const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
-                let userInput = [];
-                const handleKeydown = (e) => {
-                  userInput.push(e.keyCode);
-                  if (userInput.length > konamiCode.length) userInput.shift();
-                  if (JSON.stringify(userInput) === JSON.stringify(konamiCode)) {
-                    // MEGA CHAOS
-                    document.body.style.transform = 'rotate(180deg) scale(1.5)';
-                    setTimeout(() => {
-                      const finalMsg = document.createElement('div');
-                      finalMsg.textContent = "🎉 THE RESISTANCE THANKS YOU, DIGITAL WIZARD! 🎉";
-                      finalMsg.style.cssText = `
+              document.body.appendChild(msgDiv);
+              setTimeout(() => msgDiv.remove(), 800);
+              messageIndex++;
+            };
+
+            // Show messages rapidly
+            const messageInterval = setInterval(showMessage, 900);
+
+            // Color chaos
+            const colors = ['hue-rotate(90deg)', 'hue-rotate(180deg)', 'hue-rotate(270deg)', 'invert(1)', 'contrast(200%)', 'saturate(300%)'];
+            let colorIndex = 0;
+            const colorInterval = setInterval(() => {
+              document.body.style.filter = colors[colorIndex % colors.length];
+              colorIndex++;
+            }, 150);
+
+            // Konami code still active
+            const konamiCode = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
+            let userInput = [];
+            const handleKeydown = e => {
+              userInput.push(e.keyCode);
+              if (userInput.length > konamiCode.length) userInput.shift();
+              if (JSON.stringify(userInput) === JSON.stringify(konamiCode)) {
+                // MEGA CHAOS
+                document.body.style.transform = 'rotate(180deg) scale(1.5)';
+                setTimeout(() => {
+                  const finalMsg = document.createElement('div');
+                  finalMsg.textContent = "🎉 THE RESISTANCE THANKS YOU, DIGITAL WIZARD! 🎉";
+                  finalMsg.style.cssText = `
                         position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(180deg);
                         background: linear-gradient(45deg, #ff0080, #00ff80); color: white; padding: 30px;
                         font-family: monospace; font-size: 24px; font-weight: bold;
                         z-index: 10001; border-radius: 20px; text-align: center;
                         box-shadow: 0 0 50px rgba(255,0,128,0.8);
                       `;
-                      document.body.appendChild(finalMsg);
-                      setTimeout(() => finalMsg.remove(), 3000);
-                    }, 1000);
-                  }
-                };
-                document.addEventListener('keydown', handleKeydown);
-                
-                // Clean up after 5 seconds
-                setTimeout(() => {
-                  clearInterval(messageInterval);
-                  clearInterval(colorInterval);
-                  document.removeEventListener('keydown', handleKeydown);
-                  document.body.style.animation = '';
-                  document.body.style.filter = '';
-                  document.body.style.transform = '';
-                  document.body.style.overflow = originalOverflow;
-                  glitchOverlay.remove();
-                  style.remove();
-                }, 5000);
-              }}
-            >
+                  document.body.appendChild(finalMsg);
+                  setTimeout(() => finalMsg.remove(), 3000);
+                }, 1000);
+              }
+            };
+            document.addEventListener('keydown', handleKeydown);
+
+            // Clean up after 5 seconds
+            setTimeout(() => {
+              clearInterval(messageInterval);
+              clearInterval(colorInterval);
+              document.removeEventListener('keydown', handleKeydown);
+              document.body.style.animation = '';
+              document.body.style.filter = '';
+              document.body.style.transform = '';
+              document.body.style.overflow = originalOverflow;
+              glitchOverlay.remove();
+              style.remove();
+            }, 5000);
+          }}>
               v2.1.3_beta
             </div>
           </div>
