@@ -12,7 +12,7 @@ export function Cost() {
         <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-8"></div>
         
         <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
-          We're making it super convenient to attend <strong className="text-foreground">Edge Patagonia</strong> while living 
+          We're making it super convenient to attend <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="text-foreground font-bold hover:text-primary transition-colors underline">Edge Patagonia</a> while living 
           with an amazing community of builders, creators, and friends who share your vision.
         </p>
 
