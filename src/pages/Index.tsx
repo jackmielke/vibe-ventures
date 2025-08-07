@@ -1,5 +1,5 @@
 import { Hero } from "@/components/Hero";
-import { Vision } from "@/components/Vision";
+import { VisionCinematic } from "@/components/VisionCinematic";
 import { Experience } from "@/components/Experience";
 import { Included } from "@/components/Included";
 import { WhoIsThisFor } from "@/components/WhoIsThisFor";
@@ -13,7 +13,7 @@ const Index = () => {
     <div className="min-h-screen bg-black">
       <Navigation />
       <Hero />
-      <div data-section="vision"><Vision /></div>
+      <div data-section="vision"><VisionCinematic /></div>
       <div data-section="experience"><Experience /></div>
       <div data-section="included"><Included /></div>
       <div data-section="who-is-this-for"><WhoIsThisFor /></div>
