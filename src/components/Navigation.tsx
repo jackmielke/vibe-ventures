@@ -57,7 +57,7 @@ export function Navigation() {
                 onClick={() => window.location.href = '/gallery'}
                 className="block w-full text-left px-3 py-2 text-sm hover:bg-muted rounded-md transition-colors"
               >
-                Vibe Board
+                Proof of Vibe
               </button>
               <button
                 onClick={() => window.location.href = '/form'}
@@ -66,10 +66,10 @@ export function Navigation() {
                 Apply to Join
               </button>
               <button
-                onClick={() => window.location.href = '/founding-partners'}
+                onClick={() => window.location.href = '/partners'}
                 className="block w-full text-left px-3 py-2 text-sm text-accent hover:bg-muted rounded-md transition-colors font-medium"
               >
-                Partner With Us
+                Partner with us
               </button>
             </div>
           </div>
