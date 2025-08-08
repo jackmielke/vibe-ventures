@@ -15,23 +15,22 @@ const Sponsorship = () => {
       }} className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-8">
             <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
-              Partner
+              Partnership
             </span>
             <br />
-            <span className="text-foreground">With Us</span>
+            <span className="text-foreground">Opportunities</span>
           </h1>
           
           <div className="prose prose-lg max-w-3xl mx-auto text-muted-foreground mb-12">
-            <p className="text-xl leading-relaxed">Help bring this experiment in courage, creation, and collective magic to life. We're seeking dynamic partners who want to share in building the future of AI-powered creation in a society incubator setting.</p>
-            <p className="text-lg leading-relaxed mt-6">We're seeking $100K in partnership support to make this vision a reality.</p>
+            <p className="text-xl leading-relaxed">We're inviting visionary partners to join us at the edge of what's possible. This residency is more than a sponsorship—it's a chance to be the founding backer of a frontier experiment in courage, creation, and collective magic.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
-            <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = 'mailto:jackseymielke@gmail.com?subject=Partnership Inquiry - Vibe Code Residency'}>
-              Email jackseymielke@gmail.com
+            <Button variant="default" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = 'mailto:hello@edgecity.live?subject=Sponsorship Inquiry - Vibe Code Residency'}>
+              Get in Touch
             </Button>
-            <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = 'https://calendly.com/jackcmielke'}>
-              Schedule a Call
+            <Button variant="outline" size="lg" className="text-lg px-8 py-4 h-auto" onClick={() => window.location.href = '/'}>
+              Back to Home
             </Button>
           </div>
 
