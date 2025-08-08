@@ -88,9 +88,8 @@ const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: {
 };
 
 const Admin = () => {
-  const [session, setSession] = useState<Session | null>(null);
-  const [isAdmin, setIsAdmin] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [password, setPassword] = useState<string>("");
   const [applications, setApplications] = useState<any[]>([]);
   const [sponsors, setSponsors] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
@@ -108,88 +107,39 @@ const Admin = () => {
   );
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        setSession(session);
-        
-        if (!session) {
-          navigate('/auth');
-        } else {
-          // Add a small delay to ensure session is fully set
-          setTimeout(() => checkAdminStatus(), 100);
-        }
-      }
-    );
+    // Check if already authenticated from localStorage
+    const savedAuth = localStorage.getItem('admin_authenticated');
+    if (savedAuth === 'true') {
+      setIsAuthenticated(true);
+      loadData();
+    }
+  }, []);
 
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session);
-      
-      if (!session) {
-        navigate('/auth');
-      } else {
-        // Add a small delay to ensure session is fully set
-        setTimeout(() => checkAdminStatus(), 100);
-      }
-    });
-
-    return () => subscription.unsubscribe();
-  }, [navigate]);
-
-  const checkAdminStatus = async () => {
-    try {
-      setIsLoading(true);
-      
-      // Make sure we have a session before checking
-      if (!session?.user?.id) {
-        console.log('No session or user ID available');
-        setIsAdmin(false);
-        setIsLoading(false);
-        return;
-      }
-      
-      // Check if user has admin role
-      const { data: userRoles, error } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', session.user.id);
-
-      if (error) {
-        console.error('Error checking admin status:', error);
-        setIsAdmin(false);
-        toast({
-          title: "Access Denied",
-          description: "You don't have permission to access the admin dashboard.",
-          variant: "destructive",
-        });
-        navigate('/');
-        return;
-      }
-
-      const hasAdminRole = userRoles?.some(role => role.role === 'admin');
-      setIsAdmin(hasAdminRole || false);
-      
-      if (hasAdminRole) {
-        loadData();
-      } else {
-        toast({
-          title: "Access Denied",
-          description: "You don't have permission to access the admin dashboard.",
-          variant: "destructive",
-        });
-        navigate('/');
-      }
-    } catch (error) {
-      console.error('Error in checkAdminStatus:', error);
-      setIsAdmin(false);
-      navigate('/');
-    } finally {
-      setIsLoading(false);
+  const handlePasswordSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (password === 'vibes') {
+      setIsAuthenticated(true);
+      localStorage.setItem('admin_authenticated', 'true');
+      loadData();
+      toast({
+        title: "Welcome to Admin",
+        description: "Authentication successful!",
+      });
+    } else {
+      toast({
+        title: "Access Denied",
+        description: "Incorrect password. Try again.",
+        variant: "destructive",
+      });
+      setPassword("");
     }
   };
 
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    navigate('/auth');
+  const handleSignOut = () => {
+    setIsAuthenticated(false);
+    localStorage.removeItem('admin_authenticated');
+    setPassword("");
+    navigate('/');
   };
 
   const loadData = async () => {
@@ -383,27 +333,29 @@ const Admin = () => {
     }
   };
 
-  if (!session || isLoading) {
+  if (!isAuthenticated) {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>{!session ? "Redirecting to login..." : "Verifying access..."}</CardTitle>
-          </CardHeader>
-        </Card>
-      </div>
-    );
-  }
-
-  if (!isAdmin) {
-    return (
-      <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
-        <Card className="w-full max-w-md">
-          <CardHeader>
-            <CardTitle>Access Denied</CardTitle>
+            <CardTitle>Admin Access</CardTitle>
           </CardHeader>
           <CardContent>
-            <p>You don't have permission to access the admin dashboard.</p>
+            <form onSubmit={handlePasswordSubmit} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">Password</label>
+                <Input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter admin password"
+                  required
+                />
+              </div>
+              <Button type="submit" className="w-full">
+                Access Admin
+              </Button>
+            </form>
           </CardContent>
         </Card>
       </div>
