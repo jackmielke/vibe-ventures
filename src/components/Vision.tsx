@@ -1,16 +1,12 @@
 export function Vision() {
-  return (
-    <section className="relative py-32 px-4 overflow-hidden" data-section="vision">
+  return <section className="relative py-32 px-4 overflow-hidden" data-section="vision">
       {/* Hero mountain background - more prominent */}
-      <div 
-        className="absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: "url('/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed',
-        }}
-      ></div>
+      <div className="absolute inset-0 opacity-30" style={{
+      backgroundImage: "url('/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png')",
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundAttachment: 'fixed'
+    }}></div>
       
       {/* Gradient overlay for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-background/80 to-background"></div>
@@ -44,12 +40,7 @@ export function Vision() {
             </div>
             
             <div className="text-center">
-              <a 
-                href="/gallery" 
-                className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors font-medium text-lg"
-              >
-                Explore Our Vibe Board →
-              </a>
+              <a href="/gallery" className="inline-flex items-center gap-2 text-accent hover:text-primary transition-colors font-medium text-lg">Get our Vibe Check →</a>
             </div>
           </div>
 
@@ -77,6 +68,5 @@ export function Vision() {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 }
