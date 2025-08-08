@@ -97,7 +97,7 @@ export function Hero() {
           <Button variant="default" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto bg-white text-black hover:bg-slate-200 w-full sm:w-auto" onClick={() => window.location.href = '/form'}>
             Apply to Join
           </Button>
-          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-white/30 text-white hover:bg-white/10 w-full sm:w-auto" onClick={() => window.location.href = '/founding-partners'}>
+          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-white/30 text-white hover:bg-white/10 w-full sm:w-auto" onClick={() => window.location.href = '/sponsorship'}>
             Partner With Us
           </Button>
         </motion.div>

@@ -60,7 +60,7 @@ export function Navigation() {
                 Apply to Join
               </button>
               <button
-                onClick={() => window.location.href = '/founding-partners'}
+                onClick={() => window.location.href = '/sponsorship'}
                 className="block w-full text-left px-3 py-2 text-sm text-accent hover:bg-muted rounded-md transition-colors font-medium"
               >
                 Partner With Us

@@ -115,7 +115,8 @@ const Admin = () => {
         if (!session) {
           navigate('/auth');
         } else {
-          checkAdminStatus();
+          // Add a small delay to ensure session is fully set
+          setTimeout(() => checkAdminStatus(), 100);
         }
       }
     );
@@ -126,7 +127,8 @@ const Admin = () => {
       if (!session) {
         navigate('/auth');
       } else {
-        checkAdminStatus();
+        // Add a small delay to ensure session is fully set
+        setTimeout(() => checkAdminStatus(), 100);
       }
     });
 
@@ -137,11 +139,19 @@ const Admin = () => {
     try {
       setIsLoading(true);
       
+      // Make sure we have a session before checking
+      if (!session?.user?.id) {
+        console.log('No session or user ID available');
+        setIsAdmin(false);
+        setIsLoading(false);
+        return;
+      }
+      
       // Check if user has admin role
       const { data: userRoles, error } = await supabase
         .from('user_roles')
         .select('role')
-        .eq('user_id', session?.user?.id);
+        .eq('user_id', session.user.id);
 
       if (error) {
         console.error('Error checking admin status:', error);
