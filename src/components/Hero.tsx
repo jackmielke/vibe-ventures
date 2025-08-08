@@ -42,7 +42,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">10 residents. 30 days. A living lab for AI, community, crypto, and frontier vibes.</motion.p>
+      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">30 days. Up to 15 residents. A living lab for AI, community, crypto, and frontier vibes.</motion.p>
 
 
         <motion.div initial={{

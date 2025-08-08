@@ -19,9 +19,7 @@ export function Vision() {
             </span>
           </h2>
           <div className="w-32 h-1 bg-gradient-primary mx-auto mb-12"></div>
-          <p className="text-xl md:text-2xl leading-relaxed text-foreground/90 max-w-4xl mx-auto">
-            Under the constellation-lit skies of San Martín de los Andes, we're creating a vibrant community of technical creators pushing the boundaries of social AI and collective intelligence.
-          </p>
+          <p className="text-xl md:text-2xl leading-relaxed text-foreground/90 max-w-4xl mx-auto">Join us in the breathtaking San Martín de los Andes, where we're creating a vibrant community of technical creators pushing the boundaries of social AI, games, and collective intelligence.</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-16 items-center">
