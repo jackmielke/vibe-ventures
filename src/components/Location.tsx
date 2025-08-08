@@ -13,14 +13,7 @@ export function Location() {
             
             <div className="space-y-6">
               <p className="text-xl text-foreground leading-relaxed">
-                <a 
-                  href="https://www.google.com/search?q=san+martin+de+los+andes&sca_esv=fd9de876da70e2b5&sxsrf=AE3TifOxnWeFZy7TJ6hwILjg2wVDeBCw1A:1754328770073&udm=50&fbs=AIIjpHxU7SXXniUZfeShr2fp4giZ1Y6MJ25_tmWITc7uy4KIeuyr9ljWioGWIw0oasFed3q5v-jrTO4UFmLjWc-eQrSDfo3oBwWxpTkPYVimBrdYKzFNIAphV4q9ZrauhPOQOi21d7RqhUvRH3ks3pbwrk6tIRXBnS4mqIyyikSV59SRSJAkNLMOYpLK8jycWtx3Mu_RgSj1BTlNrYE3qtNK5WG_w-P3zw&aep=1&ntc=1&sa=X&ved=2ahUKEwiLgaP51_GOAxWkFTQIHS6fFJYQ2J8OegQICRAD&biw=1651&bih=1116&dpr=1.34&mstk=AUtExfAaCW4ArlQ0DIxpL0W3a9ZZuDVrsMPb5ZPFtym8-l6fJrSyguiZl1MyVpLDMn7MGMtFj_mgMk4MELX4RxSL_EgtL3hgthv2-MgYS89NOz3yeGQJvAZrhYa0ovJoIYIPhOrrPsA7o5veFsr62Dqp54vvyhoQ01dToGu3VwjvtCOgt5S4EozwNnMlXb8tRfFJ09yW3f9AyCFHXMDitROK3b4leFUWw19KLTFqQInXO1ch6k7pQa-nXNTPuayGBx_dTolJorwgwmiMwU3WNbI83FEIL_0zzGiLjTXTffmL94YeWPgVDLYrT8HcG8mKUVSfQ5LIn8byFIPnIQ&csuir=1&mtid=zu6QaKyDBpD10PEPzJ2T2Qs"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-primary hover:text-primary/80 transition-colors underline decoration-2 underline-offset-2"
-                >
-                  San Martín de los Andes
-                </a> is a charming mountain town in Patagonia, Argentina, known for its stunning natural beauty, outdoor activities, and relaxed atmosphere.
+                <span className="font-semibold text-primary">San Martín de los Andes</span> is a charming mountain town in Patagonia, Argentina, known for its stunning natural beauty, outdoor activities, and relaxed atmosphere.
               </p>
               
               <p className="text-lg text-muted-foreground leading-relaxed">

@@ -186,70 +186,47 @@ export type Database = {
           },
         ]
       }
-      knowledge_entries: {
-        Row: {
-          category: string
-          community_id: string
-          content: string
-          created_at: string | null
-          id: string
-          title: string
-          updated_at: string | null
-        }
-        Insert: {
-          category: string
-          community_id: string
-          content: string
-          created_at?: string | null
-          id?: string
-          title: string
-          updated_at?: string | null
-        }
-        Update: {
-          category?: string
-          community_id?: string
-          content?: string
-          created_at?: string | null
-          id?: string
-          title?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "knowledge_entries_community_id_fkey"
-            columns: ["community_id"]
-            isOneToOne: false
-            referencedRelation: "communities"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       memories: {
         Row: {
+          attachments: Json | null
           community_id: string | null
           content: string | null
           created_at: string
           created_by: string | null
+          event_date: string | null
+          event_location: string | null
           id: string
           tags: string[] | null
+          title: string
+          type: string
           updated_at: string
         }
         Insert: {
+          attachments?: Json | null
           community_id?: string | null
           content?: string | null
           created_at?: string
           created_by?: string | null
+          event_date?: string | null
+          event_location?: string | null
           id?: string
           tags?: string[] | null
+          title: string
+          type: string
           updated_at?: string
         }
         Update: {
+          attachments?: Json | null
           community_id?: string | null
           content?: string | null
           created_at?: string
           created_by?: string | null
+          event_date?: string | null
+          event_location?: string | null
           id?: string
           tags?: string[] | null
+          title?: string
+          type?: string
           updated_at?: string
         }
         Relationships: [
@@ -281,7 +258,6 @@ export type Database = {
           metadata: Json | null
           reply_to_message_id: string | null
           sender_id: string | null
-          sent_by: string | null
           topic_name: string | null
           updated_at: string
         }
@@ -296,7 +272,6 @@ export type Database = {
           metadata?: Json | null
           reply_to_message_id?: string | null
           sender_id?: string | null
-          sent_by?: string | null
           topic_name?: string | null
           updated_at?: string
         }
@@ -311,7 +286,6 @@ export type Database = {
           metadata?: Json | null
           reply_to_message_id?: string | null
           sender_id?: string | null
-          sent_by?: string | null
           topic_name?: string | null
           updated_at?: string
         }

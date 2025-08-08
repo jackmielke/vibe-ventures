@@ -75,7 +75,7 @@ export function Experience() {
         <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent/10 border border-accent/20">
             <span className="text-accent font-semibold">Bonus:</span>
-            <span className="text-foreground">Well-positioned before <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline">DevConnect</a> in Buenos Aires</span>
+            <span className="text-foreground">Well-positioned before DevConnect in Buenos Aires</span>
           </div>
         </div>
       </div>

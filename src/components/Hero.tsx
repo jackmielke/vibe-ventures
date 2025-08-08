@@ -42,7 +42,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">30 days. Up to 15 residents. A living lab for AI, community, crypto, and frontier vibes.</motion.p>
+      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">10 residents. 30 days. A living lab for AI, community, and frontier vibes.</motion.p>
 
 
         <motion.div initial={{
@@ -97,8 +97,8 @@ export function Hero() {
           <Button variant="default" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto bg-white text-black hover:bg-slate-200 w-full sm:w-auto" onClick={() => window.location.href = '/form'}>
             Apply to Join
           </Button>
-          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-white/30 text-white hover:bg-white/10 w-full sm:w-auto" onClick={() => window.location.href = '/partners'}>
-            Partner with us
+          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-white/30 text-white hover:bg-white/10 w-full sm:w-auto" onClick={() => window.location.href = '/founding-partners'}>
+            Partner With Us
           </Button>
         </motion.div>
 

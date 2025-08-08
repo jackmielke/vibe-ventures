@@ -54,22 +54,16 @@ export function Navigation() {
             
             <div className="border-t border-border mt-4 pt-4 space-y-2">
               <button
-                onClick={() => window.location.href = '/gallery'}
-                className="block w-full text-left px-3 py-2 text-sm hover:bg-muted rounded-md transition-colors"
-              >
-                Proof of Vibe
-              </button>
-              <button
                 onClick={() => window.location.href = '/form'}
                 className="block w-full text-left px-3 py-2 text-sm text-primary hover:bg-muted rounded-md transition-colors font-medium"
               >
                 Apply to Join
               </button>
               <button
-                onClick={() => window.location.href = '/partners'}
+                onClick={() => window.location.href = '/founding-partners'}
                 className="block w-full text-left px-3 py-2 text-sm text-accent hover:bg-muted rounded-md transition-colors font-medium"
               >
-                Partner with us
+                Partner With Us
               </button>
             </div>
           </div>
