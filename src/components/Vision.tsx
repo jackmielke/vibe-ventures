@@ -41,8 +41,8 @@ export function Vision() {
         </div>
 
         {/* Core content - easily editable */}
-        <div className="grid md:grid-cols-2 gap-16 items-start">
-          <div className="space-y-8">
+        <div className="flex justify-center">
+          <div className="space-y-8 max-w-2xl text-center md:text-left">
             <div>
               <h3 className="text-2xl font-bold mb-4 text-foreground">
                 Not a retreat. Not a conference.
@@ -55,7 +55,6 @@ export function Vision() {
               <p className="text-lg leading-relaxed text-muted-foreground">The way we build is changing. The gatekeepers are fading. We're not looking for permission...we're building from the vibe up.</p>
             </div>
           </div>
-
         </div>
       </div>
     </section>;
