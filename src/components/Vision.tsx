@@ -1,4 +1,4 @@
-import { Mountain, Users, Zap, Sparkles } from "lucide-react";
+
 export function Vision() {
   return <section className="relative py-32 px-4 overflow-hidden" data-section="vision">
       {/* Gradient background */}
@@ -56,31 +56,24 @@ export function Vision() {
             </div>
           </div>
 
-          {/* Key features */}
-          <div className="grid grid-cols-2 gap-6">
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <Mountain className="w-8 h-8 mx-auto mb-4 text-orange-600" />
-              <h4 className="font-semibold mb-2 text-foreground">Mountain Setting</h4>
-              <p className="text-sm text-muted-foreground">Inspiring Patagonian landscape</p>
-            </div>
-            
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <Users className="w-8 h-8 mx-auto mb-4 text-orange-600" />
-              <h4 className="font-semibold mb-2 text-foreground">Deep Connections</h4>
-              <p className="text-sm text-muted-foreground">Like-minded builders</p>
-            </div>
-            
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <Zap className="w-8 h-8 mx-auto mb-4 text-orange-600" />
-              <h4 className="font-semibold mb-2 text-foreground">Social Tech</h4>
-              <p className="text-sm text-muted-foreground">AI & collective intelligence</p>
-            </div>
-            
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <Sparkles className="w-8 h-8 mx-auto mb-4 text-orange-600" />
-              <h4 className="font-semibold mb-2 text-foreground">Magical Weird</h4>
-              <p className="text-sm text-muted-foreground">Embrace the unexpected</p>
-            </div>
+          {/* Community Experience (merged) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {[
+              { icon: "💻", title: "Daily co-working sessions", description: "Sharing the latest tools and techniques" },
+              { icon: "🍽️", title: "Community lunches", description: "Connect and share ideas over great food" },
+              { icon: "🎯", title: "Demo days", description: "Showcase your builds to the community" },
+              { icon: "🌲", title: "Natural environment", description: "Perfect for thinking and creating with Edge City diversity of ideas" },
+              { icon: "📱", title: "QR codes everywhere", description: "But not boring ones! Interactive experiences throughout" }
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="group bg-card/70 border border-border/50 rounded-2xl p-6 hover:shadow-lg hover:border-primary/40 transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <div className="text-2xl mb-3">{item.icon}</div>
+                <h4 className="font-semibold mb-2 text-foreground">{item.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
