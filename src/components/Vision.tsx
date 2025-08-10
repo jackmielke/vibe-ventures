@@ -55,11 +55,7 @@ export function Vision() {
             <div>
               <h3 className="text-2xl font-bold mb-4 text-foreground">Build at the speed of intuition.</h3>
               <p className="text-lg leading-relaxed text-muted-foreground">
-                Many of our residents are part of the{" "}
-                <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline font-medium">
-                  DevConnect
-                </a>{" "}
-                ecosystem, bringing expertise in social AI and collective intelligence to this magically weird mountain experiment.
+                The way we build is changing. The gatekeepers are fading. We're not looking for permission — we're building from the vibe up.
               </p>
             </div>
           </div>
