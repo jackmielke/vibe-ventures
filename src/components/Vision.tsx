@@ -47,16 +47,12 @@ export function Vision() {
               <h3 className="text-2xl font-bold mb-4 text-foreground">
                 Not a retreat. Not a conference.
               </h3>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                This is a living lab in the heart of Patagonia—where morning coffees turn into breakthrough conversations, and where the mountains witness ideas that reshape how we build together.
-              </p>
+              <p className="text-lg leading-relaxed text-muted-foreground">This is a living lab in the heart of Patagonia; where morning coffees turn into breakthrough conversations, and where the mountains witness ideas that reshape how we build together.</p>
             </div>
             
             <div>
               <h3 className="text-2xl font-bold mb-4 text-foreground">Build at the speed of intuition.</h3>
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                The way we build is changing. The gatekeepers are fading. We're not looking for permission — we're building from the vibe up.
-              </p>
+              <p className="text-lg leading-relaxed text-muted-foreground">The way we build is changing. The gatekeepers are fading. We're not looking for permission...we're building from the vibe up.</p>
             </div>
           </div>
 
