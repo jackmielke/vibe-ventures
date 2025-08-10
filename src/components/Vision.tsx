@@ -1,8 +1,6 @@
 import { Mountain, Users, Zap, Sparkles } from "lucide-react";
-
 export function Vision() {
-  return (
-    <section className="relative py-32 px-4 overflow-hidden" data-section="vision">
+  return <section className="relative py-32 px-4 overflow-hidden" data-section="vision">
       {/* Gradient background */}
       <div className="absolute inset-0 bg-gradient-to-br from-orange-100/20 via-amber-50/10 to-red-100/20"></div>
       
@@ -13,9 +11,7 @@ export function Vision() {
             <span className="text-sm font-medium text-orange-800">Our Vision</span>
           </div>
           
-          <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-12 text-foreground">
-            Picture this: after your morning run and cold plunge, you see your friend testing the AI you improved yesterday...
-          </h2>
+          <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-12 text-foreground">Picture this: after your morning run and cold plunge, you see your friend testing the agent you improved yesterday...</h2>
           
           <p className="text-xl md:text-2xl leading-relaxed text-muted-foreground max-w-4xl mx-auto">
             You bump into neighbors from another residency, discuss daily plans, and invite them to your evening fireside chat.
@@ -24,14 +20,11 @@ export function Vision() {
 
         {/* Main vision image - inspired by autumn village */}
         <div className="relative mb-20">
-          <div 
-            className="w-full h-96 md:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-orange-200 via-amber-100 to-red-200 relative"
-            style={{
-              backgroundImage: `url('/lovable-uploads/0229c37c-3dd5-4a47-b21a-21ffb0c03f28.png')`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-            }}
-          >
+          <div className="w-full h-96 md:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-orange-200 via-amber-100 to-red-200 relative" style={{
+          backgroundImage: `url('/lovable-uploads/0229c37c-3dd5-4a47-b21a-21ffb0c03f28.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}>
             {/* Overlay for better text readability */}
             <div className="absolute inset-0 bg-black/20"></div>
             
@@ -67,8 +60,7 @@ export function Vision() {
               </h3>
               <p className="text-lg leading-relaxed text-muted-foreground">
                 Many of our residents are part of the{" "}
-                <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" 
-                   className="text-accent hover:text-primary transition-colors underline font-medium">
+                <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline font-medium">
                   DevConnect
                 </a>{" "}
                 ecosystem, bringing expertise in social AI and collective intelligence to this magically weird mountain experiment.
@@ -104,6 +96,5 @@ export function Vision() {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 }
