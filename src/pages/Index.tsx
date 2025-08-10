@@ -1,4 +1,5 @@
 import { Hero } from "@/components/Hero";
+import { VibeGallery } from "@/components/VibeGallery";
 import { Vision } from "@/components/Vision";
 import { Experience } from "@/components/Experience";
 import { Included } from "@/components/Included";
@@ -13,6 +14,7 @@ const Index = () => {
     <div className="min-h-screen bg-black">
       <Navigation />
       <Hero />
+      <VibeGallery />
       <div data-section="vision"><Vision /></div>
       <div data-section="experience"><Experience /></div>
       <div data-section="included"><Included /></div>
