@@ -55,9 +55,7 @@ export function Vision() {
             </div>
             
             <div>
-              <h3 className="text-2xl font-bold mb-4 text-foreground">
-                For creators who code the future
-              </h3>
+              <h3 className="text-2xl font-bold mb-4 text-foreground">Build at the speed of intuition.</h3>
               <p className="text-lg leading-relaxed text-muted-foreground">
                 Many of our residents are part of the{" "}
                 <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline font-medium">
