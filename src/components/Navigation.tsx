@@ -24,6 +24,16 @@ export function Navigation() {
 
   return (
     <>
+      {/* Brand Logo */}
+      <a href="/" className="fixed top-4 left-4 z-50 inline-flex items-center" aria-label="Vibe Code Residency home">
+        <img
+          src="/lovable-uploads/ef019772-b8b6-45fb-bc5e-925c334f88f6.png"
+          alt="Vibe Code Residency logo"
+          className="h-8 w-8 select-none"
+          draggable={false}
+        />
+      </a>
+
       {/* Navigation Button */}
       <div className="fixed top-4 right-4 z-50">
         <Button
