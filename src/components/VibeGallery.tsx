@@ -24,9 +24,17 @@ export function VibeGallery() {
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
 
-  // Preload images for better performance
+  // Preload images for better performance - prioritize first image
   useEffect(() => {
-    images.forEach((src) => {
+    // Load first image immediately
+    const firstImg = new Image();
+    firstImg.onload = () => {
+      setLoadedImages(prev => new Set(prev).add(images[0]));
+    };
+    firstImg.src = images[0];
+    
+    // Load remaining images
+    images.slice(1).forEach((src) => {
       const img = new Image();
       img.onload = () => {
         setLoadedImages(prev => new Set(prev).add(src));
