@@ -29,6 +29,26 @@ export function Included() {
       icon: "🛠️",
       title: "Cutting-edge tools",
       description: "Free access to Replit, Wispr Flow, Windsurf, and more"
+    },
+    {
+      icon: "🏠",
+      title: "Shared accommodations",
+      description: "Stay in a vibey community house designed for collaboration"
+    },
+    {
+      icon: "🚀",
+      title: "Fast internet & workspace",
+      description: "Productive work environment with all the connectivity you need"
+    },
+    {
+      icon: "🧠",
+      title: "Brilliant minds",
+      description: "A curated community of technical innovators and builders"
+    },
+    {
+      icon: "✨",
+      title: "Magical weird",
+      description: "Embrace the unexpected and unconventional"
     }
   ];
 

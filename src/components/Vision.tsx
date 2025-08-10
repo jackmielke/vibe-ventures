@@ -56,32 +56,6 @@ export function Vision() {
             </div>
           </div>
 
-          {/* Key features */}
-          <div className="grid grid-cols-2 gap-6">
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <div className="text-2xl mb-4">🏠</div>
-              <h4 className="font-semibold mb-2 text-foreground">Shared accommodations</h4>
-              <p className="text-sm text-muted-foreground">Stay in a vibey community house</p>
-            </div>
-            
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <div className="text-2xl mb-4">🚀</div>
-              <h4 className="font-semibold mb-2 text-foreground">Fast internet & workspace</h4>
-              <p className="text-sm text-muted-foreground">Productive work environment</p>
-            </div>
-            
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <div className="text-2xl mb-4">🧠</div>
-              <h4 className="font-semibold mb-2 text-foreground">Brilliant minds</h4>
-              <p className="text-sm text-muted-foreground">Curated community of builders</p>
-            </div>
-            
-            <div className="text-center p-6 bg-white/50 backdrop-blur-sm rounded-xl border border-orange-200/30 hover:border-orange-300/50 transition-colors">
-              <div className="text-2xl mb-4">✨</div>
-              <h4 className="font-semibold mb-2 text-foreground">Magical weird</h4>
-              <p className="text-sm text-muted-foreground">Embrace the unexpected</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>;
