@@ -71,20 +71,13 @@ export type Database = {
           agent_intro_message: string | null
           agent_name: string | null
           agent_suggested_messages: string[] | null
+          cover_image_url: string | null
           created_at: string
           created_by: string | null
           description: string | null
-          event_date_time: string | null
-          event_description: string | null
-          event_end_date_time: string | null
-          event_image_url: string | null
-          event_location: string | null
-          event_questions: Json | null
-          event_status: string | null
           experiences: string[] | null
           id: string
           invite_code: string | null
-          is_event: boolean | null
           name: string
           privacy_level: string
           thumbnail_url: string | null
@@ -96,20 +89,13 @@ export type Database = {
           agent_intro_message?: string | null
           agent_name?: string | null
           agent_suggested_messages?: string[] | null
+          cover_image_url?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
-          event_date_time?: string | null
-          event_description?: string | null
-          event_end_date_time?: string | null
-          event_image_url?: string | null
-          event_location?: string | null
-          event_questions?: Json | null
-          event_status?: string | null
           experiences?: string[] | null
           id?: string
           invite_code?: string | null
-          is_event?: boolean | null
           name: string
           privacy_level?: string
           thumbnail_url?: string | null
@@ -121,20 +107,13 @@ export type Database = {
           agent_intro_message?: string | null
           agent_name?: string | null
           agent_suggested_messages?: string[] | null
+          cover_image_url?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
-          event_date_time?: string | null
-          event_description?: string | null
-          event_end_date_time?: string | null
-          event_image_url?: string | null
-          event_location?: string | null
-          event_questions?: Json | null
-          event_status?: string | null
           experiences?: string[] | null
           id?: string
           invite_code?: string | null
-          is_event?: boolean | null
           name?: string
           privacy_level?: string
           thumbnail_url?: string | null
@@ -151,7 +130,6 @@ export type Database = {
           notes: string | null
           questionnaire_completed: boolean | null
           role: string
-          rsvp_status: string | null
           user_id: string
         }
         Insert: {
@@ -162,7 +140,6 @@ export type Database = {
           notes?: string | null
           questionnaire_completed?: boolean | null
           role?: string
-          rsvp_status?: string | null
           user_id: string
         }
         Update: {
@@ -173,7 +150,6 @@ export type Database = {
           notes?: string | null
           questionnaire_completed?: boolean | null
           role?: string
-          rsvp_status?: string | null
           user_id?: string
         }
         Relationships: [
@@ -186,47 +162,193 @@ export type Database = {
           },
         ]
       }
+      event_attendees: {
+        Row: {
+          attended: boolean | null
+          created_at: string
+          event_id: string
+          id: string
+          notes: string | null
+          rsvp_status: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          attended?: boolean | null
+          created_at?: string
+          event_id: string
+          id?: string
+          notes?: string | null
+          rsvp_status?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          attended?: boolean | null
+          created_at?: string
+          event_id?: string
+          id?: string
+          notes?: string | null
+          rsvp_status?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "event_attendees_event_id_fkey"
+            columns: ["event_id"]
+            isOneToOne: false
+            referencedRelation: "events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "event_attendees_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      events: {
+        Row: {
+          community_id: string
+          created_at: string
+          created_by: string
+          current_attendees: number | null
+          description: string | null
+          event_end_time: string
+          event_image_url: string | null
+          event_location: string | null
+          event_start_time: string
+          event_status: string | null
+          event_type: string | null
+          id: string
+          max_attendees: number | null
+          metadata: Json | null
+          tags: string[] | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          community_id: string
+          created_at?: string
+          created_by: string
+          current_attendees?: number | null
+          description?: string | null
+          event_end_time: string
+          event_image_url?: string | null
+          event_location?: string | null
+          event_start_time: string
+          event_status?: string | null
+          event_type?: string | null
+          id?: string
+          max_attendees?: number | null
+          metadata?: Json | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          created_by?: string
+          current_attendees?: number | null
+          description?: string | null
+          event_end_time?: string
+          event_image_url?: string | null
+          event_location?: string | null
+          event_start_time?: string
+          event_status?: string | null
+          event_type?: string | null
+          id?: string
+          max_attendees?: number | null
+          metadata?: Json | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "events_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      knowledge_entries: {
+        Row: {
+          category: string
+          community_id: string
+          content: string
+          created_at: string | null
+          id: string
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          category: string
+          community_id: string
+          content: string
+          created_at?: string | null
+          id?: string
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          category?: string
+          community_id?: string
+          content?: string
+          created_at?: string | null
+          id?: string
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "knowledge_entries_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       memories: {
         Row: {
-          attachments: Json | null
           community_id: string | null
           content: string | null
           created_at: string
           created_by: string | null
-          event_date: string | null
-          event_location: string | null
           id: string
           tags: string[] | null
-          title: string
-          type: string
           updated_at: string
         }
         Insert: {
-          attachments?: Json | null
           community_id?: string | null
           content?: string | null
           created_at?: string
           created_by?: string | null
-          event_date?: string | null
-          event_location?: string | null
           id?: string
           tags?: string[] | null
-          title: string
-          type: string
           updated_at?: string
         }
         Update: {
-          attachments?: Json | null
           community_id?: string | null
           content?: string | null
           created_at?: string
           created_by?: string | null
-          event_date?: string | null
-          event_location?: string | null
           id?: string
           tags?: string[] | null
-          title?: string
-          type?: string
           updated_at?: string
         }
         Relationships: [
@@ -258,6 +380,7 @@ export type Database = {
           metadata: Json | null
           reply_to_message_id: string | null
           sender_id: string | null
+          sent_by: string | null
           topic_name: string | null
           updated_at: string
         }
@@ -272,6 +395,7 @@ export type Database = {
           metadata?: Json | null
           reply_to_message_id?: string | null
           sender_id?: string | null
+          sent_by?: string | null
           topic_name?: string | null
           updated_at?: string
         }
@@ -286,6 +410,7 @@ export type Database = {
           metadata?: Json | null
           reply_to_message_id?: string | null
           sender_id?: string | null
+          sent_by?: string | null
           topic_name?: string | null
           updated_at?: string
         }
@@ -463,6 +588,10 @@ export type Database = {
     Functions: {
       has_role: {
         Args: { _user_id: string; _role: string }
+        Returns: boolean
+      }
+      is_community_admin: {
+        Args: { community_id_param: string; user_auth_id: string }
         Returns: boolean
       }
       is_community_member: {

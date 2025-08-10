@@ -117,7 +117,7 @@ const Admin = () => {
 
   const handlePasswordSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'vibes') {
+    if (password === '5s') {
       setIsAuthenticated(true);
       localStorage.setItem('admin_authenticated', 'true');
       loadData();
