@@ -26,15 +26,18 @@ export function Vision() {
 
         <div className="grid lg:grid-cols-3 gap-12 items-center">
           <div className="lg:col-span-1 space-y-6">
-            <p className="text-lg leading-relaxed text-foreground/90">
-              Join us in the beautiful mountain town of San Martín de los Andes, where we'll create a vibrant community of technical creators working on projects that push the boundaries of social AI and collective intelligence.
+            <p className="text-lg leading-relaxed text-foreground/90 italic">
+              Picture this: after your morning run and cold plunge, you see your friend testing the AI you improved yesterday. You bump into neighbors from another residency, discuss daily plans, and invite them to your evening fireside chat...
             </p>
             <p className="text-lg leading-relaxed text-muted-foreground">
-              This is not a retreat. Nor a structured conference. It's a <strong>living lab for the future of creation</strong>—an experiment in courage, collective intelligence, and nonlinear leaps. Many of our residents are part of the{" "}
+              This is not a retreat. Nor a structured conference. It's a <strong>living lab for the future of creation</strong> in the heart of Patagonia—where wholesome community vibes meet cutting-edge AI, where morning coffees turn into breakthrough conversations, and where the mountains witness ideas that reshape how we build together.
+            </p>
+            <p className="text-base leading-relaxed text-muted-foreground/80">
+              Many of our residents are part of the{" "}
               <a href="https://devconnect.org/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-primary transition-colors underline">
                 DevConnect
               </a>{" "}
-              ecosystem.
+              ecosystem, bringing their expertise in social AI and collective intelligence to this magically weird mountain experiment.
             </p>
           </div>
 
