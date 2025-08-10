@@ -1,29 +1,34 @@
 export function Included() {
-  const included = [
+  const expectations = [
     {
-      icon: "🏠",
-      title: "Shared accommodations",
-      description: "Stay in a vibey community house designed for collaboration"
+      icon: "💻",
+      title: "Daily co-working sessions",
+      description: "Sharing the latest tools and techniques"
+    },
+    {
+      icon: "🎯",
+      title: "Demo days",
+      description: "Showcase your builds to the community"
+    },
+    {
+      icon: "🌲",
+      title: "Natural environment",
+      description: "Perfect for thinking and creating with Edge City diversity of ideas"
+    },
+    {
+      icon: "📱",
+      title: "QR codes everywhere",
+      description: "But not boring ones! Interactive experiences throughout"
     },
     {
       icon: "🥗",
-      title: "Daily healthy lunch",
-      description: "Nutritious meals with the community to fuel your creativity"
-    },
-    {
-      icon: "🚀",
-      title: "Fast internet & workspace",
-      description: "Productive work environment with all the connectivity you need"
+      title: "Community lunches",
+      description: "Connect and share ideas over great food"
     },
     {
       icon: "🛠️",
       title: "Cutting-edge tools",
-      description: "Free month-long access to Replit, Wispr Flow, Windsurf, and more"
-    },
-    {
-      icon: "🧠",
-      title: "Brilliant minds",
-      description: "A curated community of technical innovators and builders"
+      description: "Free access to Replit, Wispr Flow, Windsurf, and more"
     }
   ];
 
@@ -33,17 +38,17 @@ export function Included() {
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
             <span className="bg-gradient-to-r from-secondary to-accent bg-clip-text text-transparent">
-              What's Included
+              What to Expect
             </span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Everything you need to focus on building amazing projects in a supportive community environment.
+            The daily rhythm and experiences that make this community special.
           </p>
           <div className="w-24 h-1 bg-gradient-secondary mx-auto mt-6"></div>
         </div>
 
         <div className="grid md:grid-cols-2 gap-8">
-          {included.map((item, index) => (
+          {expectations.map((item, index) => (
             <div 
               key={index}
               className="flex items-start gap-6 p-6 bg-card border border-border rounded-2xl hover:shadow-elegant hover:border-secondary/30 transition-all duration-300"
