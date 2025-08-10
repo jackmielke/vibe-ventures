@@ -11,7 +11,7 @@ export function Vision() {
             <span className="text-sm font-medium text-orange-800">Our Vision</span>
           </div>
           
-          <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-12 text-foreground">Picture this: after your morning run and cold plunge, you see your friend testing the agent you improved yesterday...</h2>
+          <h2 className="text-3xl md:text-5xl font-bold leading-tight mb-12 text-foreground">Picture this: after your morning run and cold plunge, you see your friend testing the AI agent you improved yesterday...</h2>
           
           <p className="text-xl md:text-2xl leading-relaxed text-muted-foreground max-w-4xl mx-auto">
             You bump into neighbors from another residency, discuss daily plans, and invite them to your evening fireside chat.
