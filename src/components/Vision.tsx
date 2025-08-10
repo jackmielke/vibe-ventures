@@ -34,7 +34,7 @@ export function Vision() {
                 <h3 className="text-2xl md:text-3xl font-bold mb-4">
                   A Living Lab for the Future of Creation
                 </h3>
-                <p className="text-lg md:text-xl">Community 🤝🏼 AI 🤝🏼 Crypto</p>
+                <p className="text-lg md:text-xl">Where community meets AI & crypto</p>
               </div>
             </div>
           </div>
