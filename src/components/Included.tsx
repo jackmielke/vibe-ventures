@@ -1,5 +1,13 @@
 export function Included() {
   const expectations = [{
+    icon: "🏠",
+    title: "Shared accommodations",
+    description: "Stay in a vibey community house designed for collaboration"
+  }, {
+    icon: "🌲",
+    title: "Natural environment",
+    description: "Perfect for thinking and creating with Edge City diversity of ideas"
+  }, {
     icon: "💻",
     title: "Daily co-working sessions",
     description: "Sharing the latest tools and techniques"
@@ -8,10 +16,6 @@ export function Included() {
     title: "Demo days",
     description: "Showcase your builds to the community"
   }, {
-    icon: "🌲",
-    title: "Natural environment",
-    description: "Perfect for thinking and creating with Edge City diversity of ideas"
-  }, {
     icon: "📱",
     title: "QR codes everywhere",
     description: "But not boring ones! Interactive experiences throughout"
@@ -19,14 +23,6 @@ export function Included() {
     icon: "🥗",
     title: "Community lunches",
     description: "Connect and share ideas over great food"
-  }, {
-    icon: "🛠️",
-    title: "Cutting-edge tools",
-    description: "Free access to Replit, Wispr Flow, Windsurf, and more"
-  }, {
-    icon: "🏠",
-    title: "Shared accommodations",
-    description: "Stay in a vibey community house designed for collaboration"
   }, {
     icon: "🚀",
     title: "Fast internet & workspace",
@@ -37,7 +33,7 @@ export function Included() {
     description: "A curated community of technical innovators and builders"
   }, {
     icon: "✨",
-    title: "Magical weird",
+    title: "Magically weird",
     description: "Embrace the unexpected and unconventional"
   }];
   return <section className="py-24 px-4">
