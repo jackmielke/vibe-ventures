@@ -124,6 +124,50 @@ export type Database = {
         }
         Relationships: []
       }
+      community_join_requests: {
+        Row: {
+          community_id: string
+          created_at: string
+          id: string
+          message: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          community_id: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          id?: string
+          message?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_join_requests_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       community_members: {
         Row: {
           community_id: string
@@ -227,8 +271,10 @@ export type Database = {
           event_status: string | null
           event_type: string | null
           id: string
+          is_public: boolean | null
           max_attendees: number | null
           metadata: Json | null
+          registration_required: boolean | null
           tags: string[] | null
           title: string
           updated_at: string
@@ -246,8 +292,10 @@ export type Database = {
           event_status?: string | null
           event_type?: string | null
           id?: string
+          is_public?: boolean | null
           max_attendees?: number | null
           metadata?: Json | null
+          registration_required?: boolean | null
           tags?: string[] | null
           title: string
           updated_at?: string
@@ -265,8 +313,10 @@ export type Database = {
           event_status?: string | null
           event_type?: string | null
           id?: string
+          is_public?: boolean | null
           max_attendees?: number | null
           metadata?: Json | null
+          registration_required?: boolean | null
           tags?: string[] | null
           title?: string
           updated_at?: string
@@ -284,44 +334,6 @@ export type Database = {
             columns: ["created_by"]
             isOneToOne: false
             referencedRelation: "users"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      knowledge_entries: {
-        Row: {
-          category: string
-          community_id: string
-          content: string
-          created_at: string | null
-          id: string
-          title: string
-          updated_at: string | null
-        }
-        Insert: {
-          category: string
-          community_id: string
-          content: string
-          created_at?: string | null
-          id?: string
-          title: string
-          updated_at?: string | null
-        }
-        Update: {
-          category?: string
-          community_id?: string
-          content?: string
-          created_at?: string | null
-          id?: string
-          title?: string
-          updated_at?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "knowledge_entries_community_id_fkey"
-            columns: ["community_id"]
-            isOneToOne: false
-            referencedRelation: "communities"
             referencedColumns: ["id"]
           },
         ]
