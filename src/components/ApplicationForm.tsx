@@ -7,12 +7,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
+  residencyTier: z.string().min(1, "Please select a residency tier"),
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
   seekingExperiences: z.array(z.string()).min(1, "Please select at least one experience"),
@@ -96,6 +98,7 @@ export default function ApplicationForm() {
     defaultValues: {
       fullName: "",
       email: "",
+      residencyTier: "",
       excitedToBuild: "",
       contribution: "",
       seekingExperiences: [],
@@ -122,6 +125,7 @@ export default function ApplicationForm() {
       const sanitizedData = {
         fullName: sanitizeInput(data.fullName),
         email: sanitizeInput(data.email),
+        residencyTier: sanitizeInput(data.residencyTier),
         excitedToBuild: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
         seekingExperiences: data.seekingExperiences.map(exp => sanitizeInput(exp)),
@@ -148,6 +152,7 @@ export default function ApplicationForm() {
         community_id: community.id,
         full_name: sanitizedData.fullName,
         email: sanitizedData.email,
+        residency_tier: sanitizedData.residencyTier,
         excited_to_build: sanitizedData.excitedToBuild,
         contribution: sanitizedData.contribution,
         seeking_experiences: sanitizedData.seekingExperiences,
@@ -204,6 +209,30 @@ export default function ApplicationForm() {
                   </FormControl>
                   <FormMessage />
                 </FormItem>} />
+
+            <FormField
+              control={form.control}
+              name="residencyTier"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Which residency tier are you interested in?</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select a residency tier" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="patron">Patron Residency - $4,500 USD</SelectItem>
+                      <SelectItem value="standard">Standard Residency - $2,800 USD</SelectItem>
+                      <SelectItem value="builder">Builder Residency - $1,500 USD</SelectItem>
+                      <SelectItem value="scholarship">Scholarship Residency - $0 USD</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
             <FormField
               control={form.control}
