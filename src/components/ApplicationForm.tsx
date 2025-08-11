@@ -18,6 +18,8 @@ const formSchema = z.object({
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
   seekingExperiences: z.array(z.string()).min(1, "Please select at least one experience"),
+  wantHouseAccommodation: z.boolean().default(false),
+  planningDevConnect: z.boolean().default(false),
   anythingElse: z.string().optional()
 });
 type FormData = z.infer<typeof formSchema>;
@@ -102,6 +104,8 @@ export default function ApplicationForm() {
       excitedToBuild: "",
       contribution: "",
       seekingExperiences: [],
+      wantHouseAccommodation: false,
+      planningDevConnect: false,
       anythingElse: ""
     }
   });
@@ -155,6 +159,8 @@ export default function ApplicationForm() {
         excitedToBuild: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
         seekingExperiences: data.seekingExperiences.map(exp => sanitizeInput(exp)),
+        wantHouseAccommodation: data.wantHouseAccommodation,
+        planningDevConnect: data.planningDevConnect,
         anythingElse: data.anythingElse ? sanitizeInput(data.anythingElse) : undefined
       };
 
@@ -182,6 +188,8 @@ export default function ApplicationForm() {
         excited_to_build: sanitizedData.excitedToBuild,
         contribution: sanitizedData.contribution,
         seeking_experiences: sanitizedData.seekingExperiences,
+        want_house_accommodation: sanitizedData.wantHouseAccommodation,
+        planning_dev_connect: sanitizedData.planningDevConnect,
         anything_else: sanitizedData.anythingElse
       });
       
@@ -340,6 +348,52 @@ export default function ApplicationForm() {
                   </FormControl>
                   <FormMessage />
                 </FormItem>} />
+
+            <FormField
+              control={form.control}
+              name="wantHouseAccommodation"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>
+                      I want to stay in the house (shared accommodation)
+                    </FormLabel>
+                    <p className="text-sm text-muted-foreground">
+                      Check this if you prefer staying in our shared house rather than getting your own place
+                    </p>
+                  </div>
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="planningDevConnect"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel>
+                      I plan on going to DevConnect
+                    </FormLabel>
+                    <p className="text-sm text-muted-foreground">
+                      Check this if you're planning to attend DevConnect
+                    </p>
+                  </div>
+                </FormItem>
+              )}
+            />
 
             <FormField control={form.control} name="anythingElse" render={({
             field
