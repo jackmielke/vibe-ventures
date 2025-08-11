@@ -6,39 +6,68 @@ export function Cost() {
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
           <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-            Join Edge Patagonia
+            Costs & Access 🌟
           </span>
         </h2>
         <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-8"></div>
         
         <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
-          We're making it super convenient to attend <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="text-foreground font-bold hover:text-primary transition-colors underline">Edge Patagonia</a> while living 
-          with an amazing community of builders, creators, and friends who share your vision.
+          We believe great ideas come from diverse backgrounds, so we offer multiple ways to join:
         </p>
 
-        <div className="bg-card border border-border rounded-2xl p-8 mb-8 max-w-2xl mx-auto">
-          <div className="text-4xl mb-4 text-center">🎯</div>
-          <h3 className="text-2xl font-bold mb-4 text-center text-foreground">What You Get</h3>
-          <div className="space-y-4 text-left">
-            <div className="flex items-start gap-3">
-              <div className="text-lg">🎫</div>
-              <div>
-                <div className="font-semibold text-foreground">Edge Patagonia Ticket - $1,000</div>
-                <div className="text-sm text-muted-foreground">Your pass to the main event</div>
+        <div className="grid gap-6 max-w-4xl mx-auto mb-8">
+          <div className="bg-card border border-border rounded-2xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="text-2xl">👑</div>
+              <div className="flex-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                  <h3 className="text-xl font-bold text-foreground">Patron Residency</h3>
+                  <div className="text-2xl font-bold text-primary">$4,500 USD</div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3">Includes everything + enables scholarships for others</p>
+                <p className="text-sm text-muted-foreground">Edge City ticket (~$1,400) + month-long housing + meals + community</p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <div className="text-lg">🏠</div>
-              <div>
-                <div className="font-semibold text-foreground">Curated Community Living - $1,200</div>
-                <div className="text-sm text-muted-foreground">Month-long stay with like-minded builders</div>
+          </div>
+
+          <div className="bg-card border border-border rounded-2xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="text-2xl">🎯</div>
+              <div className="flex-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                  <h3 className="text-xl font-bold text-foreground">Standard Residency</h3>
+                  <div className="text-2xl font-bold text-primary">$2,800 USD</div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3">The full experience at regular pricing</p>
+                <p className="text-sm text-muted-foreground">Edge City ticket + housing + meals + community</p>
               </div>
             </div>
-            <div className="flex items-start gap-3">
-              <div className="text-lg">✨</div>
-              <div>
-                <div className="font-semibold text-foreground">The Magic - Priceless</div>
-                <div className="text-sm text-muted-foreground">Deep connections, collaboration, and community</div>
+          </div>
+
+          <div className="bg-card border border-border rounded-2xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="text-2xl">🔨</div>
+              <div className="flex-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                  <h3 className="text-xl font-bold text-foreground">Builder Residency</h3>
+                  <div className="text-2xl font-bold text-primary">$1,500 USD</div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3">Reduced rate for those who help organize/contribute</p>
+                <p className="text-sm text-muted-foreground">Same experience with work-trade opportunities</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-card border border-border rounded-2xl p-6">
+            <div className="flex items-start gap-4">
+              <div className="text-2xl">🎓</div>
+              <div className="flex-1">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                  <h3 className="text-xl font-bold text-foreground">Scholarship Residency</h3>
+                  <div className="text-2xl font-bold text-primary">$0 USD</div>
+                </div>
+                <p className="text-sm text-muted-foreground mb-3">Application-based for exceptional builders</p>
+                <p className="text-sm text-muted-foreground">Full access funded by patron members and sponsors</p>
               </div>
             </div>
           </div>
