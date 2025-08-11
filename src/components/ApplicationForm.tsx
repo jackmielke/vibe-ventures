@@ -242,7 +242,7 @@ export default function ApplicationForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Which residency tier are you interested in?</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger>
                         <SelectValue placeholder="Select a residency tier" />
