@@ -11,9 +11,15 @@ export function Cost() {
         </h2>
         <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-8"></div>
         
-        <p className="text-xl text-muted-foreground mb-12 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">
           We believe great ideas come from diverse backgrounds, so we offer multiple ways to join:
         </p>
+        
+        <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-8 max-w-2xl mx-auto">
+          <p className="text-sm text-accent font-medium">
+            💡 Pricing estimates are subject to change as we finalize details. Final costs may be lower.
+          </p>
+        </div>
 
         <div className="grid gap-6 max-w-4xl mx-auto mb-8">
           <div className="bg-card border border-border rounded-2xl p-6">
@@ -22,7 +28,7 @@ export function Cost() {
               <div className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                   <h3 className="text-xl font-bold text-foreground">Patron Residency</h3>
-                  <div className="text-2xl font-bold text-primary">$4,500 USD</div>
+                  <div className="text-2xl font-bold text-primary">~$4,500 USD</div>
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">Includes everything + enables scholarships for others</p>
                 <p className="text-sm text-muted-foreground">Edge City ticket (~$1,400) + month-long housing + meals + community</p>
@@ -37,7 +43,7 @@ export function Cost() {
               <div className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                   <h3 className="text-xl font-bold text-foreground">Standard Residency</h3>
-                  <div className="text-2xl font-bold text-primary">$2,800 USD</div>
+                  <div className="text-2xl font-bold text-primary">~$2,800 USD</div>
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">The full experience at regular pricing</p>
                 <p className="text-sm text-muted-foreground">Edge City ticket + housing + meals + community</p>
@@ -52,7 +58,7 @@ export function Cost() {
               <div className="flex-1">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                   <h3 className="text-xl font-bold text-foreground">Builder Residency</h3>
-                  <div className="text-2xl font-bold text-primary">$1,500 USD</div>
+                  <div className="text-2xl font-bold text-primary">~$1,500 USD</div>
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">Reduced rate for those who help organize/contribute</p>
                 <p className="text-sm text-muted-foreground">Same experience with work-trade opportunities</p>

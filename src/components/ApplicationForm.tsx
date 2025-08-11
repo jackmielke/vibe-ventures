@@ -249,10 +249,10 @@ export default function ApplicationForm() {
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      <SelectItem value="patron">Patron Residency - $4,500 USD</SelectItem>
-                      <SelectItem value="standard">Standard Residency - $2,800 USD</SelectItem>
-                      <SelectItem value="builder">Builder Residency - $1,500 USD</SelectItem>
-                      <SelectItem value="scholarship">Scholarship Residency - $0 USD</SelectItem>
+                      <SelectItem value="patron">Patron Residency</SelectItem>
+                      <SelectItem value="standard">Standard Residency</SelectItem>
+                      <SelectItem value="builder">Builder Residency</SelectItem>
+                      <SelectItem value="scholarship">Scholarship Residency</SelectItem>
                     </SelectContent>
                   </Select>
                   <FormMessage />
