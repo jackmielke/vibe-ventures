@@ -20,7 +20,7 @@ export function Vision() {
         {/* Main vision image - inspired by autumn village */}
         <div className="relative mb-20">
           <div className="w-full h-96 md:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-orange-200 via-amber-100 to-red-200 relative" style={{
-          backgroundImage: `url('/lovable-uploads/0229c37c-3dd5-4a47-b21a-21ffb0c03f28.png')`,
+          backgroundImage: `url('/lovable-uploads/aa2f80c4-2998-4aa4-bc63-5df5fc287d53.png')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}>
