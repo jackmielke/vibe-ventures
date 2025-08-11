@@ -89,6 +89,7 @@ const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: {
 
 const Admin = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
+  const [session, setSession] = useState<Session | null>(null);
   const [password, setPassword] = useState<string>("");
   const [applications, setApplications] = useState<any[]>([]);
   const [sponsors, setSponsors] = useState<any[]>([]);
@@ -107,38 +108,130 @@ const Admin = () => {
   );
 
   useEffect(() => {
-    // Check if already authenticated from localStorage
-    const savedAuth = localStorage.getItem('admin_authenticated');
-    if (savedAuth === 'true') {
-      setIsAuthenticated(true);
-      loadData();
-    }
+    // Set up auth state listener
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        setSession(session);
+        if (!session) {
+          setIsAuthenticated(false);
+          localStorage.removeItem('admin_authenticated');
+        }
+      }
+    );
+
+    // Check for existing session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+      
+      // Check if already authenticated with secret password
+      const savedAuth = localStorage.getItem('admin_authenticated');
+      if (savedAuth === 'true' && session) {
+        checkAdminAccess(session);
+      }
+    });
+
+    return () => subscription.unsubscribe();
   }, []);
 
-  const handlePasswordSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (password === 'vibes') {
-      setIsAuthenticated(true);
-      localStorage.setItem('admin_authenticated', 'true');
-      loadData();
+  const checkAdminAccess = async (userSession: Session) => {
+    try {
+      // Check if user has admin role
+      const { data: userRole } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userSession.user.id)
+        .eq('role', 'admin')
+        .single();
+
+      // Count total admins to allow first admin creation
+      const { count: adminCount } = await supabase
+        .from('user_roles')
+        .select('*', { count: 'exact', head: true })
+        .eq('role', 'admin');
+
+      if (userRole || adminCount === 0) {
+        // If no admins exist, automatically make this user an admin
+        if (adminCount === 0) {
+          await makeFirstAdmin(userSession);
+        }
+        
+        setIsAuthenticated(true);
+        localStorage.setItem('admin_authenticated', 'true');
+        loadData();
+        toast({
+          title: "Welcome to Admin",
+          description: adminCount === 0 ? "You are now the first admin!" : "Authentication successful!",
+        });
+      } else {
+        toast({
+          title: "Access Denied",
+          description: "You don't have admin privileges.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error('Error checking admin access:', error);
       toast({
-        title: "Welcome to Admin",
-        description: "Authentication successful!",
+        title: "Error",
+        description: "Failed to verify admin access.",
+        variant: "destructive",
       });
+    }
+  };
+
+  const makeFirstAdmin = async (userSession: Session) => {
+    try {
+      const { error } = await supabase
+        .from('user_roles')
+        .insert({
+          user_id: userSession.user.id,
+          role: 'admin'
+        });
+
+      if (error) {
+        console.error('Error creating first admin:', error);
+        throw error;
+      }
+    } catch (error) {
+      console.error('Failed to create first admin:', error);
+      toast({
+        title: "Warning",
+        description: "Failed to create admin role, but access granted.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handlePasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!session) {
+      toast({
+        title: "Authentication Required",
+        description: "Please log in first.",
+        variant: "destructive",
+      });
+      navigate('/auth');
+      return;
+    }
+
+    if (password === 'vibes') {
+      await checkAdminAccess(session);
     } else {
       toast({
         title: "Access Denied",
-        description: "Incorrect password. Try again.",
+        description: "Incorrect secret password. Try again.",
         variant: "destructive",
       });
       setPassword("");
     }
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
     setIsAuthenticated(false);
     localStorage.removeItem('admin_authenticated');
     setPassword("");
+    await supabase.auth.signOut();
     navigate('/');
   };
 
