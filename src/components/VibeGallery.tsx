@@ -111,7 +111,7 @@ export function VibeGallery() {
             x: [0, -50 * images.length]
           } : {}}
           transition={{
-            duration: 60,
+            duration: 40,
             repeat: Infinity,
             ease: "linear"
           }}
