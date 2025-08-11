@@ -105,6 +105,32 @@ export default function ApplicationForm() {
       anythingElse: ""
     }
   });
+
+  // Auto-select residency tier from URL query param (?tier=patron|standard|builder|scholarship)
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("tier");
+      if (!raw) return;
+      const v = raw.toLowerCase();
+      const allowed = ["patron", "standard", "builder", "scholarship"] as const;
+      let mapped: FormData["residencyTier"] | null = null;
+      if (allowed.includes(v as any)) {
+        mapped = v as FormData["residencyTier"];
+      } else {
+        if (v.includes("patron")) mapped = "patron";
+        else if (v.includes("standard")) mapped = "standard";
+        else if (v.includes("builder")) mapped = "builder";
+        else if (v.includes("scholarship")) mapped = "scholarship";
+      }
+      if (mapped) {
+        form.setValue("residencyTier", mapped, { shouldValidate: true });
+      }
+    } catch (e) {
+      console.warn("Unable to parse tier from URL", e);
+    }
+  }, [form]);
+
   const onSubmit = async (data: FormData) => {
     // Rate limiting - prevent rapid submissions
     const now = Date.now();
