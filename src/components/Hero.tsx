@@ -31,7 +31,7 @@ export function Hero() {
       }} transition={{
         delay: 0.6,
         duration: 1
-      }} className="text-lg md:text-xl lg:text-2xl text-center text-white max-w-4xl mx-auto mb-3 md:mb-4 leading-relaxed font-medium">Build at the edge of the known world...</motion.p>
+      }} className="text-lg md:text-xl lg:text-2xl text-center text-white max-w-4xl mx-auto mb-3 md:mb-4 leading-relaxed font-medium">Build at the speed of intuition...</motion.p>
 
         <motion.p initial={{
         opacity: 0,
