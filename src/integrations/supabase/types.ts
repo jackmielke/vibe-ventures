@@ -24,6 +24,7 @@ export type Database = {
           excited_to_build: string | null
           full_name: string
           id: string
+          residency_tier: string | null
           seeking_experiences: string[] | null
           suggested_experience: string | null
           updated_at: string
@@ -37,6 +38,7 @@ export type Database = {
           excited_to_build?: string | null
           full_name: string
           id?: string
+          residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
           updated_at?: string
@@ -50,6 +52,7 @@ export type Database = {
           excited_to_build?: string | null
           full_name?: string
           id?: string
+          residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
           updated_at?: string
