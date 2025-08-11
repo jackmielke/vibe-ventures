@@ -18,8 +18,8 @@ const formSchema = z.object({
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
   seekingExperiences: z.array(z.string()).min(1, "Please select at least one experience"),
-  wantHouseAccommodation: z.boolean().default(false),
-  planningDevConnect: z.boolean().default(false),
+  wantHouseAccommodation: z.boolean().optional(),
+  planningDevConnect: z.boolean().optional(),
   anythingElse: z.string().optional()
 });
 type FormData = z.infer<typeof formSchema>;
@@ -104,8 +104,8 @@ export default function ApplicationForm() {
       excitedToBuild: "",
       contribution: "",
       seekingExperiences: [],
-      wantHouseAccommodation: false,
-      planningDevConnect: false,
+      wantHouseAccommodation: undefined,
+      planningDevConnect: undefined,
       anythingElse: ""
     }
   });
@@ -159,8 +159,8 @@ export default function ApplicationForm() {
         excitedToBuild: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
         seekingExperiences: data.seekingExperiences.map(exp => sanitizeInput(exp)),
-        wantHouseAccommodation: data.wantHouseAccommodation,
-        planningDevConnect: data.planningDevConnect,
+        wantHouseAccommodation: data.wantHouseAccommodation || false,
+        planningDevConnect: data.planningDevConnect || false,
         anythingElse: data.anythingElse ? sanitizeInput(data.anythingElse) : undefined
       };
 

@@ -24,10 +24,12 @@ export type Database = {
           excited_to_build: string | null
           full_name: string
           id: string
+          planning_dev_connect: boolean | null
           residency_tier: string | null
           seeking_experiences: string[] | null
           suggested_experience: string | null
           updated_at: string
+          want_house_accommodation: boolean | null
         }
         Insert: {
           anything_else?: string | null
@@ -38,10 +40,12 @@ export type Database = {
           excited_to_build?: string | null
           full_name: string
           id?: string
+          planning_dev_connect?: boolean | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
           updated_at?: string
+          want_house_accommodation?: boolean | null
         }
         Update: {
           anything_else?: string | null
@@ -52,10 +56,12 @@ export type Database = {
           excited_to_build?: string | null
           full_name?: string
           id?: string
+          planning_dev_connect?: boolean | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
           updated_at?: string
+          want_house_accommodation?: boolean | null
         }
         Relationships: [
           {
