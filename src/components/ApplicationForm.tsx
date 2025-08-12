@@ -29,6 +29,7 @@ export default function ApplicationForm() {
   const [newExperience, setNewExperience] = useState("");
   const [hasAddedExperience, setHasAddedExperience] = useState(false);
   const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
+  const [submitted, setSubmitted] = useState(false);
   const { toast } = useToast();
 
   const sanitizeInput = (value: string) => {
@@ -210,6 +211,7 @@ export default function ApplicationForm() {
         description: "Thank you for your interest in the Vibe Code residency. We'll be in touch soon!"
       });
       form.reset();
+      setSubmitted(true);
     } catch (error) {
       console.error("Error submitting application:", error);
       toast({
@@ -230,7 +232,19 @@ export default function ApplicationForm() {
           </p>
         </div>
 
-        <Form {...form}>
+        {submitted && (
+          <div className="mb-8 rounded-lg border bg-card p-6 text-center shadow-sm" aria-live="polite">
+            <h3 className="text-2xl font-semibold mb-2">Application received 🎉</h3>
+            <p className="text-muted-foreground">Thanks for applying! We'll be in touch soon.</p>
+            <div className="mt-6 flex justify-center gap-3">
+              <Button onClick={() => (window.location.href = "/")}>Back to site</Button>
+              <Button variant="outline" onClick={() => setSubmitted(false)}>Submit another</Button>
+            </div>
+          </div>
+        )}
+
+        {!submitted && (
+          <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField control={form.control} name="fullName" render={({
             field
@@ -417,7 +431,7 @@ export default function ApplicationForm() {
               {isSubmitting ? "Submitting..." : "Submit Application"}
             </Button>
           </form>
-        </Form>
+        </Form>}
       </div>
     </section>;
 }
