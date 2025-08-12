@@ -267,17 +267,18 @@ const Admin = () => {
       
       setUsers(userData || []);
 
-      // Load community settings (assuming Vibe Code Residency community)
-      const { data: community, error } = await supabase
+      // Load community settings (get the first Vibe Code Residency community if multiple exist)
+      const { data: communities, error } = await supabase
         .from("communities")
         .select("*")
         .eq("name", "Vibe Code Residency")
-        .single();
+        .limit(1);
       
       if (error) {
         console.error("Error loading community:", error);
         throw error;
       }
+      const community = communities && communities.length > 0 ? communities[0] : null;
       
       if (community) {
         console.log("Loaded community:", community);
