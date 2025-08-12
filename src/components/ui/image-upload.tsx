@@ -22,7 +22,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
   maxWidth = 400,
   maxHeight = 400,
   placeholder = "Drag and drop an image or click to upload",
-  bucket = "community-assets"
+  bucket = "avatars"
 }) => {
   const [isDragging, setIsDragging] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -171,17 +171,18 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       >
         <div className="p-6 text-center">
           {preview ? (
-            <div className="relative">
-              <img 
-                src={preview} 
-                alt="Preview" 
-                className="mx-auto rounded-lg shadow-md max-w-full"
-                style={{ 
-                  maxWidth: `${maxWidth}px`, 
-                  maxHeight: `${maxHeight}px`,
-                  aspectRatio: aspectRatio
-                }}
-              />
+             <div className="relative flex justify-center">
+               <img 
+                 src={preview} 
+                 alt="Preview" 
+                 className="rounded-lg shadow-md object-cover"
+                 style={{ 
+                   width: `${maxWidth}px`, 
+                   height: `${maxHeight}px`,
+                   maxWidth: '100%',
+                   maxHeight: '100%'
+                 }}
+               />
               <Button
                 size="sm"
                 variant="destructive"
