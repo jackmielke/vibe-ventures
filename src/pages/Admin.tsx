@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { AdminRoleManager } from "@/components/AdminRoleManager";
+import { ImageUpload } from "@/components/ui/image-upload";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
@@ -318,6 +319,7 @@ const Admin = () => {
           agent_avatar_url: communitySettings.agent_avatar_url,
           agent_intro_message: communitySettings.agent_intro_message,
           agent_suggested_messages: communitySettings.agent_suggested_messages,
+          banner_image_url: communitySettings.banner_image_url,
         })
         .eq("name", "Vibe Code Residency")
         .select();
@@ -890,7 +892,7 @@ const Admin = () => {
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid gap-4 md:grid-cols-2">
+                  <div className="grid gap-6 md:grid-cols-2">
                     <div>
                       <label className="block text-sm font-medium mb-2">Agent Name</label>
                       <Input
@@ -902,17 +904,38 @@ const Admin = () => {
                         placeholder="Vibe Assistant"
                       />
                     </div>
-                    <div>
-                      <label className="block text-sm font-medium mb-2">Agent Avatar URL</label>
-                      <Input
+                    <div className="space-y-2">
+                      <label className="block text-sm font-medium mb-2">Agent Avatar</label>
+                      <ImageUpload
                         value={communitySettings.agent_avatar_url || ""}
-                        onChange={(e) => setCommunitySettings({
+                        onChange={(url) => setCommunitySettings({
                           ...communitySettings,
-                          agent_avatar_url: e.target.value
+                          agent_avatar_url: url
                         })}
-                        placeholder="https://example.com/avatar.jpg"
+                        aspectRatio={1}
+                        maxWidth={200}
+                        maxHeight={200}
+                        placeholder="Drag and drop avatar or click to upload"
+                        bucket="community-assets"
                       />
                     </div>
+                  </div>
+                  
+                  {/* Banner Image Upload */}
+                  <div className="space-y-2">
+                    <label className="block text-sm font-medium mb-2">Community Banner</label>
+                    <ImageUpload
+                      value={communitySettings.banner_image_url || ""}
+                      onChange={(url) => setCommunitySettings({
+                        ...communitySettings,
+                        banner_image_url: url
+                      })}
+                      aspectRatio={2}
+                      maxWidth={800}
+                      maxHeight={400}
+                      placeholder="Drag and drop banner image or click to upload (2:1 aspect ratio)"
+                      bucket="community-assets"
+                    />
                   </div>
 
                   <div>
