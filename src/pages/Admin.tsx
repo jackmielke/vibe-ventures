@@ -13,8 +13,10 @@ import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, us
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Edit2, Check, X, LogOut } from "lucide-react";
+import { GripVertical, Edit2, Check, X, LogOut, Menu, Home, Users, FileText, BarChart3, Target, Settings, Shield } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
+import { useIsMobile } from "@/hooks/use-mobile";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: { 
   experience: string; 
@@ -97,8 +99,11 @@ const Admin = () => {
   const [experiences, setExperiences] = useState<string[]>([]);
   const [newExperience, setNewExperience] = useState("");
   const [communitySettings, setCommunitySettings] = useState<any>({});
+  const [activeTab, setActiveTab] = useState("applications");
+  const [isNavOpen, setIsNavOpen] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
+  const isMobile = useIsMobile();
   
   const sensors = useSensors(
     useSensor(PointerSensor),
@@ -455,34 +460,98 @@ const Admin = () => {
     );
   }
 
+  const navigationItems = [
+    { id: "applications", label: "Applications", icon: FileText },
+    { id: "sponsors", label: "Sponsors", icon: Target },
+    { id: "users", label: "Users", icon: Users },
+    { id: "analytics", label: "Analytics", icon: BarChart3 },
+    { id: "experiences", label: "Experiences", icon: Target },
+    { id: "community", label: "Community Settings", icon: Settings },
+    { id: "roles", label: "Role Management", icon: Shield },
+  ];
+
+  const NavigationContent = () => (
+    <div className="space-y-2">
+      {navigationItems.map((item) => {
+        const Icon = item.icon;
+        return (
+          <Button
+            key={item.id}
+            variant={activeTab === item.id ? "default" : "ghost"}
+            className="w-full justify-start"
+            onClick={() => {
+              setActiveTab(item.id);
+              setIsNavOpen(false);
+            }}
+          >
+            <Icon className="h-4 w-4 mr-2" />
+            {item.label}
+          </Button>
+        );
+      })}
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-gradient-hero p-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={() => navigate("/")}>
-              Back to Home
-            </Button>
-            <Button variant="outline" onClick={handleSignOut}>
-              <LogOut className="h-4 w-4 mr-2" />
-              Sign Out
-            </Button>
+    <div className="min-h-screen bg-gradient-hero">
+      <div className="flex">
+        {/* Desktop Navigation */}
+        {!isMobile && (
+          <div className="w-64 border-r bg-card/50 backdrop-blur-sm p-4">
+            <div className="mb-8">
+              <h1 className="text-xl font-bold">Admin Dashboard</h1>
+            </div>
+            <NavigationContent />
+            <div className="mt-8 space-y-2">
+              <Button variant="outline" className="w-full justify-start" onClick={() => navigate("/")}>
+                <Home className="h-4 w-4 mr-2" />
+                Back to Home
+              </Button>
+              <Button variant="outline" className="w-full justify-start" onClick={handleSignOut}>
+                <LogOut className="h-4 w-4 mr-2" />
+                Sign Out
+              </Button>
+            </div>
           </div>
-        </div>
+        )}
 
-        <Tabs defaultValue="applications" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-7">
-            <TabsTrigger value="applications">Applications</TabsTrigger>
-            <TabsTrigger value="sponsors">Sponsors</TabsTrigger>
-            <TabsTrigger value="users">Users</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-            <TabsTrigger value="experiences">Experiences</TabsTrigger>
-            <TabsTrigger value="community">Community Settings</TabsTrigger>
-            <TabsTrigger value="roles">Role Management</TabsTrigger>
-          </TabsList>
+        {/* Main Content */}
+        <div className="flex-1 p-4">
+          {/* Mobile Header */}
+          {isMobile && (
+            <div className="flex justify-between items-center mb-6">
+              <h1 className="text-2xl font-bold">Admin Dashboard</h1>
+              <div className="flex gap-2">
+                <Sheet open={isNavOpen} onOpenChange={setIsNavOpen}>
+                  <SheetTrigger asChild>
+                    <Button variant="outline" size="sm">
+                      <Menu className="h-4 w-4" />
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="left" className="w-64">
+                    <div className="mt-8">
+                      <NavigationContent />
+                      <div className="mt-8 space-y-2">
+                        <Button variant="outline" className="w-full justify-start" onClick={() => navigate("/")}>
+                          <Home className="h-4 w-4 mr-2" />
+                          Back to Home
+                        </Button>
+                        <Button variant="outline" className="w-full justify-start" onClick={handleSignOut}>
+                          <LogOut className="h-4 w-4 mr-2" />
+                          Sign Out
+                        </Button>
+                      </div>
+                    </div>
+                  </SheetContent>
+                </Sheet>
+              </div>
+            </div>
+          )}
 
-          <TabsContent value="applications">
+          {/* Content */}
+          <div className="space-y-6">
+
+          {activeTab === "applications" && (
             <Card>
               <CardHeader>
                 <CardTitle>Applications ({applications.length})</CardTitle>
@@ -499,6 +568,19 @@ const Admin = () => {
                           </Badge>
                         </div>
                         <p className="text-sm text-muted-foreground">{app.email}</p>
+                        
+                        {/* New checkbox fields */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-3 p-3 bg-muted/50 rounded-lg">
+                          <div className="flex items-center gap-2">
+                            <div className={`w-3 h-3 rounded-sm ${app.want_house_accommodation ? 'bg-primary' : 'bg-muted border'}`} />
+                            <span className="text-sm">Wants house accommodation</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className={`w-3 h-3 rounded-sm ${app.planning_dev_connect ? 'bg-primary' : 'bg-muted border'}`} />
+                            <span className="text-sm">Planning DevConnect</span>
+                          </div>
+                        </div>
+                        
                         <div>
                           <strong>Excited to build:</strong>
                           <p className="text-sm mt-1">{app.excited_to_build}</p>
@@ -529,9 +611,9 @@ const Admin = () => {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          )}
 
-          <TabsContent value="sponsors">
+          {activeTab === "sponsors" && (
             <Card>
               <CardHeader>
                 <CardTitle>Sponsor Applications ({sponsors.length})</CardTitle>
@@ -582,9 +664,9 @@ const Admin = () => {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          )}
 
-          <TabsContent value="users">
+          {activeTab === "users" && (
             <Card>
               <CardHeader>
                 <CardTitle>Users ({users.length})</CardTitle>
@@ -632,9 +714,9 @@ const Admin = () => {
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
+          )}
 
-          <TabsContent value="analytics">
+          {activeTab === "analytics" && (
             <div className="grid gap-6">
               <Card>
                 <CardHeader>
@@ -696,9 +778,9 @@ const Admin = () => {
                 </CardContent>
               </Card>
             </div>
-          </TabsContent>
+          )}
 
-          <TabsContent value="experiences">
+          {activeTab === "experiences" && (
             <Card>
               <CardHeader>
                 <CardTitle>Manage Experiences</CardTitle>
@@ -742,88 +824,153 @@ const Admin = () => {
                 </Button>
               </CardContent>
             </Card>
-          </TabsContent>
+          )}
 
-          <TabsContent value="community">
-            <Card>
-              <CardHeader>
-                <CardTitle>Community & Agent Settings</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Agent Name</label>
-                  <Input
-                    value={communitySettings.agent_name || ""}
-                    onChange={(e) => setCommunitySettings({
-                      ...communitySettings,
-                      agent_name: e.target.value
-                    })}
-                    placeholder="Community Assistant"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2">Agent Instructions</label>
-                  <Textarea
-                    value={communitySettings.agent_instructions || ""}
-                    onChange={(e) => setCommunitySettings({
-                      ...communitySettings,
-                      agent_instructions: e.target.value
-                    })}
-                    placeholder="You are a helpful community assistant..."
-                    className="min-h-[120px]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2">Agent Avatar URL</label>
-                  <Input
-                    value={communitySettings.agent_avatar_url || ""}
-                    onChange={(e) => setCommunitySettings({
-                      ...communitySettings,
-                      agent_avatar_url: e.target.value
-                    })}
-                    placeholder="https://example.com/avatar.jpg"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2">Agent Intro Message</label>
-                  <Textarea
-                    value={communitySettings.agent_intro_message || ""}
-                    onChange={(e) => setCommunitySettings({
-                      ...communitySettings,
-                      agent_intro_message: e.target.value
-                    })}
-                    placeholder="Welcome to our community! How can I help you today?"
-                    className="min-h-[80px]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium mb-2">Agent Suggested Messages</label>
-                  <Textarea
-                    value={communitySettings.agent_suggested_messages?.join('\n') || ""}
-                    onChange={(e) => setCommunitySettings({
-                      ...communitySettings,
-                      agent_suggested_messages: e.target.value.split('\n').filter(msg => msg.trim())
-                    })}
-                    placeholder="How can I get involved?&#10;What events are coming up?&#10;Tell me about the community"
-                    className="min-h-[80px]"
-                  />
-                  <p className="text-xs text-muted-foreground mt-1">
-                    Enter each suggested message on a new line
+          {activeTab === "community" && (
+            <div className="grid gap-6">
+              {/* Community Overview */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Vibe Code Residency Settings</CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Configure your community details and AI agent settings
                   </p>
-                </div>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Basic Community Info */}
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Community Name</label>
+                      <Input
+                        value={communitySettings.name || ""}
+                        onChange={(e) => setCommunitySettings({
+                          ...communitySettings,
+                          name: e.target.value
+                        })}
+                        placeholder="Vibe Code Residency"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Privacy Level</label>
+                      <select
+                        className="w-full p-2 border rounded-md bg-background"
+                        value={communitySettings.privacy_level || "private"}
+                        onChange={(e) => setCommunitySettings({
+                          ...communitySettings,
+                          privacy_level: e.target.value
+                        })}
+                      >
+                        <option value="private">Private</option>
+                        <option value="public">Public</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Community Description</label>
+                    <Textarea
+                      value={communitySettings.description || ""}
+                      onChange={(e) => setCommunitySettings({
+                        ...communitySettings,
+                        description: e.target.value
+                      })}
+                      placeholder="Describe your community..."
+                      className="min-h-[80px]"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
 
-                <Button onClick={updateCommunitySettings}>
-                  Save Community Settings
-                </Button>
-              </CardContent>
-            </Card>
-          </TabsContent>
+              {/* AI Agent Settings */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>AI Agent Configuration</CardTitle>
+                  <p className="text-sm text-muted-foreground">
+                    Customize your community's AI assistant
+                  </p>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid gap-4 md:grid-cols-2">
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Agent Name</label>
+                      <Input
+                        value={communitySettings.agent_name || ""}
+                        onChange={(e) => setCommunitySettings({
+                          ...communitySettings,
+                          agent_name: e.target.value
+                        })}
+                        placeholder="Vibe Assistant"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Agent Avatar URL</label>
+                      <Input
+                        value={communitySettings.agent_avatar_url || ""}
+                        onChange={(e) => setCommunitySettings({
+                          ...communitySettings,
+                          agent_avatar_url: e.target.value
+                        })}
+                        placeholder="https://example.com/avatar.jpg"
+                      />
+                    </div>
+                  </div>
 
-          <TabsContent value="roles">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Agent Instructions</label>
+                    <Textarea
+                      value={communitySettings.agent_instructions || ""}
+                      onChange={(e) => setCommunitySettings({
+                        ...communitySettings,
+                        agent_instructions: e.target.value
+                      })}
+                      placeholder="You are a helpful community assistant for the Vibe Code Residency..."
+                      className="min-h-[120px]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Welcome Message</label>
+                    <Textarea
+                      value={communitySettings.agent_intro_message || ""}
+                      onChange={(e) => setCommunitySettings({
+                        ...communitySettings,
+                        agent_intro_message: e.target.value
+                      })}
+                      placeholder="Welcome to Vibe Code Residency! How can I help you today?"
+                      className="min-h-[80px]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Suggested Messages</label>
+                    <Textarea
+                      value={communitySettings.agent_suggested_messages?.join('\n') || ""}
+                      onChange={(e) => setCommunitySettings({
+                        ...communitySettings,
+                        agent_suggested_messages: e.target.value.split('\n').filter(msg => msg.trim())
+                      })}
+                      placeholder="How can I get involved?&#10;What events are coming up?&#10;Tell me about the community"
+                      className="min-h-[80px]"
+                    />
+                    <p className="text-xs text-muted-foreground mt-1">
+                      Enter each suggested message on a new line
+                    </p>
+                  </div>
+
+                  <div className="flex gap-2 pt-4">
+                    <Button onClick={updateCommunitySettings} className="flex-1">
+                      Save Settings
+                    </Button>
+                    <Button variant="outline" onClick={loadData}>
+                      Reset Changes
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {activeTab === "roles" && (
             <Card>
               <CardHeader>
                 <CardTitle>Role Management</CardTitle>
@@ -832,8 +979,9 @@ const Admin = () => {
                 <AdminRoleManager />
               </CardContent>
             </Card>
-          </TabsContent>
-        </Tabs>
+          )}
+          </div>
+        </div>
       </div>
     </div>
   );
