@@ -164,24 +164,32 @@ export default function ApplicationForm() {
         anythingElse: data.anythingElse ? sanitizeInput(data.anythingElse) : undefined
       };
 
-      // First, get the Vibe Code residency community ID
-      const { data: community, error: communityError } = await supabase
-        .from("communities")
-        .select("id")
-        .eq("name", "Vibe Code Residency")
-        .maybeSingle();
-      
-      if (communityError) {
-        throw communityError;
-      }
-      
-      if (!community) {
-        throw new Error("Vibe Code Residency community not found. Please contact support.");
+      // First, try to get the Vibe Code Residency community ID (but don't fail if ambiguous/missing)
+      let communityId: string | null = null;
+      try {
+        const { data: community, error: communityError } = await supabase
+          .from("communities")
+          .select("id")
+          .eq("name", "Vibe Code Residency")
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (communityError) {
+          console.warn("Community lookup failed, proceeding without community_id:", communityError);
+        }
+        if (community?.id) {
+          communityId = community.id;
+        } else {
+          console.warn("No community found by that name; inserting application without community_id.");
+        }
+      } catch (e) {
+        console.warn("Community lookup threw exception; proceeding without community_id:", e);
       }
 
       // Submit the application
       const { error } = await supabase.from("applications").insert({
-        community_id: community.id,
+        community_id: communityId ?? undefined,
         full_name: sanitizedData.fullName,
         email: sanitizedData.email,
         residency_tier: sanitizedData.residencyTier,
