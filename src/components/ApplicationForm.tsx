@@ -431,7 +431,8 @@ export default function ApplicationForm() {
               {isSubmitting ? "Submitting..." : "Submit Application"}
             </Button>
           </form>
-        </Form>}
+        </Form>
+        )}
       </div>
     </section>;
 }
