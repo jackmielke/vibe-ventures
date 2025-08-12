@@ -319,7 +319,7 @@ const Admin = () => {
           agent_avatar_url: communitySettings.agent_avatar_url,
           agent_intro_message: communitySettings.agent_intro_message,
           agent_suggested_messages: communitySettings.agent_suggested_messages,
-          banner_image_url: communitySettings.banner_image_url,
+          cover_image_url: communitySettings.cover_image_url,
         })
         .eq("name", "Vibe Code Residency")
         .select();
@@ -924,18 +924,18 @@ const Admin = () => {
                   {/* Banner Image Upload */}
                   <div className="space-y-2">
                     <label className="block text-sm font-medium mb-2">Community Banner</label>
-                    <ImageUpload
-                      value={communitySettings.banner_image_url || ""}
-                      onChange={(url) => setCommunitySettings({
-                        ...communitySettings,
-                        banner_image_url: url
-                      })}
-                      aspectRatio={2}
-                      maxWidth={800}
-                      maxHeight={400}
-                      placeholder="Drag and drop banner image or click to upload (2:1 aspect ratio)"
-                      bucket="community-assets"
-                    />
+                      <ImageUpload
+                        value={communitySettings.cover_image_url || ""}
+                        onChange={(url) => setCommunitySettings({
+                          ...communitySettings,
+                          cover_image_url: url
+                        })}
+                        aspectRatio={2}
+                        maxWidth={800}
+                        maxHeight={400}
+                        placeholder="Drag and drop banner image or click to upload (2:1 aspect ratio)"
+                        bucket="avatars"
+                      />
                   </div>
 
                   <div>
