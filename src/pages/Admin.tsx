@@ -917,7 +917,7 @@ const Admin = () => {
                         maxWidth={200}
                         maxHeight={200}
                         placeholder="Drag and drop avatar or click to upload"
-                        bucket="community-assets"
+                        bucket="avatars"
                       />
                     </div>
                   </div>

@@ -118,12 +118,18 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       const fileExt = file.name.split('.').pop();
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
       
+      console.log("Uploading to bucket:", bucket);
+      console.log("File name:", fileName);
+      
       // Upload to Supabase Storage
       const { data, error } = await supabase.storage
         .from(bucket)
         .upload(fileName, processedBlob, {
           contentType: 'image/jpeg',
         });
+
+      console.log("Upload result - data:", data);
+      console.log("Upload result - error:", error);
 
       if (error) throw error;
 
@@ -171,17 +177,18 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
       >
         <div className="p-6 text-center">
           {preview ? (
-             <div className="relative flex justify-center">
+             <div 
+               className="relative flex justify-center"
+               style={{
+                 width: `${maxWidth}px`,
+                 height: `${maxHeight}px`,
+                 maxWidth: '100%'
+               }}
+             >
                <img 
                  src={preview} 
                  alt="Preview" 
-                 className="rounded-lg shadow-md object-cover"
-                 style={{ 
-                   width: `${maxWidth}px`, 
-                   height: `${maxHeight}px`,
-                   maxWidth: '100%',
-                   maxHeight: '100%'
-                 }}
+                 className="rounded-lg shadow-md object-cover w-full h-full"
                />
               <Button
                 size="sm"
