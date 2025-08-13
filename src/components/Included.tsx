@@ -44,7 +44,7 @@ export function Included() {
               What to Expect
             </span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">Everything included, and the daily rhythm we're curating ✨</p>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">What's included in the residency, and the daily flow we're curating</p>
           <div className="w-24 h-1 bg-gradient-secondary mx-auto mt-6"></div>
         </div>
 
