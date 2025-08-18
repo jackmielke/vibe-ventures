@@ -15,7 +15,22 @@ import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, us
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Edit2, Check, X, LogOut, Menu, Home, Users, FileText, BarChart3, Target, Settings, Shield, MessageSquare } from "lucide-react";
+import { 
+  GripVertical, 
+  Edit2, 
+  Check, 
+  X, 
+  LogOut, 
+  Menu, 
+  Home, 
+  Users, 
+  FileText, 
+  BarChart3, 
+  Target, 
+  Settings, 
+  Shield, 
+  MessageSquare 
+} from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
