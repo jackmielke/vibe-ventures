@@ -36,6 +36,13 @@ export function Vision() {
                 <p className="text-lg md:text-xl">Where community meets AI & crypto</p>
               </div>
             </div>
+            
+            {/* Location indicator */}
+            <div className="absolute bottom-4 right-4">
+              <div className="px-3 py-1 bg-black/30 backdrop-blur-sm rounded-full border border-white/20">
+                <span className="text-xs text-white/80">Aerial + AI view of San Martín de los Andes, Argentina</span>
+              </div>
+            </div>
           </div>
         </div>
 
