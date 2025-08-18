@@ -29,7 +29,7 @@ const ExperimentalChat: React.FC<ExperimentalChatProps> = ({ webhookUrl }) => {
   ]);
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [currentWebhookUrl, setCurrentWebhookUrl] = useState(webhookUrl || '');
+  const [currentWebhookUrl] = useState('https://jackmielke12345.app.n8n.cloud/webhook/be39495b-687c-47f6-8f90-4ca53a700296');
   const [conversationId] = useState(() => crypto.randomUUID());
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
@@ -51,14 +51,6 @@ const ExperimentalChat: React.FC<ExperimentalChatProps> = ({ webhookUrl }) => {
 
   const sendMessage = async () => {
     if (!inputMessage.trim() || isLoading) return;
-    if (!currentWebhookUrl.trim()) {
-      toast({
-        title: "Error",
-        description: "Please enter the N8N webhook URL first",
-        variant: "destructive",
-      });
-      return;
-    }
 
     const user = await getCurrentUser();
     if (!user) {
@@ -155,15 +147,6 @@ const ExperimentalChat: React.FC<ExperimentalChatProps> = ({ webhookUrl }) => {
           <Bot className="h-5 w-5" />
           Experimental AI Chat - Vibe Code Residency
         </CardTitle>
-        <div className="space-y-2">
-          <label className="text-sm font-medium">N8N Webhook URL:</label>
-          <Input
-            value={currentWebhookUrl}
-            onChange={(e) => setCurrentWebhookUrl(e.target.value)}
-            placeholder="https://your-n8n-instance.com/webhook/your-webhook-id"
-            className="text-xs"
-          />
-        </div>
       </CardHeader>
       
       <CardContent className="flex-1 flex flex-col gap-4 p-4">
