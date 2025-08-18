@@ -101,10 +101,10 @@ const ExperimentalChat: React.FC<ExperimentalChatProps> = ({ webhookUrl }) => {
       const result = await response.json();
       console.log('N8N webhook response:', result);
 
-      // Add AI response
+      // Add AI response - N8N returns the response in the 'output' field
       const aiMessage: Message = {
         id: crypto.randomUUID(),
-        content: result.message || result.response || "I received your message and I'm processing it.",
+        content: result.output || result.message || result.response || "I received your message and I'm processing it.",
         role: 'assistant',
         timestamp: new Date()
       };
