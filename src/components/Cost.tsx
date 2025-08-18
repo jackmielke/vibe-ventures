@@ -1,8 +1,6 @@
 import { Button } from "@/components/ui/button";
-
 export function Cost() {
-  return (
-    <section className="py-24 px-4 bg-gradient-to-b from-background to-muted/20">
+  return <section className="py-24 px-4 bg-gradient-to-b from-background to-muted/20">
       <div className="max-w-4xl mx-auto text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
           <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
@@ -16,9 +14,7 @@ export function Cost() {
         </p>
         
         <div className="bg-accent/10 border border-accent/20 rounded-lg p-4 mb-8 max-w-2xl mx-auto">
-          <p className="text-sm text-accent font-medium">
-            💡 Pricing estimates are subject to change as we finalize details. Final costs may be lower.
-          </p>
+          <p className="text-sm text-accent font-medium">💡 Pricing estimates are subject to change as we finalize details.</p>
         </div>
 
         <div className="grid gap-6 max-w-4xl mx-auto mb-8">
@@ -32,7 +28,7 @@ export function Cost() {
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">Includes everything + enables scholarships for others</p>
                 <p className="text-sm text-muted-foreground">Edge City ticket (~$1,400) + month-long housing + meals + community</p>
-                <Button variant="ghost" size="sm" className="mt-2" onClick={() => (window.location.href = '/form?tier=patron')}>Apply</Button>
+                <Button variant="ghost" size="sm" className="mt-2" onClick={() => window.location.href = '/form?tier=patron'}>Apply</Button>
               </div>
             </div>
           </div>
@@ -47,7 +43,7 @@ export function Cost() {
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">The full experience at regular pricing</p>
                 <p className="text-sm text-muted-foreground">Edge City ticket + housing + meals + community</p>
-                <Button variant="ghost" size="sm" className="mt-2" onClick={() => (window.location.href = '/form?tier=standard')}>Apply</Button>
+                <Button variant="ghost" size="sm" className="mt-2" onClick={() => window.location.href = '/form?tier=standard'}>Apply</Button>
               </div>
             </div>
           </div>
@@ -62,7 +58,7 @@ export function Cost() {
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">Reduced rate for those who help organize/contribute</p>
                 <p className="text-sm text-muted-foreground">Same experience with work-trade opportunities</p>
-                <Button variant="ghost" size="sm" className="mt-2" onClick={() => (window.location.href = '/form?tier=builder')}>Apply</Button>
+                <Button variant="ghost" size="sm" className="mt-2" onClick={() => window.location.href = '/form?tier=builder'}>Apply</Button>
               </div>
             </div>
           </div>
@@ -77,7 +73,7 @@ export function Cost() {
                 </div>
                 <p className="text-sm text-muted-foreground mb-3">Application-based for exceptional builders</p>
                 <p className="text-sm text-muted-foreground">Full access funded by patron members and sponsors</p>
-                <Button variant="ghost" size="sm" className="mt-2" onClick={() => (window.location.href = '/form?tier=scholarship')}>Apply</Button>
+                <Button variant="ghost" size="sm" className="mt-2" onClick={() => window.location.href = '/form?tier=scholarship'}>Apply</Button>
               </div>
             </div>
           </div>
@@ -107,6 +103,5 @@ export function Cost() {
           </p>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 }
