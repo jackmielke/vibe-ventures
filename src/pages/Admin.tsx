@@ -9,12 +9,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { AdminRoleManager } from "@/components/AdminRoleManager";
+import ExperimentalChat from "@/components/ExperimentalChat";
 import { ImageUpload } from "@/components/ui/image-upload";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { GripVertical, Edit2, Check, X, LogOut, Menu, Home, Users, FileText, BarChart3, Target, Settings, Shield } from "lucide-react";
+import { GripVertical, Edit2, Check, X, LogOut, Menu, Home, Users, FileText, BarChart3, Target, Settings, Shield, MessageSquare } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -471,6 +472,7 @@ const Admin = () => {
     { id: "experiences", label: "Experiences", icon: Target },
     { id: "community", label: "Community Settings", icon: Settings },
     { id: "roles", label: "Role Management", icon: Shield },
+    { id: "chat", label: "AI Chat (Experimental)", icon: MessageSquare },
   ];
 
   const NavigationContent = () => (
@@ -1003,6 +1005,12 @@ const Admin = () => {
                 <AdminRoleManager />
               </CardContent>
             </Card>
+          )}
+
+          {activeTab === "chat" && (
+            <div>
+              <ExperimentalChat />
+            </div>
           )}
           </div>
         </div>
