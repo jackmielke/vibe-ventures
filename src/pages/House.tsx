@@ -35,7 +35,7 @@ const House = () => {
     { icon: Wifi, label: "High-Speed Internet", description: "Optimized for remote work" },
     { icon: Flame, label: "Cozy Fireplace", description: "Evening gatherings & warmth" },
     { icon: Trees, label: "Nature Immersion", description: "Surrounded by ancient trees" },
-    { icon: Mountain, label: "Edge City Proximity", description: "15 min to innovation hub" },
+    { icon: Mountain, label: "Community Hub Proximity", description: "5 min to community hub" },
     { icon: Coffee, label: "Creative Spaces", description: "Inspiring work environments" }
   ];
 
@@ -179,7 +179,7 @@ const House = () => {
                   <Bed className="w-8 h-8 text-primary" />
                   <div>
                     <h3 className="text-2xl font-bold">Sleeps 7</h3>
-                    <p className="text-muted-foreground">Comfortable accommodation for the full cohort</p>
+                    <p className="text-muted-foreground">Shared two-bed rooms foster deep connections</p>
                   </div>
                 </div>
               </Card>
@@ -188,8 +188,8 @@ const House = () => {
                 <div className="flex items-center space-x-4 mb-4">
                   <MapPin className="w-8 h-8 text-accent" />
                   <div>
-                    <h3 className="text-2xl font-bold">15 Min to Edge City</h3>
-                    <p className="text-muted-foreground">Perfect proximity to innovation hub</p>
+                    <h3 className="text-2xl font-bold">5 Min to Community Hub</h3>
+                    <p className="text-muted-foreground">Perfect proximity to the heart of innovation</p>
                   </div>
                 </div>
               </Card>
