@@ -31,12 +31,12 @@ const House = () => {
   ];
 
   const features = [
-    { icon: Users, label: "Sleeps 7 Residents", description: "Perfect for intimate co-living" },
-    { icon: Wifi, label: "High-Speed Internet", description: "Optimized for remote work" },
+    { icon: Users, label: "Sleeps 7 Residents", description: "Shared rooms foster deep connections" },
+    { icon: Coffee, label: "Daily Chef Lunches", description: "Fresh meals prepared daily" },
+    { icon: Wifi, label: "Morning Co-working", description: "Focused work sessions together" },
     { icon: Flame, label: "Cozy Fireplace", description: "Evening gatherings & warmth" },
     { icon: Trees, label: "Nature Immersion", description: "Surrounded by ancient trees" },
-    { icon: Mountain, label: "Community Hub Proximity", description: "5 min to community hub" },
-    { icon: Coffee, label: "Creative Spaces", description: "Inspiring work environments" }
+    { icon: Mountain, label: "Community Hub Proximity", description: "5 min to community hub" }
   ];
 
   const amenities = [
@@ -147,9 +147,9 @@ const House = () => {
               </h2>
               
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Exposed wooden beams tell stories of craftsmanship, while high-speed internet 
-                connects you to the global innovation network. This is where traditional 
-                architecture meets cutting-edge connectivity.
+                Start each morning with focused co-working sessions, then gather for chef-prepared 
+                lunches that bring the community together. Exposed wooden beams and shared spaces 
+                create the perfect atmosphere for both deep work and meaningful connections.
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
@@ -179,7 +179,7 @@ const House = () => {
                   <Bed className="w-8 h-8 text-primary" />
                   <div>
                     <h3 className="text-2xl font-bold">Sleeps 7</h3>
-                    <p className="text-muted-foreground">Shared two-bed rooms foster deep connections</p>
+                    <p className="text-muted-foreground">Most residents share cozy two-bed rooms</p>
                   </div>
                 </div>
               </Card>
