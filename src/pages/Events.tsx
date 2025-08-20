@@ -942,7 +942,12 @@ const Events = () => {
       </div>
       
       {/* Login Dialog for anonymous users */}
-      <LoginDialog open={showLoginDialog} onOpenChange={setShowLoginDialog} redirectTo="/events" />
+    <LoginDialog 
+      open={showLoginDialog} 
+      onOpenChange={setShowLoginDialog} 
+      redirectTo="/events" 
+      context="events" 
+    />
     </div>
   );
 };

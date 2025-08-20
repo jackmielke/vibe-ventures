@@ -10,9 +10,10 @@ interface LoginDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   redirectTo?: string;
+  context?: 'admin' | 'events' | 'general';
 }
 
-export const LoginDialog = ({ open, onOpenChange, redirectTo = '/admin' }: LoginDialogProps) => {
+export const LoginDialog = ({ open, onOpenChange, redirectTo = '/admin', context = 'general' }: LoginDialogProps) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -20,6 +21,40 @@ export const LoginDialog = ({ open, onOpenChange, redirectTo = '/admin' }: Login
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const getTitle = () => {
+    if (isSignUp) return "Create Account";
+    
+    switch (context) {
+      case 'admin':
+        return "Admin Login";
+      case 'events':
+        return "Sign In";
+      default:
+        return "Sign In";
+    }
+  };
+
+  const getDescription = () => {
+    if (isSignUp) {
+      switch (context) {
+        case 'admin':
+          return "Sign up to access the admin dashboard";
+        case 'events':
+          return "Create an account to RSVP for events and join the community";
+        default:
+          return "Create an account to get started";
+      }
+    } else {
+      switch (context) {
+        case 'admin':
+          return "Sign in to access the admin panel";
+        case 'events':
+          return "Sign in to RSVP for events and access full event details";
+        default:
+          return "Sign in to your account";
+      }
+    }
+  };
 
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,8 +95,8 @@ export const LoginDialog = ({ open, onOpenChange, redirectTo = '/admin' }: Login
         });
         onOpenChange(false);
         
-        // Redirect to the specified page after successful login
-        if (redirectTo !== window.location.pathname) {
+        // Only redirect if we're not already on the target page
+        if (redirectTo && redirectTo !== window.location.pathname) {
           window.location.href = redirectTo;
         }
       }
@@ -95,12 +130,9 @@ export const LoginDialog = ({ open, onOpenChange, redirectTo = '/admin' }: Login
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>{isSignUp ? "Create Account" : "Admin Login"}</DialogTitle>
+          <DialogTitle>{getTitle()}</DialogTitle>
           <DialogDescription>
-            {isSignUp 
-              ? "Sign up to access the admin dashboard" 
-              : "Sign in to access the admin panel"
-            }
+            {getDescription()}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleAuth} className="space-y-4">
