@@ -54,6 +54,12 @@ export function Navigation() {
             
             <div className="border-t border-border mt-4 pt-4 space-y-2">
               <button
+                onClick={() => window.location.href = '/events'}
+                className="block w-full text-left px-3 py-2 text-sm text-primary hover:bg-muted rounded-md transition-colors font-medium"
+              >
+                Upcoming Events
+              </button>
+              <button
                 onClick={() => window.location.href = '/house'}
                 className="block w-full text-left px-3 py-2 text-sm text-accent hover:bg-muted rounded-md transition-colors font-medium"
               >

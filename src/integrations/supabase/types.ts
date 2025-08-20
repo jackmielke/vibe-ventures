@@ -7,7 +7,7 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instanciate createClient with right options
+  // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
     PostgrestVersion: "12.2.3 (519615d)"
@@ -90,6 +90,7 @@ export type Database = {
           name: string
           privacy_level: string
           thumbnail_url: string | null
+          universal_id: string
           updated_at: string
         }
         Insert: {
@@ -108,6 +109,7 @@ export type Database = {
           name: string
           privacy_level?: string
           thumbnail_url?: string | null
+          universal_id: string
           updated_at?: string
         }
         Update: {
@@ -126,6 +128,7 @@ export type Database = {
           name?: string
           privacy_level?: string
           thumbnail_url?: string | null
+          universal_id?: string
           updated_at?: string
         }
         Relationships: []
@@ -403,6 +406,7 @@ export type Database = {
           sender_id: string | null
           sent_by: string | null
           topic_name: string | null
+          universal_id: string
           updated_at: string
         }
         Insert: {
@@ -418,6 +422,7 @@ export type Database = {
           sender_id?: string | null
           sent_by?: string | null
           topic_name?: string | null
+          universal_id?: string
           updated_at?: string
         }
         Update: {
@@ -433,6 +438,7 @@ export type Database = {
           sender_id?: string | null
           sent_by?: string | null
           topic_name?: string | null
+          universal_id?: string
           updated_at?: string
         }
         Relationships: [
@@ -535,6 +541,7 @@ export type Database = {
           source_url: string | null
           telegram_username: string | null
           twitter_handle: string | null
+          universal_id: string
           updated_at: string
           username: string | null
         }
@@ -556,6 +563,7 @@ export type Database = {
           source_url?: string | null
           telegram_username?: string | null
           twitter_handle?: string | null
+          universal_id: string
           updated_at?: string
           username?: string | null
         }
@@ -577,6 +585,7 @@ export type Database = {
           source_url?: string | null
           telegram_username?: string | null
           twitter_handle?: string | null
+          universal_id?: string
           updated_at?: string
           username?: string | null
         }
@@ -607,8 +616,16 @@ export type Database = {
       }
     }
     Functions: {
+      ensure_unique_universal_id: {
+        Args: { table_name: string }
+        Returns: string
+      }
+      generate_universal_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       has_role: {
-        Args: { _user_id: string; _role: string }
+        Args: { _role: string; _user_id: string }
         Returns: boolean
       }
       is_community_admin: {
