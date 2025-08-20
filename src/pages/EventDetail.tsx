@@ -60,8 +60,16 @@ const EventDetail = () => {
     const description = eventData.description 
       ? truncateDescription(eventData.description)
       : `Join us for ${eventData.title} on ${date} at ${time}. RSVP now for this ${eventData.event_type} event.`;
-    const image = eventData.event_image_url || getDefaultEventImage();
+    const image = eventData.event_image_url || '/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png';
     const url = `${window.location.origin}/events/${eventData.id}`;
+
+    console.log('🔍 Updating event metadata:', {
+      title,
+      description,
+      image,
+      url,
+      eventData: eventData.title
+    });
 
     // Update page metadata
     updatePageMetadata({
@@ -71,6 +79,20 @@ const EventDetail = () => {
       url,
       type: 'event'
     });
+
+    // Verify the meta tags were updated
+    setTimeout(() => {
+      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
+      const ogDescription = document.querySelector('meta[property="og:description"]')?.getAttribute('content');
+      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      
+      console.log('🔍 Verified meta tags in DOM:', {
+        ogTitle,
+        ogDescription,
+        ogImage,
+        pageTitle: document.title
+      });
+    }, 100);
 
     // Event-specific structured data
     const structuredData = {
@@ -95,7 +117,7 @@ const EventDetail = () => {
           },
       "image": [image],
       "organizer": {
-        "@type": "Organization",
+        "@type": "Organization",  
         "name": "Vibe Code Residency",
         "url": window.location.origin
       }
