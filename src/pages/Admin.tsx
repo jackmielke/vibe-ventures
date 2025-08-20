@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { AdminRoleManager } from "@/components/AdminRoleManager";
 import ExperimentalChat from "@/components/ExperimentalChat";
 import { ImageUpload } from "@/components/ui/image-upload";
+import { LoginDialog } from "@/components/ui/login-dialog";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
 import { arrayMove, SortableContext, sortableKeyboardCoordinates, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { useSortable } from '@dnd-kit/sortable';
@@ -107,9 +108,8 @@ const SortableExperienceItem = ({ experience, index, onEdit, onRemove }: {
 };
 
 const Admin = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
   const [session, setSession] = useState<Session | null>(null);
-  const [password, setPassword] = useState<string>("");
+  const [showLoginDialog, setShowLoginDialog] = useState<boolean>(false);
   const [applications, setApplications] = useState<any[]>([]);
   const [sponsors, setSponsors] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
@@ -134,9 +134,11 @@ const Admin = () => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
         setSession(session);
-        if (!session) {
-          setIsAuthenticated(false);
-          localStorage.removeItem('admin_authenticated');
+        if (session) {
+          // Automatically load data when user signs in
+          setTimeout(() => {
+            loadData();
+          }, 0);
         }
       }
     );
@@ -144,10 +146,7 @@ const Admin = () => {
     // Check for existing session
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
-      
-      // Check if already authenticated with secret password
-      const savedAuth = localStorage.getItem('admin_authenticated');
-      if (savedAuth === 'true' && session) {
+      if (session) {
         checkAdminAccess(session);
       }
     });
@@ -177,8 +176,6 @@ const Admin = () => {
           await makeFirstAdmin(userSession);
         }
         
-        setIsAuthenticated(true);
-        localStorage.setItem('admin_authenticated', 'true');
         loadData();
         toast({
           title: "Welcome to Admin",
@@ -224,35 +221,7 @@ const Admin = () => {
     }
   };
 
-  const handlePasswordSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (!session) {
-      toast({
-        title: "Authentication Required",
-        description: "Please log in first.",
-        variant: "destructive",
-      });
-      navigate('/auth');
-      return;
-    }
-
-    if (password === 'vibes') {
-      await checkAdminAccess(session);
-    } else {
-      toast({
-        title: "Access Denied",
-        description: "Incorrect secret password. Try again.",
-        variant: "destructive",
-      });
-      setPassword("");
-    }
-  };
-
   const handleSignOut = async () => {
-    setIsAuthenticated(false);
-    localStorage.removeItem('admin_authenticated');
-    setPassword("");
     await supabase.auth.signOut();
     navigate('/');
   };
@@ -450,31 +419,49 @@ const Admin = () => {
     }
   };
 
-  if (!isAuthenticated) {
+  // Check if user has admin access
+  const hasAdminAccess = async (userSession: Session | null): Promise<boolean> => {
+    if (!userSession) return false;
+    
+    try {
+      const { data: userRole } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userSession.user.id)
+        .eq('role', 'admin')
+        .single();
+
+      const { count: adminCount } = await supabase
+        .from('user_roles')
+        .select('*', { count: 'exact', head: true })
+        .eq('role', 'admin');
+
+      return userRole !== null || adminCount === 0;
+    } catch (error) {
+      console.error('Error checking admin access:', error);
+      return false;
+    }
+  };
+
+  // Show login dialog if not authenticated
+  if (!session) {
     return (
       <div className="min-h-screen bg-gradient-hero flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Admin Access</CardTitle>
+            <CardTitle>Admin Access Required</CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handlePasswordSubmit} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium mb-2">Password</label>
-                <Input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter admin password"
-                  required
-                />
-              </div>
-              <Button type="submit" className="w-full">
-                Access Admin
-              </Button>
-            </form>
+            <p className="text-center mb-4">Please sign in to access the admin panel.</p>
+            <Button onClick={() => setShowLoginDialog(true)} className="w-full">
+              Sign In
+            </Button>
           </CardContent>
         </Card>
+        <LoginDialog 
+          open={showLoginDialog} 
+          onOpenChange={setShowLoginDialog}
+        />
       </div>
     );
   }
