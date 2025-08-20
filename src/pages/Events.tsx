@@ -97,35 +97,26 @@ const Events = () => {
     try {
       console.log('🔍 Fetching public user ID for auth user:', authUserId);
       
-      // First, let's check if ANY users exist in the table
-      const { data: allUsers, error: allUsersError } = await supabase
-        .from('users')
-        .select('id, auth_user_id, email')
-        .limit(5);
-      
-      console.log('👥 All users in database:', allUsers?.length, 'error:', allUsersError);
-      if (allUsers?.length) {
-        console.log('👥 Sample users:', allUsers.map(u => ({id: u.id, auth_user_id: u.auth_user_id, email: u.email})));
-      }
-
       const { data, error } = await supabase
         .from('users')
         .select('id, auth_user_id, email')
         .eq('auth_user_id', authUserId)
-        .single();
+        .maybeSingle();
 
       console.log('🔍 Query result for auth_user_id', authUserId, ':', {data, error});
 
       if (error) {
         console.error('❌ Error fetching public user ID:', error);
-        if (error.code === 'PGRST116') {
-          console.log('⚠️ User not found in users table - they may need to complete registration');
-        }
         return;
       }
 
-      console.log('✅ Public user ID found:', data?.id);
-      setPublicUserId(data?.id || null);
+      if (!data) {
+        console.log('⚠️ User not found in users table - they may need to complete registration');
+        return;
+      }
+
+      console.log('✅ Public user ID found:', data.id);
+      setPublicUserId(data.id);
     } catch (error) {
       console.error('❌ Error in getPublicUserId:', error);
     }
