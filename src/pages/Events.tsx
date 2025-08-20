@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -42,6 +42,7 @@ const Events = () => {
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
   const [createLoading, setCreateLoading] = useState(false);
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
+  const [userIdLoading, setUserIdLoading] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -68,33 +69,39 @@ const Events = () => {
         setSession(session);
         setUser(session?.user ?? null);
         
-        // Fetch events when user logs in
-        if (session?.user) {
-          setTimeout(() => {
+        // Immediately fetch events when user state changes
+        if (session?.user && !userIdLoading) {
+          getPublicUserId(session.user).then(() => {
             fetchEvents();
-            getPublicUserId(session.user);
-          }, 0);
+          });
+        } else if (!session?.user) {
+          setLoading(false);
+          setPublicUserId(null);
         }
       }
     );
 
-    // Check for existing session
+    // Check for existing session on mount
     supabase.auth.getSession().then(({ data: { session } }) => {
       setSession(session);
       setUser(session?.user ?? null);
       
       if (session?.user) {
-        fetchEvents();
-        getPublicUserId(session.user);
+        getPublicUserId(session.user).then(() => {
+          fetchEvents();
+        });
       } else {
         setLoading(false);
       }
     });
 
     return () => subscription.unsubscribe();
-  }, []);
+  }, [userIdLoading]);
 
   const getPublicUserId = async (authUser: User) => {
+    if (userIdLoading || publicUserId) return; // Prevent multiple calls
+    
+    setUserIdLoading(true);
     try {
       const { data: publicUser } = await supabase
         .from('users')
@@ -107,6 +114,8 @@ const Events = () => {
       }
     } catch (error) {
       console.error('Error fetching public user ID:', error);
+    } finally {
+      setUserIdLoading(false);
     }
   };
 
@@ -126,9 +135,11 @@ const Events = () => {
 
       if (error) throw error;
 
-      // Filter to only show upcoming events
+      // Filter to only show upcoming events (including today)
+      const now = new Date();
+      now.setHours(0, 0, 0, 0); // Start of today
       const upcomingEvents = data?.filter(event => 
-        isAfter(parseISO(event.event_start_time), new Date())
+        new Date(event.event_start_time) >= now
       ) || [];
 
       setEvents(upcomingEvents);
@@ -162,6 +173,7 @@ const Events = () => {
   const handleEditEvent = async (eventId: string, updatedData: any) => {
     if (!user) return;
 
+    setCreateLoading(true);
     try {
       const { error } = await supabase
         .from('events')
@@ -181,6 +193,35 @@ const Events = () => {
       console.error('Error updating event:', error);
       toast({
         title: "Failed to update event",
+        description: error.message || "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setCreateLoading(false);
+    }
+  };
+
+  const handleDeleteEvent = async (eventId: string) => {
+    if (!user) return;
+
+    try {
+      const { error } = await supabase
+        .from('events')
+        .delete()
+        .eq('id', eventId);
+
+      if (error) throw error;
+
+      toast({
+        title: "Event deleted successfully!",
+        description: "The event has been removed.",
+      });
+
+      fetchEvents(); // Refresh the events list
+    } catch (error: any) {
+      console.error('Error deleting event:', error);
+      toast({
+        title: "Failed to delete event",
         description: error.message || "Something went wrong. Please try again.",
         variant: "destructive",
       });
@@ -617,6 +658,104 @@ const Events = () => {
           </div>
         </header>
       )}
+      
+      {/* Edit Event Dialog */}
+      {editingEvent && (
+        <Dialog open={!!editingEvent} onOpenChange={() => setEditingEvent(null)}>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Edit Event</DialogTitle>
+              <DialogDescription>
+                Update the details for your event.
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={(e) => {
+              e.preventDefault();
+              const formData = new FormData(e.currentTarget);
+              const updates = {
+                title: formData.get('title') as string,
+                description: formData.get('description') as string,
+                event_location: formData.get('location') as string,
+                event_type: formData.get('event_type') as string,
+                max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null,
+              };
+              handleEditEvent(editingEvent.id, updates);
+            }} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="edit_title">Event Title</Label>
+                <Input
+                  id="edit_title"
+                  name="title"
+                  defaultValue={editingEvent.title}
+                  placeholder="Enter event title"
+                  required
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <Label htmlFor="edit_description">Description</Label>
+                <Textarea
+                  id="edit_description"
+                  name="description"
+                  defaultValue={editingEvent.description}
+                  placeholder="Describe your event"
+                  rows={3}
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="edit_location">Location</Label>
+                <Input
+                  id="edit_location"
+                  name="location"
+                  defaultValue={editingEvent.event_location}
+                  placeholder="Enter location or meeting link"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit_event_type">Event Type</Label>
+                  <Select name="event_type" defaultValue={editingEvent.event_type}>
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="in-person">In-Person</SelectItem>
+                      <SelectItem value="virtual">Virtual</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="edit_max_attendees">Max Attendees</Label>
+                  <Input
+                    id="edit_max_attendees"
+                    name="max_attendees"
+                    type="number"
+                    defaultValue={editingEvent.max_attendees?.toString() || ''}
+                    placeholder="Optional"
+                    min="1"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end space-x-2 pt-4">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setEditingEvent(null)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={createLoading}>
+                  {createLoading ? "Updating..." : "Update Event"}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+      )}
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
@@ -669,6 +808,13 @@ const Events = () => {
                             <DropdownMenuItem onClick={() => setEditingEvent(event)}>
                               <Edit className="h-4 w-4 mr-2" />
                               Edit Event
+                            </DropdownMenuItem>
+                            <DropdownMenuItem 
+                              onClick={() => handleDeleteEvent(event.id)}
+                              className="text-destructive focus:text-destructive"
+                            >
+                              <Trash2 className="h-4 w-4 mr-2" />
+                              Delete Event
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
