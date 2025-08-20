@@ -72,7 +72,7 @@ const Events = () => {
 
     const image = events.length > 0 && events[0].event_image_url 
       ? events[0].event_image_url 
-      : getDefaultEventImage();
+      : '/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png';
     const url = `${window.location.origin}/events`;
 
     // Update page metadata
