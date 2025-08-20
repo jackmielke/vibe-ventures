@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2 } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,6 +18,7 @@ import { format, isAfter, parseISO } from "date-fns";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import { generateGoogleCalendarUrl, downloadICalFile, type CalendarEvent } from "@/lib/calendar-utils";
 import type { User, Session } from '@supabase/supabase-js';
 
 interface Event {
@@ -930,10 +931,51 @@ const Events = () => {
                       </div>
                     </div>
                     
-                    <Button className="w-full mt-4 group-hover:bg-primary/90 transition-colors">
-                      Join Event
-                      <ExternalLink className="w-4 h-4 ml-2" />
-                    </Button>
+                    <div className="flex gap-2 mt-4">
+                      <Button className="flex-1 group-hover:bg-primary/90 transition-colors">
+                        RSVP
+                        <ExternalLink className="w-4 h-4 ml-2" />
+                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="outline" size="icon" className="shrink-0">
+                            <CalendarPlus className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="bg-background border shadow-md">
+                          <DropdownMenuItem 
+                            onClick={() => {
+                              const calendarEvent: CalendarEvent = {
+                                title: event.title,
+                                description: event.description || '',
+                                location: event.event_location || '',
+                                startTime: event.event_start_time,
+                                endTime: event.event_end_time,
+                              };
+                              window.open(generateGoogleCalendarUrl(calendarEvent), '_blank');
+                            }}
+                          >
+                            <CalendarPlus className="h-4 w-4 mr-2" />
+                            Add to Google Calendar
+                          </DropdownMenuItem>
+                          <DropdownMenuItem 
+                            onClick={() => {
+                              const calendarEvent: CalendarEvent = {
+                                title: event.title,
+                                description: event.description || '',
+                                location: event.event_location || '',
+                                startTime: event.event_start_time,
+                                endTime: event.event_end_time,
+                              };
+                              downloadICalFile(calendarEvent);
+                            }}
+                          >
+                            <Calendar className="h-4 w-4 mr-2" />
+                            Download iCal
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
                   </CardContent>
                 </Card>
               );
