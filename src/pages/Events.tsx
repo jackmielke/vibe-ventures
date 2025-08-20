@@ -182,15 +182,28 @@ const Events = () => {
       return;
     }
 
+    console.log('Attempting to edit event:', {
+      eventId,
+      publicUserId,
+      updatedData
+    });
+
     setCreateLoading(true);
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('events')
         .update(updatedData)
         .eq('id', eventId)
-        .eq('created_by', publicUserId); // Ensure user can only edit their own events
+        .eq('created_by', publicUserId) // Ensure user can only edit their own events
+        .select();
+
+      console.log('Edit result:', { data, error });
 
       if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error('No event was updated. You may not have permission to edit this event.');
+      }
 
       toast({
         title: "Event updated successfully!",
@@ -226,14 +239,27 @@ const Events = () => {
       return;
     }
 
+    console.log('Attempting to delete event:', {
+      eventId,
+      publicUserId,
+      userAuthId: user.id
+    });
+
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('events')
         .delete()
         .eq('id', eventId)
-        .eq('created_by', publicUserId); // Ensure user can only delete their own events
+        .eq('created_by', publicUserId) // Ensure user can only delete their own events
+        .select();
+
+      console.log('Delete result:', { data, error });
 
       if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error('No event was deleted. You may not have permission to delete this event.');
+      }
 
       toast({
         title: "Event deleted successfully!",
