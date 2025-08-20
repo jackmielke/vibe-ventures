@@ -239,7 +239,7 @@ const EventDetail = () => {
         <Button 
           variant="ghost" 
           onClick={() => navigate('/events')}
-          className="mb-6"
+          className="mb-6 hover:bg-blue-500/10 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-300 hover:scale-105 hover:shadow-md"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Events
