@@ -173,14 +173,22 @@ const Events = () => {
   };
 
   const handleEditEvent = async (eventId: string, updatedData: any) => {
-    if (!user) return;
+    if (!user || !publicUserId) {
+      toast({
+        title: "Authentication required",
+        description: "Please sign in to edit events.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     setCreateLoading(true);
     try {
       const { error } = await supabase
         .from('events')
         .update(updatedData)
-        .eq('id', eventId);
+        .eq('id', eventId)
+        .eq('created_by', publicUserId); // Ensure user can only edit their own events
 
       if (error) throw error;
 
@@ -800,7 +808,7 @@ const Events = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => {
               const { date, time } = formatEventTime(event.event_start_time, event.event_end_time);
-              const isOwner = publicUserId === event.created_by;
+              const isOwner = publicUserId && publicUserId === event.created_by;
               
               return (
                 <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm">
@@ -825,12 +833,20 @@ const Events = () => {
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="bg-background border shadow-md">
-                            <DropdownMenuItem onClick={() => setEditingEvent(event)}>
+                            <DropdownMenuItem 
+                              onClick={(e) => {
+                                e.preventDefault();
+                                setEditingEvent(event);
+                              }}
+                            >
                               <Edit className="h-4 w-4 mr-2" />
                               Edit Event
                             </DropdownMenuItem>
                             <DropdownMenuItem 
-                              onClick={() => handleDeleteEvent(event.id)}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleDeleteEvent(event.id);
+                              }}
                               className="text-destructive focus:text-destructive"
                             >
                               <Trash2 className="h-4 w-4 mr-2" />
