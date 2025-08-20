@@ -485,7 +485,7 @@ const Admin = () => {
           <Button
             key={item.id}
             variant={activeTab === item.id ? "default" : "ghost"}
-            className="w-full justify-start"
+            className="w-full justify-start hover:bg-transparent hover:text-primary"
             onClick={() => {
               setActiveTab(item.id);
               setIsNavOpen(false);
