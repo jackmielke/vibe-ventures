@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { supabase } from "@/integrations/supabase/client";
 import { format, isAfter, parseISO } from "date-fns";
 import { useNavigate } from "react-router-dom";
@@ -28,6 +30,7 @@ interface Event {
   current_attendees: number;
   max_attendees: number | null;
   registration_required: boolean;
+  created_by: string;
 }
 
 const Events = () => {
@@ -36,7 +39,9 @@ const Events = () => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [editingEvent, setEditingEvent] = useState<Event | null>(null);
   const [createLoading, setCreateLoading] = useState(false);
+  const [publicUserId, setPublicUserId] = useState<string | null>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -67,6 +72,7 @@ const Events = () => {
         if (session?.user) {
           setTimeout(() => {
             fetchEvents();
+            getPublicUserId(session.user);
           }, 0);
         }
       }
@@ -79,6 +85,7 @@ const Events = () => {
       
       if (session?.user) {
         fetchEvents();
+        getPublicUserId(session.user);
       } else {
         setLoading(false);
       }
@@ -86,6 +93,22 @@ const Events = () => {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  const getPublicUserId = async (authUser: User) => {
+    try {
+      const { data: publicUser } = await supabase
+        .from('users')
+        .select('id')
+        .eq('auth_user_id', authUser.id)
+        .single();
+      
+      if (publicUser) {
+        setPublicUserId(publicUser.id);
+      }
+    } catch (error) {
+      console.error('Error fetching public user ID:', error);
+    }
+  };
 
   const fetchEvents = async () => {
     if (!user) {
@@ -134,6 +157,39 @@ const Events = () => {
     setEndDate(undefined);
     setStartTime('12:00');
     setEndTime('14:00');
+  };
+
+  const handleEditEvent = async (eventId: string, updatedData: any) => {
+    if (!user) return;
+
+    try {
+      const { error } = await supabase
+        .from('events')
+        .update(updatedData)
+        .eq('id', eventId);
+
+      if (error) throw error;
+
+      toast({
+        title: "Event updated successfully!",
+        description: "Your changes have been saved.",
+      });
+
+      setEditingEvent(null);
+      fetchEvents(); // Refresh the events list
+    } catch (error: any) {
+      console.error('Error updating event:', error);
+      toast({
+        title: "Failed to update event",
+        description: error.message || "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const getUserInitials = (user: User) => {
+    const name = user.user_metadata?.name || user.email?.split('@')[0] || 'U';
+    return name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2);
   };
 
   const handleCreateEvent = async (e: React.FormEvent) => {
@@ -338,224 +394,240 @@ const Events = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-      <div className="container mx-auto px-4 py-16">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+    <div className="min-h-screen bg-background">
+      {/* Top Navigation */}
+      {user && (
+        <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+          <div className="container mx-auto px-4 py-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center space-x-4">
+                <h1 className="text-xl font-semibold">Events</h1>
+              </div>
+              
+              <div className="flex items-center space-x-3">
+                <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+                  <DialogTrigger asChild>
+                    <Button size="sm">
+                      <Plus className="w-4 h-4 mr-2" />
+                      Create Event
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent className="sm:max-w-md">
+                    <DialogHeader>
+                      <DialogTitle>Create New Event</DialogTitle>
+                      <DialogDescription>
+                        Fill out the details below to create a new community event.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <form onSubmit={handleCreateEvent} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="title">Event Title</Label>
+                        <Input
+                          id="title"
+                          value={formData.title}
+                          onChange={(e) => setFormData({...formData, title: e.target.value})}
+                          placeholder="Enter event title"
+                          required
+                        />
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Label htmlFor="description">Description</Label>
+                        <Textarea
+                          id="description"
+                          value={formData.description}
+                          onChange={(e) => setFormData({...formData, description: e.target.value})}
+                          placeholder="Describe your event"
+                          rows={3}
+                        />
+                      </div>
+
+                      <div className="space-y-6">
+                        <div className="space-y-4">
+                          <Label className="text-base font-medium">Event Start</Label>
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="space-y-2">
+                              <Label htmlFor="start_date" className="text-sm">Date</Label>
+                              <Popover>
+                                <PopoverTrigger asChild>
+                                  <Button
+                                    variant="outline"
+                                    className={cn(
+                                      "w-full justify-start text-left font-normal",
+                                      !startDate && "text-muted-foreground"
+                                    )}
+                                  >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {startDate ? format(startDate, "PPP") : <span>Pick a date</span>}
+                                  </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0" align="start">
+                                  <CalendarComponent
+                                    mode="single"
+                                    selected={startDate}
+                                    onSelect={setStartDate}
+                                    disabled={(date) => date < new Date()}
+                                    initialFocus
+                                    className="p-3 pointer-events-auto"
+                                  />
+                                </PopoverContent>
+                              </Popover>
+                            </div>
+                            
+                            <div className="space-y-2">
+                              <Label htmlFor="start_time" className="text-sm">Time</Label>
+                              <Select value={startTime} onValueChange={setStartTime}>
+                                <SelectTrigger>
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {Array.from({ length: 24 }, (_, i) => {
+                                    const hour = i.toString().padStart(2, '0');
+                                    return (
+                                      <div key={i}>
+                                        <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
+                                        <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
+                                      </div>
+                                    );
+                                  })}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="space-y-4">
+                          <Label className="text-base font-medium">Event End</Label>
+                          <div className="grid grid-cols-2 gap-3">
+                            <div className="space-y-2">
+                              <Label htmlFor="end_date" className="text-sm">Date</Label>
+                              <Popover>
+                                <PopoverTrigger asChild>
+                                  <Button
+                                    variant="outline"
+                                    className={cn(
+                                      "w-full justify-start text-left font-normal",
+                                      !endDate && "text-muted-foreground"
+                                    )}
+                                  >
+                                    <CalendarIcon className="mr-2 h-4 w-4" />
+                                    {endDate ? format(endDate, "PPP") : <span>Pick a date</span>}
+                                  </Button>
+                                </PopoverTrigger>
+                                <PopoverContent className="w-auto p-0" align="start">
+                                  <CalendarComponent
+                                    mode="single"
+                                    selected={endDate}
+                                    onSelect={setEndDate}
+                                    disabled={(date) => date < new Date()}
+                                    initialFocus
+                                    className="p-3 pointer-events-auto"
+                                  />
+                                </PopoverContent>
+                              </Popover>
+                            </div>
+                            
+                            <div className="space-y-2">
+                              <Label htmlFor="end_time" className="text-sm">Time</Label>
+                              <Select value={endTime} onValueChange={setEndTime}>
+                                <SelectTrigger>
+                                  <SelectValue />
+                                </SelectTrigger>
+                                <SelectContent>
+                                  {Array.from({ length: 24 }, (_, i) => {
+                                    const hour = i.toString().padStart(2, '0');
+                                    return (
+                                      <div key={i}>
+                                        <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
+                                        <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
+                                      </div>
+                                    );
+                                  })}
+                                </SelectContent>
+                              </Select>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="location">Location</Label>
+                        <Input
+                          id="location"
+                          value={formData.event_location}
+                          onChange={(e) => setFormData({...formData, event_location: e.target.value})}
+                          placeholder="Enter location or meeting link"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="event_type">Event Type</Label>
+                          <Select value={formData.event_type} onValueChange={(value) => setFormData({...formData, event_type: value})}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="in-person">In-Person</SelectItem>
+                              <SelectItem value="virtual">Virtual</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <Label htmlFor="max_attendees">Max Attendees</Label>
+                          <Input
+                            id="max_attendees"
+                            type="number"
+                            value={formData.max_attendees}
+                            onChange={(e) => setFormData({...formData, max_attendees: e.target.value})}
+                            placeholder="Optional"
+                            min="1"
+                          />
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end space-x-2 pt-4">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() => {
+                            resetForm();
+                            setShowCreateDialog(false);
+                          }}
+                        >
+                          Cancel
+                        </Button>
+                        <Button type="submit" disabled={createLoading}>
+                          {createLoading ? "Creating..." : "Create Event"}
+                        </Button>
+                      </div>
+                    </form>
+                  </DialogContent>
+                </Dialog>
+                
+                <Avatar className="w-8 h-8">
+                  <AvatarImage src={user.user_metadata?.avatar_url} />
+                  <AvatarFallback className="text-xs">
+                    {getUserInitials(user)}
+                  </AvatarFallback>
+                </Avatar>
+              </div>
+            </div>
+          </div>
+        </header>
+      )}
+
+      {/* Main Content */}
+      <div className="container mx-auto px-4 py-8">
+        {/* Hero Section */}
+        <div className="text-center mb-12">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
             Upcoming Events
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+          <p className="text-muted-foreground max-w-2xl mx-auto">
             Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.
           </p>
-          
-          {user && (
-            <div className="mb-8">
-              <p className="text-sm text-muted-foreground mb-4">
-                Signed in as {user.email}
-              </p>
-              <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-                <DialogTrigger asChild>
-                  <Button>
-                    <Plus className="w-4 h-4 mr-2" />
-                    Create New Event
-                  </Button>
-                </DialogTrigger>
-              <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                  <DialogTitle>Create New Event</DialogTitle>
-                  <DialogDescription>
-                    Fill out the details below to create a new community event.
-                  </DialogDescription>
-                </DialogHeader>
-                <form onSubmit={handleCreateEvent} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Event Title</Label>
-                    <Input
-                      id="title"
-                      value={formData.title}
-                      onChange={(e) => setFormData({...formData, title: e.target.value})}
-                      placeholder="Enter event title"
-                      required
-                    />
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <Label htmlFor="description">Description</Label>
-                    <Textarea
-                      id="description"
-                      value={formData.description}
-                      onChange={(e) => setFormData({...formData, description: e.target.value})}
-                      placeholder="Describe your event"
-                      rows={3}
-                    />
-                  </div>
-
-                  <div className="space-y-6">
-                    <div className="space-y-4">
-                      <Label className="text-base font-medium">Event Start</Label>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="space-y-2">
-                          <Label htmlFor="start_date" className="text-sm">Date</Label>
-                          <Popover>
-                            <PopoverTrigger asChild>
-                              <Button
-                                variant="outline"
-                                className={cn(
-                                  "w-full justify-start text-left font-normal",
-                                  !startDate && "text-muted-foreground"
-                                )}
-                              >
-                                <CalendarIcon className="mr-2 h-4 w-4" />
-                                {startDate ? format(startDate, "PPP") : <span>Pick a date</span>}
-                              </Button>
-                            </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0" align="start">
-                              <CalendarComponent
-                                mode="single"
-                                selected={startDate}
-                                onSelect={setStartDate}
-                                disabled={(date) => date < new Date()}
-                                initialFocus
-                                className="p-3 pointer-events-auto"
-                              />
-                            </PopoverContent>
-                          </Popover>
-                        </div>
-                        
-                        <div className="space-y-2">
-                          <Label htmlFor="start_time" className="text-sm">Time</Label>
-                          <Select value={startTime} onValueChange={setStartTime}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {Array.from({ length: 24 }, (_, i) => {
-                                const hour = i.toString().padStart(2, '0');
-                                return (
-                                  <div key={i}>
-                                    <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
-                                    <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
-                                  </div>
-                                );
-                              })}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4">
-                      <Label className="text-base font-medium">Event End</Label>
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="space-y-2">
-                          <Label htmlFor="end_date" className="text-sm">Date</Label>
-                          <Popover>
-                            <PopoverTrigger asChild>
-                              <Button
-                                variant="outline"
-                                className={cn(
-                                  "w-full justify-start text-left font-normal",
-                                  !endDate && "text-muted-foreground"
-                                )}
-                              >
-                                <CalendarIcon className="mr-2 h-4 w-4" />
-                                {endDate ? format(endDate, "PPP") : <span>Pick a date</span>}
-                              </Button>
-                            </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0" align="start">
-                              <CalendarComponent
-                                mode="single"
-                                selected={endDate}
-                                onSelect={setEndDate}
-                                disabled={(date) => date < new Date()}
-                                initialFocus
-                                className="p-3 pointer-events-auto"
-                              />
-                            </PopoverContent>
-                          </Popover>
-                        </div>
-                        
-                        <div className="space-y-2">
-                          <Label htmlFor="end_time" className="text-sm">Time</Label>
-                          <Select value={endTime} onValueChange={setEndTime}>
-                            <SelectTrigger>
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {Array.from({ length: 24 }, (_, i) => {
-                                const hour = i.toString().padStart(2, '0');
-                                return (
-                                  <div key={i}>
-                                    <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
-                                    <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
-                                  </div>
-                                );
-                              })}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="location">Location</Label>
-                    <Input
-                      id="location"
-                      value={formData.event_location}
-                      onChange={(e) => setFormData({...formData, event_location: e.target.value})}
-                      placeholder="Enter location or meeting link"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="event_type">Event Type</Label>
-                      <Select value={formData.event_type} onValueChange={(value) => setFormData({...formData, event_type: value})}>
-                        <SelectTrigger>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="in-person">In-Person</SelectItem>
-                          <SelectItem value="virtual">Virtual</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="max_attendees">Max Attendees</Label>
-                      <Input
-                        id="max_attendees"
-                        type="number"
-                        value={formData.max_attendees}
-                        onChange={(e) => setFormData({...formData, max_attendees: e.target.value})}
-                        placeholder="Optional"
-                        min="1"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex justify-end space-x-2 pt-4">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => {
-                        resetForm();
-                        setShowCreateDialog(false);
-                      }}
-                    >
-                      Cancel
-                    </Button>
-                    <Button type="submit" disabled={createLoading}>
-                      {createLoading ? "Creating..." : "Create Event"}
-                    </Button>
-                  </div>
-                </form>
-              </DialogContent>
-              </Dialog>
-            </div>
-          )}
         </div>
 
         {/* Events Grid */}
@@ -566,21 +638,40 @@ const Events = () => {
             <p className="text-muted-foreground">Check back soon for exciting new events!</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {events.map((event) => {
               const { date, time } = formatEventTime(event.event_start_time, event.event_end_time);
+              const isOwner = publicUserId === event.created_by;
               
               return (
                 <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm">
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between mb-2">
-                      <Badge className={`${getEventTypeColor(event.event_type)} border-0`}>
-                        {event.event_type === 'virtual' ? 'Virtual' : 'In-Person'}
-                      </Badge>
-                      {event.registration_required && (
-                        <Badge variant="outline" className="text-xs">
-                          RSVP Required
+                      <div className="flex items-center gap-2">
+                        <Badge className={`${getEventTypeColor(event.event_type)} border-0`}>
+                          {event.event_type === 'virtual' ? 'Virtual' : 'In-Person'}
                         </Badge>
+                        {event.registration_required && (
+                          <Badge variant="outline" className="text-xs">
+                            RSVP Required
+                          </Badge>
+                        )}
+                      </div>
+                      
+                      {isOwner && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="bg-background border shadow-md">
+                            <DropdownMenuItem onClick={() => setEditingEvent(event)}>
+                              <Edit className="h-4 w-4 mr-2" />
+                              Edit Event
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
                       )}
                     </div>
                     <CardTitle className="text-xl group-hover:text-primary transition-colors">
@@ -608,7 +699,6 @@ const Events = () => {
                         <div className="flex items-center gap-2 text-sm">
                           <MapPin className="w-4 h-4 text-primary" />
                           <span className="truncate">
-                            {/* Show full location for authenticated users, hide sensitive details otherwise */}
                             {event.event_location.includes('zoom.us') || event.event_location.includes('meet.google') || event.event_location.includes('teams.microsoft') 
                               ? 'Online (Link shared with attendees)' 
                               : event.event_location
