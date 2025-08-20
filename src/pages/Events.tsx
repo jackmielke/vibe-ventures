@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -48,7 +49,7 @@ const Events = () => {
   const [createLoading, setCreateLoading] = useState(false);
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
   const [userIdLoading, setUserIdLoading] = useState(false);
-  const [showAllEvents, setShowAllEvents] = useState(false);
+  const [activeTab, setActiveTab] = useState("vibecode");
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -70,11 +71,11 @@ const Events = () => {
   const [endTime, setEndTime] = useState('14:00');
 
   useEffect(() => {
-    // Fetch events when showAllEvents changes
+    // Fetch events when activeTab changes
     if (user && publicUserId) {
-      fetchEvents(showAllEvents);
+      fetchEvents(activeTab === "all");
     }
-  }, [showAllEvents, user, publicUserId]);
+  }, [activeTab, user, publicUserId]);
 
   useEffect(() => {
     // Set up auth state listener
@@ -86,7 +87,7 @@ const Events = () => {
         // Immediately fetch events when user state changes
         if (session?.user && !userIdLoading) {
           getPublicUserId(session.user).then(() => {
-            fetchEvents(showAllEvents);
+            fetchEvents(activeTab === "all");
           });
         } else if (!session?.user) {
           setLoading(false);
@@ -102,7 +103,7 @@ const Events = () => {
       
       if (session?.user) {
         getPublicUserId(session.user).then(() => {
-          fetchEvents(showAllEvents);
+          fetchEvents(activeTab === "all");
         });
       } else {
         setLoading(false);
@@ -227,7 +228,7 @@ const Events = () => {
       });
 
       // Refresh events to update attendee count
-      fetchEvents(showAllEvents);
+      fetchEvents(activeTab === "all");
     } catch (error) {
       console.error('Error updating RSVP:', error);
       toast({
@@ -298,7 +299,7 @@ const Events = () => {
       });
 
       setEditingEvent(null);
-      fetchEvents(showAllEvents); // Refresh the events list
+      fetchEvents(activeTab === "all"); // Refresh the events list
     } catch (error: any) {
       console.error('Error updating event:', error);
       toast({
@@ -353,7 +354,7 @@ const Events = () => {
         description: "The event has been removed.",
       });
 
-      fetchEvents(showAllEvents); // Refresh the events list
+      fetchEvents(activeTab === "all"); // Refresh the events list
     } catch (error: any) {
       console.error('Error deleting event:', error);
       toast({
@@ -485,7 +486,7 @@ const Events = () => {
 
       resetForm();
       setShowCreateDialog(false);
-      fetchEvents(showAllEvents); // Refresh the events list
+      fetchEvents(activeTab === "all"); // Refresh the events list
     } catch (error: any) {
       console.error('Error creating event:', error);
       toast({
@@ -927,31 +928,28 @@ const Events = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
-        {/* Hero Section */}
+        {/* Hero Section with Tabs */}
         <div className="text-center mb-12">
-          <div className="flex flex-col items-center gap-4">
-            <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-              {showAllEvents ? 'All SuperConnector Events' : 'Vibecode Residency Events'}
-            </h1>
-            <p className="text-muted-foreground max-w-2xl">
-              {showAllEvents 
-                ? 'Discover events across the entire SuperConnector network of communities and residencies.'
-                : 'Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.'
-              }
-            </p>
-            <Button 
-              variant="ghost" 
-              size="sm"
-              onClick={() => {
-                setShowAllEvents(!showAllEvents);
-                setLoading(true);
-                fetchEvents(!showAllEvents);
-              }}
-              className="text-sm text-muted-foreground hover:text-primary transition-colors mt-2"
-            >
-              {showAllEvents ? '← Back to Vibecode Events' : 'View All SuperConnector Events →'}
-            </Button>
-          </div>
+          <h1 className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+            Events
+          </h1>
+          
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-md mx-auto">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="vibecode" className="text-sm">Vibecode Residency</TabsTrigger>
+              <TabsTrigger value="all" className="text-sm">All SuperConnector</TabsTrigger>
+            </TabsList>
+            <TabsContent value="vibecode" className="mt-6">
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.
+              </p>
+            </TabsContent>
+            <TabsContent value="all" className="mt-6">
+              <p className="text-muted-foreground max-w-2xl mx-auto">
+                Discover events across the entire SuperConnector network of communities and residencies.
+              </p>
+            </TabsContent>
+          </Tabs>
         </div>
 
         {/* Events Grid */}
