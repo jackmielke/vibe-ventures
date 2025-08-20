@@ -1,11 +1,17 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { format, isAfter, parseISO } from "date-fns";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "@/hooks/use-toast";
 import type { User, Session } from '@supabase/supabase-js';
 
 interface Event {
@@ -26,7 +32,23 @@ const Events = () => {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
+  const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [createLoading, setCreateLoading] = useState(false);
   const navigate = useNavigate();
+  const { toast } = useToast();
+
+  // Form state for new event
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    event_start_time: '',
+    event_end_time: '',
+    event_location: '',
+    event_type: 'in-person',
+    max_attendees: '',
+    is_public: true,
+    registration_required: true
+  });
 
   useEffect(() => {
     // Set up auth state listener
@@ -90,6 +112,69 @@ const Events = () => {
 
   const handleSignIn = () => {
     navigate('/auth');
+  };
+
+  const resetForm = () => {
+    setFormData({
+      title: '',
+      description: '',
+      event_start_time: '',
+      event_end_time: '',
+      event_location: '',
+      event_type: 'in-person',
+      max_attendees: '',
+      is_public: true,
+      registration_required: true
+    });
+  };
+
+  const handleCreateEvent = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
+
+    setCreateLoading(true);
+    
+    try {
+      const eventData = {
+        title: formData.title,
+        description: formData.description,
+        event_start_time: formData.event_start_time,
+        event_end_time: formData.event_end_time,
+        event_location: formData.event_location,
+        event_type: formData.event_type,
+        max_attendees: formData.max_attendees ? parseInt(formData.max_attendees) : null,
+        is_public: formData.is_public,
+        registration_required: formData.registration_required,
+        event_status: 'published',
+        community_id: '4202857f-13fd-4407-8906-3f8ffe63e510', // Vibe Code community ID
+        created_by: user.id,
+        current_attendees: 0
+      };
+
+      const { error } = await supabase
+        .from('events')
+        .insert([eventData]);
+
+      if (error) throw error;
+
+      toast({
+        title: "Event created successfully!",
+        description: "Your event is now live and visible to the community.",
+      });
+
+      resetForm();
+      setShowCreateDialog(false);
+      fetchEvents(); // Refresh the events list
+    } catch (error: any) {
+      console.error('Error creating event:', error);
+      toast({
+        title: "Failed to create event",
+        description: error.message || "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setCreateLoading(false);
+    }
   };
 
   const formatEventTime = (startTime: string, endTime: string) => {
@@ -172,9 +257,125 @@ const Events = () => {
           <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
             Upcoming Events
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
             Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.
           </p>
+          
+          {user && (
+            <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+              <DialogTrigger asChild>
+                <Button className="mb-8">
+                  <Plus className="w-4 h-4 mr-2" />
+                  Create New Event
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle>Create New Event</DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleCreateEvent} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="title">Event Title</Label>
+                    <Input
+                      id="title"
+                      value={formData.title}
+                      onChange={(e) => setFormData({...formData, title: e.target.value})}
+                      placeholder="Enter event title"
+                      required
+                    />
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="description">Description</Label>
+                    <Textarea
+                      id="description"
+                      value={formData.description}
+                      onChange={(e) => setFormData({...formData, description: e.target.value})}
+                      placeholder="Describe your event"
+                      rows={3}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="start_time">Start Time</Label>
+                      <Input
+                        id="start_time"
+                        type="datetime-local"
+                        value={formData.event_start_time}
+                        onChange={(e) => setFormData({...formData, event_start_time: e.target.value})}
+                        required
+                      />
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="end_time">End Time</Label>
+                      <Input
+                        id="end_time"
+                        type="datetime-local"
+                        value={formData.event_end_time}
+                        onChange={(e) => setFormData({...formData, event_end_time: e.target.value})}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="location">Location</Label>
+                    <Input
+                      id="location"
+                      value={formData.event_location}
+                      onChange={(e) => setFormData({...formData, event_location: e.target.value})}
+                      placeholder="Enter location or meeting link"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="event_type">Event Type</Label>
+                      <Select value={formData.event_type} onValueChange={(value) => setFormData({...formData, event_type: value})}>
+                        <SelectTrigger>
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="in-person">In-Person</SelectItem>
+                          <SelectItem value="virtual">Virtual</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <Label htmlFor="max_attendees">Max Attendees</Label>
+                      <Input
+                        id="max_attendees"
+                        type="number"
+                        value={formData.max_attendees}
+                        onChange={(e) => setFormData({...formData, max_attendees: e.target.value})}
+                        placeholder="Optional"
+                        min="1"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end space-x-2 pt-4">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        resetForm();
+                        setShowCreateDialog(false);
+                      }}
+                    >
+                      Cancel
+                    </Button>
+                    <Button type="submit" disabled={createLoading}>
+                      {createLoading ? "Creating..." : "Create Event"}
+                    </Button>
+                  </div>
+                </form>
+              </DialogContent>
+            </Dialog>
+          )}
         </div>
 
         {/* Events Grid */}
