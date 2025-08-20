@@ -116,38 +116,58 @@ const Events = () => {
 
   const fetchEvents = async (communityFilter?: string) => {
     try {
+      console.log('🔍 fetchEvents started - filter:', communityFilter, 'user:', user?.id, 'publicUserId:', publicUserId);
+      
+      // First, let's see what events exist without filters
+      console.log('📊 Checking all events in database...');
+      const { data: allEvents, error: allEventsError } = await supabase
+        .from('events')
+        .select('*');
+      
+      console.log('📊 All events count:', allEvents?.length, 'error:', allEventsError);
+      if (allEvents?.length) {
+        console.log('📊 Sample event statuses:', allEvents.slice(0, 3).map(e => ({id: e.id, status: e.event_status, public: e.is_public})));
+      }
+
       let query = supabase
         .from('events')
         .select('*')
-        .eq('event_status', 'published')
-        .eq('is_public', true);
+        .gte('event_end_time', new Date().toISOString())
+        .neq('event_status', 'cancelled');
 
       // Apply community filter based on active tab
       if (communityFilter === "vibecode") {
+        console.log('📍 Filtering for Vibe Code community:', VIBECODE_COMMUNITY_ID);
         query = query.eq('community_id', VIBECODE_COMMUNITY_ID);
       } else if (communityFilter === "all") {
+        console.log('📍 Filtering for all communities:', [VIBECODE_COMMUNITY_ID, SUPERCONNECTOR_COMMUNITY_ID]);
         // Show all events from both communities
         query = query.in('community_id', [VIBECODE_COMMUNITY_ID, SUPERCONNECTOR_COMMUNITY_ID]);
       }
 
+      console.log('🚀 Executing filtered events query...');
       const { data, error } = await query.order('event_start_time', { ascending: true });
+      console.log('📊 Filtered query result - data count:', data?.length, 'error:', error);
 
       if (error) throw error;
       
       setEvents(data || []);
+      console.log('✅ Events set successfully, count:', data?.length || 0);
       
       // Fetch user's RSVP status for each event if logged in
       if (user && publicUserId) {
+        console.log('👤 Fetching user attendance for', data?.length, 'events');
         await fetchUserAttendance(data || []);
       }
     } catch (error) {
-      console.error('Error fetching events:', error);
+      console.error('❌ Error fetching events:', error);
       toast({
         title: "Error",
         description: "Failed to load events",
         variant: "destructive",
       });
     } finally {
+      console.log('🏁 fetchEvents finished, setting loading to false');
       setLoading(false);
     }
   };
