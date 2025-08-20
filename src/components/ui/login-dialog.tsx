@@ -9,9 +9,10 @@ import { useToast } from "@/hooks/use-toast";
 interface LoginDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  redirectTo?: string;
 }
 
-export const LoginDialog = ({ open, onOpenChange }: LoginDialogProps) => {
+export const LoginDialog = ({ open, onOpenChange, redirectTo = '/admin' }: LoginDialogProps) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
@@ -26,12 +27,11 @@ export const LoginDialog = ({ open, onOpenChange }: LoginDialogProps) => {
 
     try {
       if (isSignUp) {
-        const redirectUrl = `${window.location.origin}/admin`;
         const { error } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            emailRedirectTo: redirectUrl,
+            emailRedirectTo: `${window.location.origin}${redirectTo}`,
             data: {
               name: name,
               username: username
@@ -59,6 +59,11 @@ export const LoginDialog = ({ open, onOpenChange }: LoginDialogProps) => {
           description: "You've successfully signed in.",
         });
         onOpenChange(false);
+        
+        // Redirect to the specified page after successful login
+        if (redirectTo !== window.location.pathname) {
+          window.location.href = redirectTo;
+        }
       }
     } catch (error: any) {
       toast({

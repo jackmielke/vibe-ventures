@@ -12,6 +12,7 @@ import { Calendar as CalendarComponent } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { LoginDialog } from "@/components/ui/login-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { format, isAfter, parseISO } from "date-fns";
 import { useNavigate } from "react-router-dom";
@@ -39,6 +40,7 @@ const Events = () => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [showCreateDialog, setShowCreateDialog] = useState(false);
+  const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
   const [createLoading, setCreateLoading] = useState(false);
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
@@ -151,7 +153,7 @@ const Events = () => {
   };
 
   const handleSignIn = () => {
-    navigate('/auth');
+    setShowLoginDialog(true);
   };
 
   const resetForm = () => {
@@ -202,13 +204,26 @@ const Events = () => {
   };
 
   const handleDeleteEvent = async (eventId: string) => {
-    if (!user) return;
+    if (!user || !publicUserId) {
+      toast({
+        title: "Authentication required",
+        description: "Please sign in to delete events.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Confirm deletion
+    if (!window.confirm("Are you sure you want to delete this event? This action cannot be undone.")) {
+      return;
+    }
 
     try {
       const { error } = await supabase
         .from('events')
         .delete()
-        .eq('id', eventId);
+        .eq('id', eventId)
+        .eq('created_by', publicUserId); // Ensure user can only delete their own events
 
       if (error) throw error;
 
@@ -428,6 +443,11 @@ const Events = () => {
                 </Button>
               </CardContent>
             </Card>
+            <LoginDialog 
+              open={showLoginDialog} 
+              onOpenChange={setShowLoginDialog}
+              redirectTo="/events"
+            />
           </div>
         </div>
       </div>

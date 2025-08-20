@@ -461,6 +461,7 @@ const Admin = () => {
         <LoginDialog 
           open={showLoginDialog} 
           onOpenChange={setShowLoginDialog}
+          redirectTo="/admin"
         />
       </div>
     );
