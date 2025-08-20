@@ -73,10 +73,8 @@ const Events = () => {
   const [endTime, setEndTime] = useState('14:00');
   useEffect(() => {
     // Fetch events when activeTab changes
-    if (user && publicUserId) {
-      fetchEvents(activeTab === "all");
-    }
-  }, [activeTab, user, publicUserId]);
+    fetchEvents(activeTab === "all");
+  }, [activeTab]);
   useEffect(() => {
     // Set up auth state listener
     const {
@@ -87,18 +85,13 @@ const Events = () => {
       setSession(session);
       setUser(session?.user ?? null);
 
-      // Immediately fetch events when user state changes
-      if (session?.user && !userIdLoading) {
-        getPublicUserId(session.user).then(() => {
-          fetchEvents(activeTab === "all");
-        });
-      } else if (!session?.user) {
-        setLoading(false);
-        setPublicUserId(null);
-      }
+      // Fetch events whenever auth state changes, regardless of user status
+      setTimeout(() => {
+        fetchEvents(activeTab === "all");
+      }, 0);
     });
 
-    // Check for existing session on mount
+    // Check for existing session on mount and fetch events immediately
     supabase.auth.getSession().then(({
       data: {
         session
@@ -106,16 +99,13 @@ const Events = () => {
     }) => {
       setSession(session);
       setUser(session?.user ?? null);
-      if (session?.user) {
-        getPublicUserId(session.user).then(() => {
-          fetchEvents(activeTab === "all");
-        });
-      } else {
-        setLoading(false);
-      }
+      
+      // Always fetch events, even for anonymous users
+      fetchEvents(activeTab === "all");
     });
+
     return () => subscription.unsubscribe();
-  }, [userIdLoading]);
+  }, [activeTab]);
   const getPublicUserId = async (authUser: User) => {
     if (userIdLoading || publicUserId) return; // Prevent multiple calls
 
@@ -123,7 +113,7 @@ const Events = () => {
     try {
       const {
         data: publicUser
-      } = await supabase.from('users').select('id').eq('auth_user_id', authUser.id).single();
+      } = await supabase.from('users').select('id').eq('auth_user_id', authUser.id).maybeSingle();
       console.log('Public user lookup:', {
         authUserId: authUser.id,
         publicUser,
@@ -158,6 +148,9 @@ const Events = () => {
       // Fetch user's RSVP status for each event if logged in
       if (user && publicUserId) {
         await fetchUserAttendance(data || []);
+      } else if (user && !publicUserId && !userIdLoading) {
+        // If user is logged in but we don't have publicUserId yet, get it
+        await getPublicUserId(user);
       }
     } catch (error) {
       console.error('Error fetching events:', error);
@@ -479,41 +472,6 @@ const Events = () => {
               <div className="h-8 bg-muted rounded w-1/3 mx-auto mb-4"></div>
               <div className="h-4 bg-muted rounded w-1/2 mx-auto"></div>
             </div>
-          </div>
-        </div>
-      </div>;
-  }
-
-  // Show authentication prompt if not signed in
-  if (!user && !loading) {
-    return <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
-        <div className="container mx-auto px-4 py-16">
-          <div className="text-center mb-16">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-              Upcoming Events
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-              Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.
-            </p>
-          </div>
-
-          <div className="max-w-md mx-auto">
-            <Card className="border-0 bg-card/60 backdrop-blur-sm">
-              <CardHeader className="text-center pb-3">
-                <LogIn className="w-12 h-12 text-primary mx-auto mb-4" />
-                <CardTitle className="text-2xl">Sign In Required</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center space-y-4">
-                <p className="text-muted-foreground">
-                  Please sign in to view upcoming events and join the community.
-                </p>
-                <Button onClick={handleSignIn} className="w-full">
-                  <LogIn className="w-4 h-4 mr-2" />
-                  Sign In
-                </Button>
-              </CardContent>
-            </Card>
-            <LoginDialog open={showLoginDialog} onOpenChange={setShowLoginDialog} redirectTo="/events" />
           </div>
         </div>
       </div>;
@@ -909,7 +867,11 @@ const Events = () => {
                       {event.event_location && <div className="flex items-center gap-2 text-sm">
                           <MapPin className="w-4 h-4 text-primary" />
                           <span className="truncate">
-                            {event.event_location.includes('zoom.us') || event.event_location.includes('meet.google') || event.event_location.includes('teams.microsoft') ? 'Online (Link shared with attendees)' : event.event_location}
+                            {user ? (
+                              event.event_location.includes('zoom.us') || event.event_location.includes('meet.google') || event.event_location.includes('teams.microsoft') ? 'Online (Link shared with attendees)' : event.event_location
+                            ) : (
+                              'Sign in to view location'
+                            )}
                           </span>
                         </div>}
                       
@@ -923,51 +885,66 @@ const Events = () => {
                     </div>
                     
                     <div className="flex gap-2 mt-4">
-                      <Button className="flex-1 group-hover:bg-primary/90 transition-colors" onClick={() => handleRSVP(event.id)} variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}>
-                        {userAttendance[event.id] === 'yes' ? 'RSVP\'d ✓' : 'RSVP'}
-                        {userAttendance[event.id] !== 'yes' && <ExternalLink className="w-4 h-4 ml-2" />}
-                      </Button>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="icon" className="shrink-0">
-                            <CalendarPlus className="h-4 w-4" />
+                      {user ? (
+                        <>
+                          <Button className="flex-1 group-hover:bg-primary/90 transition-colors" onClick={() => handleRSVP(event.id)} variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}>
+                            {userAttendance[event.id] === 'yes' ? 'RSVP\'d ✓' : 'RSVP'}
+                            {userAttendance[event.id] !== 'yes' && <ExternalLink className="w-4 h-4 ml-2" />}
                           </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="bg-background border shadow-md">
-                          <DropdownMenuItem onClick={() => {
-                      const calendarEvent: CalendarEvent = {
-                        title: event.title,
-                        description: event.description || '',
-                        location: event.event_location || '',
-                        startTime: event.event_start_time,
-                        endTime: event.event_end_time
-                      };
-                      window.open(generateGoogleCalendarUrl(calendarEvent), '_blank');
-                    }}>
-                            <CalendarPlus className="h-4 w-4 mr-2" />
-                            Add to Google Calendar
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => {
-                      const calendarEvent: CalendarEvent = {
-                        title: event.title,
-                        description: event.description || '',
-                        location: event.event_location || '',
-                        startTime: event.event_start_time,
-                        endTime: event.event_end_time
-                      };
-                      downloadICalFile(calendarEvent);
-                    }}>
-                            <Calendar className="h-4 w-4 mr-2" />
-                            Download iCal
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="outline" size="icon" className="shrink-0">
+                                <CalendarPlus className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end" className="bg-background border shadow-md">
+                              <DropdownMenuItem onClick={() => {
+                          const calendarEvent: CalendarEvent = {
+                            title: event.title,
+                            description: event.description || '',
+                            location: event.event_location || '',
+                            startTime: event.event_start_time,
+                            endTime: event.event_end_time
+                          };
+                          window.open(generateGoogleCalendarUrl(calendarEvent), '_blank');
+                        }}>
+                                <CalendarPlus className="h-4 w-4 mr-2" />
+                                Add to Google Calendar
+                              </DropdownMenuItem>
+                              <DropdownMenuItem onClick={() => {
+                          const calendarEvent: CalendarEvent = {
+                            title: event.title,
+                            description: event.description || '',
+                            location: event.event_location || '',
+                            startTime: event.event_start_time,
+                            endTime: event.event_end_time
+                          };
+                          downloadICalFile(calendarEvent);
+                        }}>
+                                <Calendar className="h-4 w-4 mr-2" />
+                                Download iCal
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </>
+                      ) : (
+                        <Button className="flex-1" onClick={() => setShowLoginDialog(true)} variant="outline">
+                          <LogIn className="w-4 h-4 mr-2" />
+                          Sign in to RSVP
+                        </Button>
+                      )}
                     </div>
                   </CardContent>
                 </Card>;
         })}
           </div>}
       </div>
-    </div>;
+    </div>
+    
+    {/* Login Dialog for anonymous users */}
+    <LoginDialog open={showLoginDialog} onOpenChange={setShowLoginDialog} redirectTo="/events" />
+    </div>
+  );
 };
+
 export default Events;
