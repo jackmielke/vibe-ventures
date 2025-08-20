@@ -48,6 +48,7 @@ const Events = () => {
   const [createLoading, setCreateLoading] = useState(false);
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
   const [userIdLoading, setUserIdLoading] = useState(false);
+  const [showAllEvents, setShowAllEvents] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -69,6 +70,13 @@ const Events = () => {
   const [endTime, setEndTime] = useState('14:00');
 
   useEffect(() => {
+    // Fetch events when showAllEvents changes
+    if (user && publicUserId) {
+      fetchEvents(showAllEvents);
+    }
+  }, [showAllEvents, user, publicUserId]);
+
+  useEffect(() => {
     // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
@@ -78,7 +86,7 @@ const Events = () => {
         // Immediately fetch events when user state changes
         if (session?.user && !userIdLoading) {
           getPublicUserId(session.user).then(() => {
-            fetchEvents();
+            fetchEvents(showAllEvents);
           });
         } else if (!session?.user) {
           setLoading(false);
@@ -94,7 +102,7 @@ const Events = () => {
       
       if (session?.user) {
         getPublicUserId(session.user).then(() => {
-          fetchEvents();
+          fetchEvents(showAllEvents);
         });
       } else {
         setLoading(false);
@@ -131,14 +139,20 @@ const Events = () => {
     }
   };
 
-  const fetchEvents = async () => {
+  const fetchEvents = async (allEvents = false) => {
     try {
-      const { data, error } = await supabase
+      let query = supabase
         .from('events')
         .select('*')
         .eq('event_status', 'published')
-        .eq('is_public', true)
-        .order('event_start_time', { ascending: true });
+        .eq('is_public', true);
+      
+      // Filter by Vibecode community by default
+      if (!allEvents) {
+        query = query.eq('community_id', '4202857f-13fd-4407-8906-3f8ffe63e510');
+      }
+      
+      const { data, error } = await query.order('event_start_time', { ascending: true });
 
       if (error) throw error;
       
@@ -213,7 +227,7 @@ const Events = () => {
       });
 
       // Refresh events to update attendee count
-      fetchEvents();
+      fetchEvents(showAllEvents);
     } catch (error) {
       console.error('Error updating RSVP:', error);
       toast({
@@ -284,7 +298,7 @@ const Events = () => {
       });
 
       setEditingEvent(null);
-      fetchEvents(); // Refresh the events list
+      fetchEvents(showAllEvents); // Refresh the events list
     } catch (error: any) {
       console.error('Error updating event:', error);
       toast({
@@ -339,7 +353,7 @@ const Events = () => {
         description: "The event has been removed.",
       });
 
-      fetchEvents(); // Refresh the events list
+      fetchEvents(showAllEvents); // Refresh the events list
     } catch (error: any) {
       console.error('Error deleting event:', error);
       toast({
@@ -471,7 +485,7 @@ const Events = () => {
 
       resetForm();
       setShowCreateDialog(false);
-      fetchEvents(); // Refresh the events list
+      fetchEvents(showAllEvents); // Refresh the events list
     } catch (error: any) {
       console.error('Error creating event:', error);
       toast({
@@ -915,12 +929,29 @@ const Events = () => {
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-            Upcoming Events
-          </h1>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.
-          </p>
+          <div className="flex flex-col items-center gap-4">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+              {showAllEvents ? 'All SuperConnector Events' : 'Vibecode Residency Events'}
+            </h1>
+            <p className="text-muted-foreground max-w-2xl">
+              {showAllEvents 
+                ? 'Discover events across the entire SuperConnector network of communities and residencies.'
+                : 'Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together.'
+              }
+            </p>
+            <Button 
+              variant="ghost" 
+              size="sm"
+              onClick={() => {
+                setShowAllEvents(!showAllEvents);
+                setLoading(true);
+                fetchEvents(!showAllEvents);
+              }}
+              className="text-sm text-muted-foreground hover:text-primary transition-colors mt-2"
+            >
+              {showAllEvents ? '← Back to Vibecode Events' : 'View All SuperConnector Events →'}
+            </Button>
+          </div>
         </div>
 
         {/* Events Grid */}
