@@ -329,7 +329,11 @@ const Events = () => {
         description: "Your changes have been saved."
       });
       setEditingEvent(null);
-      fetchEvents(activeTab === "all"); // Refresh the events list
+      console.log('Refreshing events after update...');
+      // Force a fresh fetch by clearing state first
+      setEvents([]);
+      await fetchEvents(activeTab === "all"); // Refresh the events list
+      console.log('Events refreshed successfully');
     } catch (error: any) {
       console.error('Error updating event:', error);
       toast({
