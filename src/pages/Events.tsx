@@ -818,8 +818,8 @@ const Events = () => {
           
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-md mx-auto">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="vibecode" className="text-sm">Vibecode Residency</TabsTrigger>
-              <TabsTrigger value="all" className="text-sm">All SuperConnector</TabsTrigger>
+              <TabsTrigger value="vibecode" className="text-sm">Vibe Code Residency</TabsTrigger>
+              <TabsTrigger value="all" className="text-sm">SuperConnector Events</TabsTrigger>
             </TabsList>
             <TabsContent value="vibecode" className="mt-6">
               <p className="text-muted-foreground max-w-2xl mx-auto">
