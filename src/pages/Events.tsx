@@ -805,7 +805,7 @@ const Events = () => {
             time
           } = formatEventTime(event.event_start_time, event.event_end_time);
           const isOwner = publicUserId && publicUserId === event.created_by;
-          return <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm overflow-hidden">
+                  return <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm overflow-hidden cursor-pointer" onClick={() => navigate(`/events/${event.id}`)}>
                   {event.event_image_url && <div className="aspect-video w-full overflow-hidden">
                       <img src={event.event_image_url} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                     </div>}
@@ -888,18 +888,31 @@ const Events = () => {
                     <div className="flex gap-2 mt-4">
                       {user ? (
                         <>
-                          <Button className="flex-1 group-hover:bg-primary/90 transition-colors" onClick={() => handleRSVP(event.id)} variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}>
+                          <Button 
+                            className="flex-1 group-hover:bg-primary/90 transition-colors" 
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleRSVP(event.id);
+                            }} 
+                            variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}
+                          >
                             {userAttendance[event.id] === 'yes' ? 'RSVP\'d ✓' : 'RSVP'}
                             {userAttendance[event.id] !== 'yes' && <ExternalLink className="w-4 h-4 ml-2" />}
                           </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="outline" size="icon" className="shrink-0">
+                              <Button 
+                                variant="outline" 
+                                size="icon" 
+                                className="shrink-0"
+                                onClick={(e) => e.stopPropagation()}
+                              >
                                 <CalendarPlus className="h-4 w-4" />
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end" className="bg-background border shadow-md">
-                              <DropdownMenuItem onClick={() => {
+                              <DropdownMenuItem onClick={(e) => {
+                          e.stopPropagation();
                           const calendarEvent: CalendarEvent = {
                             title: event.title,
                             description: event.description || '',
@@ -912,7 +925,8 @@ const Events = () => {
                                 <CalendarPlus className="h-4 w-4 mr-2" />
                                 Add to Google Calendar
                               </DropdownMenuItem>
-                              <DropdownMenuItem onClick={() => {
+                              <DropdownMenuItem onClick={(e) => {
+                          e.stopPropagation();
                           const calendarEvent: CalendarEvent = {
                             title: event.title,
                             description: event.description || '',
@@ -929,7 +943,14 @@ const Events = () => {
                           </DropdownMenu>
                         </>
                       ) : (
-                        <Button className="flex-1" onClick={() => setShowLoginDialog(true)} variant="outline">
+                        <Button 
+                          className="flex-1" 
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setShowLoginDialog(true);
+                          }} 
+                          variant="outline"
+                        >
                           <LogIn className="w-4 h-4 mr-2" />
                           Sign in to RSVP
                         </Button>
