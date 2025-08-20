@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { format, parseISO } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { generateGoogleCalendarUrl, downloadICalFile, type CalendarEvent } from "@/lib/calendar-utils";
+import { updatePageMetadata, resetToDefaultMetadata, createStructuredData, getDefaultEventImage, truncateDescription } from "@/lib/seo-utils";
 import type { User, Session } from '@supabase/supabase-js';
 
 interface Event {
@@ -40,6 +41,68 @@ const EventDetail = () => {
   const [userAttendance, setUserAttendance] = useState<string>('');
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
   const [userIdLoading, setUserIdLoading] = useState(false);
+
+  // Update page metadata when event loads
+  useEffect(() => {
+    if (event) {
+      updateEventMetadata(event);
+    }
+    
+    // Cleanup metadata on unmount
+    return () => {
+      resetToDefaultMetadata();
+    };
+  }, [event]);
+
+  const updateEventMetadata = (eventData: Event) => {
+    const { date, time } = formatEventTime(eventData.event_start_time, eventData.event_end_time);
+    const title = `${eventData.title} - Vibe Code Residency`;
+    const description = eventData.description 
+      ? truncateDescription(eventData.description)
+      : `Join us for ${eventData.title} on ${date} at ${time}. RSVP now for this ${eventData.event_type} event.`;
+    const image = eventData.event_image_url || getDefaultEventImage();
+    const url = `${window.location.origin}/events/${eventData.id}`;
+
+    // Update page metadata
+    updatePageMetadata({
+      title,
+      description,
+      image,
+      url,
+      type: 'event'
+    });
+
+    // Event-specific structured data
+    const structuredData = {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "name": eventData.title,
+      "description": eventData.description,
+      "startDate": eventData.event_start_time,
+      "endDate": eventData.event_end_time,
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": eventData.event_type === 'virtual' 
+        ? "https://schema.org/OnlineEventAttendanceMode"
+        : "https://schema.org/OfflineEventAttendanceMode",
+      "location": eventData.event_type === 'virtual' 
+        ? {
+            "@type": "VirtualLocation",
+            "url": eventData.event_location
+          }
+        : {
+            "@type": "Place",
+            "name": eventData.event_location
+          },
+      "image": [image],
+      "organizer": {
+        "@type": "Organization",
+        "name": "Vibe Code Residency",
+        "url": window.location.origin
+      }
+    };
+
+    createStructuredData(structuredData, 'event-structured-data');
+  };
 
   useEffect(() => {
     // Set up auth state listener

@@ -20,6 +20,7 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { generateGoogleCalendarUrl, downloadICalFile, type CalendarEvent } from "@/lib/calendar-utils";
+import { updatePageMetadata, createStructuredData, getDefaultEventImage } from "@/lib/seo-utils";
 import { ImageUpload } from "@/components/ui/image-upload";
 import type { User, Session } from '@supabase/supabase-js';
 interface Event {
@@ -52,9 +53,59 @@ const Events = () => {
   const [userIdLoading, setUserIdLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("vibecode");
   const navigate = useNavigate();
-  const {
-    toast
-  } = useToast();
+  const { toast } = useToast();
+
+  // Update page metadata on mount and tab change
+  useEffect(() => {
+    updateEventsPageMetadata(activeTab);
+  }, [activeTab, events]);
+
+  const updateEventsPageMetadata = (tab: string) => {
+    const isVibecode = tab === 'vibecode';
+    const title = isVibecode 
+      ? 'Vibe Code Residency Events - Coding Sessions & Workshops'
+      : 'SuperConnector Network Events - Global Community Gatherings';
+    
+    const description = isVibecode
+      ? 'Join the Vibe Code community for coding sessions, workshops, and innovative gatherings that bring creators together. RSVP for upcoming events and connect with fellow developers.'
+      : 'Discover events across the entire SuperConnector network of communities and residencies. Connect with innovators, creators, and entrepreneurs worldwide.';
+
+    const image = events.length > 0 && events[0].event_image_url 
+      ? events[0].event_image_url 
+      : getDefaultEventImage();
+    const url = `${window.location.origin}/events`;
+
+    // Update page metadata
+    updatePageMetadata({
+      title,
+      description,
+      image,
+      url,
+      type: 'website'
+    });
+
+    // Structured data for events page
+    if (events.length > 0) {
+      const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "Organization", 
+        "name": isVibecode ? "Vibe Code Residency" : "SuperConnector Network",
+        "description": description,
+        "url": url,
+        "logo": `${window.location.origin}/favicon.ico`,
+        "event": events.slice(0, 5).map(event => ({
+          "@type": "Event",
+          "name": event.title,
+          "startDate": event.event_start_time,
+          "endDate": event.event_end_time,
+          "location": event.event_location,
+          "image": event.event_image_url || image
+        }))
+      };
+
+      createStructuredData(structuredData, 'events-structured-data');
+    }
+  };
 
   // Form state for new event
   const [formData, setFormData] = useState({
