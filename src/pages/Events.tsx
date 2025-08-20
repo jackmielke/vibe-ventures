@@ -76,7 +76,9 @@ const Events = () => {
   const [endTime, setEndTime] = useState('14:00');
 
   useEffect(() => {
+    console.log('Auth state change effect triggered');
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
+      console.log('Auth event:', event, 'Session user:', session?.user?.id);
       setUser(session?.user ?? null);
       
       if (session?.user) {
@@ -90,6 +92,7 @@ const Events = () => {
   }, []);
 
   useEffect(() => {
+    console.log('useEffect triggered - user:', user?.id, 'activeTab:', activeTab);
     fetchEvents(activeTab);
   }, [user, activeTab]);
 
@@ -116,6 +119,10 @@ const Events = () => {
 
   const fetchEvents = async (communityFilter?: string) => {
     try {
+      console.log('fetchEvents called with filter:', communityFilter);
+      console.log('User:', user?.id);
+      console.log('Public User ID:', publicUserId);
+      
       let query = supabase
         .from('events')
         .select('*')
@@ -124,20 +131,28 @@ const Events = () => {
 
       // Apply community filter based on active tab
       if (communityFilter === "vibecode") {
+        console.log('Filtering for Vibe Code community:', VIBECODE_COMMUNITY_ID);
         query = query.eq('community_id', VIBECODE_COMMUNITY_ID);
       } else if (communityFilter === "all") {
+        console.log('Filtering for all communities:', [VIBECODE_COMMUNITY_ID, SUPERCONNECTOR_COMMUNITY_ID]);
         // Show all events from both communities
         query = query.in('community_id', [VIBECODE_COMMUNITY_ID, SUPERCONNECTOR_COMMUNITY_ID]);
       }
 
+      console.log('Executing query...');
       const { data, error } = await query.order('event_start_time', { ascending: true });
+
+      console.log('Query result - data:', data);
+      console.log('Query result - error:', error);
 
       if (error) throw error;
       
       setEvents(data || []);
+      console.log('Events set, count:', data?.length || 0);
       
       // Fetch user's RSVP status for each event if logged in
       if (user && publicUserId) {
+        console.log('Fetching user attendance...');
         await fetchUserAttendance(data || []);
       }
     } catch (error) {
@@ -148,6 +163,7 @@ const Events = () => {
         variant: "destructive",
       });
     } finally {
+      console.log('Setting loading to false');
       setLoading(false);
     }
   };
