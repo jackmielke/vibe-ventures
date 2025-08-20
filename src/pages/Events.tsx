@@ -36,6 +36,9 @@ interface Event {
   registration_required: boolean;
   created_by: string;
   event_image_url?: string;
+  communities?: {
+    name: string;
+  };
 }
 const Events = () => {
   const [events, setEvents] = useState<Event[]>([]);
@@ -196,7 +199,10 @@ const Events = () => {
   };
   const fetchEvents = async (allEvents = false) => {
     try {
-      let query = supabase.from('events').select('*').eq('event_status', 'published').eq('is_public', true);
+      let query = supabase.from('events').select(`
+        *,
+        communities!inner(name)
+      `).eq('event_status', 'published').eq('is_public', true);
 
       // Filter by Vibecode community by default
       if (!allEvents) {
@@ -976,13 +982,18 @@ const Events = () => {
                     </div>}
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between mb-2">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         <Badge className={`${getEventTypeColor(event.event_type)} border-0`}>
                           {event.event_type === 'virtual' ? 'Virtual' : 'In-Person'}
                         </Badge>
                         {event.registration_required && <Badge variant="outline" className="text-xs">
                             RSVP Required
                           </Badge>}
+                        {activeTab === "all" && event.communities?.name && (
+                          <Badge variant="secondary" className="text-xs">
+                            {event.communities.name}
+                          </Badge>
+                        )}
                       </div>
                       
                       {isOwner && <DropdownMenu>
