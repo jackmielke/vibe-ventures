@@ -122,6 +122,13 @@ const Events = () => {
   const [endDate, setEndDate] = useState<Date>();
   const [startTime, setStartTime] = useState('12:00');
   const [endTime, setEndTime] = useState('14:00');
+  
+  // Auto-set end date when start date changes (for one-day events by default)
+  useEffect(() => {
+    if (startDate && !endDate) {
+      setEndDate(startDate);
+    }
+  }, [startDate]);
   useEffect(() => {
     // Fetch events when activeTab changes
     fetchEvents(activeTab === "all");
@@ -462,13 +469,15 @@ const Events = () => {
         }
       }
 
-      // Combine date and time for start and end
+      // Combine date and time for start and end - keep in local timezone
       const [startHour, startMinute] = startTime.split(':');
       const [endHour, endMinute] = endTime.split(':');
-      const startDateTime = new Date(startDate);
-      startDateTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
-      const endDateTime = new Date(endDate);
-      endDateTime.setHours(parseInt(endHour), parseInt(endMinute), 0, 0);
+      
+      // Format as local datetime string to avoid timezone shifts
+      const startDateStr = format(startDate, 'yyyy-MM-dd');
+      const endDateStr = format(endDate, 'yyyy-MM-dd');
+      const startDateTime = new Date(`${startDateStr}T${startTime}:00`);
+      const endDateTime = new Date(`${endDateStr}T${endTime}:00`);
       const eventData = {
         title: formData.title,
         description: formData.description,
@@ -777,15 +786,13 @@ const Events = () => {
                 const startTimeInput = formData.get('start_time') as string;
                 const endTimeInput = formData.get('end_time') as string;
                 
-                // Combine date and time
+                // Combine date and time - keep in local timezone
                 const [startHour, startMinute] = startTimeInput.split(':');
                 const [endHour, endMinute] = endTimeInput.split(':');
                 
-                const updatedStartDateTime = new Date(startDateInput);
-                updatedStartDateTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
-                
-                const updatedEndDateTime = new Date(endDateInput);
-                updatedEndDateTime.setHours(parseInt(endHour), parseInt(endMinute), 0, 0);
+                // Format as local datetime string to avoid timezone shifts
+                const updatedStartDateTime = new Date(`${startDateInput}T${startTimeInput}:00`);
+                const updatedEndDateTime = new Date(`${endDateInput}T${endTimeInput}:00`);
                 
                 const updates = {
                   title: formData.get('title') as string,
