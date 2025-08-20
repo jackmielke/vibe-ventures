@@ -20,6 +20,7 @@ import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { generateGoogleCalendarUrl, downloadICalFile, type CalendarEvent } from "@/lib/calendar-utils";
+import { ImageUpload } from "@/components/ui/image-upload";
 import type { User, Session } from '@supabase/supabase-js';
 interface Event {
   id: string;
@@ -427,7 +428,8 @@ const Events = () => {
         // Vibe Code community ID
         created_by: publicUser!.id,
         // Use the public user ID, not the auth user ID
-        current_attendees: 0
+        current_attendees: 0,
+        event_image_url: formData.event_image_url
       };
       const {
         error
@@ -683,16 +685,18 @@ const Events = () => {
 
                       <div className="space-y-2">
                         <Label htmlFor="event_image">Cover Image</Label>
-                        <Input id="event_image" type="file" accept="image/*" onChange={e => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        // For now, we'll just store the file name. In a real app, you'd upload to storage
-                        setFormData({
-                          ...formData,
-                          event_image_url: file.name
-                        });
-                      }
-                    }} />
+                        <ImageUpload
+                          value={formData.event_image_url}
+                          onChange={(url) => setFormData({
+                            ...formData,
+                            event_image_url: url
+                          })}
+                          aspectRatio={16/9}
+                          maxWidth={600}
+                          maxHeight={338}
+                          placeholder="Upload a cover image for your event"
+                          bucket="event-images"
+                        />
                       </div>
 
                       <div className="flex justify-end space-x-2 pt-4">
@@ -738,7 +742,8 @@ const Events = () => {
             description: formData.get('description') as string,
             event_location: formData.get('location') as string,
             event_type: formData.get('event_type') as string,
-            max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null
+            max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null,
+            event_image_url: editingEvent.event_image_url || ''
           };
           handleEditEvent(editingEvent.id, updates);
         }} className="space-y-4">
@@ -755,6 +760,22 @@ const Events = () => {
               <div className="space-y-2">
                 <Label htmlFor="edit_location">Location</Label>
                 <Input id="edit_location" name="location" defaultValue={editingEvent.event_location} placeholder="Enter location or meeting link" />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="edit_cover_image">Cover Image</Label>
+                <ImageUpload
+                  value={editingEvent.event_image_url || ''}
+                  onChange={(url) => {
+                    // Update the editingEvent state to reflect the new image
+                    setEditingEvent(prev => prev ? {...prev, event_image_url: url} : null);
+                  }}
+                  aspectRatio={16/9}
+                  maxWidth={600}
+                  maxHeight={338}
+                  placeholder="Upload a cover image for your event"
+                  bucket="event-images"
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
