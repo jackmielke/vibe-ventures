@@ -21,7 +21,6 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { generateGoogleCalendarUrl, downloadICalFile, type CalendarEvent } from "@/lib/calendar-utils";
 import type { User, Session } from '@supabase/supabase-js';
-
 interface Event {
   id: string;
   title: string;
@@ -36,7 +35,6 @@ interface Event {
   created_by: string;
   event_image_url?: string;
 }
-
 const Events = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState(true);
@@ -45,13 +43,17 @@ const Events = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
-  const [userAttendance, setUserAttendance] = useState<{[eventId: string]: string}>({});
+  const [userAttendance, setUserAttendance] = useState<{
+    [eventId: string]: string;
+  }>({});
   const [createLoading, setCreateLoading] = useState(false);
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
   const [userIdLoading, setUserIdLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("vibecode");
   const navigate = useNavigate();
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
 
   // Form state for new event
   const [formData, setFormData] = useState({
@@ -64,43 +66,45 @@ const Events = () => {
     registration_required: true,
     event_image_url: ''
   });
-
   const [startDate, setStartDate] = useState<Date>();
   const [endDate, setEndDate] = useState<Date>();
   const [startTime, setStartTime] = useState('12:00');
   const [endTime, setEndTime] = useState('14:00');
-
   useEffect(() => {
     // Fetch events when activeTab changes
     if (user && publicUserId) {
       fetchEvents(activeTab === "all");
     }
   }, [activeTab, user, publicUserId]);
-
   useEffect(() => {
     // Set up auth state listener
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        setSession(session);
-        setUser(session?.user ?? null);
-        
-        // Immediately fetch events when user state changes
-        if (session?.user && !userIdLoading) {
-          getPublicUserId(session.user).then(() => {
-            fetchEvents(activeTab === "all");
-          });
-        } else if (!session?.user) {
-          setLoading(false);
-          setPublicUserId(null);
-        }
+    const {
+      data: {
+        subscription
       }
-    );
-
-    // Check for existing session on mount
-    supabase.auth.getSession().then(({ data: { session } }) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session);
       setUser(session?.user ?? null);
-      
+
+      // Immediately fetch events when user state changes
+      if (session?.user && !userIdLoading) {
+        getPublicUserId(session.user).then(() => {
+          fetchEvents(activeTab === "all");
+        });
+      } else if (!session?.user) {
+        setLoading(false);
+        setPublicUserId(null);
+      }
+    });
+
+    // Check for existing session on mount
+    supabase.auth.getSession().then(({
+      data: {
+        session
+      }
+    }) => {
+      setSession(session);
+      setUser(session?.user ?? null);
       if (session?.user) {
         getPublicUserId(session.user).then(() => {
           fetchEvents(activeTab === "all");
@@ -109,27 +113,21 @@ const Events = () => {
         setLoading(false);
       }
     });
-
     return () => subscription.unsubscribe();
   }, [userIdLoading]);
-
   const getPublicUserId = async (authUser: User) => {
     if (userIdLoading || publicUserId) return; // Prevent multiple calls
-    
+
     setUserIdLoading(true);
     try {
-      const { data: publicUser } = await supabase
-        .from('users')
-        .select('id')
-        .eq('auth_user_id', authUser.id)
-        .single();
-      
-      console.log('Public user lookup:', { 
-        authUserId: authUser.id, 
+      const {
+        data: publicUser
+      } = await supabase.from('users').select('id').eq('auth_user_id', authUser.id).single();
+      console.log('Public user lookup:', {
+        authUserId: authUser.id,
         publicUser,
-        foundPublicUserId: publicUser?.id 
+        foundPublicUserId: publicUser?.id
       });
-      
       if (publicUser) {
         setPublicUserId(publicUser.id);
       }
@@ -139,26 +137,23 @@ const Events = () => {
       setUserIdLoading(false);
     }
   };
-
   const fetchEvents = async (allEvents = false) => {
     try {
-      let query = supabase
-        .from('events')
-        .select('*')
-        .eq('event_status', 'published')
-        .eq('is_public', true);
-      
+      let query = supabase.from('events').select('*').eq('event_status', 'published').eq('is_public', true);
+
       // Filter by Vibecode community by default
       if (!allEvents) {
         query = query.eq('community_id', '4202857f-13fd-4407-8906-3f8ffe63e510');
       }
-      
-      const { data, error } = await query.order('event_start_time', { ascending: true });
-
+      const {
+        data,
+        error
+      } = await query.order('event_start_time', {
+        ascending: true
+      });
       if (error) throw error;
-      
       setEvents(data || []);
-      
+
       // Fetch user's RSVP status for each event if logged in
       if (user && publicUserId) {
         await fetchUserAttendance(data || []);
@@ -168,24 +163,22 @@ const Events = () => {
       toast({
         title: "Error",
         description: "Failed to load events",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setLoading(false);
     }
   };
-
   const fetchUserAttendance = async (eventsList: Event[]) => {
     try {
-      const { data, error } = await supabase
-        .from('event_attendees')
-        .select('event_id, rsvp_status')
-        .eq('user_id', publicUserId)
-        .in('event_id', eventsList.map(e => e.id));
-
+      const {
+        data,
+        error
+      } = await supabase.from('event_attendees').select('event_id, rsvp_status').eq('user_id', publicUserId).in('event_id', eventsList.map(e => e.id));
       if (error) throw error;
-
-      const attendanceMap: {[eventId: string]: string} = {};
+      const attendanceMap: {
+        [eventId: string]: string;
+      } = {};
       data?.forEach(attendance => {
         attendanceMap[attendance.event_id] = attendance.rsvp_status;
       });
@@ -194,37 +187,29 @@ const Events = () => {
       console.error('Error fetching user attendance:', error);
     }
   };
-
   const handleRSVP = async (eventId: string) => {
     if (!user || !publicUserId) {
       setShowLoginDialog(true);
       return;
     }
-
     try {
       const currentStatus = userAttendance[eventId];
       const newStatus = currentStatus === 'yes' ? 'no' : 'yes';
-
-      const { error } = await supabase
-        .from('event_attendees')
-        .upsert({
-          event_id: eventId,
-          user_id: publicUserId,
-          rsvp_status: newStatus,
-        });
-
+      const {
+        error
+      } = await supabase.from('event_attendees').upsert({
+        event_id: eventId,
+        user_id: publicUserId,
+        rsvp_status: newStatus
+      });
       if (error) throw error;
-
       setUserAttendance(prev => ({
         ...prev,
         [eventId]: newStatus
       }));
-
       toast({
         title: newStatus === 'yes' ? "RSVP Confirmed!" : "RSVP Cancelled",
-        description: newStatus === 'yes' 
-          ? "You're registered for this event" 
-          : "Your registration has been cancelled",
+        description: newStatus === 'yes' ? "You're registered for this event" : "Your registration has been cancelled"
       });
 
       // Refresh events to update attendee count
@@ -234,15 +219,13 @@ const Events = () => {
       toast({
         title: "Error",
         description: "Failed to update RSVP status",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const handleSignIn = () => {
     setShowLoginDialog(true);
   };
-
   const resetForm = () => {
     setFormData({
       title: '',
@@ -259,45 +242,39 @@ const Events = () => {
     setStartTime('12:00');
     setEndTime('14:00');
   };
-
   const handleEditEvent = async (eventId: string, updatedData: any) => {
     if (!user || !publicUserId) {
       toast({
         title: "Authentication required",
         description: "Please sign in to edit events.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
-
     console.log('Attempting to edit event:', {
       eventId,
       publicUserId,
       updatedData
     });
-
     setCreateLoading(true);
     try {
-      const { data, error } = await supabase
-        .from('events')
-        .update(updatedData)
-        .eq('id', eventId)
-        .eq('created_by', publicUserId) // Ensure user can only edit their own events
-        .select();
-
-      console.log('Edit result:', { data, error });
-
+      const {
+        data,
+        error
+      } = await supabase.from('events').update(updatedData).eq('id', eventId).eq('created_by', publicUserId) // Ensure user can only edit their own events
+      .select();
+      console.log('Edit result:', {
+        data,
+        error
+      });
       if (error) throw error;
-
       if (!data || data.length === 0) {
         throw new Error('No event was updated. You may not have permission to edit this event.');
       }
-
       toast({
         title: "Event updated successfully!",
-        description: "Your changes have been saved.",
+        description: "Your changes have been saved."
       });
-
       setEditingEvent(null);
       fetchEvents(activeTab === "all"); // Refresh the events list
     } catch (error: any) {
@@ -305,19 +282,18 @@ const Events = () => {
       toast({
         title: "Failed to update event",
         description: error.message || "Something went wrong. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setCreateLoading(false);
     }
   };
-
   const handleDeleteEvent = async (eventId: string) => {
     if (!user || !publicUserId) {
       toast({
         title: "Authentication required",
         description: "Please sign in to delete events.",
-        variant: "destructive",
+        variant: "destructive"
       });
       return;
     }
@@ -326,122 +302,104 @@ const Events = () => {
     if (!window.confirm("Are you sure you want to delete this event? This action cannot be undone.")) {
       return;
     }
-
     console.log('Attempting to delete event:', {
       eventId,
       publicUserId,
       userAuthId: user.id
     });
-
     try {
-      const { data, error } = await supabase
-        .from('events')
-        .delete()
-        .eq('id', eventId)
-        .eq('created_by', publicUserId) // Ensure user can only delete their own events
-        .select();
-
-      console.log('Delete result:', { data, error });
-
+      const {
+        data,
+        error
+      } = await supabase.from('events').delete().eq('id', eventId).eq('created_by', publicUserId) // Ensure user can only delete their own events
+      .select();
+      console.log('Delete result:', {
+        data,
+        error
+      });
       if (error) throw error;
-
       if (!data || data.length === 0) {
         throw new Error('No event was deleted. You may not have permission to delete this event.');
       }
-
       toast({
         title: "Event deleted successfully!",
-        description: "The event has been removed.",
+        description: "The event has been removed."
       });
-
       fetchEvents(activeTab === "all"); // Refresh the events list
     } catch (error: any) {
       console.error('Error deleting event:', error);
       toast({
         title: "Failed to delete event",
         description: error.message || "Something went wrong. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     }
   };
-
   const getUserInitials = (user: User) => {
     const name = user.user_metadata?.name || user.email?.split('@')[0] || 'U';
     return name.split(' ').map((n: string) => n[0]).join('').toUpperCase().slice(0, 2);
   };
-
   const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user || !startDate || !endDate) return;
-
     setCreateLoading(true);
-    
     try {
       // First, get or create the user in the public users table
-      let { data: publicUser, error: userError } = await supabase
-        .from('users')
-        .select('id')
-        .eq('auth_user_id', user.id)
-        .single();
-
+      let {
+        data: publicUser,
+        error: userError
+      } = await supabase.from('users').select('id').eq('auth_user_id', user.id).single();
       if (userError && userError.code === 'PGRST116') {
         // User doesn't exist in public users table, create them
-        const { data: newUser, error: createUserError } = await supabase
-          .from('users')
-          .insert([{
-            auth_user_id: user.id,
-            email: user.email,
-            name: user.user_metadata?.name || user.email?.split('@')[0] || 'User',
-            universal_id: Math.random().toString(36).substring(2, 10) // Generate random 8-char ID
-          }])
-          .select('id')
-          .single();
-
+        const {
+          data: newUser,
+          error: createUserError
+        } = await supabase.from('users').insert([{
+          auth_user_id: user.id,
+          email: user.email,
+          name: user.user_metadata?.name || user.email?.split('@')[0] || 'User',
+          universal_id: Math.random().toString(36).substring(2, 10) // Generate random 8-char ID
+        }]).select('id').single();
         if (createUserError) {
           console.error('Error creating user:', createUserError);
           toast({
             title: "Unable to create event",
             description: "Failed to set up user profile. Please try again.",
-            variant: "destructive",
+            variant: "destructive"
           });
           return;
         }
-        
         publicUser = newUser;
       } else if (userError) {
         console.error('Error fetching user:', userError);
         toast({
           title: "Unable to create event",
           description: "Failed to verify user profile. Please try again.",
-          variant: "destructive",
+          variant: "destructive"
         });
         return;
       }
 
       // Now ensure user is a member of the community
-      const { data: membership, error: membershipError } = await supabase
-        .from('community_members')
-        .select('id')
-        .eq('community_id', '4202857f-13fd-4407-8906-3f8ffe63e510')
-        .eq('user_id', user.id)
-        .single();
-
+      const {
+        data: membership,
+        error: membershipError
+      } = await supabase.from('community_members').select('id').eq('community_id', '4202857f-13fd-4407-8906-3f8ffe63e510').eq('user_id', user.id).single();
       if (membershipError && membershipError.code === 'PGRST116') {
         // User is not a member, add them to the community
-        const { error: joinError } = await supabase
-          .from('community_members')
-          .insert([{
-            community_id: '4202857f-13fd-4407-8906-3f8ffe63e510',
-            user_id: user.id,
-            role: 'member'
-          }]);
-
+        const {
+          error: joinError
+        } = await supabase.from('community_members').insert([{
+          community_id: '4202857f-13fd-4407-8906-3f8ffe63e510',
+          user_id: user.id,
+          role: 'member'
+        }]);
         if (joinError) {
           console.error('Error joining community:', joinError);
           toast({
             title: "Unable to create event",
             description: "Failed to join community. Please try again.",
-            variant: "destructive",
+            variant: "destructive"
           });
           return;
         }
@@ -450,13 +408,10 @@ const Events = () => {
       // Combine date and time for start and end
       const [startHour, startMinute] = startTime.split(':');
       const [endHour, endMinute] = endTime.split(':');
-      
       const startDateTime = new Date(startDate);
       startDateTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
-      
       const endDateTime = new Date(endDate);
       endDateTime.setHours(parseInt(endHour), parseInt(endMinute), 0, 0);
-
       const eventData = {
         title: formData.title,
         description: formData.description,
@@ -468,22 +423,20 @@ const Events = () => {
         is_public: formData.is_public,
         registration_required: formData.registration_required,
         event_status: 'published',
-        community_id: '4202857f-13fd-4407-8906-3f8ffe63e510', // Vibe Code community ID
-        created_by: publicUser!.id, // Use the public user ID, not the auth user ID
+        community_id: '4202857f-13fd-4407-8906-3f8ffe63e510',
+        // Vibe Code community ID
+        created_by: publicUser!.id,
+        // Use the public user ID, not the auth user ID
         current_attendees: 0
       };
-
-      const { error } = await supabase
-        .from('events')
-        .insert([eventData]);
-
+      const {
+        error
+      } = await supabase.from('events').insert([eventData]);
       if (error) throw error;
-
       toast({
         title: "Event created successfully!",
-        description: "Your event is now live and visible to the community.",
+        description: "Your event is now live and visible to the community."
       });
-
       resetForm();
       setShowCreateDialog(false);
       fetchEvents(activeTab === "all"); // Refresh the events list
@@ -492,23 +445,20 @@ const Events = () => {
       toast({
         title: "Failed to create event",
         description: error.message || "Something went wrong. Please try again.",
-        variant: "destructive",
+        variant: "destructive"
       });
     } finally {
       setCreateLoading(false);
     }
   };
-
   const formatEventTime = (startTime: string, endTime: string) => {
     const start = parseISO(startTime);
     const end = parseISO(endTime);
-    
     return {
       date: format(start, 'EEEE, MMMM d, yyyy'),
       time: `${format(start, 'h:mm a')} - ${format(end, 'h:mm a')} PT`
     };
   };
-
   const getEventTypeColor = (type: string) => {
     switch (type) {
       case 'virtual':
@@ -519,10 +469,8 @@ const Events = () => {
         return 'bg-gray-500/10 text-gray-700 dark:text-gray-300';
     }
   };
-
   if (loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    return <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
         <div className="container mx-auto px-4 py-16">
           <div className="text-center">
             <div className="animate-pulse">
@@ -531,14 +479,12 @@ const Events = () => {
             </div>
           </div>
         </div>
-      </div>
-    );
+      </div>;
   }
 
   // Show authentication prompt if not signed in
   if (!user && !loading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
+    return <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
         <div className="container mx-auto px-4 py-16">
           <div className="text-center mb-16">
             <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
@@ -565,22 +511,14 @@ const Events = () => {
                 </Button>
               </CardContent>
             </Card>
-            <LoginDialog 
-              open={showLoginDialog} 
-              onOpenChange={setShowLoginDialog}
-              redirectTo="/events"
-            />
+            <LoginDialog open={showLoginDialog} onOpenChange={setShowLoginDialog} redirectTo="/events" />
           </div>
         </div>
-      </div>
-    );
+      </div>;
   }
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       {/* Top Navigation */}
-      {user && (
-        <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+      {user && <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
           <div className="container mx-auto px-4 py-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-4">
@@ -605,24 +543,18 @@ const Events = () => {
                     <form onSubmit={handleCreateEvent} className="space-y-4">
                       <div className="space-y-2">
                         <Label htmlFor="title">Event Title</Label>
-                        <Input
-                          id="title"
-                          value={formData.title}
-                          onChange={(e) => setFormData({...formData, title: e.target.value})}
-                          placeholder="Enter event title"
-                          required
-                        />
+                        <Input id="title" value={formData.title} onChange={e => setFormData({
+                      ...formData,
+                      title: e.target.value
+                    })} placeholder="Enter event title" required />
                       </div>
                       
                       <div className="space-y-2">
                         <Label htmlFor="description">Description</Label>
-                        <Textarea
-                          id="description"
-                          value={formData.description}
-                          onChange={(e) => setFormData({...formData, description: e.target.value})}
-                          placeholder="Describe your event"
-                          rows={3}
-                        />
+                        <Textarea id="description" value={formData.description} onChange={e => setFormData({
+                      ...formData,
+                      description: e.target.value
+                    })} placeholder="Describe your event" rows={3} />
                       </div>
 
                       <div className="space-y-6">
@@ -633,26 +565,13 @@ const Events = () => {
                               <Label htmlFor="start_date" className="text-sm">Date</Label>
                               <Popover>
                                 <PopoverTrigger asChild>
-                                  <Button
-                                    variant="outline"
-                                    className={cn(
-                                      "w-full justify-start text-left font-normal",
-                                      !startDate && "text-muted-foreground"
-                                    )}
-                                  >
+                                  <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !startDate && "text-muted-foreground")}>
                                     <CalendarIcon className="mr-2 h-4 w-4" />
                                     {startDate ? format(startDate, "PPP") : <span>Pick a date</span>}
                                   </Button>
                                 </PopoverTrigger>
                                 <PopoverContent className="w-auto p-0" align="start">
-                                  <CalendarComponent
-                                    mode="single"
-                                    selected={startDate}
-                                    onSelect={setStartDate}
-                                    disabled={(date) => date < new Date()}
-                                    initialFocus
-                                    className="p-3 pointer-events-auto"
-                                  />
+                                  <CalendarComponent mode="single" selected={startDate} onSelect={setStartDate} disabled={date => date < new Date()} initialFocus className="p-3 pointer-events-auto" />
                                 </PopoverContent>
                               </Popover>
                             </div>
@@ -664,15 +583,15 @@ const Events = () => {
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {Array.from({ length: 24 }, (_, i) => {
-                                    const hour = i.toString().padStart(2, '0');
-                                    return (
-                                      <div key={i}>
+                                  {Array.from({
+                                length: 24
+                              }, (_, i) => {
+                                const hour = i.toString().padStart(2, '0');
+                                return <div key={i}>
                                         <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
                                         <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
-                                      </div>
-                                    );
-                                  })}
+                                      </div>;
+                              })}
                                 </SelectContent>
                               </Select>
                             </div>
@@ -686,26 +605,13 @@ const Events = () => {
                               <Label htmlFor="end_date" className="text-sm">Date</Label>
                               <Popover>
                                 <PopoverTrigger asChild>
-                                  <Button
-                                    variant="outline"
-                                    className={cn(
-                                      "w-full justify-start text-left font-normal",
-                                      !endDate && "text-muted-foreground"
-                                    )}
-                                  >
+                                  <Button variant="outline" className={cn("w-full justify-start text-left font-normal", !endDate && "text-muted-foreground")}>
                                     <CalendarIcon className="mr-2 h-4 w-4" />
                                     {endDate ? format(endDate, "PPP") : <span>Pick a date</span>}
                                   </Button>
                                 </PopoverTrigger>
                                 <PopoverContent className="w-auto p-0" align="start">
-                                  <CalendarComponent
-                                    mode="single"
-                                    selected={endDate}
-                                    onSelect={setEndDate}
-                                    disabled={(date) => date < new Date()}
-                                    initialFocus
-                                    className="p-3 pointer-events-auto"
-                                  />
+                                  <CalendarComponent mode="single" selected={endDate} onSelect={setEndDate} disabled={date => date < new Date()} initialFocus className="p-3 pointer-events-auto" />
                                 </PopoverContent>
                               </Popover>
                             </div>
@@ -717,15 +623,15 @@ const Events = () => {
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
-                                  {Array.from({ length: 24 }, (_, i) => {
-                                    const hour = i.toString().padStart(2, '0');
-                                    return (
-                                      <div key={i}>
+                                  {Array.from({
+                                length: 24
+                              }, (_, i) => {
+                                const hour = i.toString().padStart(2, '0');
+                                return <div key={i}>
                                         <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
                                         <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
-                                      </div>
-                                    );
-                                  })}
+                                      </div>;
+                              })}
                                 </SelectContent>
                               </Select>
                             </div>
@@ -735,18 +641,19 @@ const Events = () => {
 
                       <div className="space-y-2">
                         <Label htmlFor="location">Location</Label>
-                        <Input
-                          id="location"
-                          value={formData.event_location}
-                          onChange={(e) => setFormData({...formData, event_location: e.target.value})}
-                          placeholder="Enter location or meeting link"
-                        />
+                        <Input id="location" value={formData.event_location} onChange={e => setFormData({
+                      ...formData,
+                      event_location: e.target.value
+                    })} placeholder="Enter location or meeting link" />
                       </div>
 
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="event_type">Event Type</Label>
-                          <Select value={formData.event_type} onValueChange={(value) => setFormData({...formData, event_type: value})}>
+                          <Select value={formData.event_type} onValueChange={value => setFormData({
+                        ...formData,
+                        event_type: value
+                      })}>
                             <SelectTrigger>
                               <SelectValue />
                             </SelectTrigger>
@@ -759,53 +666,40 @@ const Events = () => {
                         
                         <div className="space-y-2">
                           <Label htmlFor="max_attendees">Max Attendees</Label>
-                          <Input
-                            id="max_attendees"
-                            type="number"
-                            value={formData.max_attendees}
-                            onChange={(e) => setFormData({...formData, max_attendees: e.target.value})}
-                            placeholder="Optional"
-                            min="1"
-                          />
+                          <Input id="max_attendees" type="number" value={formData.max_attendees} onChange={e => setFormData({
+                        ...formData,
+                        max_attendees: e.target.value
+                      })} placeholder="Optional" min="1" />
                         </div>
                       </div>
 
                       <div className="flex items-center space-x-2">
-                        <input
-                          type="checkbox"
-                          id="registration_required"
-                          checked={formData.registration_required}
-                          onChange={(e) => setFormData({ ...formData, registration_required: e.target.checked })}
-                          className="rounded border border-input"
-                        />
+                        <input type="checkbox" id="registration_required" checked={formData.registration_required} onChange={e => setFormData({
+                      ...formData,
+                      registration_required: e.target.checked
+                    })} className="rounded border border-input" />
                         <Label htmlFor="registration_required">Registration Required</Label>
                       </div>
 
                       <div className="space-y-2">
                         <Label htmlFor="event_image">Cover Image</Label>
-                        <Input
-                          id="event_image"
-                          type="file"
-                          accept="image/*"
-                          onChange={(e) => {
-                            const file = e.target.files?.[0];
-                            if (file) {
-                              // For now, we'll just store the file name. In a real app, you'd upload to storage
-                              setFormData({ ...formData, event_image_url: file.name });
-                            }
-                          }}
-                        />
+                        <Input id="event_image" type="file" accept="image/*" onChange={e => {
+                      const file = e.target.files?.[0];
+                      if (file) {
+                        // For now, we'll just store the file name. In a real app, you'd upload to storage
+                        setFormData({
+                          ...formData,
+                          event_image_url: file.name
+                        });
+                      }
+                    }} />
                       </div>
 
                       <div className="flex justify-end space-x-2 pt-4">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          onClick={() => {
-                            resetForm();
-                            setShowCreateDialog(false);
-                          }}
-                        >
+                        <Button type="button" variant="outline" onClick={() => {
+                      resetForm();
+                      setShowCreateDialog(false);
+                    }}>
                           Cancel
                         </Button>
                         <Button type="submit" disabled={createLoading}>
@@ -825,12 +719,10 @@ const Events = () => {
               </div>
             </div>
           </div>
-        </header>
-      )}
+        </header>}
       
       {/* Edit Event Dialog */}
-      {editingEvent && (
-        <Dialog open={!!editingEvent} onOpenChange={() => setEditingEvent(null)}>
+      {editingEvent && <Dialog open={!!editingEvent} onOpenChange={() => setEditingEvent(null)}>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
               <DialogTitle>Edit Event</DialogTitle>
@@ -838,48 +730,31 @@ const Events = () => {
                 Update the details for your event.
               </DialogDescription>
             </DialogHeader>
-            <form onSubmit={(e) => {
-              e.preventDefault();
-              const formData = new FormData(e.currentTarget);
-              const updates = {
-                title: formData.get('title') as string,
-                description: formData.get('description') as string,
-                event_location: formData.get('location') as string,
-                event_type: formData.get('event_type') as string,
-                max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null,
-              };
-              handleEditEvent(editingEvent.id, updates);
-            }} className="space-y-4">
+            <form onSubmit={e => {
+          e.preventDefault();
+          const formData = new FormData(e.currentTarget);
+          const updates = {
+            title: formData.get('title') as string,
+            description: formData.get('description') as string,
+            event_location: formData.get('location') as string,
+            event_type: formData.get('event_type') as string,
+            max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null
+          };
+          handleEditEvent(editingEvent.id, updates);
+        }} className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="edit_title">Event Title</Label>
-                <Input
-                  id="edit_title"
-                  name="title"
-                  defaultValue={editingEvent.title}
-                  placeholder="Enter event title"
-                  required
-                />
+                <Input id="edit_title" name="title" defaultValue={editingEvent.title} placeholder="Enter event title" required />
               </div>
               
               <div className="space-y-2">
                 <Label htmlFor="edit_description">Description</Label>
-                <Textarea
-                  id="edit_description"
-                  name="description"
-                  defaultValue={editingEvent.description}
-                  placeholder="Describe your event"
-                  rows={3}
-                />
+                <Textarea id="edit_description" name="description" defaultValue={editingEvent.description} placeholder="Describe your event" rows={3} />
               </div>
 
               <div className="space-y-2">
                 <Label htmlFor="edit_location">Location</Label>
-                <Input
-                  id="edit_location"
-                  name="location"
-                  defaultValue={editingEvent.event_location}
-                  placeholder="Enter location or meeting link"
-                />
+                <Input id="edit_location" name="location" defaultValue={editingEvent.event_location} placeholder="Enter location or meeting link" />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -898,23 +773,12 @@ const Events = () => {
                 
                 <div className="space-y-2">
                   <Label htmlFor="edit_max_attendees">Max Attendees</Label>
-                  <Input
-                    id="edit_max_attendees"
-                    name="max_attendees"
-                    type="number"
-                    defaultValue={editingEvent.max_attendees?.toString() || ''}
-                    placeholder="Optional"
-                    min="1"
-                  />
+                  <Input id="edit_max_attendees" name="max_attendees" type="number" defaultValue={editingEvent.max_attendees?.toString() || ''} placeholder="Optional" min="1" />
                 </div>
               </div>
 
               <div className="flex justify-end space-x-2 pt-4">
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setEditingEvent(null)}
-                >
+                <Button type="button" variant="outline" onClick={() => setEditingEvent(null)}>
                   Cancel
                 </Button>
                 <Button type="submit" disabled={createLoading}>
@@ -923,16 +787,13 @@ const Events = () => {
               </div>
             </form>
           </DialogContent>
-        </Dialog>
-      )}
+        </Dialog>}
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
         {/* Hero Section with Tabs */}
         <div className="text-center mb-12">
-          <h1 className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
-            Events
-          </h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">Upcoming Events</h1>
           
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-md mx-auto">
             <TabsList className="grid w-full grid-cols-2">
@@ -953,72 +814,55 @@ const Events = () => {
         </div>
 
         {/* Events Grid */}
-        {events.length === 0 ? (
-          <div className="text-center py-16">
+        {events.length === 0 ? <div className="text-center py-16">
             <Calendar className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-xl font-semibold mb-2">No upcoming events</h3>
             <p className="text-muted-foreground">Check back soon for exciting new events!</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {events.map((event) => {
-              const { date, time } = formatEventTime(event.event_start_time, event.event_end_time);
-              const isOwner = publicUserId && publicUserId === event.created_by;
-              
-              return (
-                <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm overflow-hidden">
-                  {event.event_image_url && (
-                    <div className="aspect-video w-full overflow-hidden">
-                      <img 
-                        src={event.event_image_url} 
-                        alt={event.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                  )}
+          </div> : <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {events.map(event => {
+          const {
+            date,
+            time
+          } = formatEventTime(event.event_start_time, event.event_end_time);
+          const isOwner = publicUserId && publicUserId === event.created_by;
+          return <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm overflow-hidden">
+                  {event.event_image_url && <div className="aspect-video w-full overflow-hidden">
+                      <img src={event.event_image_url} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                    </div>}
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-2">
                         <Badge className={`${getEventTypeColor(event.event_type)} border-0`}>
                           {event.event_type === 'virtual' ? 'Virtual' : 'In-Person'}
                         </Badge>
-                        {event.registration_required && (
-                          <Badge variant="outline" className="text-xs">
+                        {event.registration_required && <Badge variant="outline" className="text-xs">
                             RSVP Required
-                          </Badge>
-                        )}
+                          </Badge>}
                       </div>
                       
-                      {isOwner && (
-                        <DropdownMenu>
+                      {isOwner && <DropdownMenu>
                           <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
                               <MoreHorizontal className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="bg-background border shadow-md">
-                            <DropdownMenuItem 
-                              onClick={(e) => {
-                                e.preventDefault();
-                                setEditingEvent(event);
-                              }}
-                            >
+                            <DropdownMenuItem onClick={e => {
+                      e.preventDefault();
+                      setEditingEvent(event);
+                    }}>
                               <Edit className="h-4 w-4 mr-2" />
                               Edit Event
                             </DropdownMenuItem>
-                            <DropdownMenuItem 
-                              onClick={(e) => {
-                                e.preventDefault();
-                                handleDeleteEvent(event.id);
-                              }}
-                              className="text-destructive focus:text-destructive"
-                            >
+                            <DropdownMenuItem onClick={e => {
+                      e.preventDefault();
+                      handleDeleteEvent(event.id);
+                    }} className="text-destructive focus:text-destructive">
                               <Trash2 className="h-4 w-4 mr-2" />
                               Delete Event
                             </DropdownMenuItem>
                           </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
+                        </DropdownMenu>}
                     </div>
                     <CardTitle className="text-xl group-hover:text-primary transition-colors">
                       {event.title}
@@ -1041,17 +885,12 @@ const Events = () => {
                         <span>{time}</span>
                       </div>
                       
-                      {event.event_location && (
-                        <div className="flex items-center gap-2 text-sm">
+                      {event.event_location && <div className="flex items-center gap-2 text-sm">
                           <MapPin className="w-4 h-4 text-primary" />
                           <span className="truncate">
-                            {event.event_location.includes('zoom.us') || event.event_location.includes('meet.google') || event.event_location.includes('teams.microsoft') 
-                              ? 'Online (Link shared with attendees)' 
-                              : event.event_location
-                            }
+                            {event.event_location.includes('zoom.us') || event.event_location.includes('meet.google') || event.event_location.includes('teams.microsoft') ? 'Online (Link shared with attendees)' : event.event_location}
                           </span>
-                        </div>
-                      )}
+                        </div>}
                       
                       <div className="flex items-center gap-2 text-sm">
                         <Users className="w-4 h-4 text-primary" />
@@ -1063,11 +902,7 @@ const Events = () => {
                     </div>
                     
                     <div className="flex gap-2 mt-4">
-                      <Button 
-                        className="flex-1 group-hover:bg-primary/90 transition-colors"
-                        onClick={() => handleRSVP(event.id)}
-                        variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}
-                      >
+                      <Button className="flex-1 group-hover:bg-primary/90 transition-colors" onClick={() => handleRSVP(event.id)} variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}>
                         {userAttendance[event.id] === 'yes' ? 'RSVP\'d ✓' : 'RSVP'}
                         {userAttendance[event.id] !== 'yes' && <ExternalLink className="w-4 h-4 ml-2" />}
                       </Button>
@@ -1078,33 +913,29 @@ const Events = () => {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="bg-background border shadow-md">
-                          <DropdownMenuItem 
-                            onClick={() => {
-                              const calendarEvent: CalendarEvent = {
-                                title: event.title,
-                                description: event.description || '',
-                                location: event.event_location || '',
-                                startTime: event.event_start_time,
-                                endTime: event.event_end_time,
-                              };
-                              window.open(generateGoogleCalendarUrl(calendarEvent), '_blank');
-                            }}
-                          >
+                          <DropdownMenuItem onClick={() => {
+                      const calendarEvent: CalendarEvent = {
+                        title: event.title,
+                        description: event.description || '',
+                        location: event.event_location || '',
+                        startTime: event.event_start_time,
+                        endTime: event.event_end_time
+                      };
+                      window.open(generateGoogleCalendarUrl(calendarEvent), '_blank');
+                    }}>
                             <CalendarPlus className="h-4 w-4 mr-2" />
                             Add to Google Calendar
                           </DropdownMenuItem>
-                          <DropdownMenuItem 
-                            onClick={() => {
-                              const calendarEvent: CalendarEvent = {
-                                title: event.title,
-                                description: event.description || '',
-                                location: event.event_location || '',
-                                startTime: event.event_start_time,
-                                endTime: event.event_end_time,
-                              };
-                              downloadICalFile(calendarEvent);
-                            }}
-                          >
+                          <DropdownMenuItem onClick={() => {
+                      const calendarEvent: CalendarEvent = {
+                        title: event.title,
+                        description: event.description || '',
+                        location: event.event_location || '',
+                        startTime: event.event_start_time,
+                        endTime: event.event_end_time
+                      };
+                      downloadICalFile(calendarEvent);
+                    }}>
                             <Calendar className="h-4 w-4 mr-2" />
                             Download iCal
                           </DropdownMenuItem>
@@ -1112,14 +943,10 @@ const Events = () => {
                       </DropdownMenu>
                     </div>
                   </CardContent>
-                </Card>
-              );
-            })}
-          </div>
-        )}
+                </Card>;
+        })}
+          </div>}
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Events;
