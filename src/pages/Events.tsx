@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,10 +8,13 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar as CalendarComponent } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { supabase } from "@/integrations/supabase/client";
 import { format, isAfter, parseISO } from "date-fns";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
+import { cn } from "@/lib/utils";
 import type { User, Session } from '@supabase/supabase-js';
 
 interface Event {
@@ -41,14 +44,17 @@ const Events = () => {
   const [formData, setFormData] = useState({
     title: '',
     description: '',
-    event_start_time: '',
-    event_end_time: '',
     event_location: '',
     event_type: 'in-person',
     max_attendees: '',
     is_public: true,
     registration_required: true
   });
+
+  const [startDate, setStartDate] = useState<Date>();
+  const [endDate, setEndDate] = useState<Date>();
+  const [startTime, setStartTime] = useState('12:00');
+  const [endTime, setEndTime] = useState('14:00');
 
   useEffect(() => {
     // Set up auth state listener
@@ -118,28 +124,40 @@ const Events = () => {
     setFormData({
       title: '',
       description: '',
-      event_start_time: '',
-      event_end_time: '',
       event_location: '',
       event_type: 'in-person',
       max_attendees: '',
       is_public: true,
       registration_required: true
     });
+    setStartDate(undefined);
+    setEndDate(undefined);
+    setStartTime('12:00');
+    setEndTime('14:00');
   };
 
   const handleCreateEvent = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!user) return;
+    if (!user || !startDate || !endDate) return;
 
     setCreateLoading(true);
     
     try {
+      // Combine date and time for start and end
+      const [startHour, startMinute] = startTime.split(':');
+      const [endHour, endMinute] = endTime.split(':');
+      
+      const startDateTime = new Date(startDate);
+      startDateTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
+      
+      const endDateTime = new Date(endDate);
+      endDateTime.setHours(parseInt(endHour), parseInt(endMinute), 0, 0);
+
       const eventData = {
         title: formData.title,
         description: formData.description,
-        event_start_time: formData.event_start_time,
-        event_end_time: formData.event_end_time,
+        event_start_time: startDateTime.toISOString(),
+        event_end_time: endDateTime.toISOString(),
         event_location: formData.event_location,
         event_type: formData.event_type,
         max_attendees: formData.max_attendees ? parseInt(formData.max_attendees) : null,
@@ -296,27 +314,111 @@ const Events = () => {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="start_time">Start Time</Label>
-                      <Input
-                        id="start_time"
-                        type="datetime-local"
-                        value={formData.event_start_time}
-                        onChange={(e) => setFormData({...formData, event_start_time: e.target.value})}
-                        required
-                      />
+                  <div className="space-y-6">
+                    <div className="space-y-4">
+                      <Label className="text-base font-medium">Event Start</Label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-2">
+                          <Label htmlFor="start_date" className="text-sm">Date</Label>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button
+                                variant="outline"
+                                className={cn(
+                                  "w-full justify-start text-left font-normal",
+                                  !startDate && "text-muted-foreground"
+                                )}
+                              >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {startDate ? format(startDate, "PPP") : <span>Pick a date</span>}
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="start">
+                              <CalendarComponent
+                                mode="single"
+                                selected={startDate}
+                                onSelect={setStartDate}
+                                disabled={(date) => date < new Date()}
+                                initialFocus
+                                className="p-3 pointer-events-auto"
+                              />
+                            </PopoverContent>
+                          </Popover>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <Label htmlFor="start_time" className="text-sm">Time</Label>
+                          <Select value={startTime} onValueChange={setStartTime}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({ length: 24 }, (_, i) => {
+                                const hour = i.toString().padStart(2, '0');
+                                return (
+                                  <div key={i}>
+                                    <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
+                                    <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
+                                  </div>
+                                );
+                              })}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
                     </div>
-                    
-                    <div className="space-y-2">
-                      <Label htmlFor="end_time">End Time</Label>
-                      <Input
-                        id="end_time"
-                        type="datetime-local"
-                        value={formData.event_end_time}
-                        onChange={(e) => setFormData({...formData, event_end_time: e.target.value})}
-                        required
-                      />
+
+                    <div className="space-y-4">
+                      <Label className="text-base font-medium">Event End</Label>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div className="space-y-2">
+                          <Label htmlFor="end_date" className="text-sm">Date</Label>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <Button
+                                variant="outline"
+                                className={cn(
+                                  "w-full justify-start text-left font-normal",
+                                  !endDate && "text-muted-foreground"
+                                )}
+                              >
+                                <CalendarIcon className="mr-2 h-4 w-4" />
+                                {endDate ? format(endDate, "PPP") : <span>Pick a date</span>}
+                              </Button>
+                            </PopoverTrigger>
+                            <PopoverContent className="w-auto p-0" align="start">
+                              <CalendarComponent
+                                mode="single"
+                                selected={endDate}
+                                onSelect={setEndDate}
+                                disabled={(date) => date < new Date()}
+                                initialFocus
+                                className="p-3 pointer-events-auto"
+                              />
+                            </PopoverContent>
+                          </Popover>
+                        </div>
+                        
+                        <div className="space-y-2">
+                          <Label htmlFor="end_time" className="text-sm">Time</Label>
+                          <Select value={endTime} onValueChange={setEndTime}>
+                            <SelectTrigger>
+                              <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {Array.from({ length: 24 }, (_, i) => {
+                                const hour = i.toString().padStart(2, '0');
+                                return (
+                                  <div key={i}>
+                                    <SelectItem value={`${hour}:00`}>{`${hour}:00`}</SelectItem>
+                                    <SelectItem value={`${hour}:30`}>{`${hour}:30`}</SelectItem>
+                                  </div>
+                                );
+                              })}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
