@@ -126,6 +126,14 @@ const Events = () => {
     // Fetch events when activeTab changes
     fetchEvents(activeTab === "all");
   }, [activeTab]);
+
+  // Refetch events when publicUserId changes to update isOwner checks
+  useEffect(() => {
+    if (publicUserId && events.length > 0) {
+      // Force a re-render by setting events again (this will trigger isOwner recalculation)
+      setEvents([...events]);
+    }
+  }, [publicUserId]);
   useEffect(() => {
     // Set up auth state listener
     const {
@@ -856,6 +864,12 @@ const Events = () => {
             time
           } = formatEventTime(event.event_start_time, event.event_end_time);
           const isOwner = publicUserId && publicUserId === event.created_by;
+          console.log('Event ownership check:', { 
+            eventId: event.id, 
+            eventCreatedBy: event.created_by, 
+            publicUserId, 
+            isOwner 
+          });
                   return <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm overflow-hidden cursor-pointer" onClick={() => navigate(`/events/${event.id}`)}>
                   {event.event_image_url && <div className="aspect-video w-full overflow-hidden">
                       <img src={event.event_image_url} alt={event.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
@@ -873,20 +887,25 @@ const Events = () => {
                       
                       {isOwner && <DropdownMenu>
                           <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+                            <Button 
+                              variant="ghost" 
+                              size="sm" 
+                              className="h-8 w-8 p-0"
+                              onClick={(e) => e.stopPropagation()}
+                            >
                               <MoreHorizontal className="h-4 w-4" />
                             </Button>
                           </DropdownMenuTrigger>
                           <DropdownMenuContent align="end" className="bg-background border shadow-md">
                             <DropdownMenuItem onClick={e => {
-                      e.preventDefault();
+                      e.stopPropagation();
                       setEditingEvent(event);
                     }}>
                               <Edit className="h-4 w-4 mr-2" />
                               Edit Event
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={e => {
-                      e.preventDefault();
+                      e.stopPropagation();
                       handleDeleteEvent(event.id);
                     }} className="text-destructive focus:text-destructive">
                               <Trash2 className="h-4 w-4 mr-2" />
