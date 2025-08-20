@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus, Share } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -523,6 +523,50 @@ const Events = () => {
         return 'bg-gray-500/10 text-gray-700 dark:text-gray-300';
     }
   };
+
+  const handleShareEvent = async (event: Event) => {
+    const shareUrl = `https://efdqqnubowgwsnwvlalp.supabase.co/functions/v1/event-meta?eventId=${event.id}`;
+    const shareData = {
+      title: `${event.title} - Vibe Code Residency`,
+      text: event.description || `Join us for ${event.title}!`,
+      url: shareUrl
+    };
+
+    try {
+      // Try using Web Share API first (mobile)
+      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
+        await navigator.share(shareData);
+        toast({
+          title: "Event shared!",
+          description: "Thanks for spreading the word!"
+        });
+      } else {
+        // Fallback to clipboard
+        await navigator.clipboard.writeText(shareUrl);
+        toast({
+          title: "Link copied!",
+          description: "Share link has been copied to your clipboard"
+        });
+      }
+    } catch (error) {
+      console.error('Error sharing event:', error);
+      // Final fallback - try to copy to clipboard
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        toast({
+          title: "Link copied!",
+          description: "Share link has been copied to your clipboard"
+        });
+      } catch (clipboardError) {
+        console.error('Clipboard error:', clipboardError);
+        toast({
+          title: "Share URL ready",
+          description: shareUrl,
+          variant: "default"
+        });
+      }
+    }
+  };
   if (loading) {
     return <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
         <div className="container mx-auto px-4 py-16">
@@ -1009,23 +1053,47 @@ const Events = () => {
                                 <Calendar className="h-4 w-4 mr-2" />
                                 Download iCal
                               </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </>
-                      ) : (
-                        <Button 
-                          className="flex-1" 
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setShowLoginDialog(true);
-                          }} 
-                          variant="outline"
-                        >
-                          <LogIn className="w-4 h-4 mr-2" />
-                          Sign in to RSVP
-                        </Button>
-                      )}
-                    </div>
+                             </DropdownMenuContent>
+                           </DropdownMenu>
+                           <Button 
+                             variant="outline" 
+                             size="icon" 
+                             className="shrink-0"
+                             onClick={(e) => {
+                               e.stopPropagation();
+                               handleShareEvent(event);
+                             }}
+                           >
+                             <Share className="h-4 w-4" />
+                           </Button>
+                         </>
+                       ) : (
+                         <>
+                           <Button 
+                             className="flex-1" 
+                             onClick={(e) => {
+                               e.stopPropagation();
+                               setShowLoginDialog(true);
+                             }} 
+                             variant="outline"
+                           >
+                             <LogIn className="w-4 h-4 mr-2" />
+                             Sign in to RSVP
+                           </Button>
+                           <Button 
+                             variant="outline" 
+                             size="icon" 
+                             className="shrink-0"
+                             onClick={(e) => {
+                               e.stopPropagation();
+                               handleShareEvent(event);
+                             }}
+                           >
+                             <Share className="h-4 w-4" />
+                           </Button>
+                         </>
+                       )}
+                     </div>
                   </CardContent>
                 </Card>;
         })}
