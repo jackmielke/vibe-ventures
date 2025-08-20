@@ -3,7 +3,7 @@ import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -143,7 +143,48 @@ const Events = () => {
     setCreateLoading(true);
     
     try {
-      // First, ensure user is a member of the community
+      // First, get or create the user in the public users table
+      let { data: publicUser, error: userError } = await supabase
+        .from('users')
+        .select('id')
+        .eq('auth_user_id', user.id)
+        .single();
+
+      if (userError && userError.code === 'PGRST116') {
+        // User doesn't exist in public users table, create them
+        const { data: newUser, error: createUserError } = await supabase
+          .from('users')
+          .insert([{
+            auth_user_id: user.id,
+            email: user.email,
+            name: user.user_metadata?.name || user.email?.split('@')[0] || 'User',
+            universal_id: Math.random().toString(36).substring(2, 10) // Generate random 8-char ID
+          }])
+          .select('id')
+          .single();
+
+        if (createUserError) {
+          console.error('Error creating user:', createUserError);
+          toast({
+            title: "Unable to create event",
+            description: "Failed to set up user profile. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+        
+        publicUser = newUser;
+      } else if (userError) {
+        console.error('Error fetching user:', userError);
+        toast({
+          title: "Unable to create event",
+          description: "Failed to verify user profile. Please try again.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // Now ensure user is a member of the community
       const { data: membership, error: membershipError } = await supabase
         .from('community_members')
         .select('id')
@@ -194,7 +235,7 @@ const Events = () => {
         registration_required: formData.registration_required,
         event_status: 'published',
         community_id: '4202857f-13fd-4407-8906-3f8ffe63e510', // Vibe Code community ID
-        created_by: user.id,
+        created_by: publicUser!.id, // Use the public user ID, not the auth user ID
         current_attendees: 0
       };
 
@@ -323,6 +364,9 @@ const Events = () => {
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle>Create New Event</DialogTitle>
+                  <DialogDescription>
+                    Fill out the details below to create a new community event.
+                  </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={handleCreateEvent} className="space-y-4">
                   <div className="space-y-2">
