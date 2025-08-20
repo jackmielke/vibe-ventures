@@ -111,6 +111,12 @@ const Events = () => {
         .eq('auth_user_id', authUser.id)
         .single();
       
+      console.log('Public user lookup:', { 
+        authUserId: authUser.id, 
+        publicUser,
+        foundPublicUserId: publicUser?.id 
+      });
+      
       if (publicUser) {
         setPublicUserId(publicUser.id);
       }
