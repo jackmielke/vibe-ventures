@@ -176,11 +176,11 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
         onClick={handleClick}
       >
         <div className="p-6 text-center">
-          {preview ? (
+           {preview ? (
              <div 
-               className="relative flex justify-center"
+               className="relative mx-auto"
                style={{
-                 width: `${maxWidth}px`,
+                 width: `min(${maxWidth}px, 100%)`,
                  height: `${maxHeight}px`,
                  maxWidth: '100%'
                }}

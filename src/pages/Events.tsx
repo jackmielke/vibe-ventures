@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus, Share } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -524,49 +524,6 @@ const Events = () => {
     }
   };
 
-  const handleShareEvent = async (event: Event) => {
-    const shareUrl = `https://efdqqnubowgwsnwvlalp.supabase.co/functions/v1/event-meta?eventId=${event.id}`;
-    const shareData = {
-      title: `${event.title} - Vibe Code Residency`,
-      text: event.description || `Join us for ${event.title}!`,
-      url: shareUrl
-    };
-
-    try {
-      // Try using Web Share API first (mobile)
-      if (navigator.share && navigator.canShare && navigator.canShare(shareData)) {
-        await navigator.share(shareData);
-        toast({
-          title: "Event shared!",
-          description: "Thanks for spreading the word!"
-        });
-      } else {
-        // Fallback to clipboard
-        await navigator.clipboard.writeText(shareUrl);
-        toast({
-          title: "Link copied!",
-          description: "Share link has been copied to your clipboard"
-        });
-      }
-    } catch (error) {
-      console.error('Error sharing event:', error);
-      // Final fallback - try to copy to clipboard
-      try {
-        await navigator.clipboard.writeText(shareUrl);
-        toast({
-          title: "Link copied!",
-          description: "Share link has been copied to your clipboard"
-        });
-      } catch (clipboardError) {
-        console.error('Clipboard error:', clipboardError);
-        toast({
-          title: "Share URL ready",
-          description: shareUrl,
-          variant: "default"
-        });
-      }
-    }
-  };
   if (loading) {
     return <div className="min-h-screen bg-gradient-to-br from-background via-background to-muted/20">
         <div className="container mx-auto px-4 py-16">
@@ -788,89 +745,177 @@ const Events = () => {
         </header>}
       
       {/* Edit Event Dialog */}
-      {editingEvent && <Dialog open={!!editingEvent} onOpenChange={() => setEditingEvent(null)}>
-          <DialogContent className="sm:max-w-md">
-            <DialogHeader>
-              <DialogTitle>Edit Event</DialogTitle>
-              <DialogDescription>
-                Update the details for your event.
-              </DialogDescription>
-            </DialogHeader>
-            <form onSubmit={e => {
-          e.preventDefault();
-          const formData = new FormData(e.currentTarget);
-          const updates = {
-            title: formData.get('title') as string,
-            description: formData.get('description') as string,
-            event_location: formData.get('location') as string,
-            event_type: formData.get('event_type') as string,
-            max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null,
-            event_image_url: editingEvent.event_image_url || ''
-          };
-          handleEditEvent(editingEvent.id, updates);
-        }} className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="edit_title">Event Title</Label>
-                <Input id="edit_title" name="title" defaultValue={editingEvent.title} placeholder="Enter event title" required />
-              </div>
-              
-              <div className="space-y-2">
-                <Label htmlFor="edit_description">Description</Label>
-                <Textarea id="edit_description" name="description" defaultValue={editingEvent.description} placeholder="Describe your event" rows={3} />
-              </div>
+      {editingEvent && (() => {
+        // Parse the existing event times for the edit form
+        const startDateTime = new Date(editingEvent.event_start_time);
+        const endDateTime = new Date(editingEvent.event_end_time);
+        const editStartDate = startDateTime;
+        const editEndDate = endDateTime;
+        const editStartTime = `${startDateTime.getHours().toString().padStart(2, '0')}:${startDateTime.getMinutes().toString().padStart(2, '0')}`;
+        const editEndTime = `${endDateTime.getHours().toString().padStart(2, '0')}:${endDateTime.getMinutes().toString().padStart(2, '0')}`;
 
-              <div className="space-y-2">
-                <Label htmlFor="edit_location">Location</Label>
-                <Input id="edit_location" name="location" defaultValue={editingEvent.event_location} placeholder="Enter location or meeting link" />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="edit_cover_image">Cover Image</Label>
-                <ImageUpload
-                  value={editingEvent.event_image_url || ''}
-                  onChange={(url) => {
-                    // Update the editingEvent state to reflect the new image
-                    setEditingEvent(prev => prev ? {...prev, event_image_url: url} : null);
-                  }}
-                  aspectRatio={16/9}
-                  maxWidth={600}
-                  maxHeight={338}
-                  placeholder="Upload a cover image for your event"
-                  bucket="event-images"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
+        return (
+          <Dialog open={!!editingEvent} onOpenChange={() => setEditingEvent(null)}>
+            <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle>Edit Event</DialogTitle>
+                <DialogDescription>
+                  Update the details for your event.
+                </DialogDescription>
+              </DialogHeader>
+              <form onSubmit={e => {
+                e.preventDefault();
+                const formData = new FormData(e.currentTarget);
+                
+                // Get the updated dates and times
+                const startDateInput = formData.get('start_date') as string;
+                const endDateInput = formData.get('end_date') as string;
+                const startTimeInput = formData.get('start_time') as string;
+                const endTimeInput = formData.get('end_time') as string;
+                
+                // Combine date and time
+                const [startHour, startMinute] = startTimeInput.split(':');
+                const [endHour, endMinute] = endTimeInput.split(':');
+                
+                const updatedStartDateTime = new Date(startDateInput);
+                updatedStartDateTime.setHours(parseInt(startHour), parseInt(startMinute), 0, 0);
+                
+                const updatedEndDateTime = new Date(endDateInput);
+                updatedEndDateTime.setHours(parseInt(endHour), parseInt(endMinute), 0, 0);
+                
+                const updates = {
+                  title: formData.get('title') as string,
+                  description: formData.get('description') as string,
+                  event_location: formData.get('location') as string,
+                  event_type: formData.get('event_type') as string,
+                  max_attendees: formData.get('max_attendees') ? parseInt(formData.get('max_attendees') as string) : null,
+                  event_start_time: updatedStartDateTime.toISOString(),
+                  event_end_time: updatedEndDateTime.toISOString(),
+                  event_image_url: editingEvent.event_image_url || ''
+                };
+                handleEditEvent(editingEvent.id, updates);
+              }} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="edit_event_type">Event Type</Label>
-                  <Select name="event_type" defaultValue={editingEvent.event_type}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="in-person">In-Person</SelectItem>
-                      <SelectItem value="virtual">Virtual</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Label htmlFor="edit_title">Event Title</Label>
+                  <Input id="edit_title" name="title" defaultValue={editingEvent.title} placeholder="Enter event title" required />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label htmlFor="edit_max_attendees">Max Attendees</Label>
-                  <Input id="edit_max_attendees" name="max_attendees" type="number" defaultValue={editingEvent.max_attendees?.toString() || ''} placeholder="Optional" min="1" />
+                  <Label htmlFor="edit_description">Description</Label>
+                  <Textarea id="edit_description" name="description" defaultValue={editingEvent.description} placeholder="Describe your event" rows={3} />
                 </div>
-              </div>
 
-              <div className="flex justify-end space-x-2 pt-4">
-                <Button type="button" variant="outline" onClick={() => setEditingEvent(null)}>
-                  Cancel
-                </Button>
-                <Button type="submit" disabled={createLoading}>
-                  {createLoading ? "Updating..." : "Update Event"}
-                </Button>
-              </div>
-            </form>
-          </DialogContent>
-        </Dialog>}
+                <div className="space-y-6">
+                  <div className="space-y-4">
+                    <Label className="text-base font-medium">Event Start</Label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-2">
+                        <Label htmlFor="edit_start_date" className="text-sm">Date</Label>
+                        <Input 
+                          id="edit_start_date" 
+                          name="start_date" 
+                          type="date" 
+                          defaultValue={editStartDate.toISOString().split('T')[0]}
+                          required 
+                        />
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Label htmlFor="edit_start_time" className="text-sm">Time</Label>
+                        <Input 
+                          id="edit_start_time" 
+                          name="start_time" 
+                          type="time" 
+                          defaultValue={editStartTime}
+                          required 
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <Label className="text-base font-medium">Event End</Label>
+                    <div className="grid grid-cols-2 gap-3">
+                      <div className="space-y-2">
+                        <Label htmlFor="edit_end_date" className="text-sm">Date</Label>
+                        <Input 
+                          id="edit_end_date" 
+                          name="end_date" 
+                          type="date" 
+                          defaultValue={editEndDate.toISOString().split('T')[0]}
+                          required 
+                        />
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Label htmlFor="edit_end_time" className="text-sm">Time</Label>
+                        <Input 
+                          id="edit_end_time" 
+                          name="end_time" 
+                          type="time" 
+                          defaultValue={editEndTime}
+                          required 
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit_location">Location</Label>
+                  <Input id="edit_location" name="location" defaultValue={editingEvent.event_location} placeholder="Enter location or meeting link" />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit_cover_image">Cover Image</Label>
+                  <div className="max-w-md">
+                    <ImageUpload
+                      value={editingEvent.event_image_url || ''}
+                      onChange={(url) => {
+                        setEditingEvent(prev => prev ? {...prev, event_image_url: url} : null);
+                      }}
+                      aspectRatio={16/9}
+                      maxWidth={400}
+                      maxHeight={225}
+                      placeholder="Upload a cover image for your event"
+                      bucket="event-images"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_event_type">Event Type</Label>
+                    <Select name="event_type" defaultValue={editingEvent.event_type}>
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="in-person">In-Person</SelectItem>
+                        <SelectItem value="virtual">Virtual</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_max_attendees">Max Attendees</Label>
+                    <Input id="edit_max_attendees" name="max_attendees" type="number" defaultValue={editingEvent.max_attendees?.toString() || ''} placeholder="Optional" min="1" />
+                  </div>
+                </div>
+
+                <div className="flex justify-end space-x-2 pt-4">
+                  <Button type="button" variant="outline" onClick={() => setEditingEvent(null)}>
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={createLoading}>
+                    {createLoading ? "Updating..." : "Update Event"}
+                  </Button>
+                </div>
+              </form>
+            </DialogContent>
+          </Dialog>
+        );
+      })()}
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-8">
@@ -1055,42 +1100,20 @@ const Events = () => {
                               </DropdownMenuItem>
                              </DropdownMenuContent>
                            </DropdownMenu>
-                           <Button 
-                             variant="outline" 
-                             size="icon" 
-                             className="shrink-0"
-                             onClick={(e) => {
-                               e.stopPropagation();
-                               handleShareEvent(event);
-                             }}
-                           >
-                             <Share className="h-4 w-4" />
-                           </Button>
                          </>
                        ) : (
                          <>
-                           <Button 
-                             className="flex-1" 
-                             onClick={(e) => {
-                               e.stopPropagation();
-                               setShowLoginDialog(true);
-                             }} 
-                             variant="outline"
-                           >
-                             <LogIn className="w-4 h-4 mr-2" />
-                             Sign in to RSVP
-                           </Button>
-                           <Button 
-                             variant="outline" 
-                             size="icon" 
-                             className="shrink-0"
-                             onClick={(e) => {
-                               e.stopPropagation();
-                               handleShareEvent(event);
-                             }}
-                           >
-                             <Share className="h-4 w-4" />
-                           </Button>
+                            <Button 
+                              className="flex-1" 
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setShowLoginDialog(true);
+                              }} 
+                              variant="outline"
+                            >
+                              <LogIn className="w-4 h-4 mr-2" />
+                              Sign in to RSVP
+                            </Button>
                          </>
                        )}
                      </div>
