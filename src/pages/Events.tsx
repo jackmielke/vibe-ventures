@@ -143,6 +143,35 @@ const Events = () => {
     setCreateLoading(true);
     
     try {
+      // First, ensure user is a member of the community
+      const { data: membership, error: membershipError } = await supabase
+        .from('community_members')
+        .select('id')
+        .eq('community_id', '4202857f-13fd-4407-8906-3f8ffe63e510')
+        .eq('user_id', user.id)
+        .single();
+
+      if (membershipError && membershipError.code === 'PGRST116') {
+        // User is not a member, add them to the community
+        const { error: joinError } = await supabase
+          .from('community_members')
+          .insert([{
+            community_id: '4202857f-13fd-4407-8906-3f8ffe63e510',
+            user_id: user.id,
+            role: 'member'
+          }]);
+
+        if (joinError) {
+          console.error('Error joining community:', joinError);
+          toast({
+            title: "Unable to create event",
+            description: "Failed to join community. Please try again.",
+            variant: "destructive",
+          });
+          return;
+        }
+      }
+
       // Combine date and time for start and end
       const [startHour, startMinute] = startTime.split(':');
       const [endHour, endMinute] = endTime.split(':');
@@ -280,13 +309,17 @@ const Events = () => {
           </p>
           
           {user && (
-            <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
-              <DialogTrigger asChild>
-                <Button className="mb-8">
-                  <Plus className="w-4 h-4 mr-2" />
-                  Create New Event
-                </Button>
-              </DialogTrigger>
+            <div className="mb-8">
+              <p className="text-sm text-muted-foreground mb-4">
+                Signed in as {user.email}
+              </p>
+              <Dialog open={showCreateDialog} onOpenChange={setShowCreateDialog}>
+                <DialogTrigger asChild>
+                  <Button>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Create New Event
+                  </Button>
+                </DialogTrigger>
               <DialogContent className="sm:max-w-md">
                 <DialogHeader>
                   <DialogTitle>Create New Event</DialogTitle>
@@ -476,7 +509,8 @@ const Events = () => {
                   </div>
                 </form>
               </DialogContent>
-            </Dialog>
+              </Dialog>
+            </div>
           )}
         </div>
 
