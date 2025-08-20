@@ -33,6 +33,7 @@ interface Event {
   max_attendees: number | null;
   registration_required: boolean;
   created_by: string;
+  event_image_url?: string;
 }
 
 const Events = () => {
@@ -43,6 +44,7 @@ const Events = () => {
   const [showCreateDialog, setShowCreateDialog] = useState(false);
   const [showLoginDialog, setShowLoginDialog] = useState(false);
   const [editingEvent, setEditingEvent] = useState<Event | null>(null);
+  const [userAttendance, setUserAttendance] = useState<{[eventId: string]: string}>({});
   const [createLoading, setCreateLoading] = useState(false);
   const [publicUserId, setPublicUserId] = useState<string | null>(null);
   const [userIdLoading, setUserIdLoading] = useState(false);
@@ -57,7 +59,8 @@ const Events = () => {
     event_type: 'in-person',
     max_attendees: '',
     is_public: true,
-    registration_required: true
+    registration_required: true,
+    event_image_url: ''
   });
 
   const [startDate, setStartDate] = useState<Date>();
@@ -129,11 +132,6 @@ const Events = () => {
   };
 
   const fetchEvents = async () => {
-    if (!user) {
-      setLoading(false);
-      return;
-    }
-
     try {
       const { data, error } = await supabase
         .from('events')
@@ -143,19 +141,86 @@ const Events = () => {
         .order('event_start_time', { ascending: true });
 
       if (error) throw error;
-
-      // Filter to only show upcoming events (including today)
-      const now = new Date();
-      now.setHours(0, 0, 0, 0); // Start of today
-      const upcomingEvents = data?.filter(event => 
-        new Date(event.event_start_time) >= now
-      ) || [];
-
-      setEvents(upcomingEvents);
+      
+      setEvents(data || []);
+      
+      // Fetch user's RSVP status for each event if logged in
+      if (user && publicUserId) {
+        await fetchUserAttendance(data || []);
+      }
     } catch (error) {
       console.error('Error fetching events:', error);
+      toast({
+        title: "Error",
+        description: "Failed to load events",
+        variant: "destructive",
+      });
     } finally {
       setLoading(false);
+    }
+  };
+
+  const fetchUserAttendance = async (eventsList: Event[]) => {
+    try {
+      const { data, error } = await supabase
+        .from('event_attendees')
+        .select('event_id, rsvp_status')
+        .eq('user_id', publicUserId)
+        .in('event_id', eventsList.map(e => e.id));
+
+      if (error) throw error;
+
+      const attendanceMap: {[eventId: string]: string} = {};
+      data?.forEach(attendance => {
+        attendanceMap[attendance.event_id] = attendance.rsvp_status;
+      });
+      setUserAttendance(attendanceMap);
+    } catch (error) {
+      console.error('Error fetching user attendance:', error);
+    }
+  };
+
+  const handleRSVP = async (eventId: string) => {
+    if (!user || !publicUserId) {
+      setShowLoginDialog(true);
+      return;
+    }
+
+    try {
+      const currentStatus = userAttendance[eventId];
+      const newStatus = currentStatus === 'yes' ? 'no' : 'yes';
+
+      const { error } = await supabase
+        .from('event_attendees')
+        .upsert({
+          event_id: eventId,
+          user_id: publicUserId,
+          rsvp_status: newStatus,
+        });
+
+      if (error) throw error;
+
+      setUserAttendance(prev => ({
+        ...prev,
+        [eventId]: newStatus
+      }));
+
+      toast({
+        title: newStatus === 'yes' ? "RSVP Confirmed!" : "RSVP Cancelled",
+        description: newStatus === 'yes' 
+          ? "You're registered for this event" 
+          : "Your registration has been cancelled",
+      });
+
+      // Refresh events to update attendee count
+      fetchEvents();
+    } catch (error) {
+      console.error('Error updating RSVP:', error);
+      toast({
+        title: "Error",
+        description: "Failed to update RSVP status",
+        variant: "destructive",
+      });
     }
   };
 
@@ -171,7 +236,8 @@ const Events = () => {
       event_type: 'in-person',
       max_attendees: '',
       is_public: true,
-      registration_required: true
+      registration_required: true,
+      event_image_url: ''
     });
     setStartDate(undefined);
     setEndDate(undefined);
@@ -689,6 +755,33 @@ const Events = () => {
                         </div>
                       </div>
 
+                      <div className="flex items-center space-x-2">
+                        <input
+                          type="checkbox"
+                          id="registration_required"
+                          checked={formData.registration_required}
+                          onChange={(e) => setFormData({ ...formData, registration_required: e.target.checked })}
+                          className="rounded border border-input"
+                        />
+                        <Label htmlFor="registration_required">Registration Required</Label>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="event_image">Cover Image</Label>
+                        <Input
+                          id="event_image"
+                          type="file"
+                          accept="image/*"
+                          onChange={(e) => {
+                            const file = e.target.files?.[0];
+                            if (file) {
+                              // For now, we'll just store the file name. In a real app, you'd upload to storage
+                              setFormData({ ...formData, event_image_url: file.name });
+                            }
+                          }}
+                        />
+                      </div>
+
                       <div className="flex justify-end space-x-2 pt-4">
                         <Button
                           type="button"
@@ -844,7 +937,16 @@ const Events = () => {
               const isOwner = publicUserId && publicUserId === event.created_by;
               
               return (
-                <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm">
+                <Card key={event.id} className="group hover:shadow-lg transition-all duration-300 border-0 bg-card/60 backdrop-blur-sm overflow-hidden">
+                  {event.event_image_url && (
+                    <div className="aspect-video w-full overflow-hidden">
+                      <img 
+                        src={event.event_image_url} 
+                        alt={event.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  )}
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-2">
@@ -932,9 +1034,13 @@ const Events = () => {
                     </div>
                     
                     <div className="flex gap-2 mt-4">
-                      <Button className="flex-1 group-hover:bg-primary/90 transition-colors">
-                        RSVP
-                        <ExternalLink className="w-4 h-4 ml-2" />
+                      <Button 
+                        className="flex-1 group-hover:bg-primary/90 transition-colors"
+                        onClick={() => handleRSVP(event.id)}
+                        variant={userAttendance[event.id] === 'yes' ? 'secondary' : 'default'}
+                      >
+                        {userAttendance[event.id] === 'yes' ? 'RSVP\'d ✓' : 'RSVP'}
+                        {userAttendance[event.id] !== 'yes' && <ExternalLink className="w-4 h-4 ml-2" />}
                       </Button>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>

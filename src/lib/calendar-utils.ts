@@ -15,18 +15,21 @@ export interface CalendarEvent {
  */
 export const generateGoogleCalendarUrl = (event: CalendarEvent): string => {
   const formatDate = (dateStr: string) => {
-    return new Date(dateStr).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    return new Date(dateStr).toISOString().replace(/[:-]/g, '').replace(/\.\d{3}/, '');
   };
 
+  const baseUrl = 'https://calendar.google.com/calendar/render';
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: event.title,
     dates: `${formatDate(event.startTime)}/${formatDate(event.endTime)}`,
     details: event.description || '',
     location: event.location || '',
+    sf: 'true',
+    output: 'xml'
   });
 
-  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  return `${baseUrl}?${params.toString()}`;
 };
 
 /**
