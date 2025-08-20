@@ -1,0 +1,9 @@
+# Netlify redirects for meta tag generation
+/events/:eventId  /api/meta/:eventId  200!  User-Agent:facebookexternalhit/*
+/events/:eventId  /api/meta/:eventId  200!  User-Agent:Twitterbot/*
+/events/:eventId  /api/meta/:eventId  200!  User-Agent:LinkedInBot/*
+/events/:eventId  /api/meta/:eventId  200!  User-Agent:WhatsApp/*
+/events/:eventId  /api/meta/:eventId  200!  User-Agent:TelegramBot/*
+
+# Fallback to normal app for regular users
+/*  /index.html  200
