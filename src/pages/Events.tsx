@@ -91,7 +91,7 @@ const Events = () => {
 
   useEffect(() => {
     fetchEvents(activeTab);
-  }, [user, activeTab]);
+  }, [user, activeTab, publicUserId]);
 
   const getPublicUserId = async (authUserId: string) => {
     try {
