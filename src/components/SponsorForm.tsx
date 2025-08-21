@@ -19,10 +19,10 @@ export const SponsorForm = () => {
   const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
   const { toast } = useToast();
   const sanitizeInput = (value: string) => {
-    // Basic HTML sanitization
+    // Basic HTML sanitization - preserve spaces and line breaks
     return value
       .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-      .replace(/<[^>]*>?/gm, '')
+      .replace(/<(?!br\s*\/?>)[^>]*>/gm, '') // Allow <br> tags but remove other HTML
       .trim();
   };
 

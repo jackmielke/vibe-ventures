@@ -236,15 +236,35 @@ const EventDetail = () => {
 
     try {
       const newStatus = userAttendance === 'yes' ? 'no' : 'yes';
-      const { error } = await supabase
+      
+      // Check if attendance record exists
+      const { data: existingAttendance } = await supabase
         .from('event_attendees')
-        .upsert({
-          event_id: event.id,
-          user_id: publicUserId,
-          rsvp_status: newStatus
-        });
+        .select('id')
+        .eq('event_id', event.id)
+        .eq('user_id', publicUserId)
+        .maybeSingle();
 
-      if (error) throw error;
+      if (existingAttendance) {
+        // Update existing record
+        const { error } = await supabase
+          .from('event_attendees')
+          .update({ rsvp_status: newStatus })
+          .eq('id', existingAttendance.id);
+        
+        if (error) throw error;
+      } else {
+        // Insert new record
+        const { error } = await supabase
+          .from('event_attendees')
+          .insert({
+            event_id: event.id,
+            user_id: publicUserId,
+            rsvp_status: newStatus
+          });
+        
+        if (error) throw error;
+      }
 
       setUserAttendance(newStatus);
       toast({
