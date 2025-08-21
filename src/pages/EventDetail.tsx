@@ -401,12 +401,14 @@ const EventDetail = () => {
                     <div>
                       <p className="font-medium">Location</p>
                       <p className="text-sm text-muted-foreground">
-                        {user ? (
+                        {user && userAttendance === 'yes' ? (
                           event.event_location.includes('zoom.us') || 
                           event.event_location.includes('meet.google') || 
                           event.event_location.includes('teams.microsoft') 
                             ? 'Online (Link shared with attendees)' 
                             : event.event_location
+                        ) : user ? (
+                          'RSVP to view location'
                         ) : (
                           'Sign in to view location'
                         )}
