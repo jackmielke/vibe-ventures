@@ -591,11 +591,11 @@ const Admin = () => {
                         
                         <div>
                           <strong>Excited to build:</strong>
-                          <p className="text-sm mt-1">{app.excited_to_build}</p>
+                          <p className="text-sm mt-1 whitespace-pre-wrap">{app.excited_to_build}</p>
                         </div>
                         <div>
                           <strong>Contribution:</strong>
-                          <p className="text-sm mt-1">{app.contribution}</p>
+                          <p className="text-sm mt-1 whitespace-pre-wrap">{app.contribution}</p>
                         </div>
                         <div>
                           <strong>Seeking experiences:</strong>
@@ -610,7 +610,7 @@ const Admin = () => {
                         {app.anything_else && (
                           <div>
                             <strong>Anything else:</strong>
-                            <p className="text-sm mt-1">{app.anything_else}</p>
+                            <p className="text-sm mt-1 whitespace-pre-wrap">{app.anything_else}</p>
                           </div>
                         )}
                       </div>
