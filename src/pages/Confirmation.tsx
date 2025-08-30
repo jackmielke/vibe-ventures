@@ -275,11 +275,11 @@ const Confirmation = () => {
                     <p>✨ Surprise moments + community experiences designed by the Vibe Code team</p>
                     <p>✨ Healthy community lunches during the week</p>
                   </div>
-                  <div className="mt-4 p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                    <p className="text-sm text-amber-800">
-                      👉 While we had hoped to offer scholarships this round, sponsorships have not come to fruition. 
-                      We encourage you to take the leap now — this residency is an investment in yourself, your work, 
-                      and the community you'll co-create.
+                  <div className="mt-4 p-4 bg-primary/10 border border-primary/30 rounded-lg">
+                    <p className="text-sm text-primary/90 font-medium">
+                      💡 <strong>Pricing not working for you?</strong> Please reach out — we're open to creative solutions! 
+                      While sponsorships for scholarships haven't come through this round, we believe this residency is 
+                      an investment in yourself, your work, and the community you'll co-create. Let's find a way to make it work.
                     </p>
                   </div>
                 </CardContent>
