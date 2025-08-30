@@ -20,7 +20,7 @@ const Index = () => {
       <div data-section="included"><Included /></div>
       <div data-section="who-is-this-for"><WhoIsThisFor /></div>
       <div data-section="location"><Location /></div>
-      <div data-section="cost"><Cost /></div>
+      {/* <div data-section="cost"><Cost /></div> */}
       <Footer />
     </div>
   );
