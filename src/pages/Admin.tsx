@@ -278,12 +278,16 @@ const Admin = () => {
       setSponsors(sponsorData || []);
 
       // Load users
-      const { data: userData } = await supabase
+      console.log('Loading users...');
+      const { data: userData, error: usersError } = await supabase
         .from("users")
         .select("*")
         .order("created_at", { ascending: false });
       
+      console.log('Users data:', userData);
+      console.log('Users error:', usersError);
       setUsers(userData || []);
+      console.log('Users state set to:', userData || []);
 
       // Load community settings (get the first Vibe Code Residency community if multiple exist)
       const { data: communities, error } = await supabase
