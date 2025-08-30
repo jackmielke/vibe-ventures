@@ -313,7 +313,11 @@ const Confirmation = () => {
                             </div>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="venmo" id="venmo" />
-                              <Label htmlFor="venmo">Venmo</Label>
+                              <Label htmlFor="venmo">Venmo (@Jack-Mielke)</Label>
+                            </div>
+                            <div className="flex items-center space-x-2">
+                              <RadioGroupItem value="other" id="other" />
+                              <Label htmlFor="other">Other (specify below)</Label>
                             </div>
                           </RadioGroup>
                         </FormControl>
