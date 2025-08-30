@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LanguageToggle } from "@/components/LanguageToggle";
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -26,8 +25,7 @@ export function Navigation() {
   return (
     <>
       {/* Navigation Button */}
-      <div className="fixed top-4 right-4 z-50 flex gap-2">
-        <LanguageToggle />
+      <div className="fixed top-4 right-4 z-50">
         <Button
           variant="outline"
           size="sm"

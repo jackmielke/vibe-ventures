@@ -3,10 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
-import { useTranslation } from "@/hooks/useTranslation";
-
 export function Hero() {
-  const { t } = useTranslation();
   return <AuroraBackground className="min-h-screen bg-black dark">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
         
@@ -21,7 +18,7 @@ export function Hero() {
         duration: 1
       }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 leading-tight text-center">
           <span className="bg-gradient-to-r from-blue-400 via-emerald-400 to-green-400 bg-clip-text text-transparent">
-            {t('hero.title')}
+            Vibe Code Residency
           </span>
         </motion.h1>
 
@@ -45,7 +42,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">{t('hero.subtitle')}</motion.p>
+      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">15 residents. 30 days. A living lab for AI, community, crypto, and frontier vibes ⚡️</motion.p>
 
 
         <motion.div initial={{
@@ -72,7 +69,7 @@ export function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-400"></span>
             </span>
-            {t('hero.date')}
+            October 18 - November 15, 2025
           </motion.div>
           
           <motion.div initial={{
@@ -84,7 +81,7 @@ export function Hero() {
         }} transition={{
           delay: 1.2,
           duration: 1
-        }} className="text-xs md:text-sm text-slate-400">📍 {t('hero.location')}</motion.div>
+        }} className="text-xs md:text-sm text-slate-400">📍 San Martín de los Andes, Argentina</motion.div>
         </motion.div>
 
         <motion.div initial={{
@@ -98,10 +95,10 @@ export function Hero() {
         duration: 1
       }} className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center mb-6 md:mb-8">
           <Button variant="default" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto bg-white text-black hover:bg-slate-200 w-full sm:w-auto" onClick={() => window.location.href = '/form'}>
-            {t('hero.apply')}
+            Apply to Join
           </Button>
           <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-white/30 text-white hover:bg-white/10 w-full sm:w-auto" onClick={() => window.location.href = '/sponsorship'}>
-            {t('hero.partner')}
+            Partner With Us
           </Button>
         </motion.div>
 
