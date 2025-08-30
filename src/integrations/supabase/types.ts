@@ -89,7 +89,7 @@ export type Database = {
           invite_code: string | null
           name: string
           privacy_level: string
-          thumbnail_url: string | null
+          telegram_bot_url: string | null
           universal_id: string
           updated_at: string
         }
@@ -108,7 +108,7 @@ export type Database = {
           invite_code?: string | null
           name: string
           privacy_level?: string
-          thumbnail_url?: string | null
+          telegram_bot_url?: string | null
           universal_id: string
           updated_at?: string
         }
@@ -127,7 +127,7 @@ export type Database = {
           invite_code?: string | null
           name?: string
           privacy_level?: string
-          thumbnail_url?: string | null
+          telegram_bot_url?: string | null
           universal_id?: string
           updated_at?: string
         }
@@ -214,6 +214,13 @@ export type Database = {
             columns: ["community_id"]
             isOneToOne: false
             referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "community_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
             referencedColumns: ["id"]
           },
         ]
@@ -520,7 +527,15 @@ export type Database = {
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "user_roles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       users: {
         Row: {
@@ -616,12 +631,20 @@ export type Database = {
       }
     }
     Functions: {
+      check_community_membership: {
+        Args: { _auth_user_id: string; _community_id: string }
+        Returns: boolean
+      }
       ensure_unique_universal_id: {
         Args: { table_name: string }
         Returns: string
       }
       generate_universal_id: {
         Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      get_user_id_from_auth: {
+        Args: { auth_user_id: string }
         Returns: string
       }
       has_role: {
