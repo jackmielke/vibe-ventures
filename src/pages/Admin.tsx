@@ -215,9 +215,11 @@ const Admin = () => {
         });
       } else {
         console.log('Access denied - user is not admin');
+        // Still load data so users can see what's available
+        loadData();
         toast({
-          title: "Access Denied",
-          description: "You don't have admin privileges.",
+          title: "Limited Access",
+          description: "Showing read-only view. Contact an admin for full access.",
           variant: "destructive",
         });
       }
