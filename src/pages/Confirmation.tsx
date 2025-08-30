@@ -210,6 +210,18 @@ const Confirmation = () => {
                                 <p>• Cabin: $180/night ($5,400/month)</p>
                               </div>
                             </div>
+                            
+                            <div className="border border-border rounded-lg p-4 space-y-2">
+                              <div className="flex items-center space-x-2">
+                                <RadioGroupItem value="other" id="other" />
+                                <Label htmlFor="other" className="font-semibold">
+                                  Other (Airbnb, separate space)
+                                </Label>
+                              </div>
+                              <p className="ml-6 text-sm text-muted-foreground">
+                                Independent accommodation outside of residency house and official hotel
+                              </p>
+                            </div>
                           </RadioGroup>
                         </FormControl>
                         <FormMessage />
