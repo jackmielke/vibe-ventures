@@ -156,11 +156,29 @@ const Admin = () => {
 
   const checkAdminAccess = async (userSession: Session) => {
     try {
-      // Check if user has admin role
+      // First, get the internal user ID
+      const { data: userData } = await supabase
+        .from('users')
+        .select('id')
+        .eq('auth_user_id', userSession.user.id)
+        .single();
+
+      if (!userData) {
+        toast({
+          title: "Error",
+          description: "User profile not found. Please contact support.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      const internalUserId = userData.id;
+
+      // Check if user has admin role using internal user ID
       const { data: userRole } = await supabase
         .from('user_roles')
         .select('role')
-        .eq('user_id', userSession.user.id)
+        .eq('user_id', internalUserId)
         .eq('role', 'admin')
         .single();
 
@@ -173,7 +191,7 @@ const Admin = () => {
       if (userRole || adminCount === 0) {
         // If no admins exist, automatically make this user an admin
         if (adminCount === 0) {
-          await makeFirstAdmin(userSession);
+          await makeFirstAdmin(internalUserId);
         }
         
         loadData();
@@ -198,12 +216,12 @@ const Admin = () => {
     }
   };
 
-  const makeFirstAdmin = async (userSession: Session) => {
+  const makeFirstAdmin = async (internalUserId: string) => {
     try {
       const { error } = await supabase
         .from('user_roles')
         .insert({
-          user_id: userSession.user.id,
+          user_id: internalUserId,
           role: 'admin'
         });
 
