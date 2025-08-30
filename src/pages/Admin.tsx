@@ -156,6 +156,10 @@ const Admin = () => {
 
   const checkAdminAccess = async (userSession: Session) => {
     try {
+      console.log('Current user session:', userSession.user);
+      console.log('User email:', userSession.user.email);
+      console.log('User auth ID:', userSession.user.id);
+      
       // First, get the internal user ID
       const { data: userData } = await supabase
         .from('users')
@@ -163,7 +167,10 @@ const Admin = () => {
         .eq('auth_user_id', userSession.user.id)
         .single();
 
+      console.log('Internal user data:', userData);
+
       if (!userData) {
+        console.error('No user profile found for auth ID:', userSession.user.id);
         toast({
           title: "Error",
           description: "User profile not found. Please contact support.",
@@ -173,14 +180,17 @@ const Admin = () => {
       }
 
       const internalUserId = userData.id;
+      console.log('Internal user ID:', internalUserId);
 
       // Check if user has admin role using internal user ID
-      const { data: userRole } = await supabase
+      const { data: userRole, error: roleError } = await supabase
         .from('user_roles')
         .select('role')
         .eq('user_id', internalUserId)
         .eq('role', 'admin')
         .single();
+
+      console.log('User role query result:', userRole, 'Error:', roleError);
 
       // Count total admins to allow first admin creation
       const { count: adminCount } = await supabase
@@ -188,18 +198,23 @@ const Admin = () => {
         .select('*', { count: 'exact', head: true })
         .eq('role', 'admin');
 
+      console.log('Total admin count:', adminCount);
+
       if (userRole || adminCount === 0) {
         // If no admins exist, automatically make this user an admin
         if (adminCount === 0) {
+          console.log('No admins exist, making first admin');
           await makeFirstAdmin(internalUserId);
         }
         
+        console.log('Loading admin data...');
         loadData();
         toast({
           title: "Welcome to Admin",
           description: adminCount === 0 ? "You are now the first admin!" : "Authentication successful!",
         });
       } else {
+        console.log('Access denied - user is not admin');
         toast({
           title: "Access Denied",
           description: "You don't have admin privileges.",
