@@ -22,7 +22,6 @@ const formSchema = z.object({
   housingOption: z.string().min(1, "Please select a housing option"),
   hotelRoom: z.string().optional(),
   paymentMethod: z.string().min(1, "Please select a payment method"),
-  paymentDetails: z.string().min(1, "Payment details are required"),
   foodPreferences: z.string().optional(),
   mediaRelease: z.boolean().refine(val => val === true, {
     message: "You must agree to the media release"
@@ -41,7 +40,6 @@ const Confirmation = () => {
       housingOption: "",
       hotelRoom: "",
       paymentMethod: "",
-      paymentDetails: "",
       foodPreferences: "",
       mediaRelease: false,
       cancellationPolicy: false
@@ -256,7 +254,7 @@ const Confirmation = () => {
                             </div>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="paypal" id="paypal" />
-                              <Label htmlFor="paypal">PayPal</Label>
+                              <Label htmlFor="paypal">PayPal (@jackmielke)</Label>
                             </div>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="venmo" id="venmo" />
@@ -267,16 +265,6 @@ const Confirmation = () => {
                               <Label htmlFor="other">Other (specify below)</Label>
                             </div>
                           </RadioGroup>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>} />
-
-                  <FormField control={form.control} name="paymentDetails" render={({
-                  field
-                }) => <FormItem>
-                        <FormLabel>Payment Details</FormLabel>
-                        <FormControl>
-                          <Textarea placeholder="Please provide your payment details (account info, email, etc.)" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>} />
