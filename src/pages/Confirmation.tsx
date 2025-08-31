@@ -27,6 +27,7 @@ const confirmationSchema = z.object({
   housingOption: z.string().min(1, "Please select a housing option"),
   hotelRoom: z.string().optional(),
   paymentMethod: z.string().min(1, "Please select a payment method"),
+  otherPaymentMethod: z.string().optional(),
   foodPreferences: z.string().optional(),
   mediaRelease: z.boolean().refine(val => val === true, {
     message: "You must agree to the media release"
@@ -41,6 +42,7 @@ const Confirmation = () => {
   const [applicantData, setApplicantData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedHousing, setSelectedHousing] = useState<string>("");
+  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<string>("");
 
   const emailForm = useForm<z.infer<typeof emailSchema>>({
     resolver: zodResolver(emailSchema),
@@ -492,7 +494,14 @@ const Confirmation = () => {
                         <FormItem className="space-y-3">
                           <FormLabel>Choose your preferred payment method</FormLabel>
                           <FormControl>
-                            <RadioGroup onValueChange={field.onChange} value={field.value} className="space-y-2">
+                            <RadioGroup 
+                              onValueChange={(value) => {
+                                field.onChange(value);
+                                setSelectedPaymentMethod(value);
+                              }} 
+                              value={field.value} 
+                              className="space-y-2"
+                            >
                               <div className="flex items-center space-x-2">
                                 <RadioGroupItem value="wire" id="wire" />
                                 <Label htmlFor="wire">Wire Transfer</Label>
@@ -515,6 +524,27 @@ const Confirmation = () => {
                         </FormItem>
                       )}
                     />
+
+                    {selectedPaymentMethod === "other" && (
+                      <FormField 
+                        control={confirmationForm.control} 
+                        name="otherPaymentMethod" 
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Specify Payment Method</FormLabel>
+                            <FormControl>
+                              <Input 
+                                placeholder="e.g., Zelle, Cash App, Crypto..." 
+                                {...field} 
+                              />
+                            </FormControl>
+                            <FormDescription>
+                              Please specify your preferred payment method
+                            </FormDescription>
+                          </FormItem>
+                        )}
+                      />
+                    )}
                   </CardContent>
                 </Card>
 
