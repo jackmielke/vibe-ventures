@@ -228,9 +228,7 @@ const Confirmation = () => {
                   </div>
                   <div className="mt-4 p-4 bg-primary/10 border border-primary/30 rounded-lg">
                     <p className="text-sm text-primary/90 font-medium">
-                      💡 <strong>Pricing not working for you?</strong> Please reach out — we're open to creative solutions! 
-                      While sponsorships for scholarships haven't come through this round, we believe this residency is 
-                      an investment in yourself, your work, and the community you'll co-create. Let's find a way to make it work.
+                      👉 We're currently pausing scholarships and will share updates if this changes. If you have aligned sponsors in mind or want to share how this impacts you, we're open to chat.
                     </p>
                   </div>
                 </CardContent>
