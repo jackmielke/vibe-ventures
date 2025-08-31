@@ -7,43 +7,32 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft } from "lucide-react";
-import {
-  Form,
-  FormControl,
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { toast } from "@/components/ui/use-toast";
-
 const formSchema = z.object({
-  acceptInvitation: z.boolean().refine((val) => val === true, {
-    message: "You must accept the invitation to proceed",
+  acceptInvitation: z.boolean().refine(val => val === true, {
+    message: "You must accept the invitation to proceed"
   }),
-  edgeCityTicket: z.boolean().refine((val) => val === true, {
-    message: "You must confirm your Edge City ticket purchase",
+  edgeCityTicket: z.boolean().refine(val => val === true, {
+    message: "You must confirm your Edge City ticket purchase"
   }),
   housingOption: z.string().min(1, "Please select a housing option"),
   hotelRoom: z.string().optional(),
   paymentMethod: z.string().min(1, "Please select a payment method"),
   paymentDetails: z.string().min(1, "Payment details are required"),
   foodPreferences: z.string().optional(),
-  mediaRelease: z.boolean().refine((val) => val === true, {
-    message: "You must agree to the media release",
+  mediaRelease: z.boolean().refine(val => val === true, {
+    message: "You must agree to the media release"
   }),
-  cancellationPolicy: z.boolean().refine((val) => val === true, {
-    message: "You must acknowledge the cancellation policy",
-  }),
+  cancellationPolicy: z.boolean().refine(val => val === true, {
+    message: "You must acknowledge the cancellation policy"
+  })
 });
-
 const Confirmation = () => {
   const [selectedHousing, setSelectedHousing] = useState<string>("");
-  
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -55,27 +44,19 @@ const Confirmation = () => {
       paymentDetails: "",
       foodPreferences: "",
       mediaRelease: false,
-      cancellationPolicy: false,
-    },
+      cancellationPolicy: false
+    }
   });
-
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     console.log(values);
     toast({
       title: "Form submitted successfully!",
-      description: "We'll process your confirmation and get back to you soon.",
+      description: "We'll process your confirmation and get back to you soon."
     });
   };
-
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+  return <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
       <div className="fixed top-4 left-4 z-50">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => window.location.href = '/'}
-          className="bg-card/80 backdrop-blur-sm border-primary/20 hover:bg-card/90"
-        >
+        <Button variant="outline" size="sm" onClick={() => window.location.href = '/'} className="bg-card/80 backdrop-blur-sm border-primary/20 hover:bg-card/90">
           <ArrowLeft size={16} className="mr-2" />
           Back to Site
         </Button>
@@ -103,16 +84,11 @@ const Confirmation = () => {
                   <CardTitle>Step 1: Accept Your Invitation</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <FormField
-                    control={form.control}
-                    name="acceptInvitation"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                  <FormField control={form.control} name="acceptInvitation" render={({
+                  field
+                }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                         <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
+                          <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
                           <FormLabel>
@@ -120,9 +96,7 @@ const Confirmation = () => {
                           </FormLabel>
                         </div>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </CardContent>
               </Card>
 
@@ -135,16 +109,11 @@ const Confirmation = () => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <FormField
-                    control={form.control}
-                    name="edgeCityTicket"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                  <FormField control={form.control} name="edgeCityTicket" render={({
+                  field
+                }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                         <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
+                          <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
                           <FormLabel>
@@ -155,9 +124,7 @@ const Confirmation = () => {
                           </FormDescription>
                         </div>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </CardContent>
               </Card>
 
@@ -170,20 +137,14 @@ const Confirmation = () => {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="housingOption"
-                    render={({ field }) => (
-                      <FormItem className="space-y-3">
+                  <FormField control={form.control} name="housingOption" render={({
+                  field
+                }) => <FormItem className="space-y-3">
                         <FormControl>
-                          <RadioGroup
-                            onValueChange={(value) => {
-                              field.onChange(value);
-                              setSelectedHousing(value);
-                            }}
-                            value={field.value}
-                            className="space-y-4"
-                          >
+                          <RadioGroup onValueChange={value => {
+                      field.onChange(value);
+                      setSelectedHousing(value);
+                    }} value={field.value} className="space-y-4">
                             <div className="border border-border rounded-lg p-4 space-y-2">
                               <div className="flex items-center space-x-2">
                                 <RadioGroupItem value="residency-house" id="residency-house" />
@@ -225,16 +186,11 @@ const Confirmation = () => {
                           </RadioGroup>
                         </FormControl>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
 
-                  {selectedHousing === "official-hotel" && (
-                    <FormField
-                      control={form.control}
-                      name="hotelRoom"
-                      render={({ field }) => (
-                        <FormItem>
+                  {selectedHousing === "official-hotel" && <FormField control={form.control} name="hotelRoom" render={({
+                  field
+                }) => <FormItem>
                           <FormLabel>Select Hotel Room Type</FormLabel>
                           <FormControl>
                             <RadioGroup onValueChange={field.onChange} value={field.value}>
@@ -256,10 +212,7 @@ const Confirmation = () => {
                               </div>
                             </RadioGroup>
                           </FormControl>
-                        </FormItem>
-                      )}
-                    />
-                  )}
+                        </FormItem>} />}
                 </CardContent>
               </Card>
 
@@ -291,18 +244,12 @@ const Confirmation = () => {
                   <CardTitle>Step 4: Payment Method</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="paymentMethod"
-                    render={({ field }) => (
-                      <FormItem className="space-y-3">
+                  <FormField control={form.control} name="paymentMethod" render={({
+                  field
+                }) => <FormItem className="space-y-3">
                         <FormLabel>Choose your preferred payment method</FormLabel>
                         <FormControl>
-                          <RadioGroup
-                            onValueChange={field.onChange}
-                            value={field.value}
-                            className="space-y-2"
-                          >
+                          <RadioGroup onValueChange={field.onChange} value={field.value} className="space-y-2">
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="wire" id="wire" />
                               <Label htmlFor="wire">Wire Transfer</Label>
@@ -322,26 +269,17 @@ const Confirmation = () => {
                           </RadioGroup>
                         </FormControl>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
 
-                  <FormField
-                    control={form.control}
-                    name="paymentDetails"
-                    render={({ field }) => (
-                      <FormItem>
+                  <FormField control={form.control} name="paymentDetails" render={({
+                  field
+                }) => <FormItem>
                         <FormLabel>Payment Details</FormLabel>
                         <FormControl>
-                          <Textarea
-                            placeholder="Please provide your payment details (account info, email, etc.)"
-                            {...field}
-                          />
+                          <Textarea placeholder="Please provide your payment details (account info, email, etc.)" {...field} />
                         </FormControl>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </CardContent>
               </Card>
 
@@ -351,24 +289,17 @@ const Confirmation = () => {
                   <CardTitle>Step 5: Food Preferences & Allergies</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <FormField
-                    control={form.control}
-                    name="foodPreferences"
-                    render={({ field }) => (
-                      <FormItem>
+                  <FormField control={form.control} name="foodPreferences" render={({
+                  field
+                }) => <FormItem>
                         <FormLabel>Food preferences, dietary restrictions, or allergies</FormLabel>
                         <FormControl>
-                          <Textarea
-                            placeholder="Let us know about any dietary needs, allergies, or preferences..."
-                            {...field}
-                          />
+                          <Textarea placeholder="Let us know about any dietary needs, allergies, or preferences..." {...field} />
                         </FormControl>
                         <FormDescription>
                           This helps us plan community meals and ensure everyone's dietary needs are met
                         </FormDescription>
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </CardContent>
               </Card>
 
@@ -378,16 +309,11 @@ const Confirmation = () => {
                   <CardTitle>Step 6: Legal Agreements</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="mediaRelease"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                  <FormField control={form.control} name="mediaRelease" render={({
+                  field
+                }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                         <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
+                          <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
                           <FormLabel>
@@ -398,20 +324,13 @@ const Confirmation = () => {
                           </FormDescription>
                         </div>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
 
-                  <FormField
-                    control={form.control}
-                    name="cancellationPolicy"
-                    render={({ field }) => (
-                      <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                  <FormField control={form.control} name="cancellationPolicy" render={({
+                  field
+                }) => <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                         <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={field.onChange}
-                          />
+                          <Checkbox checked={field.value} onCheckedChange={field.onChange} />
                         </FormControl>
                         <div className="space-y-1 leading-none">
                           <FormLabel>
@@ -423,9 +342,7 @@ const Confirmation = () => {
                           </FormDescription>
                         </div>
                         <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      </FormItem>} />
                 </CardContent>
               </Card>
 
@@ -437,7 +354,7 @@ const Confirmation = () => {
                 <CardContent>
                   <div className="space-y-2">
                     <p>🌐 You'll be added to the private Telegram group</p>
-                    <p>💫 We'll start working on your resident bio for the website</p>
+                    <p>💫 We'll start working on your resident bio</p>
                     <p>🔥 You'll gain early access to pre-residency calls + co-creation</p>
                   </div>
                 </CardContent>
@@ -453,8 +370,6 @@ const Confirmation = () => {
           </Form>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Confirmation;
