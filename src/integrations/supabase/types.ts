@@ -16,14 +16,24 @@ export type Database = {
     Tables: {
       applications: {
         Row: {
+          accept_invitation: boolean | null
           anything_else: string | null
+          cancellation_policy: boolean | null
           community_id: string | null
+          confirmation_status: string | null
+          confirmed_at: string | null
           contribution: string | null
           created_at: string
+          edge_city_ticket: boolean | null
           email: string
           excited_to_build: string | null
+          food_preferences: string | null
           full_name: string
+          hotel_room: string | null
+          housing_option: string | null
           id: string
+          media_release: boolean | null
+          payment_method: string | null
           planning_dev_connect: boolean | null
           residency_tier: string | null
           seeking_experiences: string[] | null
@@ -32,14 +42,24 @@ export type Database = {
           want_house_accommodation: boolean | null
         }
         Insert: {
+          accept_invitation?: boolean | null
           anything_else?: string | null
+          cancellation_policy?: boolean | null
           community_id?: string | null
+          confirmation_status?: string | null
+          confirmed_at?: string | null
           contribution?: string | null
           created_at?: string
+          edge_city_ticket?: boolean | null
           email: string
           excited_to_build?: string | null
+          food_preferences?: string | null
           full_name: string
+          hotel_room?: string | null
+          housing_option?: string | null
           id?: string
+          media_release?: boolean | null
+          payment_method?: string | null
           planning_dev_connect?: boolean | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
@@ -48,14 +68,24 @@ export type Database = {
           want_house_accommodation?: boolean | null
         }
         Update: {
+          accept_invitation?: boolean | null
           anything_else?: string | null
+          cancellation_policy?: boolean | null
           community_id?: string | null
+          confirmation_status?: string | null
+          confirmed_at?: string | null
           contribution?: string | null
           created_at?: string
+          edge_city_ticket?: boolean | null
           email?: string
           excited_to_build?: string | null
+          food_preferences?: string | null
           full_name?: string
+          hotel_room?: string | null
+          housing_option?: string | null
           id?: string
+          media_release?: boolean | null
+          payment_method?: string | null
           planning_dev_connect?: boolean | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
