@@ -37,7 +37,7 @@ const confirmationSchema = z.object({
 });
 
 const Confirmation = () => {
-  const [step, setStep] = useState<'email' | 'confirmation'>('email');
+  const [step, setStep] = useState<'email' | 'confirmation' | 'success'>('email');
   const [applicantData, setApplicantData] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedHousing, setSelectedHousing] = useState<string>("");
@@ -147,15 +147,8 @@ const Confirmation = () => {
         return;
       }
 
-      toast({
-        title: "Confirmation submitted successfully! ✨",
-        description: "We'll process your confirmation and get back to you soon with next steps."
-      });
-
-      // Reset form or redirect
-      setTimeout(() => {
-        window.location.href = '/';
-      }, 3000);
+      // Show success state instead of toast and redirect
+      setStep('success');
     } catch (error) {
       toast({
         title: "Error",
@@ -197,7 +190,63 @@ const Confirmation = () => {
             </p>
           </div>
 
-          {step === 'email' ? (
+          {step === 'success' ? (
+            <div className="text-center space-y-8 max-w-2xl mx-auto">
+              <div className="relative">
+                <div className="w-32 h-32 mx-auto bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mb-8 animate-pulse">
+                  <span className="text-6xl">🎉</span>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full blur-xl animate-pulse"></div>
+              </div>
+              
+              <div className="space-y-4">
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
+                  You're all set, {applicantData?.full_name}! ✨
+                </h2>
+                <p className="text-lg text-muted-foreground">
+                  Your confirmation has been submitted successfully. We're so excited to have you join us!
+                </p>
+              </div>
+
+              <div className="bg-gradient-to-r from-secondary/10 to-primary/10 rounded-2xl p-8 border border-primary/20">
+                <h3 className="text-xl font-semibold mb-4 text-primary">What happens next?</h3>
+                <div className="space-y-3 text-left">
+                  <div className="flex items-start space-x-3">
+                    <span className="text-primary font-bold">1.</span>
+                    <span>We'll review your confirmation within 24 hours</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <span className="text-primary font-bold">2.</span>
+                    <span>You'll receive an email with payment instructions and next steps</span>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <span className="text-primary font-bold">3.</span>
+                    <span>Join our community chat to start connecting with other residents</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button 
+                  onClick={() => window.location.href = '/'}
+                  className="bg-gradient-to-r from-secondary to-primary hover:from-secondary/90 hover:to-primary/90"
+                >
+                  Back to Home ✨
+                </Button>
+                <Button 
+                  variant="outline"
+                  onClick={() => {
+                    setStep('email');
+                    emailForm.reset();
+                    confirmationForm.reset();
+                    setApplicantData(null);
+                  }}
+                >
+                  Submit Another Confirmation
+                </Button>
+              </div>
+            </div>
+          ) : step === 'email' ? (
             <Card className="max-w-md mx-auto">
               <CardHeader>
                 <CardTitle>Find Your Application</CardTitle>
