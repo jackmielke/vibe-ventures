@@ -121,35 +121,64 @@ const Confirmation = () => {
 
   const handleConfirmationSubmit = async (values: z.infer<typeof confirmationSchema>) => {
     setIsLoading(true);
+    console.log('Submitting confirmation with values:', values);
+    console.log('Applicant data:', applicantData);
+    
     try {
-      const { error } = await supabase
+      const updateData = {
+        accept_invitation: values.acceptInvitation,
+        edge_city_ticket: values.edgeCityTicket,
+        housing_option: values.housingOption,
+        hotel_room: values.hotelRoom || null,
+        payment_method: values.paymentMethod,
+        food_preferences: values.foodPreferences || null,
+        media_release: values.mediaRelease,
+        cancellation_policy: values.cancellationPolicy,
+        confirmation_status: 'confirmed',
+        confirmed_at: new Date().toISOString()
+      };
+      
+      console.log('Update data being sent:', updateData);
+      console.log('Updating application ID:', applicantData.id);
+
+      const { data, error } = await supabase
         .from('applications')
-        .update({
-          accept_invitation: values.acceptInvitation,
-          edge_city_ticket: values.edgeCityTicket,
-          housing_option: values.housingOption,
-          hotel_room: values.hotelRoom || null,
-          payment_method: values.paymentMethod,
-          food_preferences: values.foodPreferences || null,
-          media_release: values.mediaRelease,
-          cancellation_policy: values.cancellationPolicy,
-          confirmation_status: 'confirmed',
-          confirmed_at: new Date().toISOString()
-        })
-        .eq('id', applicantData.id);
+        .update(updateData)
+        .eq('id', applicantData.id)
+        .select();
+
+      console.log('Supabase response:', { data, error });
 
       if (error) {
+        console.error('Supabase error:', error);
         toast({
           title: "Error",
-          description: "There was an error saving your confirmation. Please try again.",
+          description: `There was an error saving your confirmation: ${error.message}`,
           variant: "destructive"
         });
         return;
       }
 
-      // Show success state instead of toast and redirect
+      console.log('Confirmation submitted successfully!');
+      
+      // Trigger confetti
+      const confetti = (await import('canvas-confetti')).default;
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+      
+      // Show success state
       setStep('success');
+      
+      // Redirect after 4 seconds
+      setTimeout(() => {
+        window.location.href = '/';
+      }, 4000);
+      
     } catch (error) {
+      console.error('Unexpected error:', error);
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
@@ -191,59 +220,20 @@ const Confirmation = () => {
           </div>
 
           {step === 'success' ? (
-            <div className="text-center space-y-8 max-w-2xl mx-auto">
+            <div className="text-center space-y-8 max-w-lg mx-auto">
               <div className="relative">
-                <div className="w-32 h-32 mx-auto bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mb-8 animate-pulse">
-                  <span className="text-6xl">🎉</span>
+                <div className="w-24 h-24 mx-auto bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mb-6 animate-bounce">
+                  <span className="text-4xl">🎉</span>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-br from-secondary/20 to-primary/20 rounded-full blur-xl animate-pulse"></div>
               </div>
               
               <div className="space-y-4">
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                  You're all set, {applicantData?.full_name}! ✨
+                <h2 className="text-2xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
+                  All set! ✨
                 </h2>
-                <p className="text-lg text-muted-foreground">
-                  Your confirmation has been submitted successfully. We're so excited to have you join us!
+                <p className="text-muted-foreground">
+                  Thanks {applicantData?.full_name}! Redirecting you back...
                 </p>
-              </div>
-
-              <div className="bg-gradient-to-r from-secondary/10 to-primary/10 rounded-2xl p-8 border border-primary/20">
-                <h3 className="text-xl font-semibold mb-4 text-primary">What happens next?</h3>
-                <div className="space-y-3 text-left">
-                  <div className="flex items-start space-x-3">
-                    <span className="text-primary font-bold">1.</span>
-                    <span>We'll review your confirmation within 24 hours</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <span className="text-primary font-bold">2.</span>
-                    <span>You'll receive an email with payment instructions and next steps</span>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <span className="text-primary font-bold">3.</span>
-                    <span>Join our community chat to start connecting with other residents</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  onClick={() => window.location.href = '/'}
-                  className="bg-gradient-to-r from-secondary to-primary hover:from-secondary/90 hover:to-primary/90"
-                >
-                  Back to Home ✨
-                </Button>
-                <Button 
-                  variant="outline"
-                  onClick={() => {
-                    setStep('email');
-                    emailForm.reset();
-                    confirmationForm.reset();
-                    setApplicantData(null);
-                  }}
-                >
-                  Submit Another Confirmation
-                </Button>
               </div>
             </div>
           ) : step === 'email' ? (
