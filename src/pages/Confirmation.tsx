@@ -174,11 +174,6 @@ const Confirmation = () => {
       // Show success state
       setStep('success');
       
-      // Redirect after 4 seconds
-      setTimeout(() => {
-        window.location.href = '/';
-      }, 4000);
-      
     } catch (error) {
       console.error('Unexpected error:', error);
       toast({
@@ -221,7 +216,7 @@ const Confirmation = () => {
             </p>
           </div>
 
-          {step === 'success' ? (
+           {step === 'success' ? (
             <div className="text-center space-y-8 max-w-lg mx-auto">
               <div className="relative">
                 <div className="w-24 h-24 mx-auto bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mb-6">
@@ -229,13 +224,21 @@ const Confirmation = () => {
                 </div>
               </div>
               
-              <div className="space-y-4">
+              <div className="space-y-6">
                 <h2 className="text-3xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
                   Welcome to the Vibe! 
                 </h2>
                 <p className="text-lg text-muted-foreground">
                   {applicantData?.full_name}, you're officially locked in. Get ready for something incredible.
                 </p>
+                
+                <Button 
+                  size="lg" 
+                  onClick={() => window.location.href = '/'} 
+                  className="text-lg px-8 py-3 h-auto animate-fade-in"
+                >
+                  Back to Home
+                </Button>
               </div>
             </div>
           ) : step === 'email' ? (
@@ -614,10 +617,10 @@ const Confirmation = () => {
                             <FormLabel>
                               I acknowledge the Cancellation Policy
                             </FormLabel>
-                            <FormDescription>
-                              Contributions are non-refundable, but your residency spot is transferable 
-                              if you find someone to take your place.
-                            </FormDescription>
+                             <FormDescription>
+                               Contributions are non-refundable, but your residency spot is transferable 
+                               to someone else if they are accepted into the residency by our team.
+                             </FormDescription>
                           </div>
                           <FormMessage />
                         </FormItem>
