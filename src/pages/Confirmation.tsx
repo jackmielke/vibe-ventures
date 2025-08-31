@@ -207,14 +207,14 @@ const Confirmation = () => {
           <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">
               <span className="bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                Confirm Your Spot ✨
+                {step === 'email' ? 'Find Your Application' : 'You\'re In! 🔥'}
               </span>
             </h1>
             <div className="w-24 h-1 bg-gradient-secondary mx-auto mb-8"></div>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               {step === 'email' ? 
                 'Enter your email to find your application and confirm your spot' :
-                `Welcome back, ${applicantData?.full_name}! Complete your confirmation below.`
+                `${applicantData?.full_name}, you made it into the Vibe Code Residency! Let's lock in the details and make this epic.`
               }
             </p>
           </div>
@@ -222,17 +222,17 @@ const Confirmation = () => {
           {step === 'success' ? (
             <div className="text-center space-y-8 max-w-lg mx-auto">
               <div className="relative">
-                <div className="w-24 h-24 mx-auto bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mb-6 animate-bounce">
-                  <span className="text-4xl">🎉</span>
+                <div className="w-24 h-24 mx-auto bg-gradient-to-br from-secondary to-primary rounded-full flex items-center justify-center mb-6">
+                  <span className="text-4xl">🔥</span>
                 </div>
               </div>
               
               <div className="space-y-4">
-                <h2 className="text-2xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
-                  All set! ✨
+                <h2 className="text-3xl font-bold bg-gradient-to-r from-secondary to-primary bg-clip-text text-transparent">
+                  Welcome to the Vibe! 
                 </h2>
-                <p className="text-muted-foreground">
-                  Thanks {applicantData?.full_name}! Redirecting you back...
+                <p className="text-lg text-muted-foreground">
+                  {applicantData?.full_name}, you're officially locked in. Get ready for something incredible.
                 </p>
               </div>
             </div>
