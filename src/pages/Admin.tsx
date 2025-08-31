@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { AdminRoleManager } from "@/components/AdminRoleManager";
 import ExperimentalChat from "@/components/ExperimentalChat";
@@ -30,7 +31,9 @@ import {
   Target, 
   Settings, 
   Shield, 
-  MessageSquare 
+  MessageSquare,
+  Filter,
+  FilterX
 } from "lucide-react";
 import { Session } from "@supabase/supabase-js";
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -111,6 +114,7 @@ const Admin = () => {
   const [session, setSession] = useState<Session | null>(null);
   const [showLoginDialog, setShowLoginDialog] = useState<boolean>(false);
   const [applications, setApplications] = useState<any[]>([]);
+  const [filteredApplications, setFilteredApplications] = useState<any[]>([]);
   const [sponsors, setSponsors] = useState<any[]>([]);
   const [users, setUsers] = useState<any[]>([]);
   const [experiences, setExperiences] = useState<string[]>([]);
@@ -118,6 +122,21 @@ const Admin = () => {
   const [communitySettings, setCommunitySettings] = useState<any>({});
   const [activeTab, setActiveTab] = useState("applications");
   const [isNavOpen, setIsNavOpen] = useState(false);
+  
+  // Filter states
+  const [filters, setFilters] = useState({
+    confirmationStatus: 'all',
+    paymentMethod: 'all',
+    housingOption: 'all',
+    acceptInvitation: 'all',
+    mediaRelease: 'all',
+    cancellationPolicy: 'all',
+    edgeCityTicket: 'all',
+    wantHouseAccommodation: 'all',
+    planningDevConnect: 'all'
+  });
+  const [showFilters, setShowFilters] = useState(false);
+  
   const navigate = useNavigate();
   const { toast } = useToast();
   const isMobile = useIsMobile();
@@ -270,6 +289,7 @@ const Admin = () => {
         .order("created_at", { ascending: false });
       
       setApplications(apps || []);
+      setFilteredApplications(apps || []);
 
       // Load sponsors
       const { data: sponsorData } = await supabase
@@ -458,6 +478,83 @@ const Admin = () => {
     }
   };
 
+  // Filter applications based on current filters
+  const applyFilters = () => {
+    let filtered = [...applications];
+
+    if (filters.confirmationStatus !== 'all') {
+      filtered = filtered.filter(app => app.confirmation_status === filters.confirmationStatus);
+    }
+
+    if (filters.paymentMethod !== 'all') {
+      filtered = filtered.filter(app => app.payment_method === filters.paymentMethod);
+    }
+
+    if (filters.housingOption !== 'all') {
+      filtered = filtered.filter(app => app.housing_option === filters.housingOption);
+    }
+
+    if (filters.acceptInvitation !== 'all') {
+      const value = filters.acceptInvitation === 'true';
+      filtered = filtered.filter(app => app.accept_invitation === value);
+    }
+
+    if (filters.mediaRelease !== 'all') {
+      const value = filters.mediaRelease === 'true';
+      filtered = filtered.filter(app => app.media_release === value);
+    }
+
+    if (filters.cancellationPolicy !== 'all') {
+      const value = filters.cancellationPolicy === 'true';
+      filtered = filtered.filter(app => app.cancellation_policy === value);
+    }
+
+    if (filters.edgeCityTicket !== 'all') {
+      const value = filters.edgeCityTicket === 'true';
+      filtered = filtered.filter(app => app.edge_city_ticket === value);
+    }
+
+    if (filters.wantHouseAccommodation !== 'all') {
+      const value = filters.wantHouseAccommodation === 'true';
+      filtered = filtered.filter(app => app.want_house_accommodation === value);
+    }
+
+    if (filters.planningDevConnect !== 'all') {
+      const value = filters.planningDevConnect === 'true';
+      filtered = filtered.filter(app => app.planning_dev_connect === value);
+    }
+
+    setFilteredApplications(filtered);
+  };
+
+  // Apply filters whenever filters or applications change
+  useEffect(() => {
+    applyFilters();
+  }, [filters, applications]);
+
+  const resetFilters = () => {
+    setFilters({
+      confirmationStatus: 'all',
+      paymentMethod: 'all',
+      housingOption: 'all',
+      acceptInvitation: 'all',
+      mediaRelease: 'all',
+      cancellationPolicy: 'all',
+      edgeCityTicket: 'all',
+      wantHouseAccommodation: 'all',
+      planningDevConnect: 'all'
+    });
+  };
+
+  // Get unique values for filter options
+  const getUniqueValues = (field: string) => {
+    const values = applications
+      .map(app => app[field])
+      .filter(value => value && value !== '')
+      .filter((value, index, arr) => arr.indexOf(value) === index);
+    return values.sort();
+  };
+
   // Check if user has admin access
   const hasAdminAccess = async (userSession: Session | null): Promise<boolean> => {
     if (!userSession) return false;
@@ -601,11 +698,175 @@ const Admin = () => {
           {activeTab === "applications" && (
             <Card>
               <CardHeader>
-                <CardTitle>Applications ({applications.length})</CardTitle>
+                <div className="flex justify-between items-center">
+                  <CardTitle>Applications ({filteredApplications.length} of {applications.length})</CardTitle>
+                  <div className="flex gap-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShowFilters(!showFilters)}
+                    >
+                      <Filter className="h-4 w-4 mr-2" />
+                      Filters
+                    </Button>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={resetFilters}
+                    >
+                      <FilterX className="h-4 w-4 mr-2" />
+                      Clear
+                    </Button>
+                  </div>
+                </div>
               </CardHeader>
               <CardContent>
+                {showFilters && (
+                  <Card className="mb-6 p-4 bg-muted/30">
+                    <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Confirmation Status</label>
+                        <Select 
+                          value={filters.confirmationStatus} 
+                          onValueChange={(value) => setFilters({...filters, confirmationStatus: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Status</SelectItem>
+                            <SelectItem value="pending">Pending</SelectItem>
+                            <SelectItem value="confirmed">Confirmed</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Payment Method</label>
+                        <Select 
+                          value={filters.paymentMethod} 
+                          onValueChange={(value) => setFilters({...filters, paymentMethod: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Methods</SelectItem>
+                            {getUniqueValues('payment_method').map(method => (
+                              <SelectItem key={method} value={method}>{method}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Housing Option</label>
+                        <Select 
+                          value={filters.housingOption} 
+                          onValueChange={(value) => setFilters({...filters, housingOption: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Housing</SelectItem>
+                            {getUniqueValues('housing_option').map(option => (
+                              <SelectItem key={option} value={option}>{option}</SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Accepted Invitation</label>
+                        <Select 
+                          value={filters.acceptInvitation} 
+                          onValueChange={(value) => setFilters({...filters, acceptInvitation: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="true">Yes</SelectItem>
+                            <SelectItem value="false">No</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Media Release</label>
+                        <Select 
+                          value={filters.mediaRelease} 
+                          onValueChange={(value) => setFilters({...filters, mediaRelease: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="true">Signed</SelectItem>
+                            <SelectItem value="false">Not Signed</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Cancellation Policy</label>
+                        <Select 
+                          value={filters.cancellationPolicy} 
+                          onValueChange={(value) => setFilters({...filters, cancellationPolicy: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="true">Agreed</SelectItem>
+                            <SelectItem value="false">Not Agreed</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Edge City Ticket</label>
+                        <Select 
+                          value={filters.edgeCityTicket} 
+                          onValueChange={(value) => setFilters({...filters, edgeCityTicket: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="true">Has Ticket</SelectItem>
+                            <SelectItem value="false">No Ticket</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Wants House</label>
+                        <Select 
+                          value={filters.wantHouseAccommodation} 
+                          onValueChange={(value) => setFilters({...filters, wantHouseAccommodation: value})}
+                        >
+                          <SelectTrigger>
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All</SelectItem>
+                            <SelectItem value="true">Yes</SelectItem>
+                            <SelectItem value="false">No</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+                  </Card>
+                )}
+                
                 <div className="space-y-4">
-                  {applications.map((app) => (
+                  {filteredApplications.map((app) => (
                     <Card key={app.id} className="p-4">
                       <div className="space-y-2">
                         <div className="flex justify-between items-start">
