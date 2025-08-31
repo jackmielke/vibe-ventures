@@ -619,7 +619,7 @@ const Confirmation = () => {
                             </FormLabel>
                              <FormDescription>
                                Contributions are non-refundable, but your residency spot is transferable 
-                               to someone else if they are accepted into the residency by our team.
+                               to someone else if they are accepted into the residency.
                              </FormDescription>
                           </div>
                           <FormMessage />
