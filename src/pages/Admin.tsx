@@ -616,15 +616,63 @@ const Admin = () => {
                         </div>
                         <p className="text-sm text-muted-foreground">{app.email}</p>
                         
-                        {/* New checkbox fields */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-3 p-3 bg-muted/50 rounded-lg">
-                          <div className="flex items-center gap-2">
-                            <div className={`w-3 h-3 rounded-sm ${app.want_house_accommodation ? 'bg-primary' : 'bg-muted border'}`} />
-                            <span className="text-sm">Wants house accommodation</span>
+                        {/* Status and payment information */}
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-3 p-3 bg-muted/50 rounded-lg">
+                          <div className="space-y-2">
+                            <div>
+                              <strong className="text-xs text-muted-foreground uppercase">Confirmation Status</strong>
+                              <Badge variant={app.confirmation_status === 'confirmed' ? 'default' : 'secondary'} className="ml-2">
+                                {app.confirmation_status}
+                              </Badge>
+                            </div>
+                            {app.payment_method && (
+                              <div>
+                                <strong className="text-xs text-muted-foreground uppercase">Payment Method</strong>
+                                <p className="text-sm">{app.payment_method}</p>
+                              </div>
+                            )}
+                            {app.housing_option && (
+                              <div>
+                                <strong className="text-xs text-muted-foreground uppercase">Housing</strong>
+                                <p className="text-sm">{app.housing_option}</p>
+                              </div>
+                            )}
                           </div>
-                          <div className="flex items-center gap-2">
-                            <div className={`w-3 h-3 rounded-sm ${app.planning_dev_connect ? 'bg-primary' : 'bg-muted border'}`} />
-                            <span className="text-sm">Planning DevConnect</span>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-sm ${app.accept_invitation ? 'bg-primary' : 'bg-muted border'}`} />
+                              <span className="text-sm">Accepted invitation</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-sm ${app.media_release ? 'bg-primary' : 'bg-muted border'}`} />
+                              <span className="text-sm">Media release signed</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-sm ${app.cancellation_policy ? 'bg-primary' : 'bg-muted border'}`} />
+                              <span className="text-sm">Cancellation policy agreed</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-sm ${app.edge_city_ticket ? 'bg-primary' : 'bg-muted border'}`} />
+                              <span className="text-sm">Has Edge City ticket</span>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-sm ${app.want_house_accommodation ? 'bg-primary' : 'bg-muted border'}`} />
+                              <span className="text-sm">Wants house accommodation</span>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <div className={`w-3 h-3 rounded-sm ${app.planning_dev_connect ? 'bg-primary' : 'bg-muted border'}`} />
+                              <span className="text-sm">Planning DevConnect</span>
+                            </div>
+                            {app.confirmed_at && (
+                              <div>
+                                <strong className="text-xs text-muted-foreground uppercase">Confirmed At</strong>
+                                <p className="text-sm">{new Date(app.confirmed_at).toLocaleDateString()}</p>
+                              </div>
+                            )}
                           </div>
                         </div>
                         
