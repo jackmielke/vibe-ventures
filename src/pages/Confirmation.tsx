@@ -398,7 +398,7 @@ const Confirmation = () => {
                                   </Label>
                                 </div>
                                 <p className="text-sm text-amber-600 font-medium">
-                                  ⚠️ Only 4 spots remain — subject to approval
+                                  ⚠️ Only 4 spots remain in the house — let us know if you'd like to be considered as we curate final placements.
                                 </p>
                               </div>
                               
