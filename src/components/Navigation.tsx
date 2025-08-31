@@ -11,7 +11,6 @@ export function Navigation() {
     { name: "What's Included", id: "included" },
     { name: "Who This Is For", id: "who-is-this-for" },
     { name: "Location", id: "location" },
-    { name: "Cost", id: "cost" },
   ];
 
   const scrollToSection = (id: string) => {
