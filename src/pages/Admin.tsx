@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import { AdminRoleManager } from "@/components/AdminRoleManager";
 import ExperimentalChat from "@/components/ExperimentalChat";
@@ -122,6 +123,8 @@ const Admin = () => {
   const [communitySettings, setCommunitySettings] = useState<any>({});
   const [activeTab, setActiveTab] = useState("applications");
   const [isNavOpen, setIsNavOpen] = useState(false);
+  const [selectedExperience, setSelectedExperience] = useState<string | null>(null);
+  const [showExperienceModal, setShowExperienceModal] = useState(false);
   
   // Filter states
   const [filters, setFilters] = useState({
@@ -1094,7 +1097,14 @@ const Admin = () => {
                         .sort(([,a], [,b]) => b - a);
                       
                       return sortedExperiences.map(([experience, count]) => (
-                        <div key={experience} className="flex justify-between items-center p-3 border rounded">
+                        <div 
+                          key={experience} 
+                          className="flex justify-between items-center p-3 border rounded cursor-pointer hover:bg-accent/50 transition-colors"
+                          onClick={() => {
+                            setSelectedExperience(experience);
+                            setShowExperienceModal(true);
+                          }}
+                        >
                           <span className="font-medium">{experience}</span>
                           <Badge variant="secondary">{count} applicant{count !== 1 ? 's' : ''}</Badge>
                         </div>
@@ -1366,6 +1376,81 @@ const Admin = () => {
           </div>
         </div>
       </div>
+
+      {/* Experience Details Modal */}
+      <Dialog open={showExperienceModal} onOpenChange={setShowExperienceModal}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Applicants for: {selectedExperience}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            {applications
+              .filter(app => app.seeking_experiences?.includes(selectedExperience))
+              .map((app) => (
+                <Card key={app.id} className="p-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <h3 className="font-semibold text-lg">{app.full_name}</h3>
+                      <p className="text-muted-foreground">{app.email}</p>
+                      <div className="mt-2 text-sm">
+                        <Badge variant="outline">
+                          {new Date(app.created_at).toLocaleDateString()}
+                        </Badge>
+                      </div>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                      <div>
+                        <strong>All Selected Experiences:</strong>
+                        <div className="flex flex-wrap gap-1 mt-1">
+                          {app.seeking_experiences?.map((exp: string, i: number) => (
+                            <Badge 
+                              key={i} 
+                              variant={exp === selectedExperience ? "default" : "outline"} 
+                              className="text-xs"
+                            >
+                              {exp}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                      {app.housing_option && (
+                        <div>
+                          <strong>Housing:</strong> {app.housing_option}
+                        </div>
+                      )}
+                      {app.residency_tier && (
+                        <div>
+                          <strong>Tier:</strong> {app.residency_tier}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  {(app.excited_to_build || app.contribution) && (
+                    <div className="mt-4 pt-4 border-t space-y-2">
+                      {app.excited_to_build && (
+                        <div>
+                          <strong className="text-sm">Excited to build:</strong>
+                          <p className="text-sm text-muted-foreground mt-1">{app.excited_to_build}</p>
+                        </div>
+                      )}
+                      {app.contribution && (
+                        <div>
+                          <strong className="text-sm">Contribution:</strong>
+                          <p className="text-sm text-muted-foreground mt-1">{app.contribution}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </Card>
+              ))}
+            {applications.filter(app => app.seeking_experiences?.includes(selectedExperience)).length === 0 && (
+              <p className="text-center text-muted-foreground py-8">
+                No applicants found for this experience.
+              </p>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
