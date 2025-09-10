@@ -43,17 +43,16 @@ export function Location() {
 
           <div className="relative">
             <div className="aspect-square bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl overflow-hidden border border-border">
-              <div className="w-full h-full flex items-center justify-center">
-                <div className="text-center space-y-4">
-                  <div className="text-6xl">🗺️</div>
-                  <div className="text-2xl font-bold text-foreground">San Martín de los Andes</div>
-                  <div className="text-lg text-muted-foreground">Patagonia, Argentina</div>
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-card border border-border rounded-full text-sm">
-                    <span className="w-2 h-2 bg-accent rounded-full"></span>
-                    Perfect for creating
-                  </div>
-                </div>
-              </div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d47449.516128567896!2d-71.35776092167968!3d-40.15775399999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9615906b8a30a74f%3A0x8b6b9d4bb2e8b8f8!2sSan%20Mart%C3%ADn%20de%20los%20Andes%2C%20Neuqu%C3%A9n%2C%20Argentina!5e0!3m2!1sen!2sus!4v1694000000000!5m2!1sen!2sus"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="rounded-2xl"
+            ></iframe>
             </div>
             
             {/* Decorative elements */}
