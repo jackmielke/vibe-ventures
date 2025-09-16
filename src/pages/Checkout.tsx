@@ -111,7 +111,7 @@ const Checkout = () => {
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl font-bold text-primary">$49</span>
+                  <span className="text-3xl font-bold text-primary">$450</span>
                   <span className="text-sm text-muted-foreground">One-time payment</span>
                 </div>
                 
@@ -177,7 +177,7 @@ const Checkout = () => {
                         size="lg"
                       >
                         {isLoading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                        {isLoading ? "Processing..." : "Buy Now - $49"}
+                        {isLoading ? "Processing..." : "Buy Now - $450"}
                       </Button>
 
                       <div className="text-center space-y-2">

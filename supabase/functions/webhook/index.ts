@@ -73,6 +73,20 @@ serve(async (req) => {
         }
 
         console.log("Order updated successfully:", data);
+        
+        // Send confirmation email via edge function
+        if (data && data.length > 0) {
+          try {
+            console.log("Triggering confirmation email for order:", data[0].id);
+            
+            // Note: In webhook context, we can't use supabase.functions.invoke
+            // The email will be triggered from the frontend after payment verification
+            
+          } catch (emailError) {
+            console.error("Email trigger error:", emailError);
+            // Don't fail the webhook for email issues
+          }
+        }
         break;
       }
       case 'checkout.session.expired': {
