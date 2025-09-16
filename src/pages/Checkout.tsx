@@ -1,64 +1,11 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowLeft, Loader2, CreditCard, Check } from "lucide-react";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import * as z from "zod";
-import { toast } from "@/components/ui/use-toast";
-import { supabase } from "@/integrations/supabase/client";
-
-const emailSchema = z.object({
-  email: z.string().email("Please enter a valid email address")
-});
+import { ArrowLeft, CreditCard, Check } from "lucide-react";
 
 const Checkout = () => {
-  const [isLoading, setIsLoading] = useState(false);
-
-  const form = useForm<z.infer<typeof emailSchema>>({
-    resolver: zodResolver(emailSchema),
-    defaultValues: { email: "" }
-  });
-
-  const handleCheckout = async (values: z.infer<typeof emailSchema>) => {
-    setIsLoading(true);
-    try {
-      console.log("Starting checkout for email:", values.email);
-
-      const { data, error } = await supabase.functions.invoke('create-checkout', {
-        body: { email: values.email }
-      });
-
-      if (error) {
-        console.error("Checkout error:", error);
-        toast({
-          title: "Error",
-          description: "There was an error processing your request. Please try again.",
-          variant: "destructive"
-        });
-        return;
-      }
-
-      if (data?.url) {
-        console.log("Redirecting to Stripe checkout:", data.url);
-        // Open Stripe checkout in a new tab
-        window.open(data.url, '_blank');
-      } else {
-        throw new Error("No checkout URL received");
-      }
-
-    } catch (error) {
-      console.error("Unexpected error:", error);
-      toast({
-        title: "Error",
-        description: "An unexpected error occurred. Please try again.",
-        variant: "destructive"
-      });
-    } finally {
-      setIsLoading(false);
-    }
+  const handleCheckout = () => {
+    // Direct redirect to Stripe checkout
+    window.location.href = "https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01";
   };
 
   const features = [
@@ -136,7 +83,7 @@ const Checkout = () => {
               </CardContent>
             </Card>
 
-            {/* Checkout Form */}
+            {/* Simplified Checkout */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -144,53 +91,28 @@ const Checkout = () => {
                   Complete Your Purchase
                 </CardTitle>
                 <CardDescription>
-                  Enter your email to proceed to secure checkout
+                  Click below to proceed to secure Stripe checkout
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(handleCheckout)} className="space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="email"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Email Address</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="your@email.com" 
-                              type="email"
-                              className="h-12"
-                              {...field} 
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                <div className="space-y-4">
+                  <Button 
+                    onClick={handleCheckout}
+                    className="w-full h-12 text-lg" 
+                    size="lg"
+                  >
+                    Buy Now - Secure Checkout
+                  </Button>
 
-                    <div className="space-y-4">
-                      <Button 
-                        type="submit" 
-                        className="w-full h-12 text-lg" 
-                        disabled={isLoading}
-                        size="lg"
-                      >
-                        {isLoading && <Loader2 className="mr-2 h-5 w-5 animate-spin" />}
-                        {isLoading ? "Processing..." : "Buy Now - $450"}
-                      </Button>
-
-                      <div className="text-center space-y-2">
-                        <p className="text-sm text-muted-foreground">
-                          Secure payment powered by Stripe
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          You'll be redirected to complete your payment securely
-                        </p>
-                      </div>
-                    </div>
-                  </form>
-                </Form>
+                  <div className="text-center space-y-2">
+                    <p className="text-sm text-muted-foreground">
+                      Secure payment powered by Stripe
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      You'll be redirected to complete your payment securely
+                    </p>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
