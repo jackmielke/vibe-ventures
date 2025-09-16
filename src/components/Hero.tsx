@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ShimmerButton } from "@/components/ui/shimmer-button";
+import { RainbowButton } from "@/components/ui/rainbow-button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 export function Hero() {
   return <AuroraBackground className="min-h-screen">
@@ -95,16 +95,12 @@ export function Hero() {
         delay: 1.3,
         duration: 1
         }} className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center mb-6 md:mb-8">
-          <ShimmerButton 
-            background="rgba(255, 255, 255, 1)"
-            shimmerColor="#e5e7eb"
-            borderRadius="0.5rem"
-            shimmerDuration="3s"
-            className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto w-full sm:w-auto text-black border-border" 
+          <RainbowButton 
+            className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto w-full sm:w-auto" 
             onClick={() => window.location.href = '/form'}
           >
             Apply to Join
-          </ShimmerButton>
+          </RainbowButton>
           <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-border text-foreground hover:bg-muted w-full sm:w-auto" onClick={() => window.location.href = '/sponsorship'}>
             Partner With Us
           </Button>
