@@ -103,7 +103,7 @@ export function Hero() {
             className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto w-full sm:w-auto text-black border-border" 
             onClick={() => window.location.href = '/form'}
           >
-            <span className="relative z-10 whitespace-pre-wrap text-center text-sm font-medium leading-none tracking-tight text-black lg:text-lg">
+            <span className="relative z-10 whitespace-pre-wrap text-center font-medium leading-none tracking-tight text-black">
               Apply to Join
             </span>
           </ShimmerButton>
