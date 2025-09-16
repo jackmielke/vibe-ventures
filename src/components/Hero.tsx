@@ -31,7 +31,7 @@ export function Hero() {
       }} transition={{
         delay: 0.6,
         duration: 1
-      }} className="text-lg md:text-xl lg:text-2xl text-center text-white max-w-4xl mx-auto mb-3 md:mb-4 leading-relaxed font-medium">Build at the speed of intuition...</motion.p>
+      }} className="text-lg md:text-xl lg:text-2xl text-center text-foreground max-w-4xl mx-auto mb-3 md:mb-4 leading-relaxed font-medium">Build at the speed of intuition...</motion.p>
 
         <motion.p initial={{
         opacity: 0,
@@ -42,7 +42,7 @@ export function Hero() {
       }} transition={{
         delay: 0.8,
         duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-slate-300 max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">15 residents. 30 days. A living lab for AI, community, crypto, and frontier vibes ⚡️</motion.p>
+      }} className="text-sm md:text-base lg:text-lg text-center text-muted-foreground max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">15 residents. 30 days. A living lab for AI, community, crypto, and frontier vibes ⚡️</motion.p>
 
 
         <motion.div initial={{
@@ -64,7 +64,7 @@ export function Hero() {
         }} transition={{
           delay: 1.1,
           duration: 1
-        }} className="inline-flex items-center gap-2 px-3 md:px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm text-xs md:text-sm text-white mb-3 md:mb-4">
+        }} className="inline-flex items-center gap-2 px-3 md:px-4 py-2 rounded-full border border-border/50 bg-muted/50 backdrop-blur-sm text-xs md:text-sm text-foreground mb-3 md:mb-4">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-400"></span>
@@ -81,7 +81,7 @@ export function Hero() {
         }} transition={{
           delay: 1.2,
           duration: 1
-        }} className="text-xs md:text-sm text-slate-400">📍 San Martín de los Andes, Argentina</motion.div>
+        }} className="text-xs md:text-sm text-muted-foreground">📍 San Martín de los Andes, Argentina</motion.div>
         </motion.div>
 
         <motion.div initial={{
@@ -97,7 +97,7 @@ export function Hero() {
           <Button variant="default" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto bg-white text-black hover:bg-slate-200 w-full sm:w-auto" onClick={() => window.location.href = '/form'}>
             Apply to Join
           </Button>
-          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-white/30 text-white hover:bg-white/10 w-full sm:w-auto" onClick={() => window.location.href = '/sponsorship'}>
+          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-border text-foreground hover:bg-muted w-full sm:w-auto" onClick={() => window.location.href = '/sponsorship'}>
             Partner With Us
           </Button>
         </motion.div>
@@ -112,7 +112,7 @@ export function Hero() {
         delay: 1.4,
         duration: 1
       }} className="text-center">
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 sm:gap-6 justify-center items-center text-xs md:text-sm text-slate-400">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-4 sm:gap-6 justify-center items-center text-xs md:text-sm text-muted-foreground">
             <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="hover:text-blue-400 transition-colors">
               edgecity.live/patagonia →
             </a>
