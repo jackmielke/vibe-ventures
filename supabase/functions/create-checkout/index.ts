@@ -38,19 +38,12 @@ serve(async (req) => {
 
     const origin = req.headers.get("origin") || "http://localhost:3000";
     
-    // Create Stripe checkout session
+    // Create Stripe checkout session using existing product
     const session = await stripe.checkout.sessions.create({
       customer_email: email,
       line_items: [
         {
-          price_data: {
-            currency: "usd",
-            product_data: {
-              name: "Standard Ticket - Vibe Code Residency",
-              description: "Your Vibe Code Residency ticket includes a daily co-working ritual (daily vibes + code), shared space to gather and eat (meals not included), fireside chats, guest speakers, vibe coding with kids, and other community events - plus we'll be your directors for exploring Edge City and making sure you're plugged into the best people and happenings.",
-            },
-            unit_amount: 45000, // $450.00 in cents
-          },
+          price: "prod_T4H2f4Xr8BYHJj", // Using your specific product ID
           quantity: 1,
         },
       ],
