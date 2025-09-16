@@ -96,10 +96,7 @@ export function Hero() {
         duration: 1
         }} className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center mb-6 md:mb-8">
           <ShimmerButton 
-            background="rgba(255, 255, 255, 1)"
-            shimmerColor="#e5e7eb"
-            borderRadius="0.5rem"
-            className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto text-black border-none w-full sm:w-auto" 
+            className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto w-full sm:w-auto" 
             onClick={() => window.location.href = '/form'}
           >
             Apply to Join
