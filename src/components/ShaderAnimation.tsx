@@ -19,6 +19,18 @@ export const ShaderAnimation = React.forwardRef<{ increaseIntensity: () => void 
   const containerRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<SceneRef | null>(null)
 
+  useImperativeHandle(ref, () => ({
+    increaseIntensity: () => {
+      const s = sceneRef.current
+      if (!s) return
+      s.uniforms.intensity.value = 3.0
+      window.setTimeout(() => {
+        const s2 = sceneRef.current
+        if (s2) s2.uniforms.intensity.value = 1.0
+      }, 2000)
+    },
+  }), [])
+
   useEffect(() => {
     if (!containerRef.current) return
 
@@ -117,19 +129,7 @@ export const ShaderAnimation = React.forwardRef<{ increaseIntensity: () => void 
       animationId: 0,
     }
 
-    // Expose intensity control
-    useImperativeHandle(ref, () => ({
-      increaseIntensity: () => {
-        if (sceneRef.current) {
-          sceneRef.current.uniforms.intensity.value = 3.0
-          setTimeout(() => {
-            if (sceneRef.current) {
-              sceneRef.current.uniforms.intensity.value = 1.0
-            }
-          }, 2000)
-        }
-      }
-    }))
+    // 
 
     // Start animation
     animate()
