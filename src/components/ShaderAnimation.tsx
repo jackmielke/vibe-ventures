@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useImperativeHandle } from "react"
 import * as THREE from "three"
 
 interface SceneRef {
@@ -10,11 +10,12 @@ interface SceneRef {
   uniforms: {
     time: { type: string; value: number }
     resolution: { type: string; value: THREE.Vector2 }
+    intensity: { type: string; value: number }
   }
   animationId: number
 }
 
-export function ShaderAnimation() {
+export const ShaderAnimation = React.forwardRef<{ increaseIntensity: () => void }, {}>((_, ref) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const sceneRef = useRef<SceneRef | null>(null)
 
@@ -38,11 +39,12 @@ export function ShaderAnimation() {
       precision highp float;
       uniform vec2 resolution;
       uniform float time;
+      uniform float intensity;
 
       void main(void) {
         vec2 uv = (gl_FragCoord.xy * 2.0 - resolution.xy) / min(resolution.x, resolution.y);
-        float t = time*0.05;
-        float lineWidth = 0.002;
+        float t = time*0.05*intensity;
+        float lineWidth = 0.002 * intensity;
 
         vec3 color = vec3(0.0);
         for(int j = 0; j < 3; j++){
@@ -51,7 +53,7 @@ export function ShaderAnimation() {
           }
         }
         
-        gl_FragColor = vec4(color[0],color[1],color[2],1.0);
+        gl_FragColor = vec4(color[0]*intensity,color[1]*intensity,color[2]*intensity,1.0);
       }
     `
 
@@ -65,6 +67,7 @@ export function ShaderAnimation() {
     const uniforms = {
       time: { type: "f", value: 1.0 },
       resolution: { type: "v2", value: new THREE.Vector2() },
+      intensity: { type: "f", value: 1.0 },
     }
 
     const material = new THREE.ShaderMaterial({
@@ -114,6 +117,20 @@ export function ShaderAnimation() {
       animationId: 0,
     }
 
+    // Expose intensity control
+    useImperativeHandle(ref, () => ({
+      increaseIntensity: () => {
+        if (sceneRef.current) {
+          sceneRef.current.uniforms.intensity.value = 3.0
+          setTimeout(() => {
+            if (sceneRef.current) {
+              sceneRef.current.uniforms.intensity.value = 1.0
+            }
+          }, 2000)
+        }
+      }
+    }))
+
     // Start animation
     animate()
 
@@ -145,4 +162,6 @@ export function ShaderAnimation() {
       }}
     />
   )
-}
+})
+
+ShaderAnimation.displayName = "ShaderAnimation"
