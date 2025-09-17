@@ -3,18 +3,20 @@
 import { useEffect, useRef } from "react"
 import * as THREE from "three"
 
+interface SceneRef {
+  camera: THREE.Camera
+  scene: THREE.Scene
+  renderer: THREE.WebGLRenderer
+  uniforms: {
+    time: { type: string; value: number }
+    resolution: { type: string; value: THREE.Vector2 }
+  }
+  animationId: number
+}
+
 export function ShaderAnimation() {
   const containerRef = useRef<HTMLDivElement>(null)
-  const sceneRef = useRef<{
-    camera: THREE.Camera
-    scene: THREE.Scene
-    renderer: THREE.WebGLRenderer
-    uniforms: {
-      time: { type: string; value: number }
-      resolution: { type: string; value: THREE.Vector2 }
-    }
-    animationId: number
-  } | null>(null)
+  const sceneRef = useRef<SceneRef | null>(null)
 
   useEffect(() => {
     if (!containerRef.current) return
