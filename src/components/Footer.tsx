@@ -1,4 +1,7 @@
+import { useNavigate } from "react-router-dom";
+
 export function Footer() {
+  const navigate = useNavigate();
   return <footer className="py-16 px-4 border-t border-border bg-card/50">
       <div className="max-w-6xl mx-auto">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
@@ -46,7 +49,15 @@ export function Footer() {
         <div className="pt-8 border-t border-border text-center">
           <p className="text-muted-foreground text-sm">
             © 2025 Vibe Code Residency. Part of the Edge City community. 
-            <span className="ml-2">Made with 🪄 for builders everywhere.</span>
+            <span className="ml-2">Made with </span>
+            <button 
+              onClick={() => navigate('/photos')}
+              className="hover:animate-bounce transition-all duration-300 hover:scale-110 cursor-pointer"
+              title="✨ Something magical this way comes..."
+            >
+              🪄
+            </button>
+            <span> for builders everywhere.</span>
           </p>
         </div>
       </div>
