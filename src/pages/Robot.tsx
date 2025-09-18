@@ -4,49 +4,86 @@ import { Spotlight } from "@/components/ui/spotlight"
 
 const Robot = () => {
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center p-4">
-      <Card className="w-full max-w-7xl h-[600px] bg-black/[0.96] relative overflow-hidden border-zinc-800">
-        <Spotlight
-          className="-top-40 left-0 md:left-60 md:-top-20"
-          size={400}
+    <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* Fullscreen 3D Scene */}
+      <div className="absolute inset-0">
+        <SplineScene 
+          scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+          className="w-full h-full"
         />
-        
-        <div className="flex h-full">
-          {/* Left content */}
-          <div className="flex-1 p-8 relative z-10 flex flex-col justify-center">
-            <h1 className="text-4xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-b from-neutral-50 to-neutral-400 mb-6">
-              Interactive 3D
+      </div>
+      
+      {/* Blue overlay effects */}
+      <div className="absolute inset-0 bg-blue-600/30 mix-blend-multiply pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-transparent to-blue-800/40 pointer-events-none"></div>
+      
+      {/* Interactive spotlight */}
+      <Spotlight
+        className="opacity-60"
+        size={600}
+      />
+      
+      {/* Content overlay */}
+      <div className="relative z-20 flex flex-col justify-between min-h-screen p-8">
+        {/* Top content */}
+        <div className="flex justify-between items-start">
+          <div className="space-y-4 max-w-md">
+            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-200 via-white to-blue-300 bg-clip-text text-transparent">
+              Interactive
               <br />
-              Robot Experience
+              Blue Robot
             </h1>
-            <p className="text-lg text-neutral-300 max-w-lg mb-8 leading-relaxed">
-              Bring your UI to life with beautiful 3D scenes. Create immersive experiences 
-              that capture attention and enhance your design with interactive robots.
+            <p className="text-lg text-blue-100/80 leading-relaxed">
+              Experience next-generation 3D interaction with our AI-powered robot companion.
             </p>
-            
-            <div className="flex gap-4">
-              <button className="px-6 py-3 bg-white text-black font-semibold rounded-lg hover:bg-gray-200 transition-colors duration-300">
-                Interact
-              </button>
-              <button className="px-6 py-3 border border-zinc-600 text-white hover:bg-zinc-800 font-semibold rounded-lg transition-colors duration-300">
-                Learn More
-              </button>
+          </div>
+          
+          {/* Stats */}
+          <div className="hidden md:flex flex-col gap-4 text-right">
+            <div className="bg-blue-900/30 backdrop-blur-sm border border-blue-500/30 rounded-lg p-4">
+              <div className="text-2xl font-bold text-blue-200">01</div>
+              <div className="text-sm text-blue-300/70">Neural Networks</div>
+            </div>
+            <div className="bg-blue-900/30 backdrop-blur-sm border border-blue-500/30 rounded-lg p-4">
+              <div className="text-2xl font-bold text-blue-200">∞</div>
+              <div className="text-sm text-blue-300/70">Possibilities</div>
             </div>
           </div>
+        </div>
 
-          {/* Right content - 3D Scene */}
-          <div className="flex-1 relative">
-            <SplineScene 
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="w-full h-full"
-            />
+        {/* Bottom content */}
+        <div className="flex flex-col md:flex-row justify-between items-end gap-6">
+          <div className="flex gap-4">
+            <button className="px-8 py-4 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-blue-500/25 hover:scale-105">
+              Interact Now
+            </button>
+            <button className="px-8 py-4 border-2 border-blue-300/50 text-blue-100 hover:bg-blue-300/10 font-semibold rounded-lg transition-all duration-300 backdrop-blur-sm">
+              Learn More
+            </button>
+          </div>
+          
+          {/* Navigation dots */}
+          <div className="flex gap-2">
+            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+            <div className="w-2 h-2 bg-blue-400/40 rounded-full"></div>
+            <div className="w-2 h-2 bg-blue-400/40 rounded-full"></div>
           </div>
         </div>
-        
-        {/* Decorative elements */}
-        <div className="absolute top-10 right-10 w-24 h-24 bg-blue-500/20 rounded-full blur-xl"></div>
-        <div className="absolute bottom-10 left-10 w-32 h-32 bg-purple-500/10 rounded-full blur-2xl"></div>
-      </Card>
+      </div>
+      
+      {/* Decorative blue elements */}
+      <div className="absolute top-20 right-20 w-32 h-32 bg-blue-400/20 rounded-full blur-xl animate-pulse"></div>
+      <div className="absolute bottom-20 left-20 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl animate-pulse delay-1000"></div>
+      <div className="absolute top-1/2 left-10 w-24 h-24 bg-blue-600/30 rounded-full blur-lg animate-pulse delay-500"></div>
+      
+      {/* Grid overlay for sci-fi effect */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none" 
+           style={{
+             backgroundImage: `linear-gradient(rgba(59, 130, 246, 0.3) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(59, 130, 246, 0.3) 1px, transparent 1px)`,
+             backgroundSize: '50px 50px'
+           }}>
+      </div>
     </div>
   );
 };
