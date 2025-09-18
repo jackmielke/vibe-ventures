@@ -5,26 +5,28 @@ import { Spotlight } from "@/components/ui/spotlight"
 const Robot = () => {
   return (
     <div className="min-h-screen bg-black relative overflow-hidden">
-      {/* Fullscreen 3D Scene */}
-      <div className="absolute inset-0">
+      {/* Fullscreen 3D Scene - Interactive Layer */}
+      <div className="absolute inset-0 z-10">
         <SplineScene 
           scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
           className="w-full h-full"
         />
       </div>
       
-      {/* Blue overlay effects */}
-      <div className="absolute inset-0 bg-blue-600/30 mix-blend-multiply pointer-events-none"></div>
-      <div className="absolute inset-0 bg-gradient-to-b from-blue-900/20 via-transparent to-blue-800/40 pointer-events-none"></div>
+      {/* Blue overlay effects - Non-interactive */}
+      <div className="absolute inset-0 bg-blue-600/20 mix-blend-multiply pointer-events-none z-20"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-blue-900/10 via-transparent to-blue-800/20 pointer-events-none z-20"></div>
       
-      {/* Interactive spotlight */}
-      <Spotlight
-        className="opacity-60"
-        size={600}
-      />
+      {/* Interactive spotlight - positioned above 3D scene but allows interaction */}
+      <div className="absolute inset-0 z-30 pointer-events-none">
+        <Spotlight
+          className="opacity-40"
+          size={600}
+        />
+      </div>
       
-      {/* Content overlay */}
-      <div className="relative z-20 flex flex-col justify-between min-h-screen p-8">
+      {/* Content overlay - Interactive elements only */}
+      <div className="relative z-40 flex flex-col justify-between min-h-screen p-8 pointer-events-none">
         {/* Top content */}
         <div className="flex justify-between items-start">
           <div className="space-y-4 max-w-md">
@@ -53,7 +55,7 @@ const Robot = () => {
 
         {/* Bottom content */}
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
-          <div className="flex gap-4">
+          <div className="flex gap-4 pointer-events-auto">
             <button className="px-8 py-4 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-blue-500/25 hover:scale-105">
               Interact Now
             </button>
@@ -71,13 +73,13 @@ const Robot = () => {
         </div>
       </div>
       
-      {/* Decorative blue elements */}
-      <div className="absolute top-20 right-20 w-32 h-32 bg-blue-400/20 rounded-full blur-xl animate-pulse"></div>
-      <div className="absolute bottom-20 left-20 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl animate-pulse delay-1000"></div>
-      <div className="absolute top-1/2 left-10 w-24 h-24 bg-blue-600/30 rounded-full blur-lg animate-pulse delay-500"></div>
+      {/* Decorative blue elements - Non-interactive */}
+      <div className="absolute top-20 right-20 w-32 h-32 bg-blue-400/20 rounded-full blur-xl animate-pulse pointer-events-none z-20"></div>
+      <div className="absolute bottom-20 left-20 w-48 h-48 bg-blue-500/10 rounded-full blur-2xl animate-pulse delay-1000 pointer-events-none z-20"></div>
+      <div className="absolute top-1/2 left-10 w-24 h-24 bg-blue-600/30 rounded-full blur-lg animate-pulse delay-500 pointer-events-none z-20"></div>
       
-      {/* Grid overlay for sci-fi effect */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none" 
+      {/* Grid overlay for sci-fi effect - Non-interactive */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none z-20" 
            style={{
              backgroundImage: `linear-gradient(rgba(59, 130, 246, 0.3) 1px, transparent 1px),
                               linear-gradient(90deg, rgba(59, 130, 246, 0.3) 1px, transparent 1px)`,
