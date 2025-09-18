@@ -21,6 +21,7 @@ import Vibe from "./pages/Vibe";
 import Gallery from "./pages/Gallery";
 import BlueDesign from "./pages/BlueDesign";
 import Robot from "./pages/Robot";
+import PhotoTrail from "./pages/PhotoTrail";
 import ResidencyCalendar from "./pages/ResidencyCalendar";
 import NotFound from "./pages/NotFound";
 
@@ -51,6 +52,7 @@ const App = () => (
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/blue" element={<BlueDesign />} />
           <Route path="/robot" element={<Robot />} />
+          <Route path="/photos" element={<PhotoTrail />} />
           <Route path="/calendar" element={<ResidencyCalendar />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
