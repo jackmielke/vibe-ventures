@@ -1,10 +1,15 @@
 import { SplineScene } from "@/components/ui/splite";
 import { Card } from "@/components/ui/card"
 import { Spotlight } from "@/components/ui/spotlight"
+import { WebGLShader } from "@/components/ui/web-gl-shader"
 
 const Robot = () => {
   return (
     <div className="min-h-screen bg-black relative overflow-hidden">
+      {/* WebGL Shader Background - Bottom Layer */}
+      <div className="absolute inset-0 z-0">
+        <WebGLShader />
+      </div>
       {/* Fullscreen 3D Scene - Interactive Layer */}
       <div className="absolute inset-0 z-10">
         <SplineScene 
