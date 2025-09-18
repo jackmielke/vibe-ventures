@@ -19,6 +19,7 @@ import Success from "./pages/Success";
 import Cancel from "./pages/Cancel";
 import Vibe from "./pages/Vibe";
 import Gallery from "./pages/Gallery";
+import BlueDesign from "./pages/BlueDesign";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/cancel" element={<Cancel />} />
           <Route path="/vibe" element={<Vibe />} />
           <Route path="/gallery" element={<Gallery />} />
+          <Route path="/blue" element={<BlueDesign />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
