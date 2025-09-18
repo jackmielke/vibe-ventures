@@ -10,11 +10,15 @@ const Robot = () => {
       <div className="absolute inset-0 z-0">
         <WebGLShader />
       </div>
-      {/* Fullscreen 3D Scene - Interactive Layer */}
+      {/* Fullscreen 3D Scene - Interactive Layer with Zoom */}
       <div className="absolute inset-0 z-10">
         <SplineScene 
           scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-          className="w-full h-full"
+          className="w-full h-full cursor-grab active:cursor-grabbing"
+          enableZoom={true}
+          onLoad={(splineApp) => {
+            console.log('Spline scene loaded:', splineApp)
+          }}
         />
       </div>
       
@@ -58,7 +62,7 @@ const Robot = () => {
           </div>
         </div>
 
-        {/* Bottom content */}
+        {/* Bottom content with scroll instructions */}
         <div className="flex flex-col md:flex-row justify-between items-end gap-6">
           <div className="flex gap-4 pointer-events-auto">
             <button className="px-8 py-4 bg-blue-500 hover:bg-blue-400 text-white font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-blue-500/25 hover:scale-105">
@@ -69,11 +73,14 @@ const Robot = () => {
             </button>
           </div>
           
-          {/* Navigation dots */}
-          <div className="flex gap-2">
-            <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
-            <div className="w-2 h-2 bg-blue-400/40 rounded-full"></div>
-            <div className="w-2 h-2 bg-blue-400/40 rounded-full"></div>
+          {/* Scroll hint */}
+          <div className="flex flex-col items-end gap-2">
+            <div className="text-xs text-blue-300/80 font-medium">Scroll to zoom • Double-click to reset</div>
+            <div className="flex gap-2">
+              <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+              <div className="w-2 h-2 bg-blue-400/40 rounded-full"></div>
+              <div className="w-2 h-2 bg-blue-400/40 rounded-full"></div>
+            </div>
           </div>
         </div>
       </div>
