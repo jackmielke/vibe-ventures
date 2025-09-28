@@ -73,7 +73,7 @@ export const updatePageMetadata = ({
 export const resetToDefaultMetadata = () => {
   const defaultTitle = 'Vibe Code Residency - San Martín de los Andes, Argentina';
   const defaultDescription = "A month-long co-living experience for builders, dreamers, and renegades exploring the edge of what's possible in Patagonia. October 18 - November 15, 2025.";
-  const defaultImage = '/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png';
+  const defaultImage = '/vibe-logo.png';
   
   updatePageMetadata({
     title: defaultTitle,
@@ -98,7 +98,7 @@ export const createStructuredData = (data: any, scriptId: string) => {
 
 export const getDefaultEventImage = () => {
   // Return a default event image if none is provided
-  return '/lovable-uploads/31293827-9b11-4180-8725-9d8bf3bea6a1.png';
+  return '/vibe-logo.png';
 };
 
 export const truncateDescription = (text: string, maxLength: number = 155) => {
