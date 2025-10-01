@@ -4,8 +4,13 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
+import { useTheme } from "@/components/theme-provider";
 import vibeLogo from "@/assets/vibe-logo.png";
+import vibeLogoDark from "@/assets/vibe-logo-dark.png";
 export function Hero() {
+  const { theme } = useTheme();
+  const isLightMode = theme === "light";
+  
   return <AuroraBackground className="min-h-screen">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
         
@@ -16,7 +21,7 @@ export function Hero() {
           className="flex justify-center mb-6 md:mb-8"
         >
           <img 
-            src={vibeLogo} 
+            src={isLightMode ? vibeLogoDark : vibeLogo} 
             alt="Vibe Code Residency Logo" 
             className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 object-contain"
           />
@@ -32,7 +37,7 @@ export function Hero() {
         delay: 0.4,
         duration: 1
       }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 leading-tight text-center">
-          <span className="text-white">
+          <span className={isLightMode ? "text-black" : "text-white"}>
             Vibe Code Residency
           </span>
         </motion.h1>
