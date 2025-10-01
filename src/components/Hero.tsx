@@ -22,19 +22,6 @@ export function Hero() {
   
   return <AuroraBackground className="min-h-screen">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
-        
-        <motion.div
-          initial={{ opacity: 0, scale: 0.5, y: 30 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ delay: 0.2, duration: 1, type: "spring" }}
-          className="flex justify-center mb-6 md:mb-8"
-        >
-          <img 
-            src={isLightMode ? vibeLogoDark : vibeLogo} 
-            alt="Vibe Code Residency Logo" 
-            className="w-24 h-24 md:w-32 md:h-32 lg:w-40 lg:h-40 object-contain"
-          />
-        </motion.div>
 
         <motion.h1 initial={{
         opacity: 0,
