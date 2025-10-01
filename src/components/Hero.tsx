@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -10,6 +11,14 @@ import vibeLogoDark from "@/assets/vibe-logo-dark.png";
 export function Hero() {
   const { theme } = useTheme();
   const isLightMode = theme === "light";
+  
+  // Preload both logo versions for instant theme switching
+  useEffect(() => {
+    const preloadLight = new Image();
+    const preloadDark = new Image();
+    preloadLight.src = vibeLogo;
+    preloadDark.src = vibeLogoDark;
+  }, []);
   
   return <AuroraBackground className="min-h-screen">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
