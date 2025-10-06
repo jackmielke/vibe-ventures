@@ -1,28 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { AuroraBackground } from "@/components/ui/aurora-background";
-import { useTheme } from "@/components/theme-provider";
-import vibeLogo from "@/assets/vibe-logo.png";
-import vibeLogoDark from "@/assets/vibe-logo-dark.png";
 export function Hero() {
-  const { theme } = useTheme();
-  const isLightMode = theme === "light";
-  
-  // Preload both logo versions for instant theme switching
-  useEffect(() => {
-    const preloadLight = new Image();
-    const preloadDark = new Image();
-    preloadLight.src = vibeLogo;
-    preloadDark.src = vibeLogoDark;
-  }, []);
-  
   return <AuroraBackground className="min-h-screen">
       <div className="relative z-10 flex flex-col px-4 max-w-5xl mx-auto pt-20 md:pt-28 lg:pt-32 pb-16">
-
+        
         <motion.h1 initial={{
         opacity: 0,
         y: 30
@@ -33,7 +18,7 @@ export function Hero() {
         delay: 0.4,
         duration: 1
       }} className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-6 leading-tight text-center">
-          <span className={isLightMode ? "text-black" : "text-white"}>
+          <span className="bg-gradient-to-r from-blue-400 via-emerald-400 to-green-400 bg-clip-text text-transparent">
             Vibe Code Residency
           </span>
         </motion.h1>
