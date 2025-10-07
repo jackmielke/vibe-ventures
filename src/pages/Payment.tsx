@@ -9,10 +9,12 @@ const Payment = () => {
   const { toast } = useToast();
   const [copiedACH, setCopiedACH] = useState(false);
 
-  const achDetails = `Account name: vibecoderesidency
-Bank: Revolut
-Routing number: [XXXXXXX]
-Account number: [XXXXXXXXX]
+  const achDetails = `Beneficiary: Jack Mielke
+Account: 219601827653
+ACH routing number: 101019644
+Wire routing number: 101019644
+Bank name: Lead Bank
+Bank address: 1801 Main Street, Kansas City, MO, 64108, United States
 Memo: Your Full Name – Ticket or Weekly Pass`;
 
   const copyACHDetails = () => {
@@ -86,13 +88,13 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
           transition={{ delay: 0.2 }}
           className="flex flex-wrap gap-4 justify-center"
         >
-          <Button size="lg" onClick={scrollToPricing} className="gap-2">
-            <CreditCard className="w-5 h-5" />
-            Pay with Stripe
-          </Button>
           <Button size="lg" variant="secondary" onClick={scrollToACH} className="gap-2">
             <Building2 className="w-5 h-5" />
             Pay by ACH
+          </Button>
+          <Button size="lg" onClick={scrollToPricing} className="gap-2">
+            <CreditCard className="w-5 h-5" />
+            Pay with Stripe
           </Button>
         </motion.div>
       </section>
@@ -107,21 +109,21 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
             <h3 className="text-2xl font-bold mb-6">Residency Ticket</h3>
             <div className="space-y-4 mb-6">
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Pay with Stripe</span>
-                <span className="text-3xl font-bold">$460</span>
-              </div>
-              <p className="text-sm text-muted-foreground">(includes processing fee)</p>
-              <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Pay by ACH</span>
                 <span className="text-3xl font-bold text-accent">$450</span>
               </div>
               <p className="text-sm text-muted-foreground">(no fees)</p>
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Pay with Stripe</span>
+                <span className="text-3xl font-bold">$460</span>
+              </div>
+              <p className="text-sm text-muted-foreground">(includes processing fee)</p>
             </div>
             <div className="space-y-3">
-              <Button className="w-full" size="lg">Pay $460 with Stripe</Button>
               <Button className="w-full" variant="secondary" size="lg" onClick={scrollToACH}>
                 Pay $450 by ACH
               </Button>
+              <Button className="w-full" size="lg">Pay $460 with Stripe</Button>
             </div>
           </Card>
 
@@ -130,21 +132,21 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
             <h3 className="text-2xl font-bold mb-6">Weekly Pass</h3>
             <div className="space-y-4 mb-6">
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Pay with Stripe</span>
-                <span className="text-3xl font-bold">$143</span>
-              </div>
-              <p className="text-sm text-muted-foreground">(includes $3 processing fee)</p>
-              <div className="flex justify-between items-center">
                 <span className="text-muted-foreground">Pay by ACH</span>
                 <span className="text-3xl font-bold text-accent">$140</span>
               </div>
               <p className="text-sm text-muted-foreground">(no fees)</p>
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Pay with Stripe</span>
+                <span className="text-3xl font-bold">$143</span>
+              </div>
+              <p className="text-sm text-muted-foreground">(includes $3 processing fee)</p>
             </div>
             <div className="space-y-3">
-              <Button className="w-full" size="lg">Pay $143 with Stripe</Button>
               <Button className="w-full" variant="secondary" size="lg" onClick={scrollToACH}>
                 Pay $140 by ACH
               </Button>
+              <Button className="w-full" size="lg">Pay $143 with Stripe</Button>
             </div>
             <p className="text-sm text-muted-foreground mt-6 p-4 bg-muted/30 backdrop-blur-sm rounded-lg border border-border/50">
               📝 Weekly pass covers shared meals, morning wellness, events, and communal rhythm — not housing.
@@ -195,10 +197,12 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
                     Send your transfer using the details below:
                     <Card className="mt-3 p-4 bg-muted/30 backdrop-blur-sm border border-border/50 font-mono text-sm">
                       <div className="space-y-1">
-                        <div><span className="font-bold">Account name:</span> vibecoderesidency</div>
-                        <div><span className="font-bold">Bank:</span> Revolut</div>
-                        <div><span className="font-bold">Routing number:</span> [XXXXXXX]</div>
-                        <div><span className="font-bold">Account number:</span> [XXXXXXXXX]</div>
+                        <div><span className="font-bold">Beneficiary:</span> Jack Mielke</div>
+                        <div><span className="font-bold">Account:</span> 219601827653</div>
+                        <div><span className="font-bold">ACH routing number:</span> 101019644</div>
+                        <div><span className="font-bold">Wire routing number:</span> 101019644</div>
+                        <div><span className="font-bold">Bank name:</span> Lead Bank</div>
+                        <div><span className="font-bold">Bank address:</span> 1801 Main Street, Kansas City, MO, 64108, United States</div>
                         <div><span className="font-bold">Memo:</span> Your Full Name – Ticket or Weekly Pass</div>
                       </div>
                     </Card>
@@ -280,13 +284,13 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
           </p>
           
           <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" onClick={scrollToPricing} className="gap-2">
-              <CreditCard className="w-5 h-5" />
-              Pay with Stripe
-            </Button>
             <Button size="lg" variant="secondary" onClick={scrollToACH} className="gap-2">
               <Building2 className="w-5 h-5" />
               Pay by ACH
+            </Button>
+            <Button size="lg" onClick={scrollToPricing} className="gap-2">
+              <CreditCard className="w-5 h-5" />
+              Pay with Stripe
             </Button>
           </div>
         </div>
