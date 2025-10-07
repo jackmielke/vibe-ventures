@@ -70,7 +70,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
           animate={{ opacity: 1, y: 0 }}
           className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent"
         >
-          ✨ Vibe Code Residency 2025
+          Vibe Code Residency 2025
         </motion.h1>
         <motion.p 
           initial={{ opacity: 0, y: 20 }}
@@ -103,7 +103,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
         
         <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {/* Residency Ticket */}
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-8 bg-card/30 backdrop-blur-xl border-primary/30 shadow-elegant">
             <h3 className="text-2xl font-bold mb-6">Residency Ticket</h3>
             <div className="space-y-4 mb-6">
               <div className="flex justify-between items-center">
@@ -126,7 +126,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
           </Card>
 
           {/* Weekly Pass */}
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-primary/20">
+          <Card className="p-8 bg-card/30 backdrop-blur-xl border-primary/30 shadow-elegant">
             <h3 className="text-2xl font-bold mb-6">Weekly Pass</h3>
             <div className="space-y-4 mb-6">
               <div className="flex justify-between items-center">
@@ -146,7 +146,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
                 Pay $140 by ACH
               </Button>
             </div>
-            <p className="text-sm text-muted-foreground mt-6 p-4 bg-muted/50 rounded-lg">
+            <p className="text-sm text-muted-foreground mt-6 p-4 bg-muted/30 backdrop-blur-sm rounded-lg border border-border/50">
               📝 Weekly pass covers shared meals, morning wellness, events, and communal rhythm — not housing.
             </p>
           </Card>
@@ -159,7 +159,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
         
         <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {included.map((section, idx) => (
-            <Card key={idx} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card key={idx} className="p-6 bg-card/20 backdrop-blur-xl border-primary/30 shadow-elegant">
               <h3 className="text-xl font-bold mb-4">{section.title}</h3>
               <ul className="space-y-3">
                 {section.items.map((item, itemIdx) => (
@@ -179,7 +179,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
         <div className="max-w-3xl mx-auto">
           <h2 className="text-4xl font-bold text-center mb-6">🏦 ACH Payment Instructions (Preferred)</h2>
           
-          <Card className="p-8 bg-card/50 backdrop-blur-sm border-accent/20">
+          <Card className="p-8 bg-card/20 backdrop-blur-xl border-accent/30 shadow-elegant">
             <div className="mb-6">
               <h3 className="text-2xl font-bold mb-2">Why ACH?</h3>
               <p className="text-muted-foreground">
@@ -193,7 +193,7 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
                 <ol className="space-y-4 list-decimal list-inside text-muted-foreground">
                   <li className="pl-2">
                     Send your transfer using the details below:
-                    <Card className="mt-3 p-4 bg-muted/50 font-mono text-sm">
+                    <Card className="mt-3 p-4 bg-muted/30 backdrop-blur-sm border border-border/50 font-mono text-sm">
                       <div className="space-y-1">
                         <div><span className="font-bold">Account name:</span> vibecoderesidency</div>
                         <div><span className="font-bold">Bank:</span> Revolut</div>
@@ -247,13 +247,13 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
           </p>
           
           <div className="space-y-4 mb-8">
-            <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 bg-card/20 backdrop-blur-xl border-primary/30 shadow-elegant">
               <div className="flex justify-between items-center">
                 <span className="text-lg">Residency Ticket:</span>
                 <span className="text-2xl font-bold">$460</span>
               </div>
             </Card>
-            <Card className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
+            <Card className="p-6 bg-card/20 backdrop-blur-xl border-primary/30 shadow-elegant">
               <div className="flex justify-between items-center">
                 <span className="text-lg">Weekly Pass:</span>
                 <span className="text-2xl font-bold">$143</span>

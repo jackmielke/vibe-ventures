@@ -22,8 +22,8 @@ All colors MUST be HSL.
     --primary: 210 90% 65%;
     --primary-foreground: 0 0% 100%;
 
-    /* Warm earth secondary */
-    --secondary: 25 40% 60%;
+    /* Fresh teal secondary */
+    --secondary: 170 60% 50%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 210 40% 96%;
@@ -44,7 +44,7 @@ All colors MUST be HSL.
 
     /* Beautiful gradients for light mode */
     --gradient-primary: linear-gradient(135deg, hsl(210 90% 65%), hsl(200 85% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(25 40% 60%), hsl(35 45% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(170 60% 50%), hsl(180 55% 55%));
     --gradient-nature: linear-gradient(135deg, hsl(150 60% 55%), hsl(170 55% 60%));
     --gradient-hero: linear-gradient(135deg, hsl(0 0% 100%), hsl(210 40% 98%));
     
@@ -80,8 +80,8 @@ All colors MUST be HSL.
     --primary: 210 90% 65%;
     --primary-foreground: 220 15% 5%;
 
-    /* Warm earth secondary */
-    --secondary: 25 40% 60%;
+    /* Fresh teal secondary */
+    --secondary: 170 60% 50%;
     --secondary-foreground: 220 15% 5%;
 
     --muted: 220 15% 15%;
@@ -100,7 +100,7 @@ All colors MUST be HSL.
 
     /* Dark mode gradients */
     --gradient-primary: linear-gradient(135deg, hsl(210 90% 65%), hsl(200 85% 70%));
-    --gradient-secondary: linear-gradient(135deg, hsl(25 40% 60%), hsl(35 45% 65%));
+    --gradient-secondary: linear-gradient(135deg, hsl(170 60% 50%), hsl(180 55% 55%));
     --gradient-nature: linear-gradient(135deg, hsl(150 60% 55%), hsl(170 55% 60%));
     --gradient-hero: linear-gradient(135deg, hsl(220 15% 5%), hsl(210 25% 10%));
     
