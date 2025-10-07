@@ -1,13 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Check, Copy, CreditCard, Building2 } from "lucide-react";
+import { Check, Copy, CreditCard, Building2, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { motion } from "framer-motion";
 
+type Step = 'ticket' | 'method' | 'details';
+type TicketType = 'residency' | 'weekly' | null;
+type PaymentMethod = 'ach' | 'stripe' | null;
+
 const Payment = () => {
   const { toast } = useToast();
   const [copiedACH, setCopiedACH] = useState(false);
+  const [step, setStep] = useState<Step>('ticket');
+  const [ticketType, setTicketType] = useState<TicketType>(null);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(null);
 
   const achDetails = `Beneficiary: Jack Mielke
 Account: 219601827653
@@ -27,287 +34,318 @@ Memo: Your Full Name – Ticket or Weekly Pass`;
     setTimeout(() => setCopiedACH(false), 2000);
   };
 
-  const scrollToPricing = () => {
-    document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const scrollToACH = () => {
-    document.getElementById('ach-instructions')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const included = [
-    {
-      title: "Daily rhythm & space",
-      items: [
-        "A daily co-working ritual (vibes + code)",
-        "Full access to the cozy shared house (7 min from main Edge City venues)",
-        "Shared eating space and light snacks (meals are organized communally)",
-        "Morning wellness sessions — yoga, meditation, and flow"
-      ]
-    },
-    {
-      title: "Community & events",
-      items: [
-        "Fireside chats, guest speakers, vibe coding with kids",
-        "Weekly highlights like the Week 3 Village Buildathon",
-        "Opportunities to host your own workshops",
-        "Crypto-powered vibes with VibeCoin fueling the fun"
-      ]
-    },
-    {
-      title: "Connection & exploration",
-      items: [
-        "Friendships that last far beyond the month",
-        "Directors making sure you're plugged into the best people, projects, and happenings across Edge City"
-      ]
+  const getPrice = () => {
+    if (!ticketType || !paymentMethod) return 0;
+    if (ticketType === 'residency') {
+      return paymentMethod === 'ach' ? 450 : 460;
     }
-  ];
+    return paymentMethod === 'ach' ? 140 : 143;
+  };
+
+  const selectTicket = (type: TicketType) => {
+    setTicketType(type);
+    setStep('method');
+  };
+
+  const selectPaymentMethod = (method: PaymentMethod) => {
+    setPaymentMethod(method);
+    setStep('details');
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-hero">
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 pt-20 pb-16 text-center">
-        <motion.h1 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-primary bg-clip-text text-transparent"
-        >
-          Vibe Code Residency 2025
-        </motion.h1>
-        <motion.p 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto"
-        >
-          A month of co-creation, daily flow, and community in Edge City.
-        </motion.p>
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="flex flex-wrap gap-4 justify-center"
-        >
-          <Button size="lg" variant="secondary" onClick={scrollToACH} className="gap-2">
-            <Building2 className="w-5 h-5" />
-            Pay by ACH
-          </Button>
-          <Button size="lg" onClick={scrollToPricing} className="gap-2">
-            <CreditCard className="w-5 h-5" />
-            Pay with Stripe
-          </Button>
-        </motion.div>
-      </section>
-
-      {/* Pricing Section */}
-      <section id="pricing" className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-center mb-12">💸 Pricing</h2>
-        
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          {/* Residency Ticket */}
-          <Card className="p-8 bg-card/30 backdrop-blur-xl border-primary/30 shadow-elegant">
-            <h3 className="text-2xl font-bold mb-6">Residency Ticket</h3>
-            <div className="space-y-4 mb-6">
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Pay by ACH</span>
-                <span className="text-3xl font-bold text-accent">$450</span>
+    <div className="min-h-screen bg-background py-12 px-4">
+      <div className="container mx-auto max-w-2xl">
+        {/* Progress Steps */}
+        <div className="mb-12">
+          <div className="flex items-center justify-center gap-4 mb-8">
+            <div className="flex items-center gap-2">
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${step === 'ticket' ? 'bg-secondary text-secondary-foreground' : 'bg-secondary/20 text-foreground'}`}>
+                {step !== 'ticket' ? <Check className="w-5 h-5" /> : '1'}
               </div>
-              <p className="text-sm text-muted-foreground">(no fees)</p>
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Pay with Stripe</span>
-                <span className="text-3xl font-bold">$460</span>
+              <span className="text-sm font-medium hidden sm:inline">Choose Ticket</span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-muted-foreground" />
+            <div className="flex items-center gap-2">
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${step === 'method' ? 'bg-secondary text-secondary-foreground' : step === 'details' ? 'bg-secondary/20 text-foreground' : 'bg-muted text-muted-foreground'}`}>
+                {step === 'details' ? <Check className="w-5 h-5" /> : '2'}
               </div>
-              <p className="text-sm text-muted-foreground">(includes processing fee)</p>
+              <span className="text-sm font-medium hidden sm:inline">Payment Method</span>
             </div>
-            <div className="space-y-3">
-              <Button className="w-full" variant="secondary" size="lg" onClick={scrollToACH}>
-                Pay $450 by ACH
-              </Button>
-              <Button className="w-full" size="lg">Pay $460 with Stripe</Button>
-            </div>
-          </Card>
-
-          {/* Weekly Pass */}
-          <Card className="p-8 bg-card/30 backdrop-blur-xl border-primary/30 shadow-elegant">
-            <h3 className="text-2xl font-bold mb-6">Weekly Pass</h3>
-            <div className="space-y-4 mb-6">
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Pay by ACH</span>
-                <span className="text-3xl font-bold text-accent">$140</span>
+            <ChevronRight className="w-5 h-5 text-muted-foreground" />
+            <div className="flex items-center gap-2">
+              <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold ${step === 'details' ? 'bg-secondary text-secondary-foreground' : 'bg-muted text-muted-foreground'}`}>
+                3
               </div>
-              <p className="text-sm text-muted-foreground">(no fees)</p>
-              <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Pay with Stripe</span>
-                <span className="text-3xl font-bold">$143</span>
-              </div>
-              <p className="text-sm text-muted-foreground">(includes $3 processing fee)</p>
+              <span className="text-sm font-medium hidden sm:inline">Payment Details</span>
             </div>
-            <div className="space-y-3">
-              <Button className="w-full" variant="secondary" size="lg" onClick={scrollToACH}>
-                Pay $140 by ACH
-              </Button>
-              <Button className="w-full" size="lg">Pay $143 with Stripe</Button>
-            </div>
-            <p className="text-sm text-muted-foreground mt-6 p-4 bg-muted/30 backdrop-blur-sm rounded-lg border border-border/50">
-              📝 Weekly pass covers shared meals, morning wellness, events, and communal rhythm — not housing.
-            </p>
-          </Card>
+          </div>
         </div>
-      </section>
 
-      {/* What's Included */}
-      <section className="container mx-auto px-4 py-16">
-        <h2 className="text-4xl font-bold text-center mb-12">🌿 What Your Ticket Includes</h2>
-        
-        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {included.map((section, idx) => (
-            <Card key={idx} className="p-6 bg-card/20 backdrop-blur-xl border-primary/30 shadow-elegant">
-              <h3 className="text-xl font-bold mb-4">{section.title}</h3>
-              <ul className="space-y-3">
-                {section.items.map((item, itemIdx) => (
-                  <li key={itemIdx} className="flex gap-2 items-start">
-                    <Check className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-                    <span className="text-sm text-muted-foreground">{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* ACH Payment Instructions */}
-      <section id="ach-instructions" className="container mx-auto px-4 py-16">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-4xl font-bold text-center mb-6">🏦 ACH Payment Instructions (Preferred)</h2>
-          
-          <Card className="p-8 bg-card/20 backdrop-blur-xl border-accent/30 shadow-elegant">
-            <div className="mb-6">
-              <h3 className="text-2xl font-bold mb-2">Why ACH?</h3>
-              <p className="text-muted-foreground">
-                No processing fees — all funds go directly to support the residency.
-              </p>
-            </div>
-
-            <div className="space-y-6">
+        {/* Main Card */}
+        <motion.div
+          key={step}
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <Card className="p-8 bg-card shadow-lg">
+            {/* Step 1: Choose Ticket */}
+            {step === 'ticket' && (
               <div>
-                <h4 className="font-bold mb-3">Steps:</h4>
-                <ol className="space-y-4 list-decimal list-inside text-muted-foreground">
-                  <li className="pl-2">
-                    Send your transfer using the details below:
-                    <Card className="mt-3 p-4 bg-muted/30 backdrop-blur-sm border border-border/50 font-mono text-sm">
-                      <div className="space-y-1">
-                        <div><span className="font-bold">Beneficiary:</span> Jack Mielke</div>
-                        <div><span className="font-bold">Account:</span> 219601827653</div>
-                        <div><span className="font-bold">ACH routing number:</span> 101019644</div>
-                        <div><span className="font-bold">Wire routing number:</span> 101019644</div>
-                        <div><span className="font-bold">Bank name:</span> Lead Bank</div>
-                        <div><span className="font-bold">Bank address:</span> 1801 Main Street, Kansas City, MO, 64108, United States</div>
-                        <div><span className="font-bold">Memo:</span> Your Full Name – Ticket or Weekly Pass</div>
+                <h2 className="text-3xl font-bold mb-2 text-center">Choose Your Pass</h2>
+                <p className="text-muted-foreground text-center mb-8">
+                  Join us for Vibe Code Residency 2025
+                </p>
+                
+                <div className="space-y-4">
+                  <button
+                    onClick={() => selectTicket('residency')}
+                    className="w-full p-6 border-2 border-border hover:border-secondary rounded-lg text-left transition-all hover:shadow-md"
+                  >
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h3 className="text-xl font-bold mb-1">Full Residency Ticket</h3>
+                        <p className="text-sm text-muted-foreground">Complete month-long experience</p>
                       </div>
-                    </Card>
-                  </li>
-                  <li className="pl-2">
-                    Email your transfer confirmation to{" "}
-                    <a href="mailto:vibecoderesidency@gmail.com" className="text-primary hover:underline">
-                      vibecoderesidency@gmail.com
-                    </a>
-                  </li>
-                  <li className="pl-2">
-                    You'll receive a receipt and onboarding confirmation within <strong>1–3 business days</strong>.
-                  </li>
-                </ol>
-              </div>
+                      <div className="text-right">
+                        <div className="text-sm text-muted-foreground line-through">$460</div>
+                        <div className="text-2xl font-bold text-secondary">$450</div>
+                      </div>
+                    </div>
+                    <ul className="text-sm text-muted-foreground space-y-1 mt-4">
+                      <li>✓ Daily co-working ritual</li>
+                      <li>✓ Full house access</li>
+                      <li>✓ Morning wellness sessions</li>
+                      <li>✓ All community events</li>
+                    </ul>
+                  </button>
 
-              <Button 
-                className="w-full" 
-                size="lg" 
-                variant="outline" 
-                onClick={copyACHDetails}
-              >
-                {copiedACH ? (
-                  <>
-                    <Check className="w-5 h-5 mr-2" />
-                    Copied!
-                  </>
+                  <button
+                    onClick={() => selectTicket('weekly')}
+                    className="w-full p-6 border-2 border-border hover:border-secondary rounded-lg text-left transition-all hover:shadow-md"
+                  >
+                    <div className="flex justify-between items-start mb-2">
+                      <div>
+                        <h3 className="text-xl font-bold mb-1">Weekly Pass</h3>
+                        <p className="text-sm text-muted-foreground">One week of full access</p>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-sm text-muted-foreground line-through">$143</div>
+                        <div className="text-2xl font-bold text-secondary">$140</div>
+                      </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-4 p-3 bg-muted/50 rounded">
+                      📝 Includes shared meals, wellness, events, and communal rhythm — not housing
+                    </p>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Step 2: Choose Payment Method */}
+            {step === 'method' && (
+              <div>
+                <h2 className="text-3xl font-bold mb-2 text-center">Payment Method</h2>
+                <p className="text-muted-foreground text-center mb-8">
+                  {ticketType === 'residency' ? 'Full Residency Ticket' : 'Weekly Pass'}
+                </p>
+
+                <div className="space-y-4">
+                  <button
+                    onClick={() => selectPaymentMethod('ach')}
+                    className="w-full p-6 border-2 border-secondary bg-secondary/5 rounded-lg text-left hover:shadow-md transition-all"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
+                        <Building2 className="w-6 h-6 text-secondary" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <h3 className="text-xl font-bold mb-1">ACH Bank Transfer</h3>
+                            <p className="text-sm text-muted-foreground">Direct bank transfer (Recommended)</p>
+                          </div>
+                          <div className="text-2xl font-bold text-secondary">
+                            ${ticketType === 'residency' ? '450' : '140'}
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-secondary font-medium">
+                          <Check className="w-4 h-4" />
+                          <span>No processing fees</span>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    onClick={() => selectPaymentMethod('stripe')}
+                    className="w-full p-6 border-2 border-border hover:border-secondary rounded-lg text-left hover:shadow-md transition-all"
+                  >
+                    <div className="flex items-start gap-4">
+                      <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center shrink-0">
+                        <CreditCard className="w-6 h-6" />
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <h3 className="text-xl font-bold mb-1">Card Payment</h3>
+                            <p className="text-sm text-muted-foreground">Instant payment via Stripe</p>
+                          </div>
+                          <div className="text-2xl font-bold">
+                            ${ticketType === 'residency' ? '460' : '143'}
+                          </div>
+                        </div>
+                        <p className="text-sm text-muted-foreground">Includes processing fee</p>
+                      </div>
+                    </div>
+                  </button>
+                </div>
+
+                <Button
+                  variant="ghost"
+                  className="w-full mt-6"
+                  onClick={() => setStep('ticket')}
+                >
+                  ← Back to ticket selection
+                </Button>
+              </div>
+            )}
+
+            {/* Step 3: Payment Details */}
+            {step === 'details' && (
+              <div>
+                {paymentMethod === 'ach' ? (
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2 text-center">ACH Transfer Details</h2>
+                    <p className="text-muted-foreground text-center mb-8">
+                      Total: ${getPrice()}
+                    </p>
+
+                    <div className="space-y-6">
+                      <div className="p-6 bg-secondary/10 rounded-lg border border-secondary/20">
+                        <h3 className="font-bold mb-4 text-lg">Transfer to:</h3>
+                        <div className="space-y-3 font-mono text-sm">
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Beneficiary</div>
+                            <div className="font-semibold">Jack Mielke</div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Account Number</div>
+                            <div className="font-semibold">219601827653</div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">ACH Routing Number</div>
+                            <div className="font-semibold">101019644</div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Wire Routing Number</div>
+                            <div className="font-semibold">101019644</div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Bank Name</div>
+                            <div className="font-semibold">Lead Bank</div>
+                          </div>
+                          <div>
+                            <div className="text-muted-foreground text-xs mb-1">Bank Address</div>
+                            <div className="font-semibold">1801 Main Street, Kansas City, MO, 64108, United States</div>
+                          </div>
+                          <div className="pt-3 border-t">
+                            <div className="text-muted-foreground text-xs mb-1">Memo (Required)</div>
+                            <div className="font-semibold">Your Full Name – {ticketType === 'residency' ? 'Residency Ticket' : 'Weekly Pass'}</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Button 
+                        className="w-full" 
+                        size="lg"
+                        variant="secondary"
+                        onClick={copyACHDetails}
+                      >
+                        {copiedACH ? (
+                          <>
+                            <Check className="w-5 h-5 mr-2" />
+                            Copied!
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-5 h-5 mr-2" />
+                            Copy All Details
+                          </>
+                        )}
+                      </Button>
+
+                      <div className="p-4 bg-muted/50 rounded-lg">
+                        <h4 className="font-semibold mb-2 text-sm">Next Steps:</h4>
+                        <ol className="text-sm text-muted-foreground space-y-2 list-decimal list-inside">
+                          <li>Complete your bank transfer using the details above</li>
+                          <li>Email confirmation to <a href="mailto:vibecoderesidency@gmail.com" className="text-secondary hover:underline">vibecoderesidency@gmail.com</a></li>
+                          <li>You'll receive confirmation within 1-3 business days</li>
+                        </ol>
+                      </div>
+                    </div>
+                  </div>
                 ) : (
-                  <>
-                    <Copy className="w-5 h-5 mr-2" />
-                    Copy ACH Details
-                  </>
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2 text-center">Complete Payment</h2>
+                    <p className="text-muted-foreground text-center mb-8">
+                      Total: ${getPrice()}
+                    </p>
+
+                    <div className="space-y-6">
+                      <div className="p-6 bg-muted/50 rounded-lg">
+                        <h3 className="font-semibold mb-4">Order Summary</h3>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">{ticketType === 'residency' ? 'Residency Ticket' : 'Weekly Pass'}</span>
+                            <span className="font-semibold">${ticketType === 'residency' ? '450' : '140'}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Processing Fee</span>
+                            <span className="font-semibold">${ticketType === 'residency' ? '10' : '3'}</span>
+                          </div>
+                          <div className="pt-2 border-t flex justify-between">
+                            <span className="font-bold">Total</span>
+                            <span className="font-bold text-lg">${getPrice()}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <Button className="w-full" size="lg">
+                        <CreditCard className="w-5 h-5 mr-2" />
+                        Pay ${getPrice()} with Stripe
+                      </Button>
+
+                      <p className="text-xs text-center text-muted-foreground">
+                        Secure payment powered by Stripe
+                      </p>
+                    </div>
+                  </div>
                 )}
-              </Button>
-            </div>
+
+                <Button
+                  variant="ghost"
+                  className="w-full mt-6"
+                  onClick={() => setStep('method')}
+                >
+                  ← Back to payment method
+                </Button>
+              </div>
+            )}
           </Card>
-        </div>
-      </section>
+        </motion.div>
 
-      {/* Stripe Payment Section */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-6">💳 Stripe Payment (Convenience Option)</h2>
-          <p className="text-muted-foreground mb-8">
-            If you prefer to pay by card or instantly via bank:
-          </p>
-          
-          <div className="space-y-4 mb-8">
-            <Card className="p-6 bg-card/20 backdrop-blur-xl border-primary/30 shadow-elegant">
-              <div className="flex justify-between items-center">
-                <span className="text-lg">Residency Ticket:</span>
-                <span className="text-2xl font-bold">$460</span>
-              </div>
-            </Card>
-            <Card className="p-6 bg-card/20 backdrop-blur-xl border-primary/30 shadow-elegant">
-              <div className="flex justify-between items-center">
-                <span className="text-lg">Weekly Pass:</span>
-                <span className="text-2xl font-bold">$143</span>
-              </div>
-            </Card>
-            <p className="text-sm text-muted-foreground">
-              Stripe fees are included in these amounts.
-            </p>
-          </div>
-
-          <Button size="lg" className="gap-2">
-            <CreditCard className="w-5 h-5" />
-            Pay with Stripe
-          </Button>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl font-bold mb-4">✨ Ready to join us?</h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            Choose your payment method below to secure your spot.
-          </p>
-          
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" variant="secondary" onClick={scrollToACH} className="gap-2">
-              <Building2 className="w-5 h-5" />
-              Pay by ACH
-            </Button>
-            <Button size="lg" onClick={scrollToPricing} className="gap-2">
-              <CreditCard className="w-5 h-5" />
-              Pay with Stripe
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="container mx-auto px-4 py-8 border-t border-border">
-        <div className="text-center space-y-2 text-sm text-muted-foreground">
+        {/* Footer */}
+        <div className="text-center mt-8 space-y-2 text-sm text-muted-foreground">
           <p>Operated under Edge City 501(c)(3)</p>
           <p>
             Questions?{" "}
-            <a href="mailto:vibecoderesidency@gmail.com" className="text-primary hover:underline">
+            <a href="mailto:vibecoderesidency@gmail.com" className="text-secondary hover:underline">
               vibecoderesidency@gmail.com
             </a>
           </p>
         </div>
-      </footer>
+      </div>
     </div>
   );
 };
