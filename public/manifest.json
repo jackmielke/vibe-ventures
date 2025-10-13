@@ -1,0 +1,27 @@
+{
+  "name": "Vibe Code Residency Admin",
+  "short_name": "Vibe Admin",
+  "description": "Admin dashboard for Vibe Code Residency",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#2dd4bf",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/vibe-logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/vibe-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "scope": "/",
+  "categories": ["productivity", "utilities"],
+  "screenshots": []
+}
