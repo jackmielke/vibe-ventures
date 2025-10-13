@@ -58,7 +58,7 @@ export function Navigation() {
                 onClick={() => window.location.href = '/events'}
                 className="block w-full text-left px-3 py-2 text-sm text-primary hover:bg-muted rounded-md transition-colors font-medium"
               >
-                Upcoming Events
+                🎉 Upcoming Events
               </button>
               <button
                 onClick={() => window.location.href = '/house'}
