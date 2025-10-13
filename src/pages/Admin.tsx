@@ -868,20 +868,20 @@ const Admin = () => {
                   </Card>
                 )}
                 
-                <div className="space-y-4">
+                <div className="space-y-4 overflow-x-auto">
                   {filteredApplications.map((app) => (
-                    <Card key={app.id} className="p-4">
+                    <Card key={app.id} className="p-4 min-w-[300px]">
                       <div className="space-y-2">
-                        <div className="flex justify-between items-start">
-                          <h3 className="font-semibold">{app.full_name}</h3>
-                          <Badge variant="secondary">
+                        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2">
+                          <h3 className="font-semibold break-words">{app.full_name}</h3>
+                          <Badge variant="secondary" className="w-fit">
                             {new Date(app.created_at).toLocaleDateString()}
                           </Badge>
                         </div>
-                        <p className="text-sm text-muted-foreground">{app.email}</p>
+                        <p className="text-sm text-muted-foreground break-words">{app.email}</p>
                         
                         {/* Status and payment information */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-3 p-3 bg-muted/50 rounded-lg">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-3 p-3 bg-muted/50 rounded-lg">
                           <div className="space-y-2">
                             <div>
                               <strong className="text-xs text-muted-foreground uppercase">Confirmation Status</strong>

@@ -2,8 +2,8 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { SponsorForm } from "@/components/SponsorForm";
 const Sponsorship = () => {
-  return <div className="min-h-screen bg-gradient-hero">
-      <div className="container mx-auto px-4 py-24">
+  return <div className="min-h-screen bg-gradient-hero overflow-x-hidden">
+      <div className="container mx-auto px-4 py-12 sm:py-24 max-w-full">
         <motion.div initial={{
         opacity: 0,
         y: 30
@@ -12,8 +12,8 @@ const Sponsorship = () => {
         y: 0
       }} transition={{
         duration: 1
-      }} className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-8">
+      }} className="max-w-4xl mx-auto text-center w-full">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold mb-6 sm:mb-8 px-2 break-words">
             <span className="bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent">
               Partnership
             </span>
@@ -21,8 +21,8 @@ const Sponsorship = () => {
             <span className="text-foreground">Opportunities</span>
           </h1>
           
-          <div className="prose prose-lg max-w-3xl mx-auto text-muted-foreground mb-12">
-            <p className="text-xl leading-relaxed">We're inviting visionary partners to join us at the edge of what's possible. This residency is more than a sponsorship—it's a chance to be the founding backer of a frontier experiment in courage, creation, and collective magic.</p>
+          <div className="prose prose-base sm:prose-lg max-w-3xl mx-auto text-muted-foreground mb-8 sm:mb-12 px-4">
+            <p className="text-base sm:text-xl leading-relaxed break-words">We're inviting visionary partners to join us at the edge of what's possible. This residency is more than a sponsorship—it's a chance to be the founding backer of a frontier experiment in courage, creation, and collective magic.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">

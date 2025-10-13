@@ -115,42 +115,42 @@ export const SponsorForm = () => {
       setIsSubmitting(false);
     }
   };
-  return <Card className="w-full max-w-2xl mx-auto">
-      <CardHeader>
-        <CardTitle>Sponsor Application</CardTitle>
-        <CardDescription>
+  return <Card className="w-full max-w-2xl mx-auto overflow-hidden">
+      <CardHeader className="px-4 sm:px-6">
+        <CardTitle className="text-xl sm:text-2xl break-words">Sponsor Application</CardTitle>
+        <CardDescription className="break-words">
           Join us in supporting the Vibe Code Residency community
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <CardContent className="px-4 sm:px-6">
+        <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="company_name">Company Name *</Label>
-              <Input id="company_name" name="company_name" value={formData.company_name} onChange={handleInputChange} required />
+              <Label htmlFor="company_name" className="text-sm">Company Name *</Label>
+              <Input id="company_name" name="company_name" value={formData.company_name} onChange={handleInputChange} required className="w-full" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="contact_name">Contact Name *</Label>
-              <Input id="contact_name" name="contact_name" value={formData.contact_name} onChange={handleInputChange} required />
+              <Label htmlFor="contact_name" className="text-sm">Contact Name *</Label>
+              <Input id="contact_name" name="contact_name" value={formData.contact_name} onChange={handleInputChange} required className="w-full" />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email *</Label>
-              <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} required />
+              <Label htmlFor="email" className="text-sm">Email *</Label>
+              <Input id="email" name="email" type="email" value={formData.email} onChange={handleInputChange} required className="w-full" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone</Label>
-              <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleInputChange} />
+              <Label htmlFor="phone" className="text-sm">Phone</Label>
+              <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleInputChange} className="w-full" />
             </div>
           </div>
 
           
 
           <div className="space-y-2">
-            <Label htmlFor="message">Message</Label>
-            <Textarea id="message" name="message" placeholder="Tell us about your sponsorship goals and how you'd like to support the community..." value={formData.message} onChange={handleInputChange} className="min-h-[120px]" />
+            <Label htmlFor="message" className="text-sm">Message</Label>
+            <Textarea id="message" name="message" placeholder="Tell us about your sponsorship goals and how you'd like to support the community..." value={formData.message} onChange={handleInputChange} className="min-h-[100px] sm:min-h-[120px] w-full" />
           </div>
 
           <Button type="submit" className="w-full" disabled={isSubmitting}>
