@@ -2,12 +2,29 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, CreditCard, Check } from "lucide-react";
 import { SimpleGallery } from "@/components/ui/simple-gallery";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
+import { useState } from "react";
 import houseFront from "@/assets/house-front.jpg";
 import houseBackyard from "@/assets/house-backyard.jpeg";
 
 const Checkout = () => {
+  const [passType, setPassType] = useState<"full" | "weekly">("full");
+  const [weeklyQuantity, setWeeklyQuantity] = useState(1);
+  const [isArgentinaLocal, setIsArgentinaLocal] = useState(false);
+
+  const calculatePrice = () => {
+    const basePrice = passType === "full" ? 450 : 140 * weeklyQuantity;
+    return isArgentinaLocal ? basePrice * 0.5 : basePrice;
+  };
+
   const handleCheckout = () => {
-    // Direct redirect to Stripe checkout
+    // TODO: Replace with actual Stripe links based on selection
+    // You'll need to provide the appropriate Stripe links for:
+    // - Full month (regular & Argentina)
+    // - Weekly 1-3 weeks (regular & Argentina)
     window.location.href = "https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01";
   };
 
@@ -18,7 +35,7 @@ const Checkout = () => {
       "A daily co-working ritual (vibes + code)",
       "Full access to the cozy shared house (just 7 minutes from the main Edge City venues)",
       "Shared eating space and light snacks (meals are organized communally but not paid for in-full by Vibe residency)",
-      "Morning wellness options—yoga, meditation, and flow"
+      "Morning wellness options - yoga, meditation, and flow"
     ],
     community: [
       "Fireside chats, guest speakers, and vibe coding with kids",
@@ -64,15 +81,20 @@ const Checkout = () => {
             {/* Product Details */}
             <Card className="h-fit overflow-hidden">
               <CardHeader>
-                <CardTitle className="text-2xl">Standard Ticket</CardTitle>
+                <CardTitle className="text-2xl">
+                  {passType === "full" ? "Full Month Pass" : "Weekly Pass"}
+                </CardTitle>
                 <CardDescription>
-                  Your complete Vibe Code Residency experience
+                  Your {passType === "full" ? "complete" : "flexible"} Vibe Code Residency experience
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl font-bold text-primary">$450</span>
-                  <span className="text-sm text-muted-foreground">One-time payment</span>
+                  <span className="text-3xl font-bold text-primary">${calculatePrice()}</span>
+                  <span className="text-sm text-muted-foreground">
+                    {isArgentinaLocal && <span className="text-primary font-semibold mr-2">50% off!</span>}
+                    One-time payment
+                  </span>
                 </div>
 
                 {/* Image Gallery */}
@@ -132,7 +154,7 @@ const Checkout = () => {
               </CardContent>
             </Card>
 
-            {/* Simplified Checkout */}
+            {/* Checkout Options */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
@@ -140,17 +162,98 @@ const Checkout = () => {
                   Complete Your Purchase
                 </CardTitle>
                 <CardDescription>
-                  Click below to proceed to secure Stripe checkout
+                  Customize your pass and proceed to checkout
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
+                <div className="space-y-6">
+                  {/* Pass Type Selection */}
+                  <div className="space-y-3">
+                    <Label className="text-base font-semibold">Pass Type</Label>
+                    <RadioGroup value={passType} onValueChange={(value) => setPassType(value as "full" | "weekly")}>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="full" id="full" />
+                        <Label htmlFor="full" className="cursor-pointer flex-1">
+                          <div className="flex justify-between items-center">
+                            <span>Full Month Pass</span>
+                            <span className="text-sm text-muted-foreground">${isArgentinaLocal ? "225" : "450"}</span>
+                          </div>
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="weekly" id="weekly" />
+                        <Label htmlFor="weekly" className="cursor-pointer flex-1">
+                          <div className="flex justify-between items-center">
+                            <span>Weekly Pass (7 days)</span>
+                            <span className="text-sm text-muted-foreground">${isArgentinaLocal ? "70" : "140"} / week</span>
+                          </div>
+                        </Label>
+                      </div>
+                    </RadioGroup>
+                  </div>
+
+                  {/* Weekly Quantity */}
+                  {passType === "weekly" && (
+                    <div className="space-y-3">
+                      <Label className="text-base font-semibold">Number of Weeks</Label>
+                      <Select value={weeklyQuantity.toString()} onValueChange={(value) => setWeeklyQuantity(parseInt(value))}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="Select weeks" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="1">1 week</SelectItem>
+                          <SelectItem value="2">2 weeks</SelectItem>
+                          <SelectItem value="3">3 weeks</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  )}
+
+                  {/* Argentina Local Discount */}
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="argentina-local" className="text-base font-semibold">
+                        Argentina Local (50% discount)
+                      </Label>
+                      <Switch
+                        id="argentina-local"
+                        checked={isArgentinaLocal}
+                        onCheckedChange={setIsArgentinaLocal}
+                      />
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      Toggle on if you're a local resident of Argentina
+                    </p>
+                  </div>
+
+                  {/* Price Summary */}
+                  <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm text-muted-foreground">
+                        {passType === "full" ? "Full Month Pass" : `${weeklyQuantity} week${weeklyQuantity > 1 ? 's' : ''}`}
+                      </span>
+                      <span className="text-sm font-medium">
+                        ${passType === "full" ? 450 : 140 * weeklyQuantity}
+                      </span>
+                    </div>
+                    {isArgentinaLocal && (
+                      <div className="flex justify-between items-center text-primary">
+                        <span className="text-sm font-semibold">Argentina Local Discount</span>
+                        <span className="text-sm font-semibold">-50%</span>
+                      </div>
+                    )}
+                    <div className="border-t pt-2 flex justify-between items-center">
+                      <span className="font-semibold">Total</span>
+                      <span className="text-2xl font-bold text-primary">${calculatePrice()}</span>
+                    </div>
+                  </div>
+
                   <Button 
                     onClick={handleCheckout}
                     className="w-full h-12 text-lg" 
                     size="lg"
                   >
-                    Buy Now - Secure Checkout
+                    Proceed to Checkout
                   </Button>
 
                   <div className="text-center space-y-2">
