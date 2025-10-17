@@ -1,6 +1,9 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowLeft, CreditCard, Check } from "lucide-react";
+import { SimpleGallery } from "@/components/ui/simple-gallery";
+import houseFront from "@/assets/house-front.jpg";
+import houseBackyard from "@/assets/house-backyard.jpeg";
 
 const Checkout = () => {
   const handleCheckout = () => {
@@ -8,16 +11,26 @@ const Checkout = () => {
     window.location.href = "https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01";
   };
 
-  const features = [
-    "Daily co-working ritual (daily vibes + code)",
-    "Shared space to gather and eat (meals not included)",
-    "Fireside chats with industry leaders",
-    "Guest speakers and workshops",
-    "Vibe coding with kids",
-    "Community events and networking",
-    "Edge City exploration guidance",
-    "Connect with the best people and happenings"
-  ];
+  const houseImages = [houseFront, houseBackyard];
+
+  const features = {
+    dailyRhythm: [
+      "A daily co-working ritual (vibes + code)",
+      "Full access to the cozy shared house (just 7 minutes from the main Edge City venues)",
+      "Shared eating space and light snacks (meals are organized communally but not paid for in-full by Vibe residency)",
+      "Morning wellness options—yoga, meditation, and flow"
+    ],
+    community: [
+      "Fireside chats, guest speakers, and vibe coding with kids",
+      "Weekly highlights like the Week 3 Village Buildathon",
+      "Opportunities to host your own workshops in our space",
+      "Crypto-powered vibes with VibeCoin fueling the fun"
+    ],
+    connection: [
+      "Friendships that last far beyond the month",
+      "Directors who'll make sure you're plugged into the best people, projects, and happenings across Edge City"
+    ]
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
@@ -49,7 +62,7 @@ const Checkout = () => {
 
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Product Details */}
-            <Card className="h-fit">
+            <Card className="h-fit overflow-hidden">
               <CardHeader>
                 <CardTitle className="text-2xl">Standard Ticket</CardTitle>
                 <CardDescription>
@@ -61,17 +74,53 @@ const Checkout = () => {
                   <span className="text-3xl font-bold text-primary">$450</span>
                   <span className="text-sm text-muted-foreground">One-time payment</span>
                 </div>
+
+                {/* Image Gallery */}
+                <div className="w-full">
+                  <SimpleGallery images={houseImages} autoplay={true} interval={4000} />
+                </div>
                 
-                <div className="space-y-3">
-                  <h4 className="font-semibold text-foreground">What's included:</h4>
-                  <ul className="space-y-2">
-                    {features.map((feature, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <Check className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-muted-foreground">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <div className="space-y-4">
+                  <h4 className="font-semibold text-foreground text-lg">Your Vibe Code Residency ticket includes:</h4>
+                  
+                  {/* Daily rhythm & space */}
+                  <div className="space-y-2">
+                    <h5 className="font-semibold text-primary text-sm">Daily rhythm & space</h5>
+                    <ul className="space-y-2">
+                      {features.dailyRhythm.map((feature, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <span className="text-primary mt-0.5 flex-shrink-0">•</span>
+                          <span className="text-sm text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Community & events */}
+                  <div className="space-y-2">
+                    <h5 className="font-semibold text-primary text-sm">Community & events</h5>
+                    <ul className="space-y-2">
+                      {features.community.map((feature, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <span className="text-primary mt-0.5 flex-shrink-0">•</span>
+                          <span className="text-sm text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Connection & exploration */}
+                  <div className="space-y-2">
+                    <h5 className="font-semibold text-primary text-sm">Connection & exploration</h5>
+                    <ul className="space-y-2">
+                      {features.connection.map((feature, index) => (
+                        <li key={index} className="flex items-start gap-3">
+                          <span className="text-primary mt-0.5 flex-shrink-0">•</span>
+                          <span className="text-sm text-muted-foreground">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
 
                 <div className="bg-muted/50 rounded-lg p-4">
