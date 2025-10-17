@@ -21,11 +21,28 @@ const Checkout = () => {
   };
 
   const handleCheckout = () => {
-    // TODO: Replace with actual Stripe links based on selection
-    // You'll need to provide the appropriate Stripe links for:
-    // - Full month (regular & Argentina)
-    // - Weekly 1-3 weeks (regular & Argentina)
-    window.location.href = "https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01";
+    let stripeLink = '';
+    
+    if (passType === 'full') {
+      if (isArgentinaLocal) {
+        stripeLink = 'https://buy.stripe.com/3cIbJ11nF2g69HkgBXfIs05';
+      } else {
+        stripeLink = 'https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01';
+      }
+    } else { // weekly
+      if (isArgentinaLocal) {
+        stripeLink = 'https://buy.stripe.com/5kQ4gz7M32g68Dg5XjfIs06';
+      } else {
+        stripeLink = 'https://buy.stripe.com/9B65kD9UbbQG9HkclHfIs04';
+      }
+      
+      // Add quantity parameter for multiple weeks
+      if (weeklyQuantity > 1) {
+        stripeLink += `?quantity=${weeklyQuantity}`;
+      }
+    }
+    
+    window.location.href = stripeLink;
   };
 
   const houseImages = [houseFront, houseBackyard];
