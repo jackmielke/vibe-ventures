@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { useState } from "react";
 import houseFront from "@/assets/house-front.jpg";
-import houseBackyard from "@/assets/house-backyard.jpeg";
+import houseBackyard from "@/assets/house-backyard.jpg";
 
 const Checkout = () => {
   const [passType, setPassType] = useState<"full" | "weekly">("full");
