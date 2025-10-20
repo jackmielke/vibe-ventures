@@ -16,8 +16,8 @@ const Checkout = () => {
   const [isArgentinaLocal, setIsArgentinaLocal] = useState(false);
 
   const calculatePrice = () => {
-    const basePrice = passType === "full" ? 450 : 140 * weeklyQuantity;
-    return isArgentinaLocal ? basePrice * 0.5 : basePrice;
+    const basePrice = passType === "full" ? 111 : 33 * weeklyQuantity;
+    return isArgentinaLocal ? (passType === "full" ? 55 : 17 * weeklyQuantity) : basePrice;
   };
 
   const handleCheckout = () => {
@@ -193,7 +193,7 @@ const Checkout = () => {
                         <Label htmlFor="full" className="cursor-pointer flex-1">
                           <div className="flex justify-between items-center">
                             <span>Full Month Pass</span>
-                            <span className="text-sm text-muted-foreground">${isArgentinaLocal ? "225" : "450"}</span>
+                            <span className="text-sm text-muted-foreground">${isArgentinaLocal ? "55" : "111"}</span>
                           </div>
                         </Label>
                       </div>
@@ -202,7 +202,7 @@ const Checkout = () => {
                         <Label htmlFor="weekly" className="cursor-pointer flex-1">
                           <div className="flex justify-between items-center">
                             <span>Weekly Pass (7 days)</span>
-                            <span className="text-sm text-muted-foreground">${isArgentinaLocal ? "70" : "140"} / week</span>
+                            <span className="text-sm text-muted-foreground">${isArgentinaLocal ? "17" : "33"} / week</span>
                           </div>
                         </Label>
                       </div>
@@ -250,7 +250,7 @@ const Checkout = () => {
                         {passType === "full" ? "Full Month Pass" : `${weeklyQuantity} week${weeklyQuantity > 1 ? 's' : ''}`}
                       </span>
                       <span className="text-sm font-medium">
-                        ${passType === "full" ? 450 : 140 * weeklyQuantity}
+                        ${passType === "full" ? 111 : 33 * weeklyQuantity}
                       </span>
                     </div>
                     {isArgentinaLocal && (
