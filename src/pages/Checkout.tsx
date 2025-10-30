@@ -34,18 +34,18 @@ const Checkout = () => {
       // Full month passes based on tier
       switch (contributionTier) {
         case "standard":
-          stripeLink = 'https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01';
+          stripeLink = 'https://buy.stripe.com/3cIbJ11nF2g69HkgBXfIs05';
           break;
         case "supporter":
           stripeLink = 'https://buy.stripe.com/cNibJ1giz5si06KclHfIs07';
           break;
         case "champion":
-          stripeLink = 'https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01?quantity=4';
+          stripeLink = 'https://buy.stripe.com/9B65kD9UbbQG9HkclHfIs04';
           break;
       }
     } else {
       // Weekly pass
-      stripeLink = 'https://buy.stripe.com/9B65kD9UbbQG9HkclHfIs04';
+      stripeLink = 'https://buy.stripe.com/5kQ4gz7M32g68Dg5XjfIs06';
       if (weeklyQuantity > 1) {
         stripeLink += `?quantity=${weeklyQuantity}`;
       }
