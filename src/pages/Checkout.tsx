@@ -37,7 +37,7 @@ const Checkout = () => {
           stripeLink = 'https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01';
           break;
         case "supporter":
-          stripeLink = 'https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01?quantity=2';
+          stripeLink = 'https://buy.stripe.com/cNibJ1giz5si06KclHfIs07';
           break;
         case "champion":
           stripeLink = 'https://buy.stripe.com/00weVd3vNg6W8DgfxTfIs01?quantity=4';
