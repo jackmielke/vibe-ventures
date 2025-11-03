@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import vibecoinImage from "@/assets/vibecoin.png";
 
 const Coin = () => {
   return (
@@ -16,9 +17,11 @@ const Coin = () => {
           transition={{ delay: 0.2, duration: 0.5 }}
           className="inline-block mb-6"
         >
-          <div className="text-6xl md:text-8xl font-bold bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent animate-pulse">
-            ◎
-          </div>
+          <img 
+            src={vibecoinImage} 
+            alt="Vibecoin" 
+            className="w-32 h-32 md:w-40 md:h-40 animate-pulse drop-shadow-2xl"
+          />
         </motion.div>
         <h1 className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
           Vibecoin Whitepaper
@@ -210,9 +213,11 @@ const Coin = () => {
           transition={{ duration: 0.6 }}
           className="text-center py-12"
         >
-          <div className="text-6xl bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent">
-            ◎
-          </div>
+          <img 
+            src={vibecoinImage} 
+            alt="Vibecoin" 
+            className="w-24 h-24 mx-auto drop-shadow-2xl"
+          />
         </motion.div>
       </main>
     </div>
