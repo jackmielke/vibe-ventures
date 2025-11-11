@@ -12,6 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { useToast } from "@/hooks/use-toast";
 import { AdminRoleManager } from "@/components/AdminRoleManager";
 import ExperimentalChat from "@/components/ExperimentalChat";
+import ApplicationChat from "@/components/ApplicationChat";
 import { ImageUpload } from "@/components/ui/image-upload";
 import { LoginDialog } from "@/components/ui/login-dialog";
 import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, useSensors } from '@dnd-kit/core';
@@ -1370,7 +1371,7 @@ const Admin = () => {
 
           {activeTab === "chat" && (
             <div>
-              <ExperimentalChat />
+              <ApplicationChat />
             </div>
           )}
           </div>

@@ -32,3 +32,6 @@ verify_jwt = false
 
 [functions.event-meta]
 verify_jwt = false
+
+[functions.application-chat]
+verify_jwt = true
