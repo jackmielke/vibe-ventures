@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_chat_sessions: {
+        Row: {
+          chat_type: string
+          community_id: string
+          cost_usd: number
+          created_at: string
+          id: string
+          message_count: number | null
+          metadata: Json | null
+          model_used: string
+          session_end_at: string | null
+          session_start_at: string
+          tokens_used: number
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          chat_type: string
+          community_id: string
+          cost_usd?: number
+          created_at?: string
+          id?: string
+          message_count?: number | null
+          metadata?: Json | null
+          model_used: string
+          session_end_at?: string | null
+          session_start_at?: string
+          tokens_used?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          chat_type?: string
+          community_id?: string
+          cost_usd?: number
+          created_at?: string
+          id?: string
+          message_count?: number | null
+          metadata?: Json | null
+          model_used?: string
+          session_end_at?: string | null
+          session_start_at?: string
+          tokens_used?: number
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_chat_sessions_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ai_chat_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       applications: {
         Row: {
           accept_invitation: boolean | null
@@ -103,63 +166,419 @@ export type Database = {
           },
         ]
       }
+      bot_templates: {
+        Row: {
+          category: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          difficulty_level: string | null
+          estimated_setup_time: number | null
+          example_interactions: string[] | null
+          id: string
+          is_featured: boolean | null
+          long_description: string | null
+          name: string
+          tags: string[] | null
+          template_config: Json
+          thumbnail_url: string | null
+          updated_at: string
+          use_count: number | null
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          difficulty_level?: string | null
+          estimated_setup_time?: number | null
+          example_interactions?: string[] | null
+          id?: string
+          is_featured?: boolean | null
+          long_description?: string | null
+          name: string
+          tags?: string[] | null
+          template_config?: Json
+          thumbnail_url?: string | null
+          updated_at?: string
+          use_count?: number | null
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          difficulty_level?: string | null
+          estimated_setup_time?: number | null
+          example_interactions?: string[] | null
+          id?: string
+          is_featured?: boolean | null
+          long_description?: string | null
+          name?: string
+          tags?: string[] | null
+          template_config?: Json
+          thumbnail_url?: string | null
+          updated_at?: string
+          use_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bot_templates_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bot_tokens: {
+        Row: {
+          chain_id: number
+          community_id: string
+          created_at: string
+          created_by: string | null
+          hook_address: string | null
+          id: string
+          image_ipfs_hash: string | null
+          initial_supply: string | null
+          launch_metadata: Json | null
+          metadata_ipfs_hash: string | null
+          num_tokens_to_sell: string | null
+          template_id: string
+          token_address: string
+          token_description: string | null
+          token_name: string
+          token_symbol: string
+          transaction_hash: string
+          updated_at: string
+        }
+        Insert: {
+          chain_id?: number
+          community_id: string
+          created_at?: string
+          created_by?: string | null
+          hook_address?: string | null
+          id?: string
+          image_ipfs_hash?: string | null
+          initial_supply?: string | null
+          launch_metadata?: Json | null
+          metadata_ipfs_hash?: string | null
+          num_tokens_to_sell?: string | null
+          template_id: string
+          token_address: string
+          token_description?: string | null
+          token_name: string
+          token_symbol: string
+          transaction_hash: string
+          updated_at?: string
+        }
+        Update: {
+          chain_id?: number
+          community_id?: string
+          created_at?: string
+          created_by?: string | null
+          hook_address?: string | null
+          id?: string
+          image_ipfs_hash?: string | null
+          initial_supply?: string | null
+          launch_metadata?: Json | null
+          metadata_ipfs_hash?: string | null
+          num_tokens_to_sell?: string | null
+          template_id?: string
+          token_address?: string
+          token_description?: string | null
+          token_name?: string
+          token_symbol?: string
+          transaction_hash?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bot_tokens_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bot_tokens_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      bot_videos: {
+        Row: {
+          community_id: string
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          duration: number | null
+          error_message: string | null
+          generation_metadata: Json | null
+          id: string
+          model: string
+          prompt: string
+          resolution: string | null
+          source_image_url: string | null
+          status: string
+          thumbnail_url: string | null
+          updated_at: string
+          video_type: string
+          video_url: string | null
+        }
+        Insert: {
+          community_id: string
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          duration?: number | null
+          error_message?: string | null
+          generation_metadata?: Json | null
+          id?: string
+          model?: string
+          prompt: string
+          resolution?: string | null
+          source_image_url?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          updated_at?: string
+          video_type?: string
+          video_url?: string | null
+        }
+        Update: {
+          community_id?: string
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          duration?: number | null
+          error_message?: string | null
+          generation_metadata?: Json | null
+          id?: string
+          model?: string
+          prompt?: string
+          resolution?: string | null
+          source_image_url?: string | null
+          status?: string
+          thumbnail_url?: string | null
+          updated_at?: string
+          video_type?: string
+          video_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "bot_videos_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "bot_videos_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      characters: {
+        Row: {
+          community_id: string | null
+          created_at: string
+          created_by: string | null
+          description: string | null
+          glb_file_url: string
+          id: string
+          is_default: boolean | null
+          metadata: Json | null
+          name: string
+          thumbnail_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          community_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          glb_file_url: string
+          id?: string
+          is_default?: boolean | null
+          metadata?: Json | null
+          name: string
+          thumbnail_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          community_id?: string | null
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          glb_file_url?: string
+          id?: string
+          is_default?: boolean | null
+          metadata?: Json | null
+          name?: string
+          thumbnail_url?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "characters_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "characters_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       communities: {
         Row: {
           agent_avatar_url: string | null
           agent_instructions: string | null
           agent_intro_message: string | null
+          agent_max_tokens: number | null
+          agent_model: string | null
           agent_name: string | null
           agent_suggested_messages: string[] | null
+          agent_temperature: number | null
           cover_image_url: string | null
           created_at: string
           created_by: string | null
+          daily_message_content: string | null
+          daily_message_enabled: boolean | null
+          daily_message_time: string | null
           description: string | null
+          elevenlabs_agent_id: string | null
           experiences: string[] | null
+          game_design_gravity_y: number | null
+          game_design_sky_color: string | null
+          game_design_time_scale: number | null
           id: string
           invite_code: string | null
+          last_activity_at: string | null
           name: string
           privacy_level: string
+          support_email: string | null
+          telegram_bot_token: string | null
           telegram_bot_url: string | null
+          timezone: string | null
+          total_cost_usd: number | null
+          total_tokens_used: number | null
           universal_id: string
           updated_at: string
+          webhook_api_key: string | null
+          webhook_enabled: boolean | null
+          webhook_last_used_at: string | null
+          webhook_request_count: number | null
         }
         Insert: {
           agent_avatar_url?: string | null
           agent_instructions?: string | null
           agent_intro_message?: string | null
+          agent_max_tokens?: number | null
+          agent_model?: string | null
           agent_name?: string | null
           agent_suggested_messages?: string[] | null
+          agent_temperature?: number | null
           cover_image_url?: string | null
           created_at?: string
           created_by?: string | null
+          daily_message_content?: string | null
+          daily_message_enabled?: boolean | null
+          daily_message_time?: string | null
           description?: string | null
+          elevenlabs_agent_id?: string | null
           experiences?: string[] | null
+          game_design_gravity_y?: number | null
+          game_design_sky_color?: string | null
+          game_design_time_scale?: number | null
           id?: string
           invite_code?: string | null
+          last_activity_at?: string | null
           name: string
           privacy_level?: string
+          support_email?: string | null
+          telegram_bot_token?: string | null
           telegram_bot_url?: string | null
+          timezone?: string | null
+          total_cost_usd?: number | null
+          total_tokens_used?: number | null
           universal_id: string
           updated_at?: string
+          webhook_api_key?: string | null
+          webhook_enabled?: boolean | null
+          webhook_last_used_at?: string | null
+          webhook_request_count?: number | null
         }
         Update: {
           agent_avatar_url?: string | null
           agent_instructions?: string | null
           agent_intro_message?: string | null
+          agent_max_tokens?: number | null
+          agent_model?: string | null
           agent_name?: string | null
           agent_suggested_messages?: string[] | null
+          agent_temperature?: number | null
           cover_image_url?: string | null
           created_at?: string
           created_by?: string | null
+          daily_message_content?: string | null
+          daily_message_enabled?: boolean | null
+          daily_message_time?: string | null
           description?: string | null
+          elevenlabs_agent_id?: string | null
           experiences?: string[] | null
+          game_design_gravity_y?: number | null
+          game_design_sky_color?: string | null
+          game_design_time_scale?: number | null
           id?: string
           invite_code?: string | null
+          last_activity_at?: string | null
           name?: string
           privacy_level?: string
+          support_email?: string | null
+          telegram_bot_token?: string | null
           telegram_bot_url?: string | null
+          timezone?: string | null
+          total_cost_usd?: number | null
+          total_tokens_used?: number | null
           universal_id?: string
           updated_at?: string
+          webhook_api_key?: string | null
+          webhook_enabled?: boolean | null
+          webhook_last_used_at?: string | null
+          webhook_request_count?: number | null
+        }
+        Relationships: []
+      }
+      community_favorites: {
+        Row: {
+          community_id: string
+          created_at: string | null
+          id: string
+          user_id: string
+        }
+        Insert: {
+          community_id: string
+          created_at?: string | null
+          id?: string
+          user_id: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string | null
+          id?: string
+          user_id?: string
         }
         Relationships: []
       }
@@ -215,6 +634,7 @@ export type Database = {
           joined_at: string
           notes: string | null
           questionnaire_completed: boolean | null
+          referred_by: string | null
           role: string
           user_id: string
         }
@@ -225,6 +645,7 @@ export type Database = {
           joined_at?: string
           notes?: string | null
           questionnaire_completed?: boolean | null
+          referred_by?: string | null
           role?: string
           user_id: string
         }
@@ -235,6 +656,7 @@ export type Database = {
           joined_at?: string
           notes?: string | null
           questionnaire_completed?: boolean | null
+          referred_by?: string | null
           role?: string
           user_id?: string
         }
@@ -247,6 +669,13 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
+            foreignKeyName: "community_members_referred_by_fkey"
+            columns: ["referred_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "community_members_user_id_fkey"
             columns: ["user_id"]
             isOneToOne: false
@@ -254,6 +683,233 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      community_workflows: {
+        Row: {
+          community_id: string
+          configuration: Json | null
+          created_at: string
+          id: string
+          is_enabled: boolean
+          updated_at: string
+          workflow_type: string
+        }
+        Insert: {
+          community_id: string
+          configuration?: Json | null
+          created_at?: string
+          id?: string
+          is_enabled?: boolean
+          updated_at?: string
+          workflow_type: string
+        }
+        Update: {
+          community_id?: string
+          configuration?: Json | null
+          created_at?: string
+          id?: string
+          is_enabled?: boolean
+          updated_at?: string
+          workflow_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "community_workflows_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      custom_tool_logs: {
+        Row: {
+          community_id: string
+          error_message: string | null
+          executed_at: string
+          execution_time_ms: number | null
+          id: string
+          input_data: Json | null
+          message_context: string | null
+          output_data: Json | null
+          status_code: number | null
+          tool_id: string
+          user_id: string | null
+        }
+        Insert: {
+          community_id: string
+          error_message?: string | null
+          executed_at?: string
+          execution_time_ms?: number | null
+          id?: string
+          input_data?: Json | null
+          message_context?: string | null
+          output_data?: Json | null
+          status_code?: number | null
+          tool_id: string
+          user_id?: string | null
+        }
+        Update: {
+          community_id?: string
+          error_message?: string | null
+          executed_at?: string
+          execution_time_ms?: number | null
+          id?: string
+          input_data?: Json | null
+          message_context?: string | null
+          output_data?: Json | null
+          status_code?: number | null
+          tool_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "custom_tool_logs_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "custom_tool_logs_tool_id_fkey"
+            columns: ["tool_id"]
+            isOneToOne: false
+            referencedRelation: "custom_tools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "custom_tool_logs_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      custom_tools: {
+        Row: {
+          auth_type: string
+          auth_value: string | null
+          category: string | null
+          community_id: string
+          created_at: string
+          description: string
+          display_name: string
+          endpoint_url: string
+          error_count: number | null
+          http_method: string
+          icon: string | null
+          id: string
+          is_enabled: boolean | null
+          last_error: string | null
+          last_test_at: string | null
+          last_test_result: Json | null
+          name: string
+          parameters: Json | null
+          rate_limit_per_hour: number | null
+          request_template: Json | null
+          response_mapping: Json | null
+          timeout_seconds: number | null
+          updated_at: string
+        }
+        Insert: {
+          auth_type?: string
+          auth_value?: string | null
+          category?: string | null
+          community_id: string
+          created_at?: string
+          description: string
+          display_name: string
+          endpoint_url: string
+          error_count?: number | null
+          http_method?: string
+          icon?: string | null
+          id?: string
+          is_enabled?: boolean | null
+          last_error?: string | null
+          last_test_at?: string | null
+          last_test_result?: Json | null
+          name: string
+          parameters?: Json | null
+          rate_limit_per_hour?: number | null
+          request_template?: Json | null
+          response_mapping?: Json | null
+          timeout_seconds?: number | null
+          updated_at?: string
+        }
+        Update: {
+          auth_type?: string
+          auth_value?: string | null
+          category?: string | null
+          community_id?: string
+          created_at?: string
+          description?: string
+          display_name?: string
+          endpoint_url?: string
+          error_count?: number | null
+          http_method?: string
+          icon?: string | null
+          id?: string
+          is_enabled?: boolean | null
+          last_error?: string | null
+          last_test_at?: string | null
+          last_test_result?: Json | null
+          name?: string
+          parameters?: Json | null
+          rate_limit_per_hour?: number | null
+          request_template?: Json | null
+          response_mapping?: Json | null
+          timeout_seconds?: number | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "custom_tools_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      embedding_batch_progress: {
+        Row: {
+          batch_size: number | null
+          completed_at: string | null
+          error_message: string | null
+          failed_embeddings: number | null
+          id: string
+          processed_users: number | null
+          started_at: string | null
+          status: string | null
+          successful_embeddings: number | null
+          total_users: number
+        }
+        Insert: {
+          batch_size?: number | null
+          completed_at?: string | null
+          error_message?: string | null
+          failed_embeddings?: number | null
+          id?: string
+          processed_users?: number | null
+          started_at?: string | null
+          status?: string | null
+          successful_embeddings?: number | null
+          total_users: number
+        }
+        Update: {
+          batch_size?: number | null
+          completed_at?: string | null
+          error_message?: string | null
+          failed_embeddings?: number | null
+          id?: string
+          processed_users?: number | null
+          started_at?: string | null
+          status?: string | null
+          successful_embeddings?: number | null
+          total_users?: number
+        }
+        Relationships: []
       }
       event_attendees: {
         Row: {
@@ -316,6 +972,7 @@ export type Database = {
           event_start_time: string
           event_status: string | null
           event_type: string | null
+          hosted_by: string | null
           id: string
           is_public: boolean | null
           max_attendees: number | null
@@ -337,6 +994,7 @@ export type Database = {
           event_start_time: string
           event_status?: string | null
           event_type?: string | null
+          hosted_by?: string | null
           id?: string
           is_public?: boolean | null
           max_attendees?: number | null
@@ -358,6 +1016,7 @@ export type Database = {
           event_start_time?: string
           event_status?: string | null
           event_type?: string | null
+          hosted_by?: string | null
           id?: string
           is_public?: boolean | null
           max_attendees?: number | null
@@ -384,6 +1043,72 @@ export type Database = {
           },
         ]
       }
+      game_leaderboard: {
+        Row: {
+          created_at: string
+          id: string
+          player_name: string
+          score: number
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          player_name: string
+          score?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          player_name?: string
+          score?: number
+        }
+        Relationships: []
+      }
+      magic_link_tokens: {
+        Row: {
+          community_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          token: string
+          used: boolean
+          user_id: string
+        }
+        Insert: {
+          community_id: string
+          created_at?: string
+          expires_at: string
+          id?: string
+          token: string
+          used?: boolean
+          user_id: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          token?: string
+          used?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "magic_link_tokens_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "magic_link_tokens_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       memories: {
         Row: {
           community_id: string | null
@@ -391,6 +1116,7 @@ export type Database = {
           created_at: string
           created_by: string | null
           id: string
+          metadata: Json | null
           tags: string[] | null
           updated_at: string
         }
@@ -400,6 +1126,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          metadata?: Json | null
           tags?: string[] | null
           updated_at?: string
         }
@@ -409,6 +1136,7 @@ export type Database = {
           created_at?: string
           created_by?: string | null
           id?: string
+          metadata?: Json | null
           tags?: string[] | null
           updated_at?: string
         }
@@ -431,6 +1159,7 @@ export type Database = {
       }
       messages: {
         Row: {
+          attachments: Json | null
           chat_type: string | null
           community_id: string | null
           content: string
@@ -447,6 +1176,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          attachments?: Json | null
           chat_type?: string | null
           community_id?: string | null
           content: string
@@ -463,6 +1193,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          attachments?: Json | null
           chat_type?: string | null
           community_id?: string | null
           content?: string
@@ -544,6 +1275,263 @@ export type Database = {
         }
         Relationships: []
       }
+      outreach_logs: {
+        Row: {
+          ai_prompt: string | null
+          chat_session_id: string
+          community_id: string
+          created_at: string
+          error_message: string | null
+          id: string
+          message_sent: string
+          metadata: Json | null
+          success: boolean | null
+          telegram_chat_id: number
+          trigger_type: string
+        }
+        Insert: {
+          ai_prompt?: string | null
+          chat_session_id: string
+          community_id: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          message_sent: string
+          metadata?: Json | null
+          success?: boolean | null
+          telegram_chat_id: number
+          trigger_type: string
+        }
+        Update: {
+          ai_prompt?: string | null
+          chat_session_id?: string
+          community_id?: string
+          created_at?: string
+          error_message?: string | null
+          id?: string
+          message_sent?: string
+          metadata?: Json | null
+          success?: boolean | null
+          telegram_chat_id?: number
+          trigger_type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "outreach_logs_chat_session_id_fkey"
+            columns: ["chat_session_id"]
+            isOneToOne: false
+            referencedRelation: "telegram_chat_sessions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "outreach_logs_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      player_positions: {
+        Row: {
+          character_glb_url: string | null
+          community_id: string
+          created_at: string
+          id: string
+          is_active: boolean
+          last_seen_at: string
+          position_x: number
+          position_y: number
+          position_z: number
+          rotation: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          character_glb_url?: string | null
+          community_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_seen_at?: string
+          position_x?: number
+          position_y?: number
+          position_z?: number
+          rotation?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          character_glb_url?: string | null
+          community_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_seen_at?: string
+          position_x?: number
+          position_y?: number
+          position_z?: number
+          rotation?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      product_roadmap: {
+        Row: {
+          category: string
+          completed_at: string | null
+          created_at: string
+          description: string
+          downvotes: number | null
+          estimated_timeline: string | null
+          icon: string | null
+          id: string
+          order_index: number | null
+          priority: string
+          status: string
+          tags: string[] | null
+          title: string
+          updated_at: string
+          upvotes: number | null
+        }
+        Insert: {
+          category: string
+          completed_at?: string | null
+          created_at?: string
+          description: string
+          downvotes?: number | null
+          estimated_timeline?: string | null
+          icon?: string | null
+          id?: string
+          order_index?: number | null
+          priority: string
+          status?: string
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+          upvotes?: number | null
+        }
+        Update: {
+          category?: string
+          completed_at?: string | null
+          created_at?: string
+          description?: string
+          downvotes?: number | null
+          estimated_timeline?: string | null
+          icon?: string | null
+          id?: string
+          order_index?: number | null
+          priority?: string
+          status?: string
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+          upvotes?: number | null
+        }
+        Relationships: []
+      }
+      profile_claim_requests: {
+        Row: {
+          auth_user_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          is_verified: boolean
+          user_profile_id: string
+          verification_code: string
+          verified_at: string | null
+        }
+        Insert: {
+          auth_user_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_verified?: boolean
+          user_profile_id: string
+          verification_code: string
+          verified_at?: string | null
+        }
+        Update: {
+          auth_user_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          is_verified?: boolean
+          user_profile_id?: string
+          verification_code?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_claim_requests_user_profile_id_fkey"
+            columns: ["user_profile_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      projects: {
+        Row: {
+          community_id: string
+          created_at: string
+          created_by: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_featured: boolean | null
+          status: string | null
+          tags: string[] | null
+          title: string
+          updated_at: string
+          url: string
+        }
+        Insert: {
+          community_id: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          status?: string | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          created_by?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          status?: string | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "projects_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       push_subscriptions: {
         Row: {
           auth: string
@@ -613,6 +1601,160 @@ export type Database = {
         }
         Relationships: []
       }
+      telegram_bots: {
+        Row: {
+          bot_name: string | null
+          bot_token: string
+          bot_username: string
+          community_id: string
+          created_at: string
+          id: string
+          is_active: boolean
+          last_activity_at: string | null
+          metadata: Json | null
+          updated_at: string
+          user_id: string
+          webhook_url: string | null
+        }
+        Insert: {
+          bot_name?: string | null
+          bot_token: string
+          bot_username: string
+          community_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_activity_at?: string | null
+          metadata?: Json | null
+          updated_at?: string
+          user_id: string
+          webhook_url?: string | null
+        }
+        Update: {
+          bot_name?: string | null
+          bot_token?: string
+          bot_username?: string
+          community_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_activity_at?: string | null
+          metadata?: Json | null
+          updated_at?: string
+          user_id?: string
+          webhook_url?: string | null
+        }
+        Relationships: []
+      }
+      telegram_chat_sessions: {
+        Row: {
+          bot_id: string
+          community_id: string
+          created_at: string
+          id: string
+          is_active: boolean | null
+          last_message_at: string | null
+          last_outreach_at: string | null
+          message_count: number | null
+          metadata: Json | null
+          proactive_outreach_enabled: boolean | null
+          telegram_chat_id: number
+          telegram_first_name: string | null
+          telegram_last_name: string | null
+          telegram_user_id: number | null
+          telegram_username: string | null
+          updated_at: string
+        }
+        Insert: {
+          bot_id: string
+          community_id: string
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          last_message_at?: string | null
+          last_outreach_at?: string | null
+          message_count?: number | null
+          metadata?: Json | null
+          proactive_outreach_enabled?: boolean | null
+          telegram_chat_id: number
+          telegram_first_name?: string | null
+          telegram_last_name?: string | null
+          telegram_user_id?: number | null
+          telegram_username?: string | null
+          updated_at?: string
+        }
+        Update: {
+          bot_id?: string
+          community_id?: string
+          created_at?: string
+          id?: string
+          is_active?: boolean | null
+          last_message_at?: string | null
+          last_outreach_at?: string | null
+          message_count?: number | null
+          metadata?: Json | null
+          proactive_outreach_enabled?: boolean | null
+          telegram_chat_id?: number
+          telegram_first_name?: string | null
+          telegram_last_name?: string | null
+          telegram_user_id?: number | null
+          telegram_username?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "telegram_chat_sessions_bot_id_fkey"
+            columns: ["bot_id"]
+            isOneToOne: false
+            referencedRelation: "telegram_bots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_embeddings: {
+        Row: {
+          bio_embedding: string | null
+          bio_text: string | null
+          combined_embedding: string | null
+          created_at: string
+          id: string
+          interests_embedding: string | null
+          interests_text: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bio_embedding?: string | null
+          bio_text?: string | null
+          combined_embedding?: string | null
+          created_at?: string
+          id?: string
+          interests_embedding?: string | null
+          interests_text?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bio_embedding?: string | null
+          bio_text?: string | null
+          combined_embedding?: string | null
+          created_at?: string
+          id?: string
+          interests_embedding?: string | null
+          interests_text?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_embeddings_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -649,21 +1791,26 @@ export type Database = {
           bio: string | null
           created_at: string
           email: string | null
+          headline: string | null
           id: string
           instagram_handle: string | null
           intentions: string | null
           interests_skills: string[] | null
+          is_claimed: boolean | null
           name: string | null
           original_item_id: number | null
           phone_number: string | null
           phone_verified: boolean | null
           profile_picture_url: string | null
           source_url: string | null
+          telegram_photo_url: string | null
+          telegram_user_id: number | null
           telegram_username: string | null
           twitter_handle: string | null
           universal_id: string
           updated_at: string
           username: string | null
+          vibecoin_balance: number
         }
         Insert: {
           auth_user_id?: string | null
@@ -671,21 +1818,26 @@ export type Database = {
           bio?: string | null
           created_at?: string
           email?: string | null
+          headline?: string | null
           id?: string
           instagram_handle?: string | null
           intentions?: string | null
           interests_skills?: string[] | null
+          is_claimed?: boolean | null
           name?: string | null
           original_item_id?: number | null
           phone_number?: string | null
           phone_verified?: boolean | null
           profile_picture_url?: string | null
           source_url?: string | null
+          telegram_photo_url?: string | null
+          telegram_user_id?: number | null
           telegram_username?: string | null
           twitter_handle?: string | null
           universal_id: string
           updated_at?: string
           username?: string | null
+          vibecoin_balance?: number
         }
         Update: {
           auth_user_id?: string | null
@@ -693,23 +1845,133 @@ export type Database = {
           bio?: string | null
           created_at?: string
           email?: string | null
+          headline?: string | null
           id?: string
           instagram_handle?: string | null
           intentions?: string | null
           interests_skills?: string[] | null
+          is_claimed?: boolean | null
           name?: string | null
           original_item_id?: number | null
           phone_number?: string | null
           phone_verified?: boolean | null
           profile_picture_url?: string | null
           source_url?: string | null
+          telegram_photo_url?: string | null
+          telegram_user_id?: number | null
           telegram_username?: string | null
           twitter_handle?: string | null
           universal_id?: string
           updated_at?: string
           username?: string | null
+          vibecoin_balance?: number
         }
         Relationships: []
+      }
+      vibecoin_pickups: {
+        Row: {
+          collected_at: string | null
+          collected_by: string | null
+          community_id: string
+          created_at: string
+          id: string
+          is_collected: boolean | null
+          position_x: number
+          position_y: number
+          position_z: number
+          respawn_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          collected_at?: string | null
+          collected_by?: string | null
+          community_id: string
+          created_at?: string
+          id?: string
+          is_collected?: boolean | null
+          position_x: number
+          position_y: number
+          position_z: number
+          respawn_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          collected_at?: string | null
+          collected_by?: string | null
+          community_id?: string
+          created_at?: string
+          id?: string
+          is_collected?: boolean | null
+          position_x?: number
+          position_y?: number
+          position_z?: number
+          respawn_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "vibecoin_pickups_collected_by_fkey"
+            columns: ["collected_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "vibecoin_pickups_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      world_objects: {
+        Row: {
+          community_id: string
+          created_at: string
+          created_by: string | null
+          id: string
+          object_type: string
+          position: Json
+          properties: Json
+          updated_at: string
+        }
+        Insert: {
+          community_id: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          object_type: string
+          position?: Json
+          properties?: Json
+          updated_at?: string
+        }
+        Update: {
+          community_id?: string
+          created_at?: string
+          created_by?: string | null
+          id?: string
+          object_type?: string
+          position?: Json
+          properties?: Json
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "world_objects_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "world_objects_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {
@@ -736,6 +1998,14 @@ export type Database = {
       }
     }
     Functions: {
+      auto_join_community_as_admin: {
+        Args: { target_community_id: string }
+        Returns: boolean
+      }
+      can_view_community_user: {
+        Args: { target_user_id: string; viewer_auth_id: string }
+        Returns: boolean
+      }
       check_community_membership: {
         Args: { _auth_user_id: string; _community_id: string }
         Returns: boolean
@@ -744,18 +2014,60 @@ export type Database = {
         Args: { table_name: string }
         Returns: string
       }
-      generate_universal_id: {
-        Args: Record<PropertyKey, never>
-        Returns: string
+      generate_universal_id: { Args: never; Returns: string }
+      get_communities_for_daily_message: {
+        Args: never
+        Returns: {
+          community_id: string
+          community_name: string
+          daily_message_content: string
+          telegram_bot_token: string
+        }[]
       }
-      get_user_id_from_auth: {
-        Args: { auth_user_id: string }
-        Returns: string
+      get_communities_with_favorites: {
+        Args: { limit_count?: number; user_auth_id?: string }
+        Returns: {
+          cover_image_url: string
+          description: string
+          game_design_sky_color: string
+          id: string
+          is_favorited: boolean
+          name: string
+        }[]
       }
-      has_role: {
-        Args: { _role: string; _user_id: string }
-        Returns: boolean
+      get_communities_with_member_count: {
+        Args: {
+          excluded_community_ids?: string[]
+          limit_count?: number
+          offset_count?: number
+        }
+        Returns: {
+          cover_image_url: string
+          description: string
+          id: string
+          invite_code: string
+          member_count: number
+          name: string
+          privacy_level: string
+        }[]
       }
+      get_current_user_from_context: { Args: never; Returns: string }
+      get_user_id_from_auth: { Args: { auth_user_id: string }; Returns: string }
+      get_user_public_profile: {
+        Args: { user_id_param: string }
+        Returns: {
+          avatar_url: string
+          bio: string
+          created_at: string
+          headline: string
+          id: string
+          interests_skills: string[]
+          name: string
+          profile_picture_url: string
+          username: string
+        }[]
+      }
+      has_role: { Args: { _role: string; _user_id: string }; Returns: boolean }
       is_community_admin: {
         Args: { community_id_param: string; user_auth_id: string }
         Returns: boolean
@@ -763,6 +2075,22 @@ export type Database = {
       is_community_member: {
         Args: { community_id_param: string; user_id_param: string }
         Returns: boolean
+      }
+      semantic_search_users: {
+        Args: {
+          excluded_user_id?: string
+          match_count?: number
+          match_threshold?: number
+          query_embedding: string
+        }
+        Returns: {
+          avatar_url: string
+          bio: string
+          interests_skills: string[]
+          name: string
+          similarity: number
+          user_id: string
+        }[]
       }
     }
     Enums: {

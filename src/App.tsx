@@ -26,6 +26,7 @@ import Galaxy from "./pages/Galaxy";
 import ResidencyCalendar from "./pages/ResidencyCalendar";
 import Payment from "./pages/Payment";
 import Coin from "./pages/Coin";
+import Portfolio from "./pages/Portfolio";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -60,6 +61,7 @@ const App = () => (
           <Route path="/calendar" element={<ResidencyCalendar />} />
           <Route path="/payment" element={<Payment />} />
           <Route path="/coin" element={<Coin />} />
+          <Route path="/portfolio" element={<Portfolio />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
