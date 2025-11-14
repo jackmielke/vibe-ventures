@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import { Twitter } from "lucide-react";
 
 export function Footer() {
   const navigate = useNavigate();
@@ -23,6 +24,10 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-foreground">Connect</h4>
             <div className="space-y-2">
+              <a href="https://x.com/VibeResidency" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
+                <Twitter size={16} />
+                Follow us on X →
+              </a>
               <a href="https://www.edgecity.live/patagonia" target="_blank" rel="noopener noreferrer" className="block text-muted-foreground hover:text-primary transition-colors">
                 Edge City Patagonia →
               </a>
