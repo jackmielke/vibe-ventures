@@ -33,5 +33,8 @@ verify_jwt = false
 [functions.event-meta]
 verify_jwt = false
 
+[functions.fetch-url-metadata]
+verify_jwt = false
+
 [functions.application-chat]
 verify_jwt = true

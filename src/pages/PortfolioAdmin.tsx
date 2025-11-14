@@ -113,7 +113,7 @@ const PortfolioAdmin = () => {
 
     setIsFetching(true);
     try {
-      const { data, error } = await supabase.functions.invoke("event-meta", {
+      const { data, error } = await supabase.functions.invoke("fetch-url-metadata", {
         body: { url: urlToFetch },
       });
 
@@ -125,11 +125,12 @@ const PortfolioAdmin = () => {
           title: data.title || prev.title,
           description: data.description || prev.description,
           url: urlToFetch,
-          image_url: data.image || prev.image_url,
+          image_url: data.image_url || prev.image_url,
         }));
         toast.success("Metadata fetched successfully!");
       }
     } catch (error: any) {
+      console.error("Fetch error:", error);
       toast.error("Failed to fetch metadata: " + error.message);
     } finally {
       setIsFetching(false);
