@@ -21,10 +21,31 @@ Deno.serve(async (req) => {
       );
     }
 
-    console.log('🔍 Fetching metadata for URL:', url);
+    // Normalize URL - add https:// if no protocol is present
+    let normalizedUrl = url.trim();
+    if (!normalizedUrl.startsWith('http://') && !normalizedUrl.startsWith('https://')) {
+      normalizedUrl = `https://${normalizedUrl}`;
+    }
+
+    // Validate URL format
+    try {
+      new URL(normalizedUrl);
+    } catch (e) {
+      return new Response(
+        JSON.stringify({ 
+          error: 'Invalid URL format',
+          title: '',
+          description: '',
+          image_url: '',
+        }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
+    }
+
+    console.log('🔍 Fetching metadata for URL:', normalizedUrl);
 
     // Fetch the URL
-    const response = await fetch(url, {
+    const response = await fetch(normalizedUrl, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; MetadataBot/1.0)',
       },
@@ -78,7 +99,7 @@ Deno.serve(async (req) => {
 
     // Make image URL absolute if it's relative
     if (image_url && !image_url.startsWith('http')) {
-      const urlObj = new URL(url);
+      const urlObj = new URL(normalizedUrl);
       if (image_url.startsWith('//')) {
         image_url = `${urlObj.protocol}${image_url}`;
       } else if (image_url.startsWith('/')) {
