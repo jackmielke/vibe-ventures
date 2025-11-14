@@ -1,20 +1,29 @@
 import { motion } from "framer-motion";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Settings, LayoutGrid, List, Heart } from "lucide-react";
+import { ExternalLink, LayoutGrid, List, Heart, Plus, X, Loader2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import portfolioHero from "@/assets/portfolio-hero.png";
-import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 
 type ViewMode = "list" | "gallery";
 
 const Portfolio = () => {
-  const navigate = useNavigate();
   const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [isAddingProject, setIsAddingProject] = useState(false);
+  const [newProject, setNewProject] = useState({
+    title: "",
+    description: "",
+    url: "",
+    image_url: "",
+  });
 
   // Load view preference from localStorage
   useEffect(() => {
@@ -111,17 +120,54 @@ const Portfolio = () => {
     queryClient.invalidateQueries({ queryKey: ["user-likes"] });
   };
 
+  const addProject = useMutation({
+    mutationFn: async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      let userId = null;
+
+      if (user) {
+        const { data: userData } = await supabase
+          .from("users")
+          .select("id")
+          .eq("auth_user_id", user.id)
+          .single();
+        userId = userData?.id;
+      }
+
+      const { error } = await supabase.from("projects").insert({
+        title: newProject.title,
+        description: newProject.description,
+        url: newProject.url,
+        image_url: newProject.image_url,
+        tags: [],
+        community_id: "4202857f-13fd-4407-8906-3f8ffe63e510",
+        created_by: userId,
+        status: "active",
+      });
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      toast.success("Project added successfully!");
+      setIsAddingProject(false);
+      setNewProject({ title: "", description: "", url: "", image_url: "" });
+    },
+    onError: (error: any) => {
+      toast.error("Failed to add project: " + error.message);
+    },
+  });
+
   return (
     <div className="min-h-screen bg-background">
-      {/* Admin Button */}
+      {/* Add Project Button */}
       <Button
-        onClick={() => navigate("/portfolio/admin")}
+        onClick={() => setIsAddingProject(true)}
         className="fixed top-24 right-8 z-50 gap-2"
-        size="sm"
-        variant="outline"
+        size="lg"
       >
-        <Settings className="w-4 h-4" />
-        Admin
+        <Plus className="w-5 h-5" />
+        Add Project
       </Button>
 
       {/* Hero Section with Image */}
@@ -154,7 +200,7 @@ const Portfolio = () => {
               </span>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Projects built by our community
+              Explore our exciting projects!
             </p>
           </motion.div>
         </div>
@@ -372,6 +418,76 @@ const Portfolio = () => {
           </motion.div>
         )}
       </div>
+
+      {/* Add Project Dialog */}
+      <Dialog open={isAddingProject} onOpenChange={setIsAddingProject}>
+        <DialogContent className="max-w-2xl">
+          <DialogHeader>
+            <DialogTitle>Add Your Project</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="new-title">Project Title *</Label>
+              <Input
+                id="new-title"
+                value={newProject.title}
+                onChange={(e) => setNewProject(prev => ({ ...prev, title: e.target.value }))}
+                placeholder="My Awesome Project"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="new-description">Description</Label>
+              <Textarea
+                id="new-description"
+                value={newProject.description}
+                onChange={(e) => setNewProject(prev => ({ ...prev, description: e.target.value }))}
+                placeholder="Tell us about your project..."
+                rows={3}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="new-url">Project URL *</Label>
+              <Input
+                id="new-url"
+                value={newProject.url}
+                onChange={(e) => setNewProject(prev => ({ ...prev, url: e.target.value }))}
+                placeholder="https://yourproject.com"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="new-image">Cover Image URL</Label>
+              <Input
+                id="new-image"
+                value={newProject.image_url}
+                onChange={(e) => setNewProject(prev => ({ ...prev, image_url: e.target.value }))}
+                placeholder="https://example.com/image.png"
+              />
+            </div>
+            <div className="flex gap-2 justify-end">
+              <Button
+                variant="outline"
+                onClick={() => setIsAddingProject(false)}
+              >
+                Cancel
+              </Button>
+              <Button
+                onClick={() => addProject.mutate()}
+                disabled={!newProject.title || !newProject.url || addProject.isPending}
+                className="gap-2"
+              >
+                {addProject.isPending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Adding...
+                  </>
+                ) : (
+                  'Add Project'
+                )}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
