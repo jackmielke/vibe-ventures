@@ -16,7 +16,7 @@ import { toast } from "sonner";
 type ViewMode = "list" | "gallery";
 
 const Portfolio = () => {
-  const [viewMode, setViewMode] = useState<ViewMode>("list");
+  const [viewMode, setViewMode] = useState<ViewMode>("gallery");
   const [isAddingProject, setIsAddingProject] = useState(false);
   const [newProject, setNewProject] = useState({
     title: "",
@@ -253,18 +253,7 @@ const Portfolio = () => {
                   transition={{ duration: 0.4, delay: index * 0.05 }}
                 >
                   <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm">
-                    <div className="flex flex-col md:flex-row gap-4 p-4">
-                      {/* Thumbnail */}
-                      {project.image_url && (
-                        <div className="relative w-full md:w-48 h-32 flex-shrink-0 overflow-hidden rounded-lg">
-                          <img
-                            src={project.image_url}
-                            alt={project.title}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                          />
-                        </div>
-                      )}
-                      
+                    <div className="flex items-center gap-4 p-4">
                       {/* Content */}
                       <div className="flex-1 space-y-2">
                         <div>
@@ -294,19 +283,8 @@ const Portfolio = () => {
                         )}
                       </div>
                       
-                       {/* Link */}
-                      <div className="flex items-center md:items-start gap-2">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => toggleLike(project.id)}
-                          className="gap-2 shrink-0"
-                        >
-                          <Heart 
-                            className={`w-4 h-4 ${userLikes?.includes(project.id) ? 'fill-current text-red-500' : ''}`} 
-                          />
-                          <span className="text-sm">{project.project_likes?.[0]?.count || 0}</span>
-                        </Button>
+                       {/* Actions */}
+                      <div className="flex items-center gap-2 shrink-0">
                         <a
                           href={project.url}
                           target="_blank"
@@ -316,6 +294,17 @@ const Portfolio = () => {
                           View Project
                           <ExternalLink className="w-4 h-4" />
                         </a>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => toggleLike(project.id)}
+                          className="gap-2"
+                        >
+                          <Heart 
+                            className={`w-4 h-4 ${userLikes?.includes(project.id) ? 'fill-current text-red-500' : ''}`} 
+                          />
+                          <span className="text-sm">{project.project_likes?.[0]?.count || 0}</span>
+                        </Button>
                       </div>
                     </div>
                   </Card>
@@ -378,8 +367,17 @@ const Portfolio = () => {
                         </div>
                       )}
                       
-                      {/* Link */}
+                      {/* Actions */}
                       <div className="flex items-center justify-between">
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
+                        >
+                          View Project
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
                         <Button
                           variant="ghost"
                           size="sm"
@@ -391,15 +389,6 @@ const Portfolio = () => {
                           />
                           <span>{project.project_likes?.[0]?.count || 0}</span>
                         </Button>
-                        <a
-                          href={project.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
-                        >
-                          View Project
-                          <ExternalLink className="w-4 h-4" />
-                        </a>
                       </div>
                     </div>
                   </Card>
