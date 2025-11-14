@@ -3,10 +3,13 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, Settings } from "lucide-react";
 import portfolioHero from "@/assets/portfolio-hero.png";
+import { useNavigate } from "react-router-dom";
 
 const Portfolio = () => {
+  const navigate = useNavigate();
   const { data: projects, isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
@@ -23,6 +26,17 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Admin Button */}
+      <Button
+        onClick={() => navigate("/portfolio/admin")}
+        className="fixed top-24 right-8 z-50 gap-2"
+        size="sm"
+        variant="outline"
+      >
+        <Settings className="w-4 h-4" />
+        Admin
+      </Button>
+
       {/* Hero Section with Image */}
       <motion.div 
         className="relative h-[70vh] overflow-hidden"
