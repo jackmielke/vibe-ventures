@@ -60,7 +60,14 @@ const Portfolio = () => {
         .order("created_at", { ascending: false });
       
       if (error) throw error;
-      return data;
+      
+      // Sort by like count (descending), then by created_at
+      return data?.sort((a, b) => {
+        const aLikes = a.project_likes?.[0]?.count || 0;
+        const bLikes = b.project_likes?.[0]?.count || 0;
+        if (bLikes !== aLikes) return bLikes - aLikes;
+        return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+      }) || [];
     },
   });
 
@@ -160,15 +167,6 @@ const Portfolio = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Add Project Button */}
-      <Button
-        onClick={() => setIsAddingProject(true)}
-        className="fixed top-24 right-8 z-50 gap-2"
-        size="lg"
-      >
-        <Plus className="w-5 h-5" />
-        Add Project
-      </Button>
 
       {/* Hero Section with Image */}
       <motion.div 
@@ -208,8 +206,18 @@ const Portfolio = () => {
 
       {/* Projects Section */}
       <div className="container mx-auto px-4 py-12">
-        {/* View Toggle */}
-        <div className="flex justify-end mb-8 gap-2">
+        {/* View Toggle and Add Button */}
+        <div className="flex justify-between items-center mb-8 gap-2">
+          <Button
+            onClick={() => setIsAddingProject(true)}
+            variant="ghost"
+            size="sm"
+            className="gap-2 text-muted-foreground hover:text-foreground"
+          >
+            <Plus className="w-4 h-4" />
+            Add Project
+          </Button>
+          <div className="flex gap-2">
           <Button
             variant={viewMode === "list" ? "default" : "outline"}
             size="sm"
@@ -228,6 +236,7 @@ const Portfolio = () => {
             <LayoutGrid className="w-4 h-4" />
             Gallery
           </Button>
+          </div>
         </div>
 
         {isLoading ? (
