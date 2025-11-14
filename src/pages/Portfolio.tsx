@@ -58,7 +58,7 @@ const Portfolio = () => {
 
       {/* Hero Section with Image */}
       <motion.div 
-        className="relative h-[70vh] overflow-hidden"
+        className="relative h-[35vh] overflow-hidden"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
@@ -75,25 +75,25 @@ const Portfolio = () => {
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center px-4">
           <motion.div
-            initial={{ y: 30, opacity: 0 }}
+            initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-center space-y-6 max-w-4xl"
+            className="text-center space-y-3 max-w-4xl"
           >
-            <h1 className="text-6xl md:text-8xl font-bold tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
               <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Portfolio
+                Community Portfolio
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-muted-foreground max-w-2xl mx-auto">
-              Exploring ideas, building experiences, and creating the future together
+            <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
+              Projects built by our community
             </p>
           </motion.div>
         </div>
       </motion.div>
 
       {/* Projects Section */}
-      <div className="container mx-auto px-4 py-20">
+      <div className="container mx-auto px-4 py-12">
         {/* View Toggle */}
         <div className="flex justify-end mb-8 gap-2">
           <Button

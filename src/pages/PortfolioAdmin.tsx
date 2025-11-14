@@ -106,8 +106,9 @@ const PortfolioAdmin = () => {
     },
   });
 
-  const fetchMetadata = async () => {
-    if (!urlToFetch) {
+  const fetchMetadata = async (url?: string) => {
+    const urlToUse = url || urlToFetch;
+    if (!urlToUse) {
       toast.error("Please enter a URL");
       return;
     }
@@ -115,7 +116,7 @@ const PortfolioAdmin = () => {
     setIsFetching(true);
     try {
       const { data, error } = await supabase.functions.invoke("fetch-url-metadata", {
-        body: { url: urlToFetch },
+        body: { url: urlToUse },
       });
 
       if (error) throw error;
@@ -125,7 +126,7 @@ const PortfolioAdmin = () => {
           ...prev,
           title: data.title || prev.title,
           description: data.description || prev.description,
-          url: urlToFetch,
+          url: urlToUse,
           image_url: data.image_url || prev.image_url,
         }));
         toast.success("Metadata fetched successfully!");
@@ -135,6 +136,16 @@ const PortfolioAdmin = () => {
       toast.error("Failed to fetch metadata: " + error.message);
     } finally {
       setIsFetching(false);
+    }
+  };
+
+  const handleUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newUrl = e.target.value;
+    setUrlToFetch(newUrl);
+    
+    // Auto-fetch if it looks like a complete URL
+    if (newUrl.includes('.') && (newUrl.startsWith('http') || !newUrl.includes(' '))) {
+      fetchMetadata(newUrl);
     }
   };
 
@@ -194,12 +205,12 @@ const PortfolioAdmin = () => {
               <div className="space-y-2">
                 <Label>Fetch Metadata from URL</Label>
                 <div className="flex gap-2">
-                  <Input
-                    placeholder="https://example.com"
-                    value={urlToFetch}
-                    onChange={(e) => setUrlToFetch(e.target.value)}
-                  />
-                  <Button onClick={fetchMetadata} disabled={isFetching} className="gap-2">
+                <Input
+                  placeholder="https://example.com or paste URL"
+                  value={urlToFetch}
+                  onChange={handleUrlChange}
+                />
+                  <Button onClick={() => fetchMetadata()} disabled={isFetching} className="gap-2">
                     {isFetching ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
