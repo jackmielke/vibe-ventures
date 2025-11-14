@@ -10,7 +10,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import portfolioHero from "@/assets/portfolio-hero.png";
-import vibeLoading from "@/assets/vibe-loading.png";
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 
@@ -292,21 +291,10 @@ const Portfolio = () => {
         </div>
 
         {isLoading ? (
-          <div className="flex items-center justify-center min-h-[60vh]">
-            <motion.img 
-              src={vibeLoading}
-              alt="Loading..."
-              className="w-32 h-32 md:w-40 md:h-40"
-              animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.7, 1, 0.7],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                ease: "easeInOut"
-              }}
-            />
+          <div className={viewMode === "list" ? "space-y-4" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"}>
+            {[1, 2, 3, 4, 5, 6].map((i) => (
+              <div key={i} className={viewMode === "list" ? "h-32 bg-card animate-pulse rounded-xl" : "h-[400px] bg-card animate-pulse rounded-xl"} />
+            ))}
           </div>
         ) : projects && projects.length > 0 ? (
           viewMode === "list" ? (
