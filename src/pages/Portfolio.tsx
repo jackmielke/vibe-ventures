@@ -293,7 +293,9 @@ const Portfolio = () => {
         {isLoading ? (
           <div className={viewMode === "list" ? "space-y-4" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className={viewMode === "list" ? "h-32 bg-card animate-pulse rounded-xl" : "h-[400px] bg-card animate-pulse rounded-xl"} />
+              <Card key={i} className={viewMode === "list" ? "h-32" : "h-[400px]"}>
+                <div className="w-full h-full bg-muted animate-pulse rounded-xl" />
+              </Card>
             ))}
           </div>
         ) : projects && projects.length > 0 ? (
@@ -377,23 +379,26 @@ const Portfolio = () => {
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
             >
               {projects.map((project, index) => (
                 <motion.div
                   key={project.id}
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
                 >
                   <Card className="group h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm">
                     {/* Project Image */}
                     {project.image_url && (
-                      <div className="relative h-48 overflow-hidden">
+                      <div className="relative h-48 overflow-hidden bg-muted">
                         <img
                           src={project.image_url}
                           alt={project.title}
+                          loading="lazy"
                           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          onLoad={(e) => e.currentTarget.classList.add('opacity-100')}
+                          style={{ opacity: 0, transition: 'opacity 0.3s' }}
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
                       </div>
