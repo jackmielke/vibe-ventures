@@ -8,7 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { ImageUpload } from "@/components/ui/image-upload";
-import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon } from "lucide-react";
+import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon, Upload } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 
@@ -19,6 +19,15 @@ interface ProjectForm {
   image_url: string;
   tags: string[];
   community_id?: string;
+}
+
+interface CSVProject {
+  Title: string;
+  Description: string;
+  "Cover Image URL": string;
+  "Play URL": string;
+  "Game Page Link"?: string;
+  "Token Address"?: string;
 }
 
 const PortfolioAdmin = () => {
@@ -36,6 +45,7 @@ const PortfolioAdmin = () => {
   });
   const [tagInput, setTagInput] = useState("");
   const [urlToFetch, setUrlToFetch] = useState("");
+  const [isImporting, setIsImporting] = useState(false);
 
   const { data: projects, isLoading } = useQuery({
     queryKey: ["admin-projects"],
@@ -169,6 +179,60 @@ const PortfolioAdmin = () => {
     }));
   };
 
+  const handleCSVUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    setIsImporting(true);
+    try {
+      const text = await file.text();
+      const lines = text.split('\n');
+      const headers = lines[0].split(',').map(h => h.trim());
+      
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
+
+      const { data: userData } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .single();
+
+      const projects = lines.slice(1)
+        .filter(line => line.trim())
+        .map(line => {
+          const values = line.split(',').map(v => v.trim());
+          const project: any = {};
+          headers.forEach((header, index) => {
+            project[header] = values[index]?.replace(/^"|"$/g, '') || '';
+          });
+          return project;
+        });
+
+      for (const project of projects) {
+        await supabase.from("projects").insert({
+          title: project.Title,
+          description: project.Description,
+          url: project["Play URL"],
+          image_url: project["Cover Image URL"],
+          tags: [],
+          community_id: "4202857f-13fd-4407-8906-3f8ffe63e510",
+          created_by: userData?.id || null,
+          status: "active",
+        });
+      }
+
+      queryClient.invalidateQueries({ queryKey: ["admin-projects"] });
+      toast.success(`Imported ${projects.length} projects!`);
+    } catch (error: any) {
+      console.error("Import error:", error);
+      toast.error("Failed to import CSV: " + error.message);
+    } finally {
+      setIsImporting(false);
+      if (event.target) event.target.value = '';
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background p-8">
       <div className="max-w-6xl mx-auto space-y-8">
@@ -183,6 +247,30 @@ const PortfolioAdmin = () => {
             <Button variant="outline" onClick={() => navigate("/portfolio")}>
               View Portfolio
             </Button>
+            <label htmlFor="csv-upload">
+              <Button variant="outline" className="gap-2" disabled={isImporting} asChild>
+                <span>
+                  {isImporting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Importing...
+                    </>
+                  ) : (
+                    <>
+                      <Upload className="w-4 h-4" />
+                      Import CSV
+                    </>
+                  )}
+                </span>
+              </Button>
+            </label>
+            <input
+              id="csv-upload"
+              type="file"
+              accept=".csv"
+              onChange={handleCSVUpload}
+              className="hidden"
+            />
             <Button onClick={() => setIsAdding(true)} className="gap-2">
               <Plus className="w-4 h-4" />
               Add Project

@@ -1,13 +1,14 @@
 import { motion } from "framer-motion";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Settings, LayoutGrid, List } from "lucide-react";
+import { ExternalLink, Settings, LayoutGrid, List, Heart } from "lucide-react";
 import portfolioHero from "@/assets/portfolio-hero.png";
 import { useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
+import { toast } from "sonner";
 
 type ViewMode = "list" | "gallery";
 
@@ -29,12 +30,23 @@ const Portfolio = () => {
     localStorage.setItem("portfolio-view", mode);
   };
 
+  const [user, setUser] = useState<any>(null);
+  const queryClient = useQueryClient();
+
+  // Get current user
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data: { user } }) => setUser(user));
+  }, []);
+
   const { data: projects, isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("projects")
-        .select("*")
+        .select(`
+          *,
+          project_likes(count)
+        `)
         .eq("status", "active")
         .order("created_at", { ascending: false });
       
@@ -42,6 +54,62 @@ const Portfolio = () => {
       return data;
     },
   });
+
+  // Get user's likes
+  const { data: userLikes } = useQuery({
+    queryKey: ["user-likes", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data: userData } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_user_id", user.id)
+        .single();
+
+      if (!userData) return [];
+
+      const { data, error } = await supabase
+        .from("project_likes")
+        .select("project_id")
+        .eq("user_id", userData.id);
+      
+      if (error) throw error;
+      return data?.map(like => like.project_id) || [];
+    },
+  });
+
+  const toggleLike = async (projectId: string) => {
+    if (!user) {
+      toast.error("Please sign in to like projects");
+      return;
+    }
+
+    const { data: userData } = await supabase
+      .from("users")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .single();
+
+    if (!userData) return;
+
+    const isLiked = userLikes?.includes(projectId);
+
+    if (isLiked) {
+      await supabase
+        .from("project_likes")
+        .delete()
+        .eq("project_id", projectId)
+        .eq("user_id", userData.id);
+    } else {
+      await supabase
+        .from("project_likes")
+        .insert({ project_id: projectId, user_id: userData.id });
+    }
+
+    // Refetch
+    queryClient.invalidateQueries({ queryKey: ["projects"] });
+    queryClient.invalidateQueries({ queryKey: ["user-likes"] });
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -180,8 +248,19 @@ const Portfolio = () => {
                         )}
                       </div>
                       
-                      {/* Link */}
-                      <div className="flex items-center md:items-start">
+                       {/* Link */}
+                      <div className="flex items-center md:items-start gap-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => toggleLike(project.id)}
+                          className="gap-2 shrink-0"
+                        >
+                          <Heart 
+                            className={`w-4 h-4 ${userLikes?.includes(project.id) ? 'fill-current text-red-500' : ''}`} 
+                          />
+                          <span className="text-sm">{project.project_likes?.[0]?.count || 0}</span>
+                        </Button>
                         <a
                           href={project.url}
                           target="_blank"
@@ -254,15 +333,28 @@ const Portfolio = () => {
                       )}
                       
                       {/* Link */}
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
-                      >
-                        View Project
-                        <ExternalLink className="w-4 h-4" />
-                      </a>
+                      <div className="flex items-center justify-between">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => toggleLike(project.id)}
+                          className="gap-2"
+                        >
+                          <Heart 
+                            className={`w-5 h-5 ${userLikes?.includes(project.id) ? 'fill-current text-red-500' : ''}`} 
+                          />
+                          <span>{project.project_likes?.[0]?.count || 0}</span>
+                        </Button>
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
+                        >
+                          View Project
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </div>
                     </div>
                   </Card>
                 </motion.div>
