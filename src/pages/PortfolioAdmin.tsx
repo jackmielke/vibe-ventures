@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { ImageUpload } from "@/components/ui/image-upload";
 import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
@@ -242,7 +243,19 @@ const PortfolioAdmin = () => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="image_url">Image URL</Label>
+                <Label>Project Image</Label>
+                <ImageUpload
+                  value={formData.image_url}
+                  onChange={(url) => setFormData(prev => ({ ...prev, image_url: url }))}
+                  bucket="portfolio-images"
+                  aspectRatio={16/9}
+                  maxWidth={1200}
+                  maxHeight={675}
+                  placeholder="Drag and drop a project image or click to upload"
+                />
+                <p className="text-sm text-muted-foreground">
+                  Or paste an image URL below:
+                </p>
                 <Input
                   id="image_url"
                   type="url"
