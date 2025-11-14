@@ -4,12 +4,31 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ExternalLink, Settings } from "lucide-react";
+import { ExternalLink, Settings, LayoutGrid, List } from "lucide-react";
 import portfolioHero from "@/assets/portfolio-hero.png";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+
+type ViewMode = "list" | "gallery";
 
 const Portfolio = () => {
   const navigate = useNavigate();
+  const [viewMode, setViewMode] = useState<ViewMode>("list");
+
+  // Load view preference from localStorage
+  useEffect(() => {
+    const savedView = localStorage.getItem("portfolio-view") as ViewMode;
+    if (savedView) {
+      setViewMode(savedView);
+    }
+  }, []);
+
+  // Save view preference to localStorage
+  const handleViewChange = (mode: ViewMode) => {
+    setViewMode(mode);
+    localStorage.setItem("portfolio-view", mode);
+  };
+
   const { data: projects, isLoading } = useQuery({
     queryKey: ["projects"],
     queryFn: async () => {
@@ -73,84 +92,183 @@ const Portfolio = () => {
         </div>
       </motion.div>
 
-      {/* Projects Grid */}
+      {/* Projects Section */}
       <div className="container mx-auto px-4 py-20">
+        {/* View Toggle */}
+        <div className="flex justify-end mb-8 gap-2">
+          <Button
+            variant={viewMode === "list" ? "default" : "outline"}
+            size="sm"
+            onClick={() => handleViewChange("list")}
+            className="gap-2"
+          >
+            <List className="w-4 h-4" />
+            List
+          </Button>
+          <Button
+            variant={viewMode === "gallery" ? "default" : "outline"}
+            size="sm"
+            onClick={() => handleViewChange("gallery")}
+            className="gap-2"
+          >
+            <LayoutGrid className="w-4 h-4" />
+            Gallery
+          </Button>
+        </div>
+
         {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className={viewMode === "list" ? "space-y-4" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"}>
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[400px] bg-card animate-pulse rounded-xl" />
+              <div key={i} className={viewMode === "list" ? "h-32 bg-card animate-pulse rounded-xl" : "h-[400px] bg-card animate-pulse rounded-xl"} />
             ))}
           </div>
         ) : projects && projects.length > 0 ? (
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
-                <Card className="group h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm">
-                  {/* Project Image */}
-                  {project.image_url && (
-                    <div className="relative h-48 overflow-hidden">
-                      <img
-                        src={project.image_url}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
-                    </div>
-                  )}
-                  
-                  {/* Project Content */}
-                  <div className="p-6 space-y-4">
-                    <div className="space-y-2">
-                      <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
-                        {project.title}
-                      </h3>
-                      {project.description && (
-                        <p className="text-muted-foreground line-clamp-3">
-                          {project.description}
-                        </p>
+          viewMode === "list" ? (
+            /* List View */
+            <motion.div 
+              className="space-y-4"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              {projects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.4, delay: index * 0.05 }}
+                >
+                  <Card className="group overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm">
+                    <div className="flex flex-col md:flex-row gap-4 p-4">
+                      {/* Thumbnail */}
+                      {project.image_url && (
+                        <div className="relative w-full md:w-48 h-32 flex-shrink-0 overflow-hidden rounded-lg">
+                          <img
+                            src={project.image_url}
+                            alt={project.title}
+                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </div>
                       )}
+                      
+                      {/* Content */}
+                      <div className="flex-1 space-y-2">
+                        <div>
+                          <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                            {project.title}
+                          </h3>
+                          {project.description && (
+                            <p className="text-muted-foreground text-sm line-clamp-2 mt-1">
+                              {project.description}
+                            </p>
+                          )}
+                        </div>
+                        
+                        {/* Tags */}
+                        {project.tags && project.tags.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {project.tags.map((tag: string, i: number) => (
+                              <Badge 
+                                key={i} 
+                                variant="secondary"
+                                className="bg-secondary/10 text-secondary hover:bg-secondary/20 text-xs"
+                              >
+                                {tag}
+                              </Badge>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      
+                      {/* Link */}
+                      <div className="flex items-center md:items-start">
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium text-sm whitespace-nowrap"
+                        >
+                          View Project
+                          <ExternalLink className="w-4 h-4" />
+                        </a>
+                      </div>
                     </div>
-                    
-                    {/* Tags */}
-                    {project.tags && project.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {project.tags.map((tag: string, i: number) => (
-                          <Badge 
-                            key={i} 
-                            variant="secondary"
-                            className="bg-secondary/10 text-secondary hover:bg-secondary/20"
-                          >
-                            {tag}
-                          </Badge>
-                        ))}
+                  </Card>
+                </motion.div>
+              ))}
+            </motion.div>
+          ) : (
+            /* Gallery View */
+            <motion.div 
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              {projects.map((project, index) => (
+                <motion.div
+                  key={project.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                >
+                  <Card className="group h-full overflow-hidden hover:shadow-lg transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm">
+                    {/* Project Image */}
+                    {project.image_url && (
+                      <div className="relative h-48 overflow-hidden">
+                        <img
+                          src={project.image_url}
+                          alt={project.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-card/80 to-transparent" />
                       </div>
                     )}
                     
-                    {/* Link */}
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
-                    >
-                      View Project
-                      <ExternalLink className="w-4 h-4" />
-                    </a>
-                  </div>
-                </Card>
-              </motion.div>
-            ))}
-          </motion.div>
+                    {/* Project Content */}
+                    <div className="p-6 space-y-4">
+                      <div className="space-y-2">
+                        <h3 className="text-2xl font-bold text-foreground group-hover:text-primary transition-colors">
+                          {project.title}
+                        </h3>
+                        {project.description && (
+                          <p className="text-muted-foreground line-clamp-3">
+                            {project.description}
+                          </p>
+                        )}
+                      </div>
+                      
+                      {/* Tags */}
+                      {project.tags && project.tags.length > 0 && (
+                        <div className="flex flex-wrap gap-2">
+                          {project.tags.map((tag: string, i: number) => (
+                            <Badge 
+                              key={i} 
+                              variant="secondary"
+                              className="bg-secondary/10 text-secondary hover:bg-secondary/20"
+                            >
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                      
+                      {/* Link */}
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-primary hover:text-primary/80 transition-colors font-medium"
+                      >
+                        View Project
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </Card>
+                </motion.div>
+              ))}
+            </motion.div>
+          )
         ) : (
           <motion.div 
             className="text-center py-20"
