@@ -18,6 +18,8 @@ type ViewMode = "list" | "gallery";
 const Portfolio = () => {
   const [viewMode, setViewMode] = useState<ViewMode>("gallery");
   const [isAddingProject, setIsAddingProject] = useState(false);
+  const [isFetching, setIsFetching] = useState(false);
+  const [urlToFetch, setUrlToFetch] = useState("");
   const [newProject, setNewProject] = useState({
     title: "",
     description: "",
@@ -141,10 +143,15 @@ const Portfolio = () => {
         userId = userData?.id;
       }
 
+      const finalUrl = newProject.url || urlToFetch;
+      if (!finalUrl) {
+        throw new Error("Project URL is required");
+      }
+
       const { error } = await supabase.from("projects").insert({
         title: newProject.title,
         description: newProject.description,
-        url: newProject.url,
+        url: finalUrl,
         image_url: newProject.image_url,
         tags: [],
         community_id: "4202857f-13fd-4407-8906-3f8ffe63e510",
@@ -159,11 +166,55 @@ const Portfolio = () => {
       toast.success("Project added successfully!");
       setIsAddingProject(false);
       setNewProject({ title: "", description: "", url: "", image_url: "" });
+      setUrlToFetch("");
     },
     onError: (error: any) => {
       toast.error("Failed to add project: " + error.message);
     },
   });
+
+  const fetchMetadata = async (url?: string) => {
+    const urlToUse = url || urlToFetch;
+    if (!urlToUse) {
+      toast.error("Please enter a URL");
+      return;
+    }
+
+    setIsFetching(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("fetch-url-metadata", {
+        body: { url: urlToUse },
+      });
+
+      if (error) throw error;
+
+      if (data) {
+        setNewProject(prev => ({
+          ...prev,
+          title: data.title || prev.title,
+          description: data.description || prev.description,
+          url: urlToUse,
+          image_url: data.image_url || prev.image_url,
+        }));
+        toast.success("Metadata fetched successfully!");
+      }
+    } catch (error: any) {
+      console.error("Fetch error:", error);
+      toast.error("Failed to fetch metadata: " + error.message);
+    } finally {
+      setIsFetching(false);
+    }
+  };
+
+  const handleUrlChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newUrl = e.target.value;
+    setUrlToFetch(newUrl);
+    
+    // Auto-fetch if it looks like a complete URL
+    if (newUrl.includes('.') && (newUrl.startsWith('http') || !newUrl.includes(' '))) {
+      fetchMetadata(newUrl);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -182,7 +233,7 @@ const Portfolio = () => {
         />
         
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/60 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background" />
         
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center px-4">
@@ -425,6 +476,20 @@ const Portfolio = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
+              <Label htmlFor="url-fetch">Project URL *</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="url-fetch"
+                  value={urlToFetch}
+                  onChange={handleUrlChange}
+                  placeholder="https://yourproject.com"
+                  disabled={isFetching}
+                />
+                {isFetching && <Loader2 className="w-4 h-4 animate-spin mt-3" />}
+              </div>
+              <p className="text-xs text-muted-foreground">Paste URL to auto-fetch project details</p>
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="new-title">Project Title *</Label>
               <Input
                 id="new-title"
@@ -444,13 +509,15 @@ const Portfolio = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="new-url">Project URL *</Label>
+              <Label htmlFor="new-url">Project URL (optional override)</Label>
               <Input
                 id="new-url"
                 value={newProject.url}
                 onChange={(e) => setNewProject(prev => ({ ...prev, url: e.target.value }))}
                 placeholder="https://yourproject.com"
+                disabled={isFetching}
               />
+              <p className="text-xs text-muted-foreground">Leave blank to use URL from above</p>
             </div>
             <div className="space-y-2">
               <Label htmlFor="new-image">Cover Image URL</Label>
@@ -470,7 +537,7 @@ const Portfolio = () => {
               </Button>
               <Button
                 onClick={() => addProject.mutate()}
-                disabled={!newProject.title || !newProject.url || addProject.isPending}
+                disabled={!newProject.title || (!newProject.url && !urlToFetch) || addProject.isPending || isFetching}
                 className="gap-2"
               >
                 {addProject.isPending ? (
