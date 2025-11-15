@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
 import Index from "./pages/Index";
 import Patagonia from "./pages/Patagonia";
+import Thailand from "./pages/Thailand";
 import Form from "./pages/Form";
 import Confirmation from "./pages/Confirmation";
 import Admin from "./pages/Admin";
@@ -43,6 +44,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/patagonia" element={<Patagonia />} />
+          <Route path="/thailand" element={<Thailand />} />
           <Route path="/form" element={<Form />} />
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/admin" element={<Admin />} />
