@@ -1,17 +1,39 @@
-import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import thailandHero from "@/assets/thailand-hero.png";
-import { Button } from "@/components/ui/button";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
 
 const Thailand = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
   return (
     <div className="min-h-screen bg-gradient-to-b from-cyan-50 to-cyan-100">
-      <Navigation />
+      {/* Simple Navigation */}
+      <div className="fixed top-6 right-6 z-50">
+        <button
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          className="bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:shadow-xl transition-all border border-cyan-200"
+        >
+          {isMenuOpen ? <X size={20} className="text-cyan-900" /> : <Menu size={20} className="text-cyan-900" />}
+        </button>
+      </div>
+
+      {isMenuOpen && (
+        <div className="fixed inset-0 z-40 bg-cyan-900/80 backdrop-blur-sm flex items-center justify-center" onClick={() => setIsMenuOpen(false)}>
+          <div className="bg-white rounded-2xl p-8 max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
+            <nav className="space-y-4">
+              <a href="/" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Home</a>
+              <a href="/patagonia" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Patagonia</a>
+              <a href="/form" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Apply</a>
+            </nav>
+          </div>
+        </div>
+      )}
       
       {/* Hero Section with Fading Background */}
-      <section className="relative min-h-screen flex items-start justify-center overflow-hidden pt-32 md:pt-48">
+      <section className="relative min-h-screen flex items-start justify-center overflow-hidden pt-40 md:pt-56">
         {/* Background Image with Fade */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-[position:center_20%]"
@@ -55,206 +77,181 @@ const Thailand = () => {
         </div>
       </section>
 
-      {/* Location Map Section */}
-      <section className="py-24 bg-gradient-to-b from-cyan-50 to-cyan-100">
+      {/* Location Section */}
+      <section className="py-32 bg-gradient-to-b from-cyan-50 via-white to-cyan-50/30">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 1 }}
             viewport={{ once: true }}
-            className="max-w-4xl mx-auto text-center"
+            className="max-w-5xl mx-auto"
           >
-            <div className="relative bg-gradient-to-br from-cyan-300 to-cyan-500 rounded-3xl shadow-2xl p-16 overflow-hidden">
-              {/* Decorative waves in background */}
-              <div className="absolute inset-0 opacity-20">
-                <svg className="w-full h-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="400" cy="300" r="200" stroke="white" strokeWidth="2" fill="none" opacity="0.3"/>
-                  <circle cx="400" cy="300" r="250" stroke="white" strokeWidth="2" fill="none" opacity="0.2"/>
-                  <circle cx="400" cy="300" r="300" stroke="white" strokeWidth="2" fill="none" opacity="0.1"/>
-                </svg>
-              </div>
-              
-              {/* Content */}
-              <div className="relative z-10">
-                <h3 className="text-5xl md:text-6xl font-playfair text-white mb-4 font-medium"
-                    style={{ textShadow: '0 0 30px rgba(255, 255, 255, 0.5)' }}>
-                  Koh Phangan
-                </h3>
-                <p className="text-2xl md:text-3xl text-white/90 font-playfair font-light">
-                  Jan 10 - Mar 10
-                </p>
-              </div>
+            <div className="text-center mb-20">
+              <h2 className="text-6xl md:text-7xl font-playfair font-light text-cyan-900 mb-8">
+                Koh Phangan
+              </h2>
+              <div className="w-24 h-px bg-cyan-300 mx-auto mb-8"></div>
+              <p className="text-xl md:text-2xl text-cyan-700/80 font-light italic">
+                Where turquoise waters meet creative flow
+              </p>
             </div>
-            
-            <p className="mt-12 text-xl text-cyan-700 max-w-2xl mx-auto leading-relaxed">
-              A tropical paradise where turquoise waters meet lush mountains. The perfect setting for building, creating, and connecting.
-            </p>
           </motion.div>
         </div>
       </section>
 
-      {/* What We Do Section */}
-      <section className="py-24 bg-cyan-50">
+      {/* Philosophy Section */}
+      <section className="py-32 bg-white">
         <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-5xl font-bold mb-6 text-cyan-900">What We Do</h2>
-            <p className="text-xl text-cyan-700 max-w-3xl mx-auto">
-              This is where the next chapter gets built.
-            </p>
-          </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {[
-              { title: "Collaborative AI Tools", description: "Build with cutting-edge AI tools alongside fellow creators" },
-              { title: "Vibe Coding", description: "Code in flow state with a community that gets it" },
-              { title: "Prototyping Apps", description: "Turn ideas into reality with hands-on support" },
-              { title: "Shared Knowledge", description: "Learn from and teach others in real-time" },
-              { title: "Real Projects", description: "Ship actual products built by real people" },
-              { title: "Tech in Motion", description: "Experience technology as a living, breathing practice" },
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-cyan-200 hover:shadow-xl transition-shadow"
-              >
-                <h3 className="text-2xl font-semibold mb-4 text-cyan-800">{item.title}</h3>
-                <p className="text-cyan-600">{item.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Portfolio Feed Section */}
-      <section className="py-24 bg-gradient-to-b from-cyan-50 to-cyan-100">
-        <div className="container mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-5xl font-bold mb-6 text-cyan-900">What We're Building</h2>
-            <p className="text-xl text-cyan-700 max-w-3xl mx-auto">
-              A live stream of projects, prototypes, and creative experiments from the community.
-            </p>
-          </motion.div>
-
           <div className="max-w-4xl mx-auto">
-            <div className="bg-white/60 backdrop-blur-sm p-12 rounded-2xl shadow-lg border border-cyan-200 text-center">
-              <p className="text-lg text-cyan-700">Portfolio feed coming soon...</p>
-              <p className="text-cyan-600 mt-4">Dynamic project showcase with photos, highlights, and real-time updates.</p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+              viewport={{ once: true }}
+              className="text-center mb-24"
+            >
+              <p className="text-3xl md:text-4xl font-playfair font-light text-cyan-900 leading-relaxed">
+                A place where builders, creatives, and explorers come together to prototype the future.
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-3 gap-16 mt-32">
+              {[
+                { title: "Create", desc: "Build with intention and craftsmanship" },
+                { title: "Connect", desc: "Find your people, share your journey" },
+                { title: "Explore", desc: "Discover new ways of working and being" },
+              ].map((item, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  viewport={{ once: true }}
+                  className="text-center"
+                >
+                  <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-br from-cyan-200 to-cyan-400 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full bg-white"></div>
+                  </div>
+                  <h3 className="text-2xl font-playfair mb-4 text-cyan-900">{item.title}</h3>
+                  <p className="text-cyan-700/70 font-light leading-relaxed">{item.desc}</p>
+                </motion.div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* The Arcade Section */}
-      <section className="py-24 bg-cyan-50">
+      {/* Experience Section */}
+      <section className="py-32 bg-gradient-to-b from-cyan-50/30 to-white">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="max-w-3xl mx-auto text-center"
           >
-            <h2 className="text-5xl font-bold mb-6 text-cyan-900">The Arcade</h2>
-            <p className="text-xl text-cyan-700 max-w-3xl mx-auto mb-8">
-              Explore experimental builds, 3D avatars, and interactive experiences.
-            </p>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-cyan-300 text-cyan-700 hover:bg-cyan-50"
-            >
-              Enter the Arcade
-            </Button>
+            <h2 className="text-5xl md:text-6xl font-playfair font-light text-cyan-900 mb-12">
+              The Experience
+            </h2>
+            
+            <div className="space-y-8 text-left">
+              {[
+                "Morning swims in crystalline waters",
+                "Afternoon build sessions with world-class creators",
+                "Evening conversations under palm trees",
+                "A community that pushes you forward",
+              ].map((text, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  className="flex items-center gap-6 group"
+                >
+                  <div className="w-2 h-2 rounded-full bg-cyan-400 group-hover:scale-150 transition-transform"></div>
+                  <p className="text-xl md:text-2xl text-cyan-800 font-light">{text}</p>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Join Us Section */}
-      <section className="py-24 bg-gradient-to-b from-cyan-100 to-cyan-50">
+      {/* Join Section */}
+      <section className="py-32 bg-gradient-to-b from-white to-cyan-50">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 1 }}
             viewport={{ once: true }}
-            className="text-center max-w-3xl mx-auto"
+            className="max-w-2xl mx-auto text-center"
           >
-            <h2 className="text-5xl font-bold mb-6 text-cyan-900">Join Us in Thailand</h2>
-            <p className="text-xl text-cyan-700 mb-8">
-              Be part of the next chapter. Connect with builders, creators, and visionaries.
+            <h2 className="text-5xl md:text-6xl font-playfair font-light text-cyan-900 mb-8">
+              Join Us
+            </h2>
+            <div className="w-24 h-px bg-cyan-300 mx-auto mb-12"></div>
+            <p className="text-xl text-cyan-700/80 mb-12 font-light leading-relaxed">
+              Two months in paradise. A lifetime of connections.
             </p>
             
-            <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-cyan-200 mb-8">
-              <p className="text-lg text-cyan-800 mb-2">📅 January 10th - March 10th</p>
-              <p className="text-cyan-600">Applications opening soon</p>
-            </div>
-
-            <ShimmerButton className="px-8 py-6 text-lg">
-              Express Interest
-            </ShimmerButton>
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ShimmerButton className="px-12 py-4 text-lg font-light">
+                Express Interest
+              </ShimmerButton>
+            </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* Past Residencies Section */}
-      <section className="py-24 bg-cyan-50">
+      {/* Past Residencies */}
+      <section className="py-32 bg-cyan-50">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            transition={{ duration: 1 }}
             viewport={{ once: true }}
-            className="text-center mb-16"
+            className="max-w-4xl mx-auto"
           >
-            <h2 className="text-5xl font-bold mb-6 text-cyan-900">Past Residencies</h2>
-            <p className="text-xl text-cyan-700 max-w-3xl mx-auto">
-              A sense of continuity and momentum.
-            </p>
+            <h2 className="text-5xl md:text-6xl font-playfair font-light text-cyan-900 mb-6 text-center">
+              Previous Chapters
+            </h2>
+            <div className="w-24 h-px bg-cyan-300 mx-auto mb-20"></div>
+
+            <div className="grid md:grid-cols-2 gap-12">
+              {[
+                { title: "Patagonia", link: "/patagonia", desc: "Where it all began" },
+                { title: "Flow Phangan", link: "https://flowphangan.com", desc: "The foundation", external: true },
+              ].map((item, index) => (
+                <motion.a
+                  key={index}
+                  href={item.link}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: index * 0.2 }}
+                  viewport={{ once: true }}
+                  className="group"
+                >
+                  <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-cyan-100 to-cyan-200 p-12 h-64 flex flex-col justify-end transition-all duration-500 hover:shadow-2xl">
+                    <div className="absolute inset-0 bg-gradient-to-br from-cyan-300/0 to-cyan-400/20 group-hover:from-cyan-300/30 group-hover:to-cyan-400/40 transition-all duration-500"></div>
+                    <div className="relative z-10">
+                      <h3 className="text-3xl font-playfair text-cyan-900 mb-2">{item.title}</h3>
+                      <p className="text-cyan-700/70 font-light italic">{item.desc}</p>
+                    </div>
+                  </div>
+                </motion.a>
+              ))}
+            </div>
           </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            <motion.a
-              href="/patagonia"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-cyan-200 hover:shadow-xl transition-all hover:scale-105"
-            >
-              <h3 className="text-2xl font-semibold mb-4 text-cyan-800">Patagonia</h3>
-              <p className="text-cyan-600">Explore our Patagonia residency</p>
-            </motion.a>
-
-            <motion.a
-              href="https://flowphangan.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-cyan-200 hover:shadow-xl transition-all hover:scale-105"
-            >
-              <h3 className="text-2xl font-semibold mb-4 text-cyan-800">Flow Phangan</h3>
-              <p className="text-cyan-600">Visit Flow Phangan →</p>
-            </motion.a>
-          </div>
         </div>
       </section>
 
