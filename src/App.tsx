@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
 import Index from "./pages/Index";
+import Patagonia from "./pages/Patagonia";
 import Form from "./pages/Form";
 import Confirmation from "./pages/Confirmation";
 import Admin from "./pages/Admin";
@@ -41,6 +42,7 @@ const App = () => (
         <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/patagonia" element={<Patagonia />} />
           <Route path="/form" element={<Form />} />
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/admin" element={<Admin />} />
