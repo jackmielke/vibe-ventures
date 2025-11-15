@@ -14,11 +14,11 @@ const Thailand = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image with Fade */}
         <div 
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center bg-[position:center_20%]"
           style={{ backgroundImage: `url(${thailandHero})` }}
         >
-          {/* Gradient Overlay - fades to turquoise */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-cyan-100/70 to-cyan-100"></div>
+          {/* Gradient Overlay - minimal fade to deep blue */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-blue-900"></div>
         </div>
         
         {/* Content */}
@@ -28,28 +28,22 @@ const Thailand = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="text-7xl md:text-8xl font-bold mb-6 bg-gradient-to-r from-cyan-600 via-teal-500 to-blue-600 bg-clip-text text-transparent">
+            <h1 
+              className="text-7xl md:text-9xl font-playfair font-medium mb-6 text-white"
+              style={{ 
+                textShadow: '0 0 40px rgba(255, 255, 255, 0.8), 0 0 80px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3)' 
+              }}
+            >
               Vibe Thailand
             </h1>
-            <p className="text-2xl md:text-3xl text-cyan-900 font-light mb-8">
-              January 10th - March 10th
+            <p 
+              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide"
+              style={{ 
+                textShadow: '0 0 30px rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.3)' 
+              }}
+            >
+              january 10 - march 10
             </p>
-            <p className="text-xl md:text-2xl text-cyan-800 max-w-3xl mx-auto mb-12 leading-relaxed">
-              A place where builders, creatives, and explorers come together to prototype the future.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <ShimmerButton className="px-8 py-6 text-lg">
-                Join the Residency
-              </ShimmerButton>
-              <Button 
-                variant="outline" 
-                size="lg"
-                className="px-8 py-6 text-lg border-cyan-300 text-cyan-700 hover:bg-cyan-50"
-              >
-                Learn More
-              </Button>
-            </div>
           </motion.div>
         </div>
         
