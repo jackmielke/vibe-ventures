@@ -33,7 +33,7 @@ const Thailand = () => {
       )}
       
       {/* Hero Section with Fading Background */}
-      <section className="relative min-h-screen flex items-start justify-center overflow-hidden pt-40 md:pt-56">
+      <section className="relative min-h-screen flex items-start justify-center overflow-hidden pt-52 md:pt-68">
         {/* Background Image with Fade */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-[position:center_20%]"
