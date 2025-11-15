@@ -11,14 +11,14 @@ const Thailand = () => {
       <Navigation />
       
       {/* Hero Section with Fading Background */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-screen flex items-start justify-center overflow-hidden pt-32 md:pt-48">
         {/* Background Image with Fade */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-[position:center_20%]"
           style={{ backgroundImage: `url(${thailandHero})` }}
         >
-          {/* Gradient Overlay - minimal fade to deep blue */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-blue-900"></div>
+          {/* Gradient Overlay - minimal fade to light turquoise */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-cyan-400"></div>
         </div>
         
         {/* Content */}
@@ -52,6 +52,45 @@ const Thailand = () => {
           <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="#ecfeff"/>
           </svg>
+        </div>
+      </section>
+
+      {/* Location Map Section */}
+      <section className="py-24 bg-gradient-to-b from-cyan-50 to-cyan-100">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <div className="relative bg-gradient-to-br from-cyan-300 to-cyan-500 rounded-3xl shadow-2xl p-16 overflow-hidden">
+              {/* Decorative waves in background */}
+              <div className="absolute inset-0 opacity-20">
+                <svg className="w-full h-full" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="400" cy="300" r="200" stroke="white" strokeWidth="2" fill="none" opacity="0.3"/>
+                  <circle cx="400" cy="300" r="250" stroke="white" strokeWidth="2" fill="none" opacity="0.2"/>
+                  <circle cx="400" cy="300" r="300" stroke="white" strokeWidth="2" fill="none" opacity="0.1"/>
+                </svg>
+              </div>
+              
+              {/* Content */}
+              <div className="relative z-10">
+                <h3 className="text-5xl md:text-6xl font-playfair text-white mb-4 font-medium"
+                    style={{ textShadow: '0 0 30px rgba(255, 255, 255, 0.5)' }}>
+                  Koh Phangan
+                </h3>
+                <p className="text-2xl md:text-3xl text-white/90 font-playfair font-light">
+                  Jan 10 - Mar 10
+                </p>
+              </div>
+            </div>
+            
+            <p className="mt-12 text-xl text-cyan-700 max-w-2xl mx-auto leading-relaxed">
+              A tropical paradise where turquoise waters meet lush mountains. The perfect setting for building, creating, and connecting.
+            </p>
+          </motion.div>
         </div>
       </section>
 
