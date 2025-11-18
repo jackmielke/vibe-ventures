@@ -62,12 +62,20 @@ const Thailand = () => {
               Vibe Thailand
             </h1>
             <p 
-              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide mb-8"
+              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide mb-4"
               style={{ 
                 textShadow: '0 0 30px rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.3)' 
               }}
             >
               january 10 - march 10
+            </p>
+            <p 
+              className="text-lg md:text-xl text-white/90 font-light tracking-wide mb-8 max-w-3xl mx-auto"
+              style={{ 
+                textShadow: '0 0 20px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3)' 
+              }}
+            >
+              A two-month creative tech excursion designed to be the most healthy, happy, and productive months of your year
             </p>
             
             <motion.a
@@ -112,8 +120,8 @@ const Thailand = () => {
                 Koh Phangan
               </h2>
               <div className="w-24 h-px bg-cyan-300 mx-auto mb-8"></div>
-              <p className="text-xl md:text-2xl text-cyan-700/80 font-light italic">
-                Where turquoise waters meet creative flow
+              <p className="text-xl md:text-2xl text-cyan-700/80 font-light leading-relaxed max-w-3xl mx-auto">
+                An island where wellness is woven into daily life. Where turquoise waters meet creative flow, and a community of 50+ technologists and creators gather to do their best work together.
               </p>
             </div>
           </motion.div>
@@ -134,8 +142,11 @@ const Thailand = () => {
               viewport={{ once: true }}
               className="text-center mb-24"
             >
-              <p className="text-3xl md:text-4xl font-playfair font-light text-cyan-900 leading-relaxed">
-                A place where builders, creatives, and explorers come together to prototype the future.
+              <p className="text-3xl md:text-4xl font-playfair font-light text-cyan-900 leading-relaxed mb-6">
+                A place where established builders and those discovering their next big idea come together.
+              </p>
+              <p className="text-xl md:text-2xl text-cyan-700/70 font-light leading-relaxed">
+                Inspired by Edge City's vision of collaborative residencies, we're creating a community hub where different houses and projects unite as part of something bigger.
               </p>
             </motion.div>
 
@@ -165,7 +176,7 @@ const Thailand = () => {
         </div>
       </section>
 
-      {/* Experience Section */}
+      {/* A Day in Vibe Thailand */}
       <section className="py-32 bg-gradient-to-b from-cyan-50/30 to-white">
         <div className="container mx-auto px-4">
           <motion.div
@@ -173,32 +184,55 @@ const Thailand = () => {
             whileInView={{ opacity: 1 }}
             transition={{ duration: 1 }}
             viewport={{ once: true }}
-            className="max-w-3xl mx-auto text-center"
+            className="max-w-4xl mx-auto"
           >
-            <h2 className="text-5xl md:text-6xl font-playfair font-light text-cyan-900 mb-12">
-              The Experience
+            <h2 className="text-5xl md:text-6xl font-playfair font-light text-cyan-900 mb-12 text-center">
+              A Day in Vibe Thailand
             </h2>
+            <div className="w-24 h-px bg-cyan-300 mx-auto mb-16"></div>
             
-            <div className="space-y-8 text-left">
+            <div className="space-y-8">
               {[
-                "Morning swims in crystalline waters",
-                "Afternoon build sessions with world-class creators",
-                "Evening conversations under palm trees",
-                "A community that pushes you forward",
-              ].map((text, index) => (
+                { time: "8-10am", activity: "Start with Muay Thai training, then pick up fresh fruit on the way back" },
+                { time: "Mid-morning", activity: "Healthy meals with friends at the community hub" },
+                { time: "Afternoon", activity: "Bump into fellow residents, discuss upcoming projects and Friday demo days" },
+                { time: "Throughout", activity: "Flexible work time on your projects—AI, crypto, social AI, B2B SaaS, or content creation" },
+                { time: "Evening", activity: "Sunset at Zen Beach with acro yoga and spontaneous dance parties" },
+                { time: "Weekend", activity: "Community excursions exploring the island together" },
+              ].map((item, index) => (
                 <motion.div
                   key={index}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.6, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="flex items-center gap-6 group"
+                  className="flex gap-6 group"
                 >
-                  <div className="w-2 h-2 rounded-full bg-cyan-400 group-hover:scale-150 transition-transform"></div>
-                  <p className="text-xl md:text-2xl text-cyan-800 font-light">{text}</p>
+                  <div className="flex-shrink-0 w-32">
+                    <span className="text-cyan-500 font-medium">{item.time}</span>
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-lg md:text-xl text-cyan-800 font-light leading-relaxed">{item.activity}</p>
+                  </div>
                 </motion.div>
               ))}
             </div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              viewport={{ once: true }}
+              className="mt-16 p-8 bg-gradient-to-br from-cyan-50 to-cyan-100/50 rounded-2xl"
+            >
+              <h3 className="text-2xl font-playfair text-cyan-900 mb-4">The Flow Advantage</h3>
+              <p className="text-cyan-700/80 font-light leading-relaxed mb-4">
+                We coordinate through a collaborative shared calendar and Telegram chat—featuring Flow, our community AI agent (a monkey spirit who helps everyone stay in sync and do their best work).
+              </p>
+              <p className="text-cyan-700/80 font-light leading-relaxed">
+                Your best work comes from self-awareness and creating at the peak of your most unique ideas. That's the Flow philosophy.
+              </p>
+            </motion.div>
           </motion.div>
         </div>
       </section>
@@ -214,11 +248,14 @@ const Thailand = () => {
             className="max-w-2xl mx-auto text-center"
           >
             <h2 className="text-5xl md:text-6xl font-playfair font-light text-cyan-900 mb-8">
-              Join Us
+              Ready for Your Best Work?
             </h2>
             <div className="w-24 h-px bg-cyan-300 mx-auto mb-12"></div>
-            <p className="text-xl text-cyan-700/80 mb-12 font-light leading-relaxed">
-              Two months in paradise. A lifetime of connections.
+            <p className="text-xl text-cyan-700/80 mb-6 font-light leading-relaxed">
+              Two months on an island with wellness at its core. A community of 50+ builders and creators. The most unbelievable excursion of your year.
+            </p>
+            <p className="text-lg text-cyan-600/70 mb-12 font-light italic">
+              It's going to be absolutely epic.
             </p>
             
             <motion.div
