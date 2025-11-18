@@ -6,6 +6,7 @@ import { Menu, X, Send } from "lucide-react";
 import { useState } from "react";
 import { Component } from "@/components/ui/liquid-glass";
 import ThailandStickyGallery from "@/components/ui/thailand-sticky-gallery";
+import { Link } from "react-router-dom";
 
 const Thailand = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -26,9 +27,9 @@ const Thailand = () => {
         <div className="fixed inset-0 z-40 bg-cyan-900/80 backdrop-blur-sm flex items-center justify-center" onClick={() => setIsMenuOpen(false)}>
           <div className="bg-white rounded-2xl p-8 max-w-sm mx-4" onClick={(e) => e.stopPropagation()}>
             <nav className="space-y-4">
-              <a href="/" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Home</a>
-              <a href="/patagonia" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Patagonia</a>
-              <a href="/form" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Apply</a>
+              <Link to="/" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Home</Link>
+              <Link to="/patagonia" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Patagonia</Link>
+              <Link to="/form" className="block text-lg text-cyan-900 hover:text-cyan-600 transition-colors font-playfair">Apply</Link>
             </nav>
           </div>
         </div>
