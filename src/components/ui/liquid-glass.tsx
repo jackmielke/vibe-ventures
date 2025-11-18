@@ -203,7 +203,7 @@ export const Component = () => {
 
   return (
     <div
-      className="min-h-screen h-full flex items-center justify-center font-light relative overflow-hidden w-full"
+      className="h-[450px] flex items-center justify-center font-light relative overflow-hidden w-full"
       style={{
         background: `url("https://images.unsplash.com/photo-1432251407527-504a6b4174a2?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center center`,
         animation: "moveBackground 60s linear infinite",
@@ -211,14 +211,15 @@ export const Component = () => {
     >
       <GlassFilter />
 
-      <div className="flex flex-col gap-6 items-center justify-center w-full">
+      <div className="flex flex-col gap-8 items-center justify-center w-full">
         <GlassDock icons={dockIcons} href="https://x.com/notsurajgaud" />
 
-        <GlassButton href="https://x.com/notsurajgaud">
-          <div className="text-xl text-white">
-            <p>How can i help you today?</p>
-          </div>
-        </GlassButton>
+        <h2 
+          className="text-6xl md:text-7xl text-white font-light tracking-wide"
+          style={{ fontFamily: "'Instrument Sans', sans-serif" }}
+        >
+          Vibe OS
+        </h2>
       </div>     
     </div>
   );
