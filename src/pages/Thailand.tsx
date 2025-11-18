@@ -70,11 +70,61 @@ const Thailand = () => {
           </motion.div>
         </div>
         
-        {/* Wavy Transition */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="#ecfeff"/>
-          </svg>
+        {/* Wavy Transition with Animation */}
+        <div className="absolute bottom-0 left-0 right-0 overflow-hidden">
+          {/* Wave Layer 1 */}
+          <motion.svg
+            className="absolute bottom-0 w-full"
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            animate={{
+              transform: ["translateX(0px)", "translateX(-20px)", "translateX(0px)"],
+            }}
+            transition={{
+              duration: 8,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,64C960,75,1056,85,1152,80C1248,75,1344,53,1392,42.7L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="rgba(236, 254, 255, 0.7)"/>
+          </motion.svg>
+          
+          {/* Wave Layer 2 */}
+          <motion.svg
+            className="absolute bottom-0 w-full"
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            animate={{
+              transform: ["translateX(-10px)", "translateX(10px)", "translateX(-10px)"],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <path d="M0,70L48,74C96,78,192,86,288,82C384,78,480,62,576,56C672,50,768,54,864,66C960,78,1056,98,1152,94C1248,90,1344,62,1392,48L1440,34L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="rgba(207, 250, 254, 0.8)"/>
+          </motion.svg>
+          
+          {/* Wave Layer 3 - Most opaque */}
+          <motion.svg
+            className="absolute bottom-0 w-full"
+            viewBox="0 0 1440 120"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            animate={{
+              transform: ["translateX(5px)", "translateX(-15px)", "translateX(5px)"],
+            }}
+            transition={{
+              duration: 10,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          >
+            <path d="M0,58L48,64C96,70,192,82,288,78C384,74,480,54,576,50C672,46,768,58,864,68C960,78,1056,86,1152,82C1248,78,1344,62,1392,54L1440,46L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z" fill="#ecfeff"/>
+          </motion.svg>
         </div>
       </section>
 
