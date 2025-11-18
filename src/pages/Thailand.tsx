@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Menu, X, Send } from "lucide-react";
 import { useState } from "react";
 import { Component } from "@/components/ui/liquid-glass";
+import ThailandStickyGallery from "@/components/ui/thailand-sticky-gallery";
 
 const Thailand = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -117,6 +118,9 @@ const Thailand = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Sticky Gallery */}
+      <ThailandStickyGallery />
 
       {/* Philosophy Section */}
       <section className="py-32 bg-white">
