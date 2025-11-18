@@ -2,7 +2,7 @@ import { Footer } from "@/components/Footer";
 import thailandHero from "@/assets/thailand-hero.png";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Send } from "lucide-react";
 import { useState } from "react";
 import { Component } from "@/components/ui/liquid-glass";
 
@@ -199,14 +199,30 @@ const Thailand = () => {
               Two months in paradise. A lifetime of connections.
             </p>
             
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-            >
-              <ShimmerButton className="px-12 py-4 text-lg font-light">
-                Express Interest
-              </ShimmerButton>
-            </motion.div>
+            <div className="flex flex-col items-center gap-6">
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+              >
+                <ShimmerButton className="px-12 py-4 text-lg font-light">
+                  Express Interest
+                </ShimmerButton>
+              </motion.div>
+              
+              <motion.a
+                href="https://t.me/+yjwxvderAC5hN2Ux"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                whileHover={{ scale: 1.05 }}
+                className="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-full font-playfair text-lg font-light shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/20"
+              >
+                <Send className="w-5 h-5" />
+                Join Telegram Chat
+              </motion.a>
+            </div>
           </motion.div>
         </div>
       </section>
