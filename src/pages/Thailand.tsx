@@ -60,13 +60,30 @@ const Thailand = () => {
               Vibe Thailand
             </h1>
             <p 
-              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide"
+              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide mb-8"
               style={{ 
                 textShadow: '0 0 30px rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.3)' 
               }}
             >
               january 10 - march 10
             </p>
+            
+            <motion.a
+              href="https://t.me/+yjwxvderAC5hN2Ux"
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              whileHover={{ scale: 1.05 }}
+              className="inline-flex items-center gap-3 px-8 py-3 bg-white/10 backdrop-blur-md text-white rounded-full font-playfair text-lg font-light shadow-lg hover:shadow-2xl hover:bg-white/20 transition-all duration-300 border border-white/30"
+              style={{ 
+                textShadow: '0 2px 4px rgba(0, 0, 0, 0.2)' 
+              }}
+            >
+              <Send className="w-5 h-5" />
+              Join Telegram community
+            </motion.a>
           </motion.div>
         </div>
         
@@ -199,30 +216,14 @@ const Thailand = () => {
               Two months in paradise. A lifetime of connections.
             </p>
             
-            <div className="flex flex-col items-center gap-6">
-              <motion.div
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
-              >
-                <ShimmerButton className="px-12 py-4 text-lg font-light">
-                  Express Interest
-                </ShimmerButton>
-              </motion.div>
-              
-              <motion.a
-                href="https://t.me/+yjwxvderAC5hN2Ux"
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                whileHover={{ scale: 1.05 }}
-                className="inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-full font-playfair text-lg font-light shadow-lg hover:shadow-2xl transition-all duration-300 border border-white/20"
-              >
-                <Send className="w-5 h-5" />
-                Join Telegram Chat
-              </motion.a>
-            </div>
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <ShimmerButton className="px-12 py-4 text-lg font-light">
+                Express Interest
+              </ShimmerButton>
+            </motion.div>
           </motion.div>
         </div>
       </section>
