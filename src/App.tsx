@@ -30,6 +30,7 @@ import Payment from "./pages/Payment";
 import Coin from "./pages/Coin";
 import Portfolio from "./pages/Portfolio";
 import PortfolioAdmin from "./pages/PortfolioAdmin";
+import MeditationArtifacts from "./pages/MeditationArtifacts";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -45,6 +46,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/patagonia" element={<Patagonia />} />
           <Route path="/thailand" element={<Thailand />} />
+          <Route path="/meditation-artifacts" element={<MeditationArtifacts />} />
           <Route path="/form" element={<Form />} />
           <Route path="/confirmation" element={<Confirmation />} />
           <Route path="/admin" element={<Admin />} />
