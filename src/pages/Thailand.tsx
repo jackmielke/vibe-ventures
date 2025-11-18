@@ -62,20 +62,12 @@ const Thailand = () => {
               Vibe Thailand
             </h1>
             <p 
-              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide mb-4"
+              className="text-2xl md:text-4xl text-white font-playfair font-light tracking-wide mb-8"
               style={{ 
                 textShadow: '0 0 30px rgba(255, 255, 255, 0.7), 0 2px 4px rgba(0, 0, 0, 0.3)' 
               }}
             >
               january 10 - march 10
-            </p>
-            <p 
-              className="text-lg md:text-xl text-white/90 font-light tracking-wide mb-8 max-w-3xl mx-auto"
-              style={{ 
-                textShadow: '0 0 20px rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.3)' 
-              }}
-            >
-              A two-month creative tech excursion designed to be the most healthy, happy, and productive months of your year
             </p>
             
             <motion.a
@@ -116,6 +108,9 @@ const Thailand = () => {
             className="max-w-5xl mx-auto"
           >
             <div className="text-center mb-20">
+              <p className="text-lg md:text-xl text-cyan-600 font-light tracking-wide mb-8">
+                A two-month creative tech excursion designed to be the most healthy, happy, and productive months of your year
+              </p>
               <h2 className="text-6xl md:text-7xl font-playfair font-light text-cyan-900 mb-8">
                 Koh Phangan
               </h2>
