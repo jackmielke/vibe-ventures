@@ -1,9 +1,8 @@
-import { ReactLenis } from 'lenis/react';
+
 import React, { forwardRef } from 'react';
 
 const ThailandStickyGallery = forwardRef<HTMLElement>((props, ref) => {
   return (
-    <ReactLenis root={false}>
       <section className='text-white w-full bg-cyan-50' ref={ref}>
         <div className='container mx-auto px-4 py-20'>
           <div className='grid grid-cols-12 gap-4'>
@@ -112,7 +111,7 @@ const ThailandStickyGallery = forwardRef<HTMLElement>((props, ref) => {
           </div>
         </div>
       </section>
-    </ReactLenis>
+    
   );
 });
 
