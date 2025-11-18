@@ -4,6 +4,7 @@ import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { Component } from "@/components/ui/liquid-glass";
 
 const Thailand = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -253,6 +254,11 @@ const Thailand = () => {
             </div>
           </motion.div>
         </div>
+      </section>
+
+      {/* Vibe OS Section */}
+      <section className="relative">
+        <Component />
       </section>
 
       <Footer />
