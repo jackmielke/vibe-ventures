@@ -10,35 +10,35 @@ const ThailandStickyGallery = forwardRef<HTMLElement>((props, ref) => {
             <div className='grid gap-4 col-span-12 md:col-span-4'>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-1.jpg'
+                  src='/lovable-uploads/thailand-1.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-2.jpg'
+                  src='/lovable-uploads/thailand-2.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-3.jpg'
+                  src='/lovable-uploads/thailand-3.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-4.jpg'
+                  src='/lovable-uploads/thailand-4.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-5.jpg'
+                  src='/lovable-uploads/thailand-5.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
@@ -49,21 +49,21 @@ const ThailandStickyGallery = forwardRef<HTMLElement>((props, ref) => {
             <div className='sticky top-0 h-screen w-full col-span-12 md:col-span-4 gap-4 grid grid-rows-3'>
               <figure className='w-full h-full'>
                 <img
-                  src='/lovable-uploads/meditation-6.jpg'
+                  src='/lovable-uploads/thailand-6.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 h-full w-full align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full h-full'>
                 <img
-                  src='/lovable-uploads/meditation-7.jpg'
+                  src='/lovable-uploads/thailand-7.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 h-full w-full align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full h-full'>
                 <img
-                  src='/lovable-uploads/meditation-1.jpg'
+                  src='/lovable-uploads/thailand-8.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 h-full w-full align-bottom object-cover rounded-lg shadow-lg'
                 />
@@ -74,35 +74,35 @@ const ThailandStickyGallery = forwardRef<HTMLElement>((props, ref) => {
             <div className='grid gap-4 col-span-12 md:col-span-4'>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-2.jpg'
+                  src='/lovable-uploads/thailand-9.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-3.jpg'
+                  src='/lovable-uploads/thailand-10.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-4.jpg'
+                  src='/lovable-uploads/thailand-1.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-5.jpg'
+                  src='/lovable-uploads/thailand-2.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
               </figure>
               <figure className='w-full'>
                 <img
-                  src='/lovable-uploads/meditation-6.jpg'
+                  src='/lovable-uploads/thailand-3.png'
                   alt='Thailand landscape'
                   className='transition-all duration-300 w-full h-96 align-bottom object-cover rounded-lg shadow-lg'
                 />
