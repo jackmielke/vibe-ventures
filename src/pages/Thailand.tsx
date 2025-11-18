@@ -1,6 +1,7 @@
 import { Footer } from "@/components/Footer";
 import thailandHero from "@/assets/thailand-hero.png";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
+import { AnimatedWaves } from "@/components/ui/animated-waves";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
@@ -255,6 +256,7 @@ const Thailand = () => {
         </div>
       </section>
 
+      <AnimatedWaves />
       <Footer />
     </div>
   );
