@@ -94,22 +94,19 @@ export function Hero() {
       }} transition={{
         delay: 1.3,
         duration: 1
-        }} className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center mb-6 md:mb-8">
+        }} className="flex justify-center items-center mb-6 md:mb-8">
           <ShimmerButton 
-            background="rgba(255, 255, 255, 1)"
-            shimmerColor="#e5e7eb"
-            borderRadius="0.5rem"
-            shimmerDuration="3s"
-            className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto w-full sm:w-auto text-black border-border" 
+            background="linear-gradient(135deg, rgba(59, 130, 246, 0.95), rgba(16, 185, 129, 0.95))"
+            shimmerColor="rgba(255, 255, 255, 0.6)"
+            borderRadius="0.75rem"
+            shimmerDuration="2.5s"
+            className="text-lg md:text-xl px-10 md:px-12 py-4 md:py-5 h-auto shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300" 
             onClick={() => window.location.href = '/form'}
           >
-            <span className="relative z-10 whitespace-pre-wrap text-center font-medium leading-none tracking-tight text-black">
-              Apply to Join
+            <span className="relative z-10 whitespace-pre-wrap text-center font-semibold leading-none tracking-wide text-white drop-shadow-lg">
+              Join the Community
             </span>
           </ShimmerButton>
-          <Button variant="outline" size="lg" className="text-base md:text-lg px-6 md:px-8 py-3 md:py-4 h-auto border-border text-foreground hover:bg-muted w-full sm:w-auto" onClick={() => window.location.href = '/sponsorship'}>
-            Partner With Us
-          </Button>
         </motion.div>
 
         <motion.div initial={{
