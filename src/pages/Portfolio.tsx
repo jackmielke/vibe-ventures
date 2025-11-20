@@ -1,8 +1,13 @@
 import { motion } from "framer-motion";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
 import { ExternalLink, Heart, MessageCircle } from "lucide-react";
 import portfolioHero from "@/assets/portfolio-hero.png";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { useState } from "react";
+import { toast } from "sonner";
 
 interface Creator {
   username: string;
@@ -33,7 +38,21 @@ interface ApiResponse {
   data: Project[];
 }
 
+// Get or create anonymous ID for likes/comments
+const getAnonymousId = () => {
+  let id = localStorage.getItem("arcade_anonymous_id");
+  if (!id) {
+    id = `anon_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+    localStorage.setItem("arcade_anonymous_id", id);
+  }
+  return id;
+};
+
 const Portfolio = () => {
+  const queryClient = useQueryClient();
+  const [commentDialogOpen, setCommentDialogOpen] = useState<string | null>(null);
+  const [commentText, setCommentText] = useState("");
+
   const { data: response, isLoading, error } = useQuery<ApiResponse>({
     queryKey: ["arcade-projects"],
     queryFn: async () => {
@@ -46,6 +65,66 @@ const Portfolio = () => {
     retry: 1,
     staleTime: 30000,
   });
+
+  const likeMutation = useMutation({
+    mutationFn: async (gameId: string) => {
+      const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api/like", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          game_id: gameId,
+          anonymous_id: getAnonymousId(),
+        }),
+      });
+      if (!res.ok) throw new Error("Failed to like project");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["arcade-projects"] });
+      toast.success("Liked!");
+    },
+    onError: () => {
+      toast.error("Failed to like project");
+    },
+  });
+
+  const commentMutation = useMutation({
+    mutationFn: async ({ gameId, content }: { gameId: string; content: string }) => {
+      const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api/comment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          game_id: gameId,
+          content: content.trim(),
+          anonymous_id: getAnonymousId(),
+        }),
+      });
+      if (!res.ok) throw new Error("Failed to add comment");
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["arcade-projects"] });
+      toast.success("Comment added!");
+      setCommentText("");
+      setCommentDialogOpen(null);
+    },
+    onError: () => {
+      toast.error("Failed to add comment");
+    },
+  });
+
+  const handleLike = (e: React.MouseEvent, projectId: string) => {
+    e.stopPropagation();
+    likeMutation.mutate(projectId);
+  };
+
+  const handleCommentSubmit = (projectId: string) => {
+    if (commentText.trim().length < 1 || commentText.trim().length > 1000) {
+      toast.error("Comment must be between 1 and 1000 characters");
+      return;
+    }
+    commentMutation.mutate({ gameId: projectId, content: commentText });
+  };
 
   const projects = response?.data || [];
   console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
@@ -155,16 +234,61 @@ const Portfolio = () => {
                       )}
                     </div>
                     
-                    {/* Engagement Stats */}
-                    <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                      <div className="flex items-center gap-1.5">
+                    {/* Engagement Actions */}
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="gap-1.5 hover:text-primary"
+                        onClick={(e) => handleLike(e, project.id)}
+                        disabled={likeMutation.isPending}
+                      >
                         <Heart className="w-4 h-4" />
                         <span>{project.likes_count}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <MessageCircle className="w-4 h-4" />
-                        <span>{project.comments_count}</span>
-                      </div>
+                      </Button>
+                      
+                      <Dialog open={commentDialogOpen === project.id} onOpenChange={(open) => {
+                        setCommentDialogOpen(open ? project.id : null);
+                        if (!open) setCommentText("");
+                      }}>
+                        <DialogTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="gap-1.5 hover:text-primary"
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            <MessageCircle className="w-4 h-4" />
+                            <span>{project.comments_count}</span>
+                          </Button>
+                        </DialogTrigger>
+                        <DialogContent onClick={(e) => e.stopPropagation()}>
+                          <DialogHeader>
+                            <DialogTitle>Add Comment</DialogTitle>
+                          </DialogHeader>
+                          <div className="space-y-4">
+                            <Textarea
+                              placeholder="Share your thoughts... (1-1000 characters)"
+                              value={commentText}
+                              onChange={(e) => setCommentText(e.target.value)}
+                              maxLength={1000}
+                              rows={4}
+                              className="resize-none"
+                            />
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm text-muted-foreground">
+                                {commentText.length}/1000
+                              </span>
+                              <Button
+                                onClick={() => handleCommentSubmit(project.id)}
+                                disabled={commentMutation.isPending || commentText.trim().length < 1}
+                              >
+                                {commentMutation.isPending ? "Posting..." : "Post Comment"}
+                              </Button>
+                            </div>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
                     </div>
                   </div>
                 </Card>
