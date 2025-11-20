@@ -35,16 +35,21 @@ interface ApiResponse {
 }
 
 const Portfolio = () => {
-  const { data: response, isLoading } = useQuery<ApiResponse>({
+  const { data: response, isLoading, error } = useQuery<ApiResponse>({
     queryKey: ["arcade-projects"],
     queryFn: async () => {
       const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api");
       if (!res.ok) throw new Error("Failed to fetch projects");
-      return res.json();
+      const data = await res.json();
+      console.log("API Response:", data);
+      return data;
     },
+    retry: 1,
+    staleTime: 30000,
   });
 
   const projects = response?.data || [];
+  console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
 
   return (
     <div className="min-h-screen bg-background">
@@ -87,13 +92,23 @@ const Portfolio = () => {
 
       {/* Projects Section */}
       <div className="container mx-auto px-4 py-12">
-        {isLoading ? (
+        {error ? (
+          <motion.div 
+            className="text-center py-20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6 }}
+          >
+            <p className="text-2xl text-destructive mb-4">Error loading projects</p>
+            <p className="text-muted-foreground">{error.message}</p>
+          </motion.div>
+        ) : isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <div key={i} className="h-[420px] bg-card animate-pulse rounded-xl" />
             ))}
           </div>
-        ) : projects && projects.length > 0 ? (
+        ) : projects.length > 0 ? (
           <motion.div 
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             initial={{ opacity: 0, y: 20 }}
