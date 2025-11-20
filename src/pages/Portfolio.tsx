@@ -8,6 +8,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { toast } from "sonner";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { formatDistanceToNow } from "date-fns";
+
 interface Creator {
   username: string;
   display_name: string;
@@ -15,6 +18,14 @@ interface Creator {
   bio: string;
   website_url: string;
 }
+
+interface Comment {
+  id: string;
+  content: string;
+  created_at: string;
+  anonymous_id: string;
+}
+
 interface Project {
   id: string;
   title: string;
@@ -29,10 +40,16 @@ interface Project {
   aspect_ratio: string;
   creator: Creator | null;
 }
+
 interface ApiResponse {
   success: boolean;
   count: number;
   data: Project[];
+}
+
+interface CommentsResponse {
+  success: boolean;
+  data: Comment[];
 }
 
 // Get or create anonymous ID for likes/comments
@@ -61,6 +78,7 @@ const Portfolio = () => {
   const [commentText, setCommentText] = useState("");
   const [sortBy, setSortBy] = useState<"likes" | "recent">("likes");
   const [likedProjects, setLikedProjects] = useState<Set<string>>(getLikedProjects());
+
   const {
     data: response,
     isLoading,
@@ -77,6 +95,22 @@ const Portfolio = () => {
     retry: 1,
     staleTime: 30000
   });
+
+  // Fetch comments for a specific project
+  const { data: commentsData } = useQuery<CommentsResponse>({
+    queryKey: ["arcade-comments", commentDialogOpen],
+    queryFn: async () => {
+      if (!commentDialogOpen) return { success: true, data: [] };
+      const res = await fetch(
+        `https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api/comments?game_id=${commentDialogOpen}`
+      );
+      if (!res.ok) throw new Error("Failed to fetch comments");
+      return res.json();
+    },
+    enabled: !!commentDialogOpen,
+    staleTime: 10000
+  });
+
   const likeMutation = useMutation({
     mutationFn: async (gameId: string) => {
       const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api/like", {
@@ -156,9 +190,11 @@ const Portfolio = () => {
       queryClient.invalidateQueries({
         queryKey: ["arcade-projects"]
       });
+      queryClient.invalidateQueries({
+        queryKey: ["arcade-comments", commentDialogOpen]
+      });
       toast.success("Comment added!");
       setCommentText("");
-      setCommentDialogOpen(null);
     },
     onError: () => {
       toast.error("Failed to add comment");
@@ -313,19 +349,59 @@ const Portfolio = () => {
                             <span>{project.comments_count}</span>
                           </Button>
                         </DialogTrigger>
-                        <DialogContent onClick={e => e.stopPropagation()}>
+                        <DialogContent onClick={e => e.stopPropagation()} className="max-w-lg">
                           <DialogHeader>
-                            <DialogTitle>Add Comment</DialogTitle>
+                            <DialogTitle>Comments</DialogTitle>
                           </DialogHeader>
                           <div className="space-y-4">
-                            <Textarea placeholder="Share your thoughts... (1-1000 characters)" value={commentText} onChange={e => setCommentText(e.target.value)} maxLength={1000} rows={4} className="resize-none" />
-                            <div className="flex justify-between items-center">
-                              <span className="text-sm text-muted-foreground">
-                                {commentText.length}/1000
-                              </span>
-                              <Button onClick={() => handleCommentSubmit(project.id)} disabled={commentMutation.isPending || commentText.trim().length < 1}>
-                                {commentMutation.isPending ? "Posting..." : "Post Comment"}
-                              </Button>
+                            {/* Existing Comments */}
+                            {commentsData && commentsData.data.length > 0 ? (
+                              <ScrollArea className="h-[300px] pr-4">
+                                <div className="space-y-4">
+                                  {commentsData.data.map((comment) => (
+                                    <div key={comment.id} className="space-y-1">
+                                      <div className="flex items-start gap-2">
+                                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                                          <MessageCircle className="w-4 h-4 text-primary" />
+                                        </div>
+                                        <div className="flex-1 min-w-0">
+                                          <p className="text-sm text-foreground break-words">{comment.content}</p>
+                                          <p className="text-xs text-muted-foreground mt-1">
+                                            {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
+                                          </p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </ScrollArea>
+                            ) : (
+                              <div className="h-[100px] flex items-center justify-center text-muted-foreground text-sm">
+                                No comments yet. Be the first to comment!
+                              </div>
+                            )}
+                            
+                            {/* Add Comment Form */}
+                            <div className="border-t pt-4 space-y-3">
+                              <Textarea 
+                                placeholder="Share your thoughts... (1-1000 characters)" 
+                                value={commentText} 
+                                onChange={e => setCommentText(e.target.value)} 
+                                maxLength={1000} 
+                                rows={3} 
+                                className="resize-none" 
+                              />
+                              <div className="flex justify-between items-center">
+                                <span className="text-sm text-muted-foreground">
+                                  {commentText.length}/1000
+                                </span>
+                                <Button 
+                                  onClick={() => handleCommentSubmit(project.id)} 
+                                  disabled={commentMutation.isPending || commentText.trim().length < 1}
+                                >
+                                  {commentMutation.isPending ? "Posting..." : "Post Comment"}
+                                </Button>
+                              </div>
                             </div>
                           </div>
                         </DialogContent>
