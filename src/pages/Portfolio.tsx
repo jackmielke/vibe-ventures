@@ -52,6 +52,7 @@ const Portfolio = () => {
   const queryClient = useQueryClient();
   const [commentDialogOpen, setCommentDialogOpen] = useState<string | null>(null);
   const [commentText, setCommentText] = useState("");
+  const [sortBy, setSortBy] = useState<"likes" | "recent">("likes");
 
   const { data: response, isLoading, error } = useQuery<ApiResponse>({
     queryKey: ["arcade-projects"],
@@ -127,6 +128,16 @@ const Portfolio = () => {
   };
 
   const projects = response?.data || [];
+  
+  // Sort projects based on selected option
+  const sortedProjects = [...projects].sort((a, b) => {
+    if (sortBy === "likes") {
+      return b.likes_count - a.likes_count;
+    } else {
+      return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
+    }
+  });
+  
   console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
 
   return (
@@ -170,6 +181,25 @@ const Portfolio = () => {
 
       {/* Projects Section */}
       <div className="container mx-auto px-4 py-12">
+        {/* Sort Controls */}
+        <div className="flex justify-center gap-2 mb-8">
+          <Button
+            variant={sortBy === "likes" ? "default" : "outline"}
+            onClick={() => setSortBy("likes")}
+            className="gap-2"
+          >
+            <Heart className="w-4 h-4" />
+            Most Liked
+          </Button>
+          <Button
+            variant={sortBy === "recent" ? "default" : "outline"}
+            onClick={() => setSortBy("recent")}
+            className="gap-2"
+          >
+            Most Recent
+          </Button>
+        </div>
+
         {error ? (
           <motion.div 
             className="text-center py-20"
@@ -186,14 +216,14 @@ const Portfolio = () => {
               <div key={i} className="h-[420px] bg-card animate-pulse rounded-xl" />
             ))}
           </div>
-        ) : projects.length > 0 ? (
+        ) : sortedProjects.length > 0 ? (
           <motion.div 
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            {projects.map((project, index) => (
+            {sortedProjects.map((project, index) => (
               <motion.div
                 key={project.id}
                 initial={{ opacity: 0, y: 20 }}
