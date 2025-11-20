@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
-import { ExternalLink, Heart, MessageCircle, User } from "lucide-react";
+import { ExternalLink, Heart, MessageCircle } from "lucide-react";
 import portfolioHero from "@/assets/portfolio-hero.png";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 interface Creator {
   username: string;
@@ -167,37 +166,6 @@ const Portfolio = () => {
                         <span>{project.comments_count}</span>
                       </div>
                     </div>
-                    
-                    {/* Creator Info */}
-                    {project.creator ? (
-                      <div className="flex items-center gap-3 pt-3 border-t border-border/50">
-                        <Avatar className="w-8 h-8">
-                          <AvatarImage src={project.creator.avatar_url} alt={project.creator.display_name} />
-                          <AvatarFallback>
-                            <User className="w-4 h-4" />
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-foreground truncate">
-                            {project.creator.display_name}
-                          </p>
-                          <p className="text-xs text-muted-foreground truncate">
-                            @{project.creator.username}
-                          </p>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-3 pt-3 border-t border-border/50">
-                        <Avatar className="w-8 h-8">
-                          <AvatarFallback>
-                            <User className="w-4 h-4" />
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="flex-1">
-                          <p className="text-sm text-muted-foreground">Anonymous</p>
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </Card>
               </motion.div>
