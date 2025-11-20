@@ -8,7 +8,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Textarea } from "@/components/ui/textarea";
 import { useState } from "react";
 import { toast } from "sonner";
-
 interface Creator {
   username: string;
   display_name: string;
@@ -16,7 +15,6 @@ interface Creator {
   bio: string;
   website_url: string;
 }
-
 interface Project {
   id: string;
   title: string;
@@ -31,7 +29,6 @@ interface Project {
   aspect_ratio: string;
   creator: Creator | null;
 }
-
 interface ApiResponse {
   success: boolean;
   count: number;
@@ -47,14 +44,16 @@ const getAnonymousId = () => {
   }
   return id;
 };
-
 const Portfolio = () => {
   const queryClient = useQueryClient();
   const [commentDialogOpen, setCommentDialogOpen] = useState<string | null>(null);
   const [commentText, setCommentText] = useState("");
   const [sortBy, setSortBy] = useState<"likes" | "recent">("likes");
-
-  const { data: response, isLoading, error } = useQuery<ApiResponse>({
+  const {
+    data: response,
+    isLoading,
+    error
+  } = useQuery<ApiResponse>({
     queryKey: ["arcade-projects"],
     queryFn: async () => {
       const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api");
@@ -64,71 +63,83 @@ const Portfolio = () => {
       return data;
     },
     retry: 1,
-    staleTime: 30000,
+    staleTime: 30000
   });
-
   const likeMutation = useMutation({
     mutationFn: async (gameId: string) => {
       const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api/like", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           game_id: gameId,
-          anonymous_id: getAnonymousId(),
-        }),
+          anonymous_id: getAnonymousId()
+        })
       });
       if (!res.ok) throw new Error("Failed to like project");
       return res.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["arcade-projects"] });
+      queryClient.invalidateQueries({
+        queryKey: ["arcade-projects"]
+      });
       toast.success("Liked!");
     },
     onError: () => {
       toast.error("Failed to like project");
-    },
+    }
   });
-
   const commentMutation = useMutation({
-    mutationFn: async ({ gameId, content }: { gameId: string; content: string }) => {
+    mutationFn: async ({
+      gameId,
+      content
+    }: {
+      gameId: string;
+      content: string;
+    }) => {
       const res = await fetch("https://eafphwepdowwzpeoihth.supabase.co/functions/v1/arcade-api/comment", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json"
+        },
         body: JSON.stringify({
           game_id: gameId,
           content: content.trim(),
-          anonymous_id: getAnonymousId(),
-        }),
+          anonymous_id: getAnonymousId()
+        })
       });
       if (!res.ok) throw new Error("Failed to add comment");
       return res.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["arcade-projects"] });
+      queryClient.invalidateQueries({
+        queryKey: ["arcade-projects"]
+      });
       toast.success("Comment added!");
       setCommentText("");
       setCommentDialogOpen(null);
     },
     onError: () => {
       toast.error("Failed to add comment");
-    },
+    }
   });
-
   const handleLike = (e: React.MouseEvent, projectId: string) => {
     e.stopPropagation();
     likeMutation.mutate(projectId);
   };
-
   const handleCommentSubmit = (projectId: string) => {
     if (commentText.trim().length < 1 || commentText.trim().length > 1000) {
       toast.error("Comment must be between 1 and 1000 characters");
       return;
     }
-    commentMutation.mutate({ gameId: projectId, content: commentText });
+    commentMutation.mutate({
+      gameId: projectId,
+      content: commentText
+    });
   };
-
   const projects = response?.data || [];
-  
+
   // Sort projects based on selected option
   const sortedProjects = [...projects].sort((a, b) => {
     if (sortBy === "likes") {
@@ -137,43 +148,44 @@ const Portfolio = () => {
       return new Date(b.created_at).getTime() - new Date(a.created_at).getTime();
     }
   });
-  
   console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
-
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
 
       {/* Hero Section with Image */}
-      <motion.div 
-        className="relative h-[35vh] overflow-hidden"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-      >
+      <motion.div className="relative h-[35vh] overflow-hidden" initial={{
+      opacity: 0
+    }} animate={{
+      opacity: 1
+    }} transition={{
+      duration: 1
+    }}>
         {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${portfolioHero})` }}
-        />
+        <div className="absolute inset-0 bg-cover bg-center" style={{
+        backgroundImage: `url(${portfolioHero})`
+      }} />
         
         {/* Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background" />
         
         {/* Content */}
         <div className="relative h-full flex flex-col items-center justify-center px-4">
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="text-center space-y-3 max-w-4xl"
-          >
+          <motion.div initial={{
+          y: 20,
+          opacity: 0
+        }} animate={{
+          y: 0,
+          opacity: 1
+        }} transition={{
+          delay: 0.3,
+          duration: 0.8
+        }} className="text-center space-y-3 max-w-4xl">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
               <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
                 Community Portfolio
               </span>
             </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Explore exciting projects from our creative community
+              Explore exciting projects from our community
             </p>
           </motion.div>
         </div>
@@ -183,70 +195,51 @@ const Portfolio = () => {
       <div className="container mx-auto px-4 py-12">
         {/* Sort Controls */}
         <div className="flex justify-center gap-2 mb-8">
-          <Button
-            variant={sortBy === "likes" ? "default" : "outline"}
-            onClick={() => setSortBy("likes")}
-            className="gap-2"
-          >
+          <Button variant={sortBy === "likes" ? "default" : "outline"} onClick={() => setSortBy("likes")} className="gap-2">
             <Heart className="w-4 h-4" />
             Most Liked
           </Button>
-          <Button
-            variant={sortBy === "recent" ? "default" : "outline"}
-            onClick={() => setSortBy("recent")}
-            className="gap-2"
-          >
+          <Button variant={sortBy === "recent" ? "default" : "outline"} onClick={() => setSortBy("recent")} className="gap-2">
             Most Recent
           </Button>
         </div>
 
-        {error ? (
-          <motion.div 
-            className="text-center py-20"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-          >
+        {error ? <motion.div className="text-center py-20" initial={{
+        opacity: 0
+      }} animate={{
+        opacity: 1
+      }} transition={{
+        duration: 0.6
+      }}>
             <p className="text-2xl text-destructive mb-4">Error loading projects</p>
             <p className="text-muted-foreground">{error.message}</p>
-          </motion.div>
-        ) : isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-[420px] bg-card animate-pulse rounded-xl" />
-            ))}
-          </div>
-        ) : sortedProjects.length > 0 ? (
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            {sortedProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.05 }}
-              >
-                <Card 
-                  className="group h-full overflow-hidden hover:shadow-xl transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm cursor-pointer"
-                  onClick={() => window.open(project.play_url, '_blank')}
-                >
+          </motion.div> : isLoading ? <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="h-[420px] bg-card animate-pulse rounded-xl" />)}
+          </div> : sortedProjects.length > 0 ? <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" initial={{
+        opacity: 0,
+        y: 20
+      }} animate={{
+        opacity: 1,
+        y: 0
+      }} transition={{
+        duration: 0.6
+      }}>
+            {sortedProjects.map((project, index) => <motion.div key={project.id} initial={{
+          opacity: 0,
+          y: 20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }} transition={{
+          duration: 0.5,
+          delay: index * 0.05
+        }}>
+                <Card className="group h-full overflow-hidden hover:shadow-xl transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm cursor-pointer" onClick={() => window.open(project.play_url, '_blank')}>
                   {/* Project Thumbnail */}
                   <div className="relative h-56 overflow-hidden bg-muted">
-                    {project.thumbnail_url ? (
-                      <img
-                        src={project.thumbnail_url}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center">
+                    {project.thumbnail_url ? <img src={project.thumbnail_url} alt={project.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" /> : <div className="w-full h-full flex items-center justify-center">
                         <ExternalLink className="w-12 h-12 text-muted-foreground" />
-                      </div>
-                    )}
+                      </div>}
                     <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   </div>
                   
@@ -257,62 +250,39 @@ const Portfolio = () => {
                       <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
                         {project.title}
                       </h3>
-                      {project.description && (
-                        <p className="text-sm text-muted-foreground line-clamp-3">
+                      {project.description && <p className="text-sm text-muted-foreground line-clamp-3">
                           {project.description}
-                        </p>
-                      )}
+                        </p>}
                     </div>
                     
                     {/* Engagement Actions */}
                     <div className="flex items-center gap-2">
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="gap-1.5 hover:text-primary"
-                        onClick={(e) => handleLike(e, project.id)}
-                        disabled={likeMutation.isPending}
-                      >
+                      <Button variant="ghost" size="sm" className="gap-1.5 hover:text-primary" onClick={e => handleLike(e, project.id)} disabled={likeMutation.isPending}>
                         <Heart className="w-4 h-4" />
                         <span>{project.likes_count}</span>
                       </Button>
                       
-                      <Dialog open={commentDialogOpen === project.id} onOpenChange={(open) => {
-                        setCommentDialogOpen(open ? project.id : null);
-                        if (!open) setCommentText("");
-                      }}>
+                      <Dialog open={commentDialogOpen === project.id} onOpenChange={open => {
+                  setCommentDialogOpen(open ? project.id : null);
+                  if (!open) setCommentText("");
+                }}>
                         <DialogTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="gap-1.5 hover:text-primary"
-                            onClick={(e) => e.stopPropagation()}
-                          >
+                          <Button variant="ghost" size="sm" className="gap-1.5 hover:text-primary" onClick={e => e.stopPropagation()}>
                             <MessageCircle className="w-4 h-4" />
                             <span>{project.comments_count}</span>
                           </Button>
                         </DialogTrigger>
-                        <DialogContent onClick={(e) => e.stopPropagation()}>
+                        <DialogContent onClick={e => e.stopPropagation()}>
                           <DialogHeader>
                             <DialogTitle>Add Comment</DialogTitle>
                           </DialogHeader>
                           <div className="space-y-4">
-                            <Textarea
-                              placeholder="Share your thoughts... (1-1000 characters)"
-                              value={commentText}
-                              onChange={(e) => setCommentText(e.target.value)}
-                              maxLength={1000}
-                              rows={4}
-                              className="resize-none"
-                            />
+                            <Textarea placeholder="Share your thoughts... (1-1000 characters)" value={commentText} onChange={e => setCommentText(e.target.value)} maxLength={1000} rows={4} className="resize-none" />
                             <div className="flex justify-between items-center">
                               <span className="text-sm text-muted-foreground">
                                 {commentText.length}/1000
                               </span>
-                              <Button
-                                onClick={() => handleCommentSubmit(project.id)}
-                                disabled={commentMutation.isPending || commentText.trim().length < 1}
-                              >
+                              <Button onClick={() => handleCommentSubmit(project.id)} disabled={commentMutation.isPending || commentText.trim().length < 1}>
                                 {commentMutation.isPending ? "Posting..." : "Post Comment"}
                               </Button>
                             </div>
@@ -322,22 +292,17 @@ const Portfolio = () => {
                     </div>
                   </div>
                 </Card>
-              </motion.div>
-            ))}
-          </motion.div>
-        ) : (
-          <motion.div 
-            className="text-center py-20"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6 }}
-          >
+              </motion.div>)}
+          </motion.div> : <motion.div className="text-center py-20" initial={{
+        opacity: 0
+      }} animate={{
+        opacity: 1
+      }} transition={{
+        duration: 0.6
+      }}>
             <p className="text-2xl text-muted-foreground">No projects available at the moment.</p>
-          </motion.div>
-        )}
+          </motion.div>}
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default Portfolio;
