@@ -44,11 +44,24 @@ const getAnonymousId = () => {
   }
   return id;
 };
+
+// Track liked projects
+const getLikedProjects = (): Set<string> => {
+  const liked = localStorage.getItem("arcade_liked_projects");
+  return liked ? new Set(JSON.parse(liked)) : new Set();
+};
+
+const addLikedProject = (projectId: string) => {
+  const liked = getLikedProjects();
+  liked.add(projectId);
+  localStorage.setItem("arcade_liked_projects", JSON.stringify([...liked]));
+};
 const Portfolio = () => {
   const queryClient = useQueryClient();
   const [commentDialogOpen, setCommentDialogOpen] = useState<string | null>(null);
   const [commentText, setCommentText] = useState("");
   const [sortBy, setSortBy] = useState<"likes" | "recent">("likes");
+  const [likedProjects, setLikedProjects] = useState<Set<string>>(getLikedProjects());
   const {
     data: response,
     isLoading,
@@ -80,14 +93,42 @@ const Portfolio = () => {
       if (!res.ok) throw new Error("Failed to like project");
       return res.json();
     },
+    onMutate: async (gameId: string) => {
+      // Optimistic update
+      await queryClient.cancelQueries({ queryKey: ["arcade-projects"] });
+      const previousData = queryClient.getQueryData<ApiResponse>(["arcade-projects"]);
+      
+      if (previousData) {
+        queryClient.setQueryData<ApiResponse>(["arcade-projects"], {
+          ...previousData,
+          data: previousData.data.map(project =>
+            project.id === gameId
+              ? { ...project, likes_count: project.likes_count + 1 }
+              : project
+          )
+        });
+      }
+      
+      setLikedProjects(prev => new Set(prev).add(gameId));
+      addLikedProject(gameId);
+      
+      return { previousData };
+    },
+    onError: (err, gameId, context) => {
+      if (context?.previousData) {
+        queryClient.setQueryData(["arcade-projects"], context.previousData);
+      }
+      setLikedProjects(prev => {
+        const newSet = new Set(prev);
+        newSet.delete(gameId);
+        return newSet;
+      });
+      toast.error("Failed to like project");
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: ["arcade-projects"]
       });
-      toast.success("Liked!");
-    },
-    onError: () => {
-      toast.error("Failed to like project");
     }
   });
   const commentMutation = useMutation({
@@ -126,6 +167,7 @@ const Portfolio = () => {
   });
   const handleLike = (e: React.MouseEvent, projectId: string) => {
     e.stopPropagation();
+    if (likedProjects.has(projectId)) return;
     likeMutation.mutate(projectId);
   };
   const handleCommentSubmit = (projectId: string) => {
@@ -257,8 +299,18 @@ const Portfolio = () => {
                     
                     {/* Engagement Actions */}
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm" className="gap-1.5 hover:text-primary" onClick={e => handleLike(e, project.id)} disabled={likeMutation.isPending}>
-                        <Heart className="w-4 h-4" />
+                      <Button 
+                        variant="ghost" 
+                        size="sm" 
+                        className={`gap-1.5 transition-colors ${
+                          likedProjects.has(project.id) 
+                            ? "text-primary hover:text-primary" 
+                            : "hover:text-primary"
+                        }`}
+                        onClick={e => handleLike(e, project.id)} 
+                        disabled={likedProjects.has(project.id)}
+                      >
+                        <Heart className={`w-4 h-4 ${likedProjects.has(project.id) ? "fill-current" : ""}`} />
                         <span>{project.likes_count}</span>
                       </Button>
                       
