@@ -226,7 +226,7 @@ const Portfolio = () => {
     }
   });
   console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
-  return <div className="min-h-screen bg-background">
+   return <div className="min-h-screen bg-background">
 
       {/* Hero Section with Image */}
       <motion.div className="relative h-[35vh] overflow-hidden" initial={{
@@ -256,13 +256,11 @@ const Portfolio = () => {
           delay: 0.3,
           duration: 0.8
         }} className="text-center space-y-3 max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-              <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">
-                Community Portfolio
-              </span>
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
+              Community Portfolio
             </h1>
-            <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
-              Explore exciting projects from our community ⚡
+            <p className="text-base md:text-lg text-foreground/90 max-w-2xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
+              Explore exciting projects from our community ⚡
             </p>
           </motion.div>
         </div>
