@@ -1,8 +1,10 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { VibeGallery } from "@/components/VibeGallery";
+import AnimatedShaderBackground from "@/components/ui/animated-shader-background";
 const Thailand = () => {
-  return <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background relative">
+      <AnimatedShaderBackground />
       <Navigation />
       
       {/* Hero Section */}
