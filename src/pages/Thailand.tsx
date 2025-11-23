@@ -1,10 +1,10 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { VibeGallery } from "@/components/VibeGallery";
-import AnimatedShaderBackground from "@/components/ui/animated-shader-background";
+import { Component as GlitterBackground } from "@/components/ui/animated-hero-with-web-gl-glitter";
 const Thailand = () => {
   return <div className="min-h-screen bg-background relative">
-      <AnimatedShaderBackground />
+      <GlitterBackground speed={0.75} intensity={5.0} />
       <Navigation />
       
       {/* Hero Section */}
