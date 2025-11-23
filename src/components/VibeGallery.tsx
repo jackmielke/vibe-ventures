@@ -2,7 +2,7 @@ import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 
-const images = [
+const defaultImages = [
   "/lovable-uploads/59934c7a-2e16-4fcc-bda0-c3a1348521c2.png",
   "/lovable-uploads/5fc5a897-ab6a-4fb1-80e3-ce8bb9983aff.png",
   "/lovable-uploads/cbaf6f78-adba-4b18-8e17-0b62e1d246cd.png", 
@@ -15,7 +15,12 @@ const images = [
   "/lovable-uploads/78852fb4-4a25-45cc-afef-6a812de2b327.png"
 ];
 
-export function VibeGallery() {
+interface VibeGalleryProps {
+  images?: string[];
+}
+
+export function VibeGallery({ images: propImages }: VibeGalleryProps) {
+  const images = propImages || defaultImages;
   const scrollRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);

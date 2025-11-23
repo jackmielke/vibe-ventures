@@ -1,5 +1,6 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
+import { VibeGallery } from "@/components/VibeGallery";
 
 const Thailand = () => {
   return (
@@ -15,6 +16,24 @@ const Thailand = () => {
           Two months of building, living, and accelerating your creative life in paradise.
         </p>
       </section>
+
+      {/* Sliding Gallery */}
+      <VibeGallery 
+        images={[
+          '/lovable-uploads/thailand-1.png',
+          '/lovable-uploads/thailand-2.png',
+          '/lovable-uploads/thailand-3.png',
+          '/lovable-uploads/thailand-4.png',
+          '/lovable-uploads/thailand-5.png',
+          '/lovable-uploads/thailand-6.png',
+          '/lovable-uploads/thailand-7.png',
+          '/lovable-uploads/thailand-8.png',
+          '/lovable-uploads/thailand-9.png',
+          '/lovable-uploads/thailand-10.png',
+          '/lovable-uploads/thailand-11.png',
+          '/lovable-uploads/thailand-12.png',
+        ]}
+      />
 
       {/* What is Section */}
       <section className="container mx-auto px-6 py-16 max-w-4xl">
