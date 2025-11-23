@@ -20,6 +20,7 @@ export default {
 		extend: {
 			fontFamily: {
 				'playfair': ['Playfair Display', 'serif'],
+				'instrument-serif': ['Instrument Serif', 'serif'],
 			},
 			backgroundImage: {
 				'gradient-primary': 'var(--gradient-primary)',

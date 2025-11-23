@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import Index from "./pages/Index";
 import Patagonia from "./pages/Patagonia";
 import Thailand from "./pages/Thailand";
+import ThailandV1 from "./pages/ThailandV1";
 import Form from "./pages/Form";
 import Confirmation from "./pages/Confirmation";
 import Admin from "./pages/Admin";
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/patagonia" element={<Patagonia />} />
           <Route path="/thailand" element={<Thailand />} />
+          <Route path="/thailand-v1" element={<ThailandV1 />} />
           <Route path="/meditation-artifacts" element={<MeditationArtifacts />} />
           <Route path="/form" element={<Form />} />
           <Route path="/confirmation" element={<Confirmation />} />
