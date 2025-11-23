@@ -1,8 +1,8 @@
 {
-  "name": "Vibe Code Residency Admin",
-  "short_name": "Vibe Admin",
-  "description": "Admin dashboard for Vibe Code Residency",
-  "start_url": "/admin",
+  "name": "Vibe OS",
+  "short_name": "Vibe OS",
+  "description": "Mobile-first content management for Vibe Code Residency",
+  "start_url": "/app",
   "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#2dd4bf",
