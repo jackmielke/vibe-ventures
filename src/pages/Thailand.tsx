@@ -1,10 +1,8 @@
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { VibeGallery } from "@/components/VibeGallery";
-
 const Thailand = () => {
-  return (
-    <div className="min-h-screen bg-background">
+  return <div className="min-h-screen bg-background">
       <Navigation />
       
       {/* Hero Section */}
@@ -18,22 +16,7 @@ const Thailand = () => {
       </section>
 
       {/* Sliding Gallery */}
-      <VibeGallery 
-        images={[
-          '/lovable-uploads/thailand-1.png',
-          '/lovable-uploads/thailand-2.png',
-          '/lovable-uploads/thailand-3.png',
-          '/lovable-uploads/thailand-4.png',
-          '/lovable-uploads/thailand-5.png',
-          '/lovable-uploads/thailand-6.png',
-          '/lovable-uploads/thailand-7.png',
-          '/lovable-uploads/thailand-8.png',
-          '/lovable-uploads/thailand-9.png',
-          '/lovable-uploads/thailand-10.png',
-          '/lovable-uploads/thailand-11.png',
-          '/lovable-uploads/thailand-12.png',
-        ]}
-      />
+      <VibeGallery images={['/lovable-uploads/thailand-1.png', '/lovable-uploads/thailand-2.png', '/lovable-uploads/thailand-3.png', '/lovable-uploads/thailand-4.png', '/lovable-uploads/thailand-5.png', '/lovable-uploads/thailand-6.png', '/lovable-uploads/thailand-7.png', '/lovable-uploads/thailand-8.png', '/lovable-uploads/thailand-9.png', '/lovable-uploads/thailand-10.png', '/lovable-uploads/thailand-11.png', '/lovable-uploads/thailand-12.png']} />
 
       {/* What is Section */}
       <section className="container mx-auto px-6 py-16 max-w-4xl">
@@ -41,7 +24,7 @@ const Thailand = () => {
           What is the Vibe Residency?
         </h2>
         <p className="font-instrument-serif text-lg md:text-xl text-foreground/80 mb-6 leading-relaxed">
-          A two-month living lab on one of the most beautiful islands on earth — a space where passionate builders come together to accelerate their ideas, design new systems, and live in harmony with nature, movement, and each other.
+          A two-month living lab on one of the most beautiful islands on earth — a space for passionate builders at the intersections of ai, crypto, and frontier vibes to live in community and build at the speed of intuition ⚡                                                                 
         </p>
         <p className="font-instrument-serif text-lg md:text-xl text-foreground/80 mb-4 leading-relaxed">
           It's simple:
@@ -226,8 +209,6 @@ const Thailand = () => {
       </section>
 
       <Footer />
-    </div>
-  );
+    </div>;
 };
-
 export default Thailand;
