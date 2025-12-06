@@ -10,7 +10,7 @@ const VibeVentures = () => {
       <nav className="fixed top-0 left-0 right-0 z-50 bg-foreground/95 backdrop-blur-sm">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-background">vibe ventures</span>
+            <span className="text-2xl font-black tracking-tight text-background uppercase">Vibe Ventures</span>
             <Sparkles className="w-5 h-5 text-accent" />
           </Link>
           <div className="hidden md:flex items-center gap-8 text-background/80">
@@ -30,11 +30,14 @@ const VibeVentures = () => {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
-        {/* Background image */}
+        {/* Background image - full coverage */}
         <div 
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0"
           style={{
             backgroundImage: `url(${venturesBg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
           }}
         />
 
@@ -83,14 +86,15 @@ const VibeVentures = () => {
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
             <motion.h1 
-              className="text-6xl md:text-8xl font-black tracking-tight text-foreground leading-[0.9]"
+              className="text-7xl md:text-9xl font-black tracking-tighter text-foreground leading-[0.85] uppercase"
+              style={{ textShadow: '4px 4px 0px rgba(0,0,0,0.2)' }}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
               Build Dreams
               <br />
-              <span className="text-foreground/90">That Catch Fire</span>
+              <span className="text-foreground">That Catch Fire</span>
             </motion.h1>
             
             <motion.p 
@@ -111,14 +115,14 @@ const VibeVentures = () => {
             >
               <Link 
                 to="/thailand"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-accent-foreground font-bold text-lg rounded-lg hover:scale-105 transition-transform shadow-lg"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all"
               >
                 Join Thailand Residency
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a 
                 href="#about"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-foreground/10 text-foreground font-bold text-lg rounded-lg hover:bg-foreground/20 transition-colors backdrop-blur-sm"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-foreground font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-foreground hover:text-background transition-all"
               >
                 Learn More
               </a>
@@ -353,7 +357,7 @@ const VibeVentures = () => {
         <div className="container mx-auto px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-2">
-              <span className="text-xl font-bold">vibe ventures</span>
+              <span className="text-xl font-black uppercase tracking-tight">Vibe Ventures</span>
               <Sparkles className="w-4 h-4 text-accent" />
             </div>
             <div className="flex items-center gap-6 text-background/60">
