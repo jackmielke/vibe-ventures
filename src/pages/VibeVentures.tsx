@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Users, Rocket, Globe, Zap, Heart } from "lucide-react";
+import venturesBg from "@/assets/ventures-bg.png";
 import { Link } from "react-router-dom";
 
 const VibeVentures = () => {
@@ -29,24 +30,11 @@ const VibeVentures = () => {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
-        {/* Colorful gradient background with noise */}
+        {/* Background image */}
         <div 
-          className="absolute inset-0"
+          className="absolute inset-0 bg-cover bg-center"
           style={{
-            background: `
-              radial-gradient(ellipse at 20% 20%, hsl(320 80% 70% / 0.8) 0%, transparent 50%),
-              radial-gradient(ellipse at 80% 30%, hsl(45 90% 70% / 0.8) 0%, transparent 50%),
-              radial-gradient(ellipse at 40% 80%, hsl(180 70% 60% / 0.7) 0%, transparent 50%),
-              radial-gradient(ellipse at 70% 70%, hsl(280 70% 65% / 0.6) 0%, transparent 50%),
-              linear-gradient(180deg, hsl(35 90% 75%) 0%, hsl(180 60% 70%) 100%)
-            `,
-          }}
-        />
-        {/* Noise overlay */}
-        <div 
-          className="absolute inset-0 opacity-40 mix-blend-overlay"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
+            backgroundImage: `url(${venturesBg})`,
           }}
         />
 
