@@ -120,7 +120,7 @@ const VibeVentures = () => {
       </section>
 
       {/* Photo Gallery */}
-      <section className="py-8 bg-foreground">
+      <section className="py-8 bg-black">
         <VibeGallery
           images={[
             "/lovable-uploads/thailand-1.png",
@@ -140,10 +140,10 @@ const VibeVentures = () => {
       </section>
 
       {/* Residencies Section - Neo-Brutalist Grid */}
-      <section id="residencies" className="py-24 bg-background">
+      <section id="residencies" className="py-24 bg-black">
         <div className="container mx-auto px-6">
           <motion.h2
-            className="text-5xl md:text-6xl font-black text-foreground text-center mb-16 uppercase tracking-tight"
+            className="text-5xl md:text-6xl font-black text-white text-center mb-16 uppercase tracking-tight"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -152,33 +152,33 @@ const VibeVentures = () => {
           </motion.h2>
 
           {/* Brutalist Grid */}
-          <div className="grid md:grid-cols-2 gap-0 max-w-5xl mx-auto border-4 border-foreground">
+          <div className="grid md:grid-cols-2 gap-0 max-w-5xl mx-auto border-4 border-white">
             {/* Thailand Card */}
             <motion.div
-              className="border-4 border-foreground bg-background p-0"
+              className="border-4 border-white bg-black p-0"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="bg-accent p-6 border-b-4 border-foreground">
-                <span className="inline-block px-4 py-2 bg-foreground text-background text-sm font-black uppercase tracking-wide mb-4">
+              <div className="bg-accent p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black text-white text-sm font-black uppercase tracking-wide mb-4">
                   Now Accepting
                 </span>
-                <h3 className="text-4xl md:text-5xl font-black text-foreground uppercase">
+                <h3 className="text-4xl md:text-5xl font-black text-black uppercase">
                   Thailand
                 </h3>
-                <p className="text-foreground/80 mt-2 font-bold uppercase tracking-wide">
+                <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
                   Koh Phangan • Jan–Mar 2026
                 </p>
               </div>
               <div className="p-6">
-                <p className="text-foreground/80 mb-6 text-lg">
+                <p className="text-white/80 mb-6 text-lg">
                   Two months of intensive building in paradise. Co-living,
                   co-working, co-creating with 50+ builders.
                 </p>
                 <Link
                   to="/thailand"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background font-black uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
                 >
                   Apply Now
                   <ArrowRight className="w-4 h-4" />
@@ -188,28 +188,28 @@ const VibeVentures = () => {
 
             {/* Patagonia Card */}
             <motion.div
-              className="border-4 border-foreground bg-background p-0"
+              className="border-4 border-white bg-black p-0"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="bg-secondary p-6 border-b-4 border-foreground">
-                <span className="inline-block px-4 py-2 bg-foreground/20 text-foreground text-sm font-black uppercase tracking-wide mb-4">
+              <div className="bg-secondary p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-black text-sm font-black uppercase tracking-wide mb-4">
                   Coming Soon
                 </span>
-                <h3 className="text-4xl md:text-5xl font-black text-foreground uppercase">
+                <h3 className="text-4xl md:text-5xl font-black text-black uppercase">
                   Patagonia
                 </h3>
-                <p className="text-foreground/80 mt-2 font-bold uppercase tracking-wide">
+                <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
                   Argentina • TBD 2026
                 </p>
               </div>
               <div className="p-6">
-                <p className="text-foreground/80 mb-6 text-lg">
+                <p className="text-white/80 mb-6 text-lg">
                   Mountains, glaciers, and infinite inspiration. Details coming
                   soon.
                 </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-foreground/10 text-foreground/60 font-black uppercase tracking-wide border-4 border-foreground/30 cursor-not-allowed">
+                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
                   Join Waitlist
                   <ArrowRight className="w-4 h-4" />
                 </span>
@@ -218,28 +218,28 @@ const VibeVentures = () => {
 
             {/* Portugal Card */}
             <motion.div
-              className="border-4 border-foreground bg-background p-0"
+              className="border-4 border-white bg-black p-0"
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <div className="bg-muted p-6 border-b-4 border-foreground">
-                <span className="inline-block px-4 py-2 bg-foreground/20 text-foreground text-sm font-black uppercase tracking-wide mb-4">
+              <div className="bg-primary p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
                   Scouting
                 </span>
-                <h3 className="text-4xl md:text-5xl font-black text-foreground uppercase">
+                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
                   Portugal
                 </h3>
-                <p className="text-foreground/80 mt-2 font-bold uppercase tracking-wide">
+                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
                   Lisbon • TBD
                 </p>
               </div>
               <div className="p-6">
-                <p className="text-foreground/80 mb-6 text-lg">
+                <p className="text-white/80 mb-6 text-lg">
                   Europe's creative capital. Surf, sun, and startups.
                 </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-foreground/10 text-foreground/60 font-black uppercase tracking-wide border-4 border-foreground/30 cursor-not-allowed">
+                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
                   Coming 2027
                 </span>
               </div>
@@ -247,29 +247,29 @@ const VibeVentures = () => {
 
             {/* Japan Card */}
             <motion.div
-              className="border-4 border-foreground bg-background p-0"
+              className="border-4 border-white bg-black p-0"
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <div className="bg-primary/20 p-6 border-b-4 border-foreground">
-                <span className="inline-block px-4 py-2 bg-foreground/20 text-foreground text-sm font-black uppercase tracking-wide mb-4">
+              <div className="bg-gradient-to-br from-rose-500 to-orange-400 p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
                   Scouting
                 </span>
-                <h3 className="text-4xl md:text-5xl font-black text-foreground uppercase">
+                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
                   Japan
                 </h3>
-                <p className="text-foreground/80 mt-2 font-bold uppercase tracking-wide">
+                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
                   Kyoto • TBD
                 </p>
               </div>
               <div className="p-6">
-                <p className="text-foreground/80 mb-6 text-lg">
+                <p className="text-white/80 mb-6 text-lg">
                   Ancient temples, future tech. Where tradition meets
                   innovation.
                 </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-foreground/10 text-foreground/60 font-black uppercase tracking-wide border-4 border-foreground/30 cursor-not-allowed">
+                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
                   Coming 2027
                 </span>
               </div>
@@ -334,16 +334,16 @@ const VibeVentures = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-5xl md:text-7xl font-black text-foreground mb-6 uppercase tracking-tight">
+            <h2 className="text-5xl md:text-7xl font-black text-black mb-6 uppercase tracking-tight">
               Ready to Build?
             </h2>
-            <p className="text-xl text-foreground/80 max-w-xl mx-auto mb-10">
+            <p className="text-xl text-black/80 max-w-xl mx-auto mb-10">
               Applications for Thailand 2026 are now open. Join 50+ builders for
               two months of creation and connection.
             </p>
             <Link
               to="/thailand"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-foreground text-background font-black text-xl uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all"
+              className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all"
             >
               Apply for Thailand
               <ArrowRight className="w-6 h-6" />
