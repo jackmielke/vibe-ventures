@@ -34,6 +34,7 @@ import PortfolioAdmin from "./pages/PortfolioAdmin";
 import MeditationArtifacts from "./pages/MeditationArtifacts";
 import NotFound from "./pages/NotFound";
 import VibeApp from "./pages/App";
+import VibeVentures from "./pages/VibeVentures";
 
 const queryClient = new QueryClient();
 
@@ -74,6 +75,7 @@ const App = () => (
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/admin" element={<PortfolioAdmin />} />
           <Route path="/app/*" element={<VibeApp />} />
+          <Route path="/ventures" element={<VibeVentures />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
