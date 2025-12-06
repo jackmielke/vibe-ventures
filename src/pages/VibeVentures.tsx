@@ -22,6 +22,9 @@ const VibeVentures = () => {
             <a href="#residencies" className="hover:text-background transition-colors">
               Residencies
             </a>
+            <Link to="/blog" className="hover:text-background transition-colors">
+              Blog
+            </Link>
             <a href="#join" className="hover:text-background transition-colors">
               Join
             </a>
@@ -278,6 +281,60 @@ const VibeVentures = () => {
         </div>
       </section>
 
+      {/* Timeline Section */}
+      <section className="py-24 bg-black border-t-4 border-white">
+        <div className="container mx-auto px-6">
+          <motion.h2
+            className="text-5xl md:text-6xl font-black text-white text-center mb-16 uppercase tracking-tight"
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            Our Journey
+          </motion.h2>
+
+          <div className="max-w-4xl mx-auto relative">
+            {/* Vertical Line */}
+            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-white/30 transform md:-translate-x-1/2" />
+
+            {/* Timeline Items */}
+            {[
+              { year: "2024", title: "The Spark", description: "First conversations about building a builder community that actually ships." },
+              { year: "2025", title: "First Gathering", description: "Prototype residency with a small group. Testing the concept, refining the vision." },
+              { year: "2026", title: "Thailand Launch", description: "Full-scale residency in Koh Phangan. 50+ builders, two months of creation." },
+              { year: "2027", title: "Global Expansion", description: "Multiple locations: Patagonia, Portugal, Japan. The movement grows." },
+            ].map((item, idx) => (
+              <motion.div
+                key={item.year}
+                className={`relative flex items-start gap-8 mb-12 ${
+                  idx % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                }`}
+                initial={{ opacity: 0, x: idx % 2 === 0 ? -30 : 30 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+              >
+                {/* Dot */}
+                <div className="absolute left-8 md:left-1/2 w-4 h-4 bg-white rounded-full transform md:-translate-x-1/2 z-10 border-4 border-black" />
+
+                {/* Content */}
+                <div className={`ml-20 md:ml-0 md:w-1/2 ${idx % 2 === 0 ? "md:pr-16 md:text-right" : "md:pl-16"}`}>
+                  <span className="inline-block px-4 py-2 bg-white text-black font-black text-2xl uppercase mb-3">
+                    {item.year}
+                  </span>
+                  <h3 className="text-2xl font-black text-white uppercase tracking-wide">
+                    {item.title}
+                  </h3>
+                  <p className="text-white/70 mt-2 text-lg">
+                    {item.description}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Community Section */}
       <section className="py-24 bg-foreground text-background">
         <div className="container mx-auto px-6">
@@ -368,6 +425,12 @@ const VibeVentures = () => {
                 className="hover:text-background transition-colors"
               >
                 Thailand
+              </Link>
+              <Link
+                to="/blog"
+                className="hover:text-background transition-colors"
+              >
+                Blog
               </Link>
               <a
                 href="#about"
