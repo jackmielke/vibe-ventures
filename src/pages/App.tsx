@@ -3,6 +3,7 @@ import { useUserRole } from "@/hooks/use-user-role";
 import { OfflineIndicator } from "@/components/app/OfflineIndicator";
 import { VibeHubHome } from "@/components/app/VibeHubHome";
 import { ApplicationsManager } from "@/components/app/ApplicationsManager";
+import { TeamManager } from "@/components/app/TeamManager";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -109,7 +110,7 @@ export default function App() {
         <Route path="/" element={<VibeHubHome />} />
         <Route path="/applications" element={<ApplicationsManager />} />
         <Route path="/events" element={<ComingSoon title="Events" icon="📅" />} />
-        <Route path="/members" element={<ComingSoon title="Team" icon="👥" />} />
+        <Route path="/members" element={<TeamManager />} />
         <Route path="/gallery" element={<ComingSoon title="Gallery" icon="🖼️" />} />
         <Route path="/analytics" element={<ComingSoon title="Analytics" icon="📊" />} />
         <Route path="/settings" element={<ComingSoon title="Settings" icon="⚙️" />} />
