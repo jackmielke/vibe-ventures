@@ -58,7 +58,7 @@ export function TeamManager() {
         .from("community_members")
         .select(`
           id, role, group_name, notes, joined_at, user_id,
-          users!inner (
+          users!community_members_user_id_fkey (
             id, name, email, bio, headline, avatar_url, 
             profile_picture_url, telegram_username
           )
