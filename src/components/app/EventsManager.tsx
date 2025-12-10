@@ -42,13 +42,28 @@ export function EventsManager() {
   const [events, setEvents] = useState<DatabaseEvent[]>([]);
   const [loading, setLoading] = useState(true);
   const [importDialogOpen, setImportDialogOpen] = useState(false);
+  const [createDialogOpen, setCreateDialogOpen] = useState(false);
   const [importing, setImporting] = useState(false);
+  const [creating, setCreating] = useState(false);
   const [importProgress, setImportProgress] = useState({ current: 0, total: 0 });
   const [filterTag, setFilterTag] = useState<string | null>(null);
   const [filterStatus, setFilterStatus] = useState<"all" | "upcoming" | "past">("all");
   const [userId, setUserId] = useState<string | null>(null);
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  // Form state for new event
+  const [newEvent, setNewEvent] = useState({
+    title: "",
+    description: "",
+    date: "",
+    startTime: "09:00",
+    endTime: "10:00",
+    location: "",
+    hostedBy: "",
+    tags: "",
+    isPublic: true,
+  });
 
   useEffect(() => {
     fetchEvents();
@@ -146,6 +161,78 @@ export function EventsManager() {
     });
 
     fetchEvents();
+  };
+
+  const createEvent = async () => {
+    if (!userId) {
+      toast({
+        title: "Error",
+        description: "Please log in to create events.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (!newEvent.title || !newEvent.date) {
+      toast({
+        title: "Missing fields",
+        description: "Please fill in the title and date.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setCreating(true);
+
+    const startDateTime = `${newEvent.date}T${newEvent.startTime}:00`;
+    const endDateTime = `${newEvent.date}T${newEvent.endTime}:00`;
+    const tags = newEvent.tags
+      .split(",")
+      .map(t => t.trim().toLowerCase())
+      .filter(t => t.length > 0);
+
+    const { error } = await supabase.from("events").insert({
+      community_id: COMMUNITY_ID,
+      created_by: userId,
+      title: newEvent.title,
+      description: newEvent.description || null,
+      event_start_time: startDateTime,
+      event_end_time: endDateTime,
+      event_location: newEvent.location || null,
+      event_type: "in-person",
+      event_status: "published",
+      hosted_by: newEvent.hostedBy || null,
+      tags: tags.length > 0 ? tags : null,
+      is_public: newEvent.isPublic,
+    });
+
+    setCreating(false);
+
+    if (error) {
+      toast({
+        title: "Error creating event",
+        description: error.message,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Event created",
+        description: `"${newEvent.title}" has been added.`,
+      });
+      setCreateDialogOpen(false);
+      setNewEvent({
+        title: "",
+        description: "",
+        date: "",
+        startTime: "09:00",
+        endTime: "10:00",
+        location: "",
+        hostedBy: "",
+        tags: "",
+        isPublic: true,
+      });
+      fetchEvents();
+    }
   };
 
   const stats = getEventStats();
@@ -272,6 +359,143 @@ export function EventsManager() {
                   <>
                     <Upload className="w-4 h-4 mr-2" />
                     Import All Events
+                  </>
+                )}
+              </Button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        {/* Create Event Dialog */}
+        <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
+          <DialogTrigger asChild>
+            <Button className="bg-cyan-600 hover:bg-cyan-700 text-white">
+              <Plus className="w-4 h-4 mr-2" />
+              New Event
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="bg-black/95 border-white/10 text-white max-w-lg max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Create New Event</DialogTitle>
+              <DialogDescription className="text-white/60">
+                Add an upcoming event to the calendar
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <Label htmlFor="title">Event Title *</Label>
+                <Input
+                  id="title"
+                  placeholder="e.g., Morning Yoga Session"
+                  value={newEvent.title}
+                  onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="description">Description</Label>
+                <Textarea
+                  id="description"
+                  placeholder="What's this event about?"
+                  value={newEvent.description}
+                  onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40 min-h-[80px]"
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="date">Date *</Label>
+                  <Input
+                    id="date"
+                    type="date"
+                    value={newEvent.date}
+                    onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
+                    className="bg-white/5 border-white/10 text-white"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="startTime">Start Time</Label>
+                  <Input
+                    id="startTime"
+                    type="time"
+                    value={newEvent.startTime}
+                    onChange={(e) => setNewEvent({ ...newEvent, startTime: e.target.value })}
+                    className="bg-white/5 border-white/10 text-white"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="endTime">End Time</Label>
+                  <Input
+                    id="endTime"
+                    type="time"
+                    value={newEvent.endTime}
+                    onChange={(e) => setNewEvent({ ...newEvent, endTime: e.target.value })}
+                    className="bg-white/5 border-white/10 text-white"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-2">
+                  <Label htmlFor="location">Location</Label>
+                  <Input
+                    id="location"
+                    placeholder="e.g., Vibe House"
+                    value={newEvent.location}
+                    onChange={(e) => setNewEvent({ ...newEvent, location: e.target.value })}
+                    className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="hostedBy">Hosted By</Label>
+                  <Input
+                    id="hostedBy"
+                    placeholder="e.g., Jack"
+                    value={newEvent.hostedBy}
+                    onChange={(e) => setNewEvent({ ...newEvent, hostedBy: e.target.value })}
+                    className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="tags">Tags (comma separated)</Label>
+                <Input
+                  id="tags"
+                  placeholder="e.g., workshop, wellness, vibe-residency"
+                  value={newEvent.tags}
+                  onChange={(e) => setNewEvent({ ...newEvent, tags: e.target.value })}
+                  className="bg-white/5 border-white/10 text-white placeholder:text-white/40"
+                />
+              </div>
+            </div>
+
+            <div className="flex gap-3">
+              <Button
+                variant="outline"
+                className="flex-1 border-white/20"
+                onClick={() => setCreateDialogOpen(false)}
+                disabled={creating}
+              >
+                Cancel
+              </Button>
+              <Button
+                className="flex-1 bg-cyan-600 hover:bg-cyan-700"
+                onClick={createEvent}
+                disabled={creating || !newEvent.title || !newEvent.date}
+              >
+                {creating ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Creating...
+                  </>
+                ) : (
+                  <>
+                    <Plus className="w-4 h-4 mr-2" />
+                    Create Event
                   </>
                 )}
               </Button>
