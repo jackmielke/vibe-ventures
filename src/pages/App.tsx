@@ -4,6 +4,7 @@ import { OfflineIndicator } from "@/components/app/OfflineIndicator";
 import { VibeHubHome } from "@/components/app/VibeHubHome";
 import { ApplicationsManager } from "@/components/app/ApplicationsManager";
 import { TeamManager } from "@/components/app/TeamManager";
+import { EventsManager } from "@/components/app/EventsManager";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -109,7 +110,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<VibeHubHome />} />
         <Route path="/applications" element={<ApplicationsManager />} />
-        <Route path="/events" element={<ComingSoon title="Events" icon="📅" />} />
+        <Route path="/events" element={<EventsManager />} />
         <Route path="/members" element={<TeamManager />} />
         <Route path="/gallery" element={<ComingSoon title="Gallery" icon="🖼️" />} />
         <Route path="/analytics" element={<ComingSoon title="Analytics" icon="📊" />} />
