@@ -1,11 +1,10 @@
-import { useEffect, useState } from "react";
 import { useNavigate, Routes, Route, Navigate } from "react-router-dom";
 import { useUserRole } from "@/hooks/use-user-role";
 import { OfflineIndicator } from "@/components/app/OfflineIndicator";
 import { VibeHubHome } from "@/components/app/VibeHubHome";
 import { ApplicationsManager } from "@/components/app/ApplicationsManager";
 import { Button } from "@/components/ui/button";
-import { LogOut, ChevronLeft } from "lucide-react";
+import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 function AppLayout({ children }: { children: React.ReactNode }) {
   const { session, role, isLoading } = useUserRole();
   const navigate = useNavigate();
-  const [currentApp, setCurrentApp] = useState<string | null>(null);
+  
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -68,28 +67,15 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Header */}
       <header className="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-white/5">
         <div className="flex items-center justify-between px-4 h-14 max-w-2xl mx-auto">
-          <div className="flex items-center gap-3">
-            {currentApp ? (
-              <Button 
-                variant="ghost" 
-                size="icon" 
-                className="text-white/60 hover:text-white hover:bg-white/5"
-                onClick={() => {
-                  setCurrentApp(null);
-                  navigate("/app");
-                }}
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </Button>
-            ) : (
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
-                <span className="text-sm font-bold">V</span>
-              </div>
-            )}
-            <h1 className="text-lg font-semibold">
-              {currentApp || "Vibe Hub"}
-            </h1>
-          </div>
+          <button 
+            onClick={() => navigate("/app")}
+            className="flex items-center gap-3 hover:opacity-80 transition-opacity"
+          >
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
+              <span className="text-sm font-bold">V</span>
+            </div>
+            <h1 className="text-lg font-semibold">Vibe Hub</h1>
+          </button>
           <div className="flex items-center gap-2">
             {role && (
               <span className="text-xs px-3 py-1 rounded-full bg-white/10 text-white/70 border border-white/10">
