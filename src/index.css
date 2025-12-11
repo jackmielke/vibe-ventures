@@ -44,18 +44,18 @@ All colors MUST be HSL.
 
     --border: 23 5% 82%;
     --input: 23 5% 82%;
-    --ring: 37 92% 50%;
+    --ring: 180 70% 45%;
 
     --radius: 1rem;
 
     /* Beautiful gradients for light mode */
-    --gradient-primary: linear-gradient(135deg, hsl(210 90% 65%), hsl(200 85% 70%));
+    --gradient-primary: linear-gradient(135deg, hsl(180 70% 50%), hsl(190 65% 55%));
     --gradient-secondary: linear-gradient(135deg, hsl(170 60% 50%), hsl(180 55% 55%));
     --gradient-nature: linear-gradient(135deg, hsl(150 60% 55%), hsl(170 55% 60%));
     --gradient-hero: linear-gradient(135deg, hsl(0 0% 100%), hsl(210 40% 98%));
 
     /* Shadows for light mode */
-    --shadow-glow: 0 0 40px hsl(210 90% 65% / 0.2);
+    --shadow-glow: 0 0 40px hsl(180 70% 50% / 0.2);
     --shadow-elegant: 0 10px 30px -10px hsl(0 0% 0% / 0.1);
 
     /* Smooth transitions */
@@ -63,16 +63,16 @@ All colors MUST be HSL.
 
     --sidebar-background: 0 0% 100%;
     --sidebar-foreground: 24 9% 10%;
-    --sidebar-primary: 37 92% 50%;
-    --sidebar-primary-foreground: 47 100% 96%;
-    --sidebar-accent: 24 5% 44%;
+    --sidebar-primary: 180 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 60% 50%;
     --sidebar-accent-foreground: 60 9% 97%;
     --sidebar-border: 23 5% 82%;
-    --sidebar-ring: 37 92% 50%;
-    --chart-1: 45 96% 64%;
-    --chart-2: 47 95% 53%;
-    --chart-3: 43 96% 56%;
-    --chart-4: 37 92% 50%;
+    --sidebar-ring: 180 70% 45%;
+    --chart-1: 180 70% 55%;
+    --chart-2: 175 65% 60%;
+    --chart-3: 185 60% 50%;
+    --chart-4: 190 55% 45%;
     --chart-5: 24 5% 44%;
     --sidebar: 60 9% 97%;
     --font-sans: 'Source Sans Pro', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
@@ -91,7 +91,7 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* Dark mode - Patagonia-inspired color palette */
+    /* Dark mode - Turquoise color palette */
     --background: 24 9% 10%;
     --foreground: 60 9% 97%;
 
@@ -101,50 +101,50 @@ All colors MUST be HSL.
     --popover: 30 6% 25%;
     --popover-foreground: 60 9% 97%;
 
-    /* Mountain blue primary */
-    --primary: 43 96% 56%;
-    --primary-foreground: 20 91% 14%;
+    /* Turquoise primary */
+    --primary: 180 70% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Fresh teal secondary */
+    /* Teal secondary */
     --secondary: 24 5% 44%;
     --secondary-foreground: 60 9% 97%;
 
     --muted: 24 5% 44%;
     --muted-foreground: 60 9% 97%;
 
-    /* Nature green accent */
-    --accent: 25 83% 14%;
-    --accent-foreground: 47 95% 53%;
+    /* Turquoise accent */
+    --accent: 180 50% 20%;
+    --accent-foreground: 180 70% 70%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 85% 97%;
 
     --border: 33 5% 32%;
     --input: 33 5% 32%;
-    --ring: 43 96% 56%;
+    --ring: 180 70% 45%;
 
     /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(210 90% 65%), hsl(200 85% 70%));
+    --gradient-primary: linear-gradient(135deg, hsl(180 70% 45%), hsl(190 65% 50%));
     --gradient-secondary: linear-gradient(135deg, hsl(170 60% 50%), hsl(180 55% 55%));
     --gradient-nature: linear-gradient(135deg, hsl(150 60% 55%), hsl(170 55% 60%));
     --gradient-hero: linear-gradient(135deg, hsl(220 15% 5%), hsl(210 25% 10%));
 
     /* Dark mode shadows */
-    --shadow-glow: 0 0 40px hsl(210 90% 65% / 0.3);
+    --shadow-glow: 0 0 40px hsl(180 70% 45% / 0.3);
     --shadow-elegant: 0 10px 30px -10px hsl(220 15% 5% / 0.5);
 
     --sidebar-background: 220 15% 8%;
     --sidebar-foreground: 60 9% 97%;
-    --sidebar-primary: 43 96% 56%;
-    --sidebar-primary-foreground: 20 91% 14%;
-    --sidebar-accent: 47 95% 53%;
-    --sidebar-accent-foreground: 25 83% 14%;
+    --sidebar-primary: 180 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 180 60% 50%;
+    --sidebar-accent-foreground: 180 50% 20%;
     --sidebar-border: 33 5% 32%;
-    --sidebar-ring: 43 96% 56%;
-    --chart-1: 45 96% 64%;
-    --chart-2: 48 96% 76%;
-    --chart-3: 43 96% 56%;
-    --chart-4: 37 92% 50%;
+    --sidebar-ring: 180 70% 45%;
+    --chart-1: 180 70% 55%;
+    --chart-2: 175 65% 60%;
+    --chart-3: 185 60% 50%;
+    --chart-4: 190 55% 45%;
     --chart-5: 33 5% 32%;
     --sidebar: 12 6% 15%;
     --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
