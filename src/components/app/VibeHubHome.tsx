@@ -15,170 +15,121 @@ import {
 interface AppTile {
   id: string;
   name: string;
-  description: string;
   icon: React.ReactNode;
   href: string;
-  color: string;
-  size: "small" | "medium" | "large";
-  stats?: string;
+  gradient: string;
 }
 
 const apps: AppTile[] = [
   {
     id: "team",
     name: "Team",
-    description: "Manage members & roles",
-    icon: <Users className="w-6 h-6" />,
+    icon: <Users className="w-7 h-7" />,
     href: "/app/members",
-    color: "from-cyan-500/20 to-cyan-500/5",
-    size: "large",
-    stats: "32 members"
+    gradient: "from-cyan-400 to-cyan-600",
   },
   {
     id: "applications",
     name: "Applications",
-    description: "Review submissions",
-    icon: <FileText className="w-6 h-6" />,
+    icon: <FileText className="w-7 h-7" />,
     href: "/app/applications",
-    color: "from-purple-500/20 to-purple-500/5",
-    size: "medium",
-    stats: "12 pending"
+    gradient: "from-purple-400 to-purple-600",
   },
   {
     id: "events",
     name: "Events",
-    description: "Schedule & manage",
-    icon: <Calendar className="w-6 h-6" />,
+    icon: <Calendar className="w-7 h-7" />,
     href: "/app/events",
-    color: "from-orange-500/20 to-orange-500/5",
-    size: "medium",
+    gradient: "from-orange-400 to-orange-600",
   },
   {
     id: "gallery",
     name: "Gallery",
-    description: "Photos & videos",
-    icon: <Image className="w-6 h-6" />,
+    icon: <Image className="w-7 h-7" />,
     href: "/app/gallery",
-    color: "from-pink-500/20 to-pink-500/5",
-    size: "small",
+    gradient: "from-pink-400 to-pink-600",
   },
   {
     id: "analytics",
     name: "Analytics",
-    description: "Insights & data",
-    icon: <BarChart3 className="w-6 h-6" />,
+    icon: <BarChart3 className="w-7 h-7" />,
     href: "/app/analytics",
-    color: "from-green-500/20 to-green-500/5",
-    size: "small",
+    gradient: "from-green-400 to-green-600",
   },
   {
     id: "finances",
     name: "Finances",
-    description: "Stripe & payments",
-    icon: <Wallet className="w-6 h-6" />,
+    icon: <Wallet className="w-7 h-7" />,
     href: "/app/finances",
-    color: "from-emerald-500/20 to-emerald-500/5",
-    size: "small",
+    gradient: "from-emerald-400 to-emerald-600",
   },
   {
     id: "blog",
     name: "Blog",
-    description: "Posts & newsletter",
-    icon: <BookOpen className="w-6 h-6" />,
+    icon: <BookOpen className="w-7 h-7" />,
     href: "/app/blog",
-    color: "from-blue-500/20 to-blue-500/5",
-    size: "small",
+    gradient: "from-blue-400 to-blue-600",
   },
   {
     id: "bot",
-    name: "Telegram Bot",
-    description: "AI assistant config",
-    icon: <Bot className="w-6 h-6" />,
+    name: "Bot",
+    icon: <Bot className="w-7 h-7" />,
     href: "/app/bot",
-    color: "from-indigo-500/20 to-indigo-500/5",
-    size: "medium",
+    gradient: "from-indigo-400 to-indigo-600",
   },
   {
     id: "portfolio",
     name: "Portfolio",
-    description: "Community projects",
-    icon: <Star className="w-6 h-6" />,
+    icon: <Star className="w-7 h-7" />,
     href: "/app/portfolio",
-    color: "from-yellow-500/20 to-yellow-500/5",
-    size: "small",
+    gradient: "from-yellow-400 to-amber-600",
   },
   {
     id: "settings",
     name: "Settings",
-    description: "Hub configuration",
-    icon: <Settings className="w-6 h-6" />,
+    icon: <Settings className="w-7 h-7" />,
     href: "/app/settings",
-    color: "from-gray-500/20 to-gray-500/5",
-    size: "small",
+    gradient: "from-gray-400 to-gray-600",
   },
 ];
 
 export function VibeHubHome() {
   return (
-    <div className="space-y-6">
-      {/* Welcome Section */}
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold text-white mb-1">Welcome back</h2>
-        <p className="text-white/50">Your command center for the Vibe residency</p>
-      </div>
-
-      {/* Bento Grid */}
-      <div className="grid grid-cols-2 gap-3">
+    <div className="px-2 py-6">
+      {/* App Grid - iOS style */}
+      <div className="grid grid-cols-4 gap-4">
         {apps.map((app) => (
-          <AppTileComponent key={app.id} app={app} />
+          <AppIcon key={app.id} app={app} />
         ))}
       </div>
     </div>
   );
 }
 
-function AppTileComponent({ app }: { app: AppTile }) {
-  const sizeClasses = {
-    small: "col-span-1 aspect-square",
-    medium: "col-span-1 aspect-[4/3]",
-    large: "col-span-2 aspect-[2/1]",
-  };
-
+function AppIcon({ app }: { app: AppTile }) {
   return (
     <Link
       to={app.href}
-      className={`
-        ${sizeClasses[app.size]}
-        relative group rounded-2xl overflow-hidden
-        bg-gradient-to-br ${app.color}
-        border border-white/5 hover:border-white/20
-        transition-all duration-300 ease-out
-        hover:scale-[1.02] hover:shadow-lg hover:shadow-white/5
-        p-4 flex flex-col justify-between
-      `}
+      className="flex flex-col items-center gap-1.5 group"
     >
-      {/* Glow effect on hover */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-br from-white/5 to-transparent" />
-      
-      {/* Icon */}
-      <div className="relative z-10 w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white/80 group-hover:text-white transition-colors">
+      {/* Icon Container */}
+      <div
+        className={`
+          w-14 h-14 rounded-2xl
+          bg-gradient-to-br ${app.gradient}
+          flex items-center justify-center
+          text-white shadow-lg
+          transition-transform duration-200
+          group-hover:scale-110 group-active:scale-95
+        `}
+      >
         {app.icon}
       </div>
-
-      {/* Content */}
-      <div className="relative z-10 mt-auto">
-        <div className="flex items-end justify-between">
-          <div>
-            <h3 className="font-semibold text-white text-lg leading-tight">{app.name}</h3>
-            <p className="text-white/40 text-sm mt-0.5">{app.description}</p>
-          </div>
-          {app.stats && (
-            <span className="text-xs text-white/50 bg-white/5 px-2 py-1 rounded-full">
-              {app.stats}
-            </span>
-          )}
-        </div>
-      </div>
+      
+      {/* Label */}
+      <span className="text-xs text-white/70 text-center truncate w-full">
+        {app.name}
+      </span>
     </Link>
   );
 }
