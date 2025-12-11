@@ -26,7 +26,7 @@ const apps: AppTile[] = [
     id: "team",
     name: "Team",
     description: "Manage members & roles",
-    icon: <Users className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Users className="w-8 h-8" />,
     href: "/app/members",
     gradient: "from-cyan-400 to-cyan-600",
   },
@@ -34,7 +34,7 @@ const apps: AppTile[] = [
     id: "applications",
     name: "Applications",
     description: "Review submissions",
-    icon: <FileText className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <FileText className="w-8 h-8" />,
     href: "/app/applications",
     gradient: "from-purple-400 to-purple-600",
   },
@@ -42,7 +42,7 @@ const apps: AppTile[] = [
     id: "events",
     name: "Events",
     description: "Schedule & manage",
-    icon: <Calendar className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Calendar className="w-8 h-8" />,
     href: "/app/events",
     gradient: "from-orange-400 to-orange-600",
   },
@@ -50,7 +50,7 @@ const apps: AppTile[] = [
     id: "gallery",
     name: "Gallery",
     description: "Photos & videos",
-    icon: <Image className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Image className="w-8 h-8" />,
     href: "/app/gallery",
     gradient: "from-pink-400 to-pink-600",
   },
@@ -58,7 +58,7 @@ const apps: AppTile[] = [
     id: "analytics",
     name: "Analytics",
     description: "Insights & data",
-    icon: <BarChart3 className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <BarChart3 className="w-8 h-8" />,
     href: "/app/analytics",
     gradient: "from-green-400 to-green-600",
   },
@@ -66,7 +66,7 @@ const apps: AppTile[] = [
     id: "finances",
     name: "Finances",
     description: "Stripe & payments",
-    icon: <Wallet className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Wallet className="w-8 h-8" />,
     href: "/app/finances",
     gradient: "from-emerald-400 to-emerald-600",
   },
@@ -74,7 +74,7 @@ const apps: AppTile[] = [
     id: "blog",
     name: "Blog",
     description: "Posts & newsletter",
-    icon: <BookOpen className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <BookOpen className="w-8 h-8" />,
     href: "/app/blog",
     gradient: "from-blue-400 to-blue-600",
   },
@@ -82,7 +82,7 @@ const apps: AppTile[] = [
     id: "bot",
     name: "Bot",
     description: "AI assistant config",
-    icon: <Bot className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Bot className="w-8 h-8" />,
     href: "/app/bot",
     gradient: "from-indigo-400 to-indigo-600",
   },
@@ -90,7 +90,7 @@ const apps: AppTile[] = [
     id: "portfolio",
     name: "Portfolio",
     description: "Community projects",
-    icon: <Star className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Star className="w-8 h-8" />,
     href: "/app/portfolio",
     gradient: "from-yellow-400 to-amber-600",
   },
@@ -98,7 +98,7 @@ const apps: AppTile[] = [
     id: "settings",
     name: "Settings",
     description: "Hub configuration",
-    icon: <Settings className="w-7 h-7 md:w-8 md:h-8" />,
+    icon: <Settings className="w-8 h-8" />,
     href: "/app/settings",
     gradient: "from-gray-400 to-gray-600",
   },
@@ -106,15 +106,15 @@ const apps: AppTile[] = [
 
 export function VibeHubHome() {
   return (
-    <div className="px-2 py-6 md:px-8 md:py-10 max-w-6xl mx-auto">
-      {/* Welcome - desktop only */}
-      <div className="hidden md:block mb-8">
+    <div className="p-4 md:p-8 lg:p-12 w-full">
+      {/* Welcome header */}
+      <div className="mb-8">
         <h2 className="text-2xl font-semibold text-white">Welcome back</h2>
         <p className="text-white/50 mt-1">Your command center for the Vibe residency</p>
       </div>
 
-      {/* Mobile: iOS grid | Desktop: Card grid */}
-      <div className="grid grid-cols-4 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 md:gap-5">
+      {/* App Grid */}
+      <div className="grid grid-cols-4 gap-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 md:gap-6">
         {apps.map((app) => (
           <AppTile key={app.id} app={app} />
         ))}
@@ -127,36 +127,31 @@ function AppTile({ app }: { app: AppTile }) {
   return (
     <Link
       to={app.href}
-      className="flex flex-col items-center gap-1.5 group md:flex-row md:items-center md:gap-4 md:p-4 md:rounded-2xl md:bg-white/5 md:border md:border-white/10 md:hover:bg-white/10 md:hover:border-white/20 transition-all duration-200"
+      className="flex flex-col items-center text-center group p-3 md:p-5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all duration-200"
     >
-      {/* Icon Container */}
+      {/* Icon */}
       <div
         className={`
-          w-14 h-14 md:w-14 md:h-14 rounded-2xl
+          w-14 h-14 md:w-16 md:h-16 rounded-2xl
           bg-gradient-to-br ${app.gradient}
-          flex items-center justify-center flex-shrink-0
+          flex items-center justify-center
           text-white shadow-lg
           transition-transform duration-200
-          group-hover:scale-110 md:group-hover:scale-105 group-active:scale-95
+          group-hover:scale-110 group-active:scale-95
         `}
       >
         {app.icon}
       </div>
       
-      {/* Label - mobile */}
-      <span className="text-xs text-white/70 text-center truncate w-full md:hidden">
+      {/* Name */}
+      <span className="mt-3 text-sm md:text-base font-medium text-white">
         {app.name}
       </span>
 
-      {/* Label + Description - desktop */}
-      <div className="hidden md:flex flex-col min-w-0">
-        <span className="text-base font-medium text-white truncate">
-          {app.name}
-        </span>
-        <span className="text-sm text-white/50 truncate">
-          {app.description}
-        </span>
-      </div>
+      {/* Description - desktop only */}
+      <span className="hidden md:block mt-1 text-xs text-white/50">
+        {app.description}
+      </span>
     </Link>
   );
 }
