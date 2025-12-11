@@ -1,6 +1,9 @@
 @import url("https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Source+Serif+Pro:wght@400;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Sans+Pro&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+Pro&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap");
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -22,7 +25,7 @@ All colors MUST be HSL.
     --popover-foreground: 24 9% 10%;
 
     /* Mountain blue primary */
-    --primary: 37 92% 50%;
+    --primary: 192 75.6757% 43.5294%;
     --primary-foreground: 47 100% 96%;
 
     /* Fresh teal secondary */
@@ -34,7 +37,7 @@ All colors MUST be HSL.
 
     /* Nature green accent */
     --accent: 47 100% 96%;
-    --accent-foreground: 37 92% 50%;
+    --accent-foreground: 192 75.6757% 43.5294%;
 
     --destructive: 0 72% 50%;
     --destructive-foreground: 0 85% 97%;
