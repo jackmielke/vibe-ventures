@@ -28,7 +28,7 @@ export default {
     				'serif'
     			],
     			sans: [
-    				'Source Sans Pro',
+    				'Outfit',
     				'ui-sans-serif',
     				'system-ui',
     				'sans-serif',
