@@ -80,10 +80,7 @@ const apps: AppTile[] = [{
   gradient: "from-gray-400 to-gray-600"
 }];
 export function VibeHubHome() {
-  return <div className="p-6 lg:p-12 w-full">
-      {/* Welcome header */}
-      
-
+  return <div className="w-full">
       {/* App Grid - 3 columns like reference */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
         {apps.map(app => <AppTile key={app.id} app={app} />)}

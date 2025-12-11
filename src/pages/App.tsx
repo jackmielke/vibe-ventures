@@ -98,7 +98,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="w-full">
+      <main className="w-full px-6 lg:px-12 py-6">
         {children}
       </main>
     </div>
