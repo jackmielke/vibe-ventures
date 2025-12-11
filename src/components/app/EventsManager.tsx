@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Calendar, Clock, MapPin, Users, Plus, Upload, ChevronLeft, Loader2, CheckCircle, AlertCircle, Zap, Filter } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, Plus, ChevronLeft, Loader2, Zap, Search, ExternalLink, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format, parseISO, isPast } from "date-fns";
@@ -35,17 +35,13 @@ interface DatabaseEvent {
 export function EventsManager() {
   const [events, setEvents] = useState<DatabaseEvent[]>([]);
   const [loading, setLoading] = useState(true);
-  const [importDialogOpen, setImportDialogOpen] = useState(false);
   const [createDialogOpen, setCreateDialogOpen] = useState(false);
-  const [importing, setImporting] = useState(false);
   const [creating, setCreating] = useState(false);
-  const [importProgress, setImportProgress] = useState({
-    current: 0,
-    total: 0
-  });
   const [filterTag, setFilterTag] = useState<string | null>(null);
   const [filterStatus, setFilterStatus] = useState<"all" | "upcoming" | "past">("all");
   const [userId, setUserId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedEvent, setSelectedEvent] = useState<DatabaseEvent | null>(null);
   const {
     toast
   } = useToast();
@@ -99,64 +95,27 @@ export function EventsManager() {
     }
     setLoading(false);
   };
-  const importPatagoniaEvents = async () => {
-    if (!userId) {
-      toast({
-        title: "Error",
-        description: "User not found. Please log in again.",
-        variant: "destructive"
-      });
-      return;
-    }
-    setImporting(true);
-    setImportProgress({
-      current: 0,
-      total: patagoniaEvents.length
-    });
-    let successCount = 0;
-    let errorCount = 0;
-    for (let i = 0; i < patagoniaEvents.length; i++) {
-      const event = patagoniaEvents[i];
-      const {
-        error
-      } = await supabase.from("events").insert({
-        community_id: COMMUNITY_ID,
-        created_by: userId,
-        title: event.title,
-        description: event.description,
-        event_start_time: event.event_start_time,
-        event_end_time: event.event_end_time,
-        event_location: event.event_location,
-        event_type: event.event_type,
-        event_status: "completed",
-        hosted_by: event.hosted_by || null,
-        tags: event.tags,
-        is_public: true,
-        metadata: {
-          ...event.metadata,
-          is_vibe_residency: event.is_vibe_residency,
-          imported_from: "patagonia-events",
-          imported_at: new Date().toISOString()
-        }
-      });
-      if (error) {
-        console.error(`Error importing event: ${event.title}`, error);
-        errorCount++;
-      } else {
-        successCount++;
+  // Helper to make URLs clickable
+  const renderTextWithLinks = (text: string) => {
+    const urlRegex = /(https?:\/\/[^\s]+)/g;
+    const parts = text.split(urlRegex);
+    return parts.map((part, i) => {
+      if (part.match(urlRegex)) {
+        return (
+          <a
+            key={i}
+            href={part}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-cyan-400 hover:text-cyan-300 underline inline-flex items-center gap-1"
+          >
+            {part.length > 50 ? part.substring(0, 50) + "..." : part}
+            <ExternalLink className="w-3 h-3" />
+          </a>
+        );
       }
-      setImportProgress({
-        current: i + 1,
-        total: patagoniaEvents.length
-      });
-    }
-    setImporting(false);
-    setImportDialogOpen(false);
-    toast({
-      title: "Import Complete",
-      description: `Successfully imported ${successCount} events. ${errorCount > 0 ? `${errorCount} errors.` : ""}`
+      return part;
     });
-    fetchEvents();
   };
   const createEvent = async () => {
     if (!userId) {
@@ -222,12 +181,12 @@ export function EventsManager() {
       fetchEvents();
     }
   };
-  const stats = getEventStats();
   const filteredEvents = events.filter(event => {
     const matchesTag = !filterTag || event.tags && event.tags.includes(filterTag);
     const isEventPast = isPast(parseISO(event.event_end_time));
     const matchesStatus = filterStatus === "all" || filterStatus === "past" && isEventPast || filterStatus === "upcoming" && !isEventPast;
-    return matchesTag && matchesStatus;
+    const matchesSearch = !searchQuery || event.title.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesTag && matchesStatus && matchesSearch;
   });
   const allTags = [...new Set(events.flatMap(e => e.tags || []))].sort();
   if (loading) {
@@ -245,79 +204,6 @@ export function EventsManager() {
           <h1 className="text-2xl font-bold text-white">Events</h1>
           <p className="text-white/60 text-sm">{events.length} events in database</p>
         </div>
-        <Dialog open={importDialogOpen} onOpenChange={setImportDialogOpen}>
-          <DialogTrigger asChild>
-            <Button variant="outline" className="border-white/20 text-white hover:bg-white/10">
-              <Upload className="w-4 h-4 mr-2" />
-              Import Historical
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="bg-black/95 border-white/10 text-white max-w-lg">
-            <DialogHeader>
-              <DialogTitle>Import Patagonia Events</DialogTitle>
-              <DialogDescription className="text-white/60">
-                Import all historical events from Edge City Patagonia (Oct-Nov 2024)
-              </DialogDescription>
-            </DialogHeader>
-            
-            <div className="space-y-4 py-4">
-              <div className="grid grid-cols-2 gap-4">
-                <Card className="bg-white/5 border-white/10">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-3xl font-bold text-cyan-400">{stats.total}</div>
-                    <div className="text-sm text-white/60">Total Events</div>
-                  </CardContent>
-                </Card>
-                <Card className="bg-white/5 border-white/10">
-                  <CardContent className="p-4 text-center">
-                    <div className="text-3xl font-bold text-purple-400">{stats.vibeResidencyEvents}</div>
-                    <div className="text-sm text-white/60">Vibe Residency</div>
-                  </CardContent>
-                </Card>
-              </div>
-              
-              <div className="bg-white/5 rounded-lg p-4">
-                <h4 className="text-sm font-medium mb-2">Event Tags</h4>
-                <div className="flex flex-wrap gap-1">
-                  {stats.uniqueTags.slice(0, 15).map(tag => <Badge key={tag} variant="secondary" className="text-xs bg-white/10">
-                      {tag}
-                    </Badge>)}
-                  {stats.uniqueTags.length > 15 && <Badge variant="secondary" className="text-xs bg-white/10">
-                      +{stats.uniqueTags.length - 15} more
-                    </Badge>}
-                </div>
-              </div>
-
-              {importing && <div className="space-y-2">
-                  <div className="flex justify-between text-sm">
-                    <span>Importing...</span>
-                    <span>{importProgress.current} / {importProgress.total}</span>
-                  </div>
-                  <div className="h-2 bg-white/10 rounded-full overflow-hidden">
-                    <div className="h-full bg-cyan-500 transition-all duration-300" style={{
-                  width: `${importProgress.current / importProgress.total * 100}%`
-                }} />
-                  </div>
-                </div>}
-            </div>
-
-            <div className="flex gap-3">
-              <Button variant="outline" className="flex-1 border-white/20" onClick={() => setImportDialogOpen(false)} disabled={importing}>
-                Cancel
-              </Button>
-              <Button className="flex-1 bg-cyan-600 hover:bg-cyan-700" onClick={importPatagoniaEvents} disabled={importing}>
-                {importing ? <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Importing...
-                  </> : <>
-                    <Upload className="w-4 h-4 mr-2" />
-                    Import All Events
-                  </>}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-
         {/* Create Event Dialog */}
         <Dialog open={createDialogOpen} onOpenChange={setCreateDialogOpen}>
           <DialogTrigger asChild>
@@ -419,17 +305,28 @@ export function EventsManager() {
         </Dialog>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-wrap gap-2">
-        <div className="flex gap-1 bg-white/5 rounded-lg p-1">
-          {(["all", "upcoming", "past"] as const).map(status => <Button key={status} variant="ghost" size="sm" onClick={() => setFilterStatus(status)} className={`text-xs capitalize ${filterStatus === status ? "bg-white/10 text-white" : "text-white/60"}`}>
-              {status}
-            </Button>)}
+      {/* Search and Filters */}
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+          <Input
+            placeholder="Search events..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9 bg-white/5 border-white/10 text-white placeholder:text-white/40"
+          />
         </div>
-        
-        {filterTag && <Badge variant="secondary" className="bg-cyan-500/20 text-cyan-300 cursor-pointer hover:bg-cyan-500/30" onClick={() => setFilterTag(null)}>
-            {filterTag} ✕
-          </Badge>}
+        <div className="flex gap-2">
+          <div className="flex gap-1 bg-white/5 rounded-lg p-1">
+            {(["all", "upcoming", "past"] as const).map(status => <Button key={status} variant="ghost" size="sm" onClick={() => setFilterStatus(status)} className={`text-xs capitalize ${filterStatus === status ? "bg-white/10 text-white" : "text-white/60"}`}>
+                {status}
+              </Button>)}
+          </div>
+          
+          {filterTag && <Badge variant="secondary" className="bg-cyan-500/20 text-cyan-300 cursor-pointer hover:bg-cyan-500/30" onClick={() => setFilterTag(null)}>
+              {filterTag} ✕
+            </Badge>}
+        </div>
       </div>
 
       {/* Events List */}
@@ -439,14 +336,14 @@ export function EventsManager() {
               <Calendar className="w-12 h-12 mx-auto text-white/20 mb-4" />
               <h3 className="text-lg font-medium text-white mb-2">No events found</h3>
               <p className="text-white/60 text-sm mb-4">
-                {events.length === 0 ? "Import historical events to get started" : "Try adjusting your filters"}
+                {events.length === 0 ? "Create your first event to get started" : "Try adjusting your filters"}
               </p>
-              {events.length === 0 && <Button variant="outline" className="border-white/20" onClick={() => setImportDialogOpen(true)}>
-                  <Upload className="w-4 h-4 mr-2" />
-                  Import Patagonia Events
-                </Button>}
             </CardContent>
-          </Card> : filteredEvents.map(event => <Card key={event.id} className="bg-white/5 border-white/10 hover:bg-white/[0.07] transition-colors">
+          </Card> : filteredEvents.map(event => <Card 
+            key={event.id} 
+            className="bg-white/5 border-white/10 hover:bg-white/[0.07] transition-colors cursor-pointer"
+            onClick={() => setSelectedEvent(event)}
+          >
               <CardContent className="p-4">
                 <div className="flex items-start gap-4">
                   <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex flex-col items-center justify-center">
@@ -485,7 +382,12 @@ export function EventsManager() {
                     </div>
                     
                     {event.tags && event.tags.length > 0 && <div className="flex flex-wrap gap-1 mt-2">
-                        {event.tags.slice(0, 4).map(tag => <Badge key={tag} variant="secondary" className="text-xs bg-white/5 text-white/60 cursor-pointer hover:bg-white/10" onClick={() => setFilterTag(tag)}>
+                        {event.tags.slice(0, 4).map(tag => <Badge 
+                          key={tag} 
+                          variant="secondary" 
+                          className="text-xs bg-white/5 text-white/60 cursor-pointer hover:bg-white/10" 
+                          onClick={(e) => { e.stopPropagation(); setFilterTag(tag); }}
+                        >
                             {tag}
                           </Badge>)}
                         {event.tags.length > 4 && <Badge variant="secondary" className="text-xs bg-white/5 text-white/60">
@@ -497,6 +399,96 @@ export function EventsManager() {
               </CardContent>
             </Card>)}
       </div>
+
+      {/* Event Detail Dialog */}
+      <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
+        <DialogContent className="bg-black/95 border-white/10 text-white max-w-lg max-h-[90vh] overflow-y-auto">
+          {selectedEvent && (
+            <>
+              <DialogHeader>
+                <div className="flex items-start justify-between gap-4">
+                  <DialogTitle className="text-xl pr-8">
+                    {selectedEvent.metadata?.is_vibe_residency && <Zap className="w-5 h-5 inline-block mr-2 text-yellow-400" />}
+                    {selectedEvent.title}
+                  </DialogTitle>
+                </div>
+                <DialogDescription className="sr-only">Event details</DialogDescription>
+              </DialogHeader>
+              
+              <div className="space-y-4 py-4">
+                {/* Date & Time */}
+                <div className="flex items-center gap-3 text-white/80">
+                  <Calendar className="w-5 h-5 text-cyan-400" />
+                  <div>
+                    <div className="font-medium">{format(parseISO(selectedEvent.event_start_time), "EEEE, MMMM d, yyyy")}</div>
+                    <div className="text-sm text-white/60">
+                      {format(parseISO(selectedEvent.event_start_time), "h:mm a")} - {format(parseISO(selectedEvent.event_end_time), "h:mm a")}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Location */}
+                {selectedEvent.event_location && (
+                  <div className="flex items-center gap-3 text-white/80">
+                    <MapPin className="w-5 h-5 text-cyan-400" />
+                    <span>{selectedEvent.event_location}</span>
+                  </div>
+                )}
+
+                {/* Hosted By */}
+                {selectedEvent.hosted_by && (
+                  <div className="flex items-center gap-3 text-white/80">
+                    <Users className="w-5 h-5 text-cyan-400" />
+                    <span>Hosted by {selectedEvent.hosted_by}</span>
+                  </div>
+                )}
+
+                {/* Description */}
+                {selectedEvent.description && (
+                  <div className="bg-white/5 rounded-lg p-4">
+                    <h4 className="text-sm font-medium text-white/60 mb-2">Description</h4>
+                    <p className="text-white/80 whitespace-pre-wrap">
+                      {renderTextWithLinks(selectedEvent.description)}
+                    </p>
+                  </div>
+                )}
+
+                {/* Tags */}
+                {selectedEvent.tags && selectedEvent.tags.length > 0 && (
+                  <div>
+                    <h4 className="text-sm font-medium text-white/60 mb-2">Tags</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {selectedEvent.tags.map(tag => (
+                        <Badge key={tag} variant="secondary" className="bg-white/10 text-white/80">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Status Badge */}
+                <div className="flex items-center gap-2">
+                  <Badge className={isPast(parseISO(selectedEvent.event_end_time)) ? "bg-white/10 text-white/60" : "bg-green-500/20 text-green-300"}>
+                    {isPast(parseISO(selectedEvent.event_end_time)) ? "Past Event" : "Upcoming"}
+                  </Badge>
+                  {selectedEvent.is_public && (
+                    <Badge variant="outline" className="border-white/20 text-white/60">Public</Badge>
+                  )}
+                </div>
+              </div>
+
+              <Button 
+                variant="outline" 
+                className="w-full border-white/20" 
+                onClick={() => setSelectedEvent(null)}
+              >
+                Close
+              </Button>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
 
       {/* Stats Footer */}
       {events.length > 0 && <div className="text-center text-sm text-white/40">
