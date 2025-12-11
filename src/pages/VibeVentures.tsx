@@ -293,7 +293,7 @@ const VibeVentures = () => {
             Our Journey
           </motion.h2>
           <motion.p
-            className="text-white/60 text-center mb-16 text-lg"
+            className="text-white/60 text-center mb-12 md:mb-20 text-lg"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
@@ -301,221 +301,338 @@ const VibeVentures = () => {
             Two paths converging into one movement
           </motion.p>
 
-          <div className="max-w-5xl mx-auto relative">
-            {/* SVG Lines for Desktop */}
-            <svg
-              className="absolute inset-0 w-full h-full hidden md:block pointer-events-none"
-              preserveAspectRatio="none"
-              style={{ minHeight: '900px' }}
+          {/* Mobile Tree Layout */}
+          <div className="md:hidden relative">
+            {/* Central trunk line */}
+            <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-white/40 to-white/40 -translate-x-1/2" />
+            
+            {/* Jack's Branch (left) */}
+            <motion.div
+              className="relative mb-8"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
             >
-              {/* Jack's path (left side) */}
-              <motion.path
-                d="M 15% 8% L 15% 35% Q 15% 50% 50% 55%"
-                stroke="rgba(0, 255, 255, 0.4)"
-                strokeWidth="3"
-                fill="none"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.5, ease: "easeInOut" }}
-              />
-              {/* Mario's path (right side) */}
-              <motion.path
-                d="M 85% 8% L 85% 35% Q 85% 50% 50% 55%"
-                stroke="rgba(255, 107, 107, 0.4)"
-                strokeWidth="3"
-                fill="none"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.5, ease: "easeInOut", delay: 0.2 }}
-              />
-              {/* Merged path downward */}
-              <motion.path
-                d="M 50% 55% L 50% 95%"
-                stroke="rgba(255, 255, 255, 0.5)"
-                strokeWidth="4"
-                fill="none"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, ease: "easeInOut", delay: 0.8 }}
-              />
-            </svg>
-
-            {/* Mobile vertical line */}
-            <div className="absolute left-8 top-0 bottom-0 w-1 bg-white/30 md:hidden" />
-
-            {/* Two Diverging Paths - Pre-Convergence */}
-            <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-16">
-              {/* Jack's Path */}
-              <motion.div
-                className="relative"
-                initial={{ opacity: 0, x: -30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-              >
-                <div className="ml-16 md:ml-0">
-                  <div className="inline-block px-4 py-2 bg-accent text-black font-black uppercase tracking-wide mb-4">
+              <div className="flex items-start gap-4">
+                <div className="flex-1 text-right pr-4">
+                  <div className="inline-block px-3 py-1 bg-accent text-black font-black text-xs uppercase tracking-wide mb-2">
                     Jack's Path
                   </div>
-                  <div className="space-y-6">
-                    <div className="relative pl-6 border-l-4 border-accent/50">
-                      <span className="text-accent/80 font-bold text-sm uppercase tracking-wider">2024</span>
-                      <h4 className="text-xl font-black text-white uppercase">Edge City Denver</h4>
-                      <p className="text-white/60 text-sm mt-1">First taste of pop-up city magic</p>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-accent/80 font-bold text-xs">2024</span>
+                      <p className="text-white font-bold text-sm">Edge City Denver</p>
                     </div>
-                    <div className="relative pl-6 border-l-4 border-accent/50">
-                      <span className="text-accent/80 font-bold text-sm uppercase tracking-wider">2024</span>
-                      <h4 className="text-xl font-black text-white uppercase">Edge City Lanna</h4>
-                      <p className="text-white/60 text-sm mt-1">Chiang Mai – deeper into the ecosystem</p>
-                    </div>
-                    <div className="relative pl-6 border-l-4 border-accent">
-                      <span className="text-accent font-bold text-sm uppercase tracking-wider">2025</span>
-                      <h4 className="text-xl font-black text-white uppercase">Edge Esmeralda</h4>
-                      <p className="text-white/60 text-sm mt-1">Healdsburg, California – where paths cross</p>
+                    <div>
+                      <span className="text-accent/80 font-bold text-xs">2024</span>
+                      <p className="text-white font-bold text-sm">Edge City Lanna</p>
                     </div>
                   </div>
                 </div>
-                {/* Mobile dot */}
-                <div className="absolute left-6 top-0 w-4 h-4 bg-accent rounded-full md:hidden border-4 border-black" />
-              </motion.div>
+                {/* Branch connector */}
+                <div className="relative flex flex-col items-center">
+                  <div className="w-4 h-4 bg-accent rounded-full border-2 border-black z-10" />
+                  <div className="w-1 h-20 bg-accent/50" />
+                  <div className="w-8 h-1 bg-accent absolute top-2 -left-4" />
+                </div>
+                <div className="flex-1" />
+              </div>
+            </motion.div>
 
-              {/* Mario's Path */}
-              <motion.div
-                className="relative"
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                <div className="ml-16 md:ml-0 md:text-right">
-                  <div className="inline-block px-4 py-2 bg-secondary text-black font-black uppercase tracking-wide mb-4">
-                    Mario's Path
+            {/* Mariella's Branch (right) */}
+            <motion.div
+              className="relative mb-8"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+            >
+              <div className="flex items-start gap-4">
+                <div className="flex-1" />
+                {/* Branch connector */}
+                <div className="relative flex flex-col items-center">
+                  <div className="w-4 h-4 bg-secondary rounded-full border-2 border-black z-10" />
+                  <div className="w-1 h-20 bg-secondary/50" />
+                  <div className="w-8 h-1 bg-secondary absolute top-2 -right-4" />
+                </div>
+                <div className="flex-1 text-left pl-4">
+                  <div className="inline-block px-3 py-1 bg-secondary text-black font-black text-xs uppercase tracking-wide mb-2">
+                    Mariella's Path
                   </div>
-                  <div className="space-y-6">
-                    <div className="relative pl-6 md:pl-0 md:pr-6 border-l-4 md:border-l-0 md:border-r-4 border-secondary/50">
-                      <span className="text-secondary font-bold text-sm uppercase tracking-wider">2024</span>
-                      <h4 className="text-xl font-black text-white uppercase">Edge City Austin</h4>
-                      <p className="text-white/60 text-sm mt-1">Builder community roots in Texas</p>
+                  <div className="space-y-3">
+                    <div>
+                      <span className="text-secondary font-bold text-xs">2025</span>
+                      <p className="text-white font-bold text-sm">Edge City Austin</p>
                     </div>
-                    <div className="relative pl-6 md:pl-0 md:pr-6 border-l-4 md:border-l-0 md:border-r-4 border-secondary/50">
-                      <span className="text-secondary font-bold text-sm uppercase tracking-wider">2024-25</span>
-                      <h4 className="text-xl font-black text-white uppercase">Epic Life Adventures</h4>
-                      <p className="text-white/60 text-sm mt-1">Building, traveling, creating worldwide</p>
-                    </div>
-                    <div className="relative pl-6 md:pl-0 md:pr-6 border-l-4 md:border-l-0 md:border-r-4 border-secondary">
-                      <span className="text-secondary font-bold text-sm uppercase tracking-wider">2025</span>
-                      <h4 className="text-xl font-black text-white uppercase">Edge Esmeralda</h4>
-                      <p className="text-white/60 text-sm mt-1">Healdsburg, California – where paths cross</p>
+                    <div>
+                      <span className="text-secondary font-bold text-xs">2024-25</span>
+                      <p className="text-white font-bold text-sm">Epic Adventures</p>
                     </div>
                   </div>
                 </div>
-                {/* Mobile dot */}
-                <div className="absolute left-6 top-0 w-4 h-4 bg-secondary rounded-full md:hidden border-4 border-black" />
-              </motion.div>
-            </div>
+              </div>
+            </motion.div>
 
             {/* Convergence Point */}
             <motion.div
-              className="relative flex justify-center mb-12"
+              className="relative py-8"
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.4 }}
+              transition={{ delay: 0.2 }}
             >
-              <div className="ml-16 md:ml-0 text-center">
-                <div className="inline-block px-6 py-3 bg-white text-black font-black text-2xl uppercase tracking-wide border-4 border-white">
+              {/* Merge visual */}
+              <div className="absolute left-1/2 -translate-x-1/2 top-0">
+                <svg width="120" height="60" className="-ml-[60px]">
+                  <path d="M 20 0 Q 20 30 60 30" stroke="hsl(var(--accent))" strokeWidth="3" fill="none" />
+                  <path d="M 100 0 Q 100 30 60 30" stroke="hsl(var(--secondary))" strokeWidth="3" fill="none" />
+                  <path d="M 60 30 L 60 60" stroke="white" strokeWidth="4" fill="none" />
+                </svg>
+              </div>
+              <div className="text-center pt-16">
+                <div className="inline-block px-4 py-2 bg-white text-black font-black text-lg uppercase tracking-wide">
                   May 2025
                 </div>
-                <h3 className="text-3xl md:text-4xl font-black text-white uppercase mt-4">
-                  The First Gathering
+                <h3 className="text-2xl font-black text-white uppercase mt-3">
+                  Edge Esmeralda
                 </h3>
-                <p className="text-white/70 mt-2 max-w-md mx-auto">
-                  Jack and Mario meet at Edge Esmeralda. A shared vision emerges – what if we built this for builders?
+                <p className="text-white/70 mt-2 text-sm px-4">
+                  Jack and Mariella meet. A shared vision emerges.
                 </p>
-                {/* Convergence visual */}
-                <div className="hidden md:flex justify-center items-center gap-4 mt-6">
-                  <div className="w-12 h-1 bg-accent" />
-                  <div className="w-6 h-6 bg-white rounded-full border-4 border-black" />
-                  <div className="w-12 h-1 bg-secondary" />
-                </div>
               </div>
-              {/* Mobile dot */}
-              <div className="absolute left-6 top-0 w-6 h-6 bg-white rounded-full md:hidden border-4 border-black" />
             </motion.div>
 
-            {/* Post-Convergence Timeline */}
-            <div className="space-y-10">
-              {/* Patagonia */}
+            {/* Post-Convergence - Vertical Timeline */}
+            <div className="relative pt-4">
+              <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-white/40 -translate-x-1/2" />
+              
               <motion.div
-                className="relative flex justify-center"
+                className="relative text-center py-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
               >
-                <div className="ml-16 md:ml-0 md:text-center max-w-lg">
-                  <span className="inline-block px-4 py-2 bg-primary text-white font-black uppercase tracking-wide mb-2">
-                    Nov 2025
-                  </span>
-                  <h3 className="text-2xl md:text-3xl font-black text-white uppercase">
-                    Edge City Patagonia
-                  </h3>
-                  <p className="text-white/70 mt-2">
-                    First official Vibe Code Residency. Testing the format with a small group of builders in the mountains.
-                  </p>
+                <div className="absolute left-1/2 top-6 w-4 h-4 bg-primary rounded-full -translate-x-1/2 border-2 border-black z-10" />
+                <div className="pt-8">
+                  <span className="inline-block px-3 py-1 bg-primary text-white font-black text-xs uppercase">Nov 2025</span>
+                  <h4 className="text-lg font-black text-white uppercase mt-2">Patagonia Residency</h4>
+                  <p className="text-white/60 text-sm mt-1 px-8">First Vibe Code Residency</p>
                 </div>
-                {/* Mobile dot */}
-                <div className="absolute left-6 top-0 w-4 h-4 bg-primary rounded-full md:hidden border-4 border-black" />
               </motion.div>
 
-              {/* Vibe Ventures Formation */}
               <motion.div
-                className="relative flex justify-center"
+                className="relative text-center py-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.6 }}
               >
-                <div className="ml-16 md:ml-0 md:text-center max-w-lg">
-                  <span className="inline-block px-4 py-2 bg-gradient-to-r from-accent to-secondary text-black font-black uppercase tracking-wide mb-2">
-                    2026
-                  </span>
-                  <h3 className="text-2xl md:text-3xl font-black text-white uppercase">
-                    Vibe Ventures is Born
-                  </h3>
-                  <p className="text-white/70 mt-2">
-                    Formalizing the vision. Thailand launch in January. Planning for Edge Esmeralda 2026 and beyond.
-                  </p>
+                <div className="absolute left-1/2 top-6 w-4 h-4 bg-accent rounded-full -translate-x-1/2 border-2 border-black z-10" />
+                <div className="pt-8">
+                  <span className="inline-block px-3 py-1 bg-gradient-to-r from-accent to-secondary text-black font-black text-xs uppercase">2026</span>
+                  <h4 className="text-lg font-black text-white uppercase mt-2">Vibe Ventures</h4>
+                  <p className="text-white/60 text-sm mt-1 px-8">Thailand launch & Edge Esmeralda 2026</p>
                 </div>
-                {/* Mobile dot */}
-                <div className="absolute left-6 top-0 w-4 h-4 bg-accent rounded-full md:hidden border-4 border-black" />
               </motion.div>
 
-              {/* Future */}
               <motion.div
-                className="relative flex justify-center"
+                className="relative text-center py-6"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: 0.7 }}
               >
-                <div className="ml-16 md:ml-0 md:text-center max-w-lg">
-                  <span className="inline-block px-4 py-2 bg-white/20 text-white font-black uppercase tracking-wide mb-2 border-2 border-white/40">
-                    The Future
-                  </span>
-                  <h3 className="text-2xl md:text-3xl font-black text-white uppercase">
-                    Global Expansion
-                  </h3>
-                  <p className="text-white/70 mt-2">
-                    Portugal, Japan, and new locations. Edge Esmeralda every May. A movement of builders, worldwide.
-                  </p>
+                <div className="absolute left-1/2 top-6 w-4 h-4 bg-white/60 rounded-full -translate-x-1/2 border-2 border-black z-10" />
+                <div className="pt-8">
+                  <span className="inline-block px-3 py-1 bg-white/20 text-white font-black text-xs uppercase border border-white/40">Future</span>
+                  <h4 className="text-lg font-black text-white uppercase mt-2">Global Expansion</h4>
+                  <p className="text-white/60 text-sm mt-1 px-8">Portugal, Japan, and beyond</p>
                 </div>
-                {/* Mobile dot */}
-                <div className="absolute left-6 top-0 w-4 h-4 bg-white/50 rounded-full md:hidden border-4 border-black" />
               </motion.div>
             </div>
+          </div>
+
+          {/* Desktop Tree Layout */}
+          <div className="hidden md:block max-w-5xl mx-auto relative" style={{ minHeight: '700px' }}>
+            {/* SVG Tree Lines */}
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none"
+              viewBox="0 0 1000 700"
+              preserveAspectRatio="xMidYMid meet"
+            >
+              {/* Jack's branch (left) - curved path */}
+              <motion.path
+                d="M 150 50 L 150 180 Q 150 280 500 320"
+                stroke="hsl(var(--accent))"
+                strokeWidth="4"
+                fill="none"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, ease: "easeInOut" }}
+              />
+              {/* Jack's branch nodes */}
+              <motion.circle cx="150" cy="50" r="8" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} />
+              <motion.circle cx="150" cy="120" r="6" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 }} />
+              <motion.circle cx="150" cy="180" r="6" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.6 }} />
+
+              {/* Mariella's branch (right) - curved path */}
+              <motion.path
+                d="M 850 50 L 850 180 Q 850 280 500 320"
+                stroke="hsl(var(--secondary))"
+                strokeWidth="4"
+                fill="none"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2, ease: "easeInOut", delay: 0.2 }}
+              />
+              {/* Mariella's branch nodes */}
+              <motion.circle cx="850" cy="50" r="8" fill="hsl(var(--secondary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }} />
+              <motion.circle cx="850" cy="120" r="6" fill="hsl(var(--secondary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }} />
+              <motion.circle cx="850" cy="180" r="6" fill="hsl(var(--secondary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.7 }} />
+
+              {/* Convergence point */}
+              <motion.circle cx="500" cy="320" r="16" fill="white" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.8, type: "spring" }} />
+              
+              {/* Main trunk after convergence */}
+              <motion.path
+                d="M 500 340 L 500 650"
+                stroke="white"
+                strokeWidth="5"
+                fill="none"
+                strokeLinecap="round"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, ease: "easeInOut", delay: 1 }}
+              />
+              {/* Post-convergence nodes */}
+              <motion.circle cx="500" cy="440" r="10" fill="hsl(var(--primary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 }} />
+              <motion.circle cx="500" cy="540" r="10" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.4 }} />
+              <motion.circle cx="500" cy="640" r="10" fill="white" fillOpacity="0.6" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.6 }} />
+            </svg>
+
+            {/* Content Labels - Jack's Path */}
+            <motion.div
+              className="absolute left-0 top-0 w-[200px]"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+            >
+              <div className="inline-block px-3 py-1 bg-accent text-black font-black text-sm uppercase tracking-wide mb-4">
+                Jack's Path
+              </div>
+              <div className="space-y-8 pl-2">
+                <div>
+                  <span className="text-accent font-bold text-xs uppercase">2024</span>
+                  <h4 className="text-lg font-black text-white uppercase">Edge City Denver</h4>
+                  <p className="text-white/50 text-xs">Pop-up city magic begins</p>
+                </div>
+                <div>
+                  <span className="text-accent font-bold text-xs uppercase">2024</span>
+                  <h4 className="text-lg font-black text-white uppercase">Edge City Lanna</h4>
+                  <p className="text-white/50 text-xs">Chiang Mai community</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Content Labels - Mariella's Path */}
+            <motion.div
+              className="absolute right-0 top-0 w-[200px] text-right"
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+            >
+              <div className="inline-block px-3 py-1 bg-secondary text-black font-black text-sm uppercase tracking-wide mb-4">
+                Mariella's Path
+              </div>
+              <div className="space-y-8 pr-2">
+                <div>
+                  <span className="text-secondary font-bold text-xs uppercase">2025</span>
+                  <h4 className="text-lg font-black text-white uppercase">Edge City Austin</h4>
+                  <p className="text-white/50 text-xs">Builder roots in Texas</p>
+                </div>
+                <div>
+                  <span className="text-secondary font-bold text-xs uppercase">2024-25</span>
+                  <h4 className="text-lg font-black text-white uppercase">Epic Adventures</h4>
+                  <p className="text-white/50 text-xs">Building & traveling worldwide</p>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* Convergence Label */}
+            <motion.div
+              className="absolute left-1/2 -translate-x-1/2 text-center"
+              style={{ top: '280px' }}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.8 }}
+            >
+              <div className="inline-block px-6 py-3 bg-white text-black font-black text-xl uppercase tracking-wide">
+                May 2025
+              </div>
+              <h3 className="text-3xl font-black text-white uppercase mt-3">
+                Edge Esmeralda
+              </h3>
+              <p className="text-white/60 mt-1 text-sm max-w-xs mx-auto">
+                Paths cross in Healdsburg, CA. A shared vision emerges.
+              </p>
+            </motion.div>
+
+            {/* Post-Convergence Labels */}
+            <motion.div
+              className="absolute left-1/2 -translate-x-1/2 text-center"
+              style={{ top: '420px' }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 1.2 }}
+            >
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <span className="inline-block px-3 py-1 bg-primary text-white font-black text-xs uppercase">Nov 2025</span>
+                  <h4 className="text-lg font-black text-white uppercase mt-1">Patagonia Residency</h4>
+                  <p className="text-white/50 text-xs">First Vibe Code Residency</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="absolute left-1/2 -translate-x-1/2 text-center"
+              style={{ top: '520px' }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 1.4 }}
+            >
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <span className="inline-block px-3 py-1 bg-gradient-to-r from-accent to-secondary text-black font-black text-xs uppercase">2026</span>
+                  <h4 className="text-lg font-black text-white uppercase mt-1">Vibe Ventures is Born</h4>
+                  <p className="text-white/50 text-xs">Thailand & Edge Esmeralda 2026</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="absolute left-1/2 -translate-x-1/2 text-center"
+              style={{ top: '620px' }}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 1.6 }}
+            >
+              <div className="flex items-center gap-4">
+                <div className="text-right">
+                  <span className="inline-block px-3 py-1 bg-white/20 text-white font-black text-xs uppercase border border-white/40">Future</span>
+                  <h4 className="text-lg font-black text-white uppercase mt-1">Global Expansion</h4>
+                  <p className="text-white/50 text-xs">Portugal, Japan & beyond</p>
+                </div>
+              </div>
+            </motion.div>
           </div>
         </div>
       </section>
