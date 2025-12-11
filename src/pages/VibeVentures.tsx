@@ -8,30 +8,30 @@ const VibeVentures = () => {
   return (
     <div className="min-h-screen bg-background overflow-hidden">
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-foreground border-b-4 border-foreground">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black border-b-4 border-black">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <span className="text-2xl font-black tracking-tight text-background uppercase">
+            <span className="text-2xl font-black tracking-tight text-white uppercase">
               Vibe Ventures
             </span>
           </Link>
-          <div className="hidden md:flex items-center gap-8 text-background/80 font-bold uppercase text-sm tracking-wide">
-            <a href="#about" className="hover:text-background transition-colors">
+          <div className="hidden md:flex items-center gap-8 text-white/80 font-bold uppercase text-sm tracking-wide">
+            <a href="#about" className="hover:text-white transition-colors">
               About
             </a>
-            <a href="#residencies" className="hover:text-background transition-colors">
+            <a href="#residencies" className="hover:text-white transition-colors">
               Residencies
             </a>
-            <Link to="/blog" className="hover:text-background transition-colors">
+            <Link to="/blog" className="hover:text-white transition-colors">
               Blog
             </Link>
-            <a href="#join" className="hover:text-background transition-colors">
+            <a href="#join" className="hover:text-white transition-colors">
               Join
             </a>
           </div>
           <Link
             to="/thailand"
-            className="px-6 py-2 bg-background text-foreground font-black uppercase tracking-wide border-4 border-background hover:bg-transparent hover:text-background transition-all"
+            className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
           >
             Apply Now
           </Link>
