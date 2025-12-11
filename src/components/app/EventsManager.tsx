@@ -8,7 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Calendar, Clock, MapPin, Users, Plus, ChevronLeft, Loader2, Zap, Search, ExternalLink, X } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, Plus, ChevronLeft, Loader2, Zap, Search, ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { format, parseISO, isPast } from "date-fns";
@@ -42,6 +43,20 @@ export function EventsManager() {
   const [userId, setUserId] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedEvent, setSelectedEvent] = useState<DatabaseEvent | null>(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editEvent, setEditEvent] = useState<{
+    title: string;
+    description: string;
+    date: string;
+    startTime: string;
+    endTime: string;
+    location: string;
+    hostedBy: string;
+    tags: string;
+    isPublic: boolean;
+  } | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
   const {
     toast
   } = useToast();
@@ -181,6 +196,84 @@ export function EventsManager() {
       fetchEvents();
     }
   };
+
+  const startEditing = (event: DatabaseEvent) => {
+    const startDate = parseISO(event.event_start_time);
+    const endDate = parseISO(event.event_end_time);
+    setEditEvent({
+      title: event.title,
+      description: event.description || "",
+      date: format(startDate, "yyyy-MM-dd"),
+      startTime: format(startDate, "HH:mm"),
+      endTime: format(endDate, "HH:mm"),
+      location: event.event_location || "",
+      hostedBy: event.hosted_by || "",
+      tags: event.tags?.join(", ") || "",
+      isPublic: event.is_public ?? true
+    });
+    setIsEditing(true);
+  };
+
+  const saveEventChanges = async () => {
+    if (!selectedEvent || !editEvent) return;
+    
+    setSaving(true);
+    const startDateTime = `${editEvent.date}T${editEvent.startTime}:00`;
+    const endDateTime = `${editEvent.date}T${editEvent.endTime}:00`;
+    const tags = editEvent.tags.split(",").map(t => t.trim().toLowerCase()).filter(t => t.length > 0);
+
+    const { error } = await supabase
+      .from("events")
+      .update({
+        title: editEvent.title,
+        description: editEvent.description || null,
+        event_start_time: startDateTime,
+        event_end_time: endDateTime,
+        event_location: editEvent.location || null,
+        hosted_by: editEvent.hostedBy || null,
+        tags: tags.length > 0 ? tags : null,
+        is_public: editEvent.isPublic
+      })
+      .eq("id", selectedEvent.id);
+
+    setSaving(false);
+    if (error) {
+      toast({
+        title: "Error updating event",
+        description: error.message,
+        variant: "destructive"
+      });
+    } else {
+      toast({ title: "Event updated" });
+      setIsEditing(false);
+      setSelectedEvent(null);
+      fetchEvents();
+    }
+  };
+
+  const deleteEvent = async () => {
+    if (!selectedEvent) return;
+    
+    setDeleting(true);
+    const { error } = await supabase
+      .from("events")
+      .delete()
+      .eq("id", selectedEvent.id);
+
+    setDeleting(false);
+    if (error) {
+      toast({
+        title: "Error deleting event",
+        description: error.message,
+        variant: "destructive"
+      });
+    } else {
+      toast({ title: "Event deleted" });
+      setSelectedEvent(null);
+      fetchEvents();
+    }
+  };
+
   const filteredEvents = events.filter(event => {
     const matchesTag = !filterTag || event.tags && event.tags.includes(filterTag);
     const isEventPast = isPast(parseISO(event.event_end_time));
@@ -401,22 +494,25 @@ export function EventsManager() {
       </div>
 
       {/* Event Detail Dialog */}
-      <Dialog open={!!selectedEvent} onOpenChange={(open) => !open && setSelectedEvent(null)}>
+      <Dialog open={!!selectedEvent} onOpenChange={(open) => { 
+        if (!open) { 
+          setSelectedEvent(null); 
+          setIsEditing(false); 
+          setEditEvent(null); 
+        } 
+      }}>
         <DialogContent className="bg-black/95 border-white/10 text-white max-w-lg max-h-[90vh] overflow-y-auto">
-          {selectedEvent && (
+          {selectedEvent && !isEditing && (
             <>
               <DialogHeader>
-                <div className="flex items-start justify-between gap-4">
-                  <DialogTitle className="text-xl pr-8">
-                    {selectedEvent.metadata?.is_vibe_residency && <Zap className="w-5 h-5 inline-block mr-2 text-yellow-400" />}
-                    {selectedEvent.title}
-                  </DialogTitle>
-                </div>
+                <DialogTitle className="text-xl pr-8">
+                  {selectedEvent.metadata?.is_vibe_residency && <Zap className="w-5 h-5 inline-block mr-2 text-yellow-400" />}
+                  {selectedEvent.title}
+                </DialogTitle>
                 <DialogDescription className="sr-only">Event details</DialogDescription>
               </DialogHeader>
               
               <div className="space-y-4 py-4">
-                {/* Date & Time */}
                 <div className="flex items-center gap-3 text-white/80">
                   <Calendar className="w-5 h-5 text-cyan-400" />
                   <div>
@@ -427,7 +523,6 @@ export function EventsManager() {
                   </div>
                 </div>
 
-                {/* Location */}
                 {selectedEvent.event_location && (
                   <div className="flex items-center gap-3 text-white/80">
                     <MapPin className="w-5 h-5 text-cyan-400" />
@@ -435,7 +530,6 @@ export function EventsManager() {
                   </div>
                 )}
 
-                {/* Hosted By */}
                 {selectedEvent.hosted_by && (
                   <div className="flex items-center gap-3 text-white/80">
                     <Users className="w-5 h-5 text-cyan-400" />
@@ -443,7 +537,6 @@ export function EventsManager() {
                   </div>
                 )}
 
-                {/* Description */}
                 {selectedEvent.description && (
                   <div className="bg-white/5 rounded-lg p-4">
                     <h4 className="text-sm font-medium text-white/60 mb-2">Description</h4>
@@ -453,7 +546,6 @@ export function EventsManager() {
                   </div>
                 )}
 
-                {/* Tags */}
                 {selectedEvent.tags && selectedEvent.tags.length > 0 && (
                   <div>
                     <h4 className="text-sm font-medium text-white/60 mb-2">Tags</h4>
@@ -467,7 +559,6 @@ export function EventsManager() {
                   </div>
                 )}
 
-                {/* Status Badge */}
                 <div className="flex items-center gap-2">
                   <Badge className={isPast(parseISO(selectedEvent.event_end_time)) ? "bg-white/10 text-white/60" : "bg-green-500/20 text-green-300"}>
                     {isPast(parseISO(selectedEvent.event_end_time)) ? "Past Event" : "Upcoming"}
@@ -478,13 +569,155 @@ export function EventsManager() {
                 </div>
               </div>
 
-              <Button 
-                variant="outline" 
-                className="w-full border-white/20" 
-                onClick={() => setSelectedEvent(null)}
-              >
-                Close
-              </Button>
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-white/20"
+                  onClick={() => startEditing(selectedEvent)}
+                >
+                  <Pencil className="w-4 h-4 mr-2" />
+                  Edit
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="outline" className="border-red-500/30 text-red-400 hover:bg-red-500/10">
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="bg-black/95 border-white/10">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle className="text-white">Delete Event</AlertDialogTitle>
+                      <AlertDialogDescription className="text-white/60">
+                        Are you sure you want to delete "{selectedEvent.title}"? This action cannot be undone.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel className="border-white/20 text-white hover:bg-white/10">Cancel</AlertDialogCancel>
+                      <AlertDialogAction 
+                        onClick={deleteEvent}
+                        className="bg-red-600 hover:bg-red-700 text-white"
+                        disabled={deleting}
+                      >
+                        {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : "Delete"}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
+            </>
+          )}
+
+          {selectedEvent && isEditing && editEvent && (
+            <>
+              <DialogHeader>
+                <DialogTitle>Edit Event</DialogTitle>
+                <DialogDescription className="text-white/60">Update event details</DialogDescription>
+              </DialogHeader>
+              
+              <div className="space-y-4 py-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-title">Event Title *</Label>
+                  <Input 
+                    id="edit-title" 
+                    value={editEvent.title} 
+                    onChange={e => setEditEvent({ ...editEvent, title: e.target.value })} 
+                    className="bg-white/5 border-white/10 text-white" 
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit-description">Description</Label>
+                  <Textarea 
+                    id="edit-description" 
+                    value={editEvent.description} 
+                    onChange={e => setEditEvent({ ...editEvent, description: e.target.value })} 
+                    className="bg-white/5 border-white/10 text-white min-h-[80px]" 
+                  />
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-date">Date *</Label>
+                    <Input 
+                      id="edit-date" 
+                      type="date" 
+                      value={editEvent.date} 
+                      onChange={e => setEditEvent({ ...editEvent, date: e.target.value })} 
+                      className="bg-white/5 border-white/10 text-white" 
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-startTime">Start</Label>
+                    <Input 
+                      id="edit-startTime" 
+                      type="time" 
+                      value={editEvent.startTime} 
+                      onChange={e => setEditEvent({ ...editEvent, startTime: e.target.value })} 
+                      className="bg-white/5 border-white/10 text-white" 
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-endTime">End</Label>
+                    <Input 
+                      id="edit-endTime" 
+                      type="time" 
+                      value={editEvent.endTime} 
+                      onChange={e => setEditEvent({ ...editEvent, endTime: e.target.value })} 
+                      className="bg-white/5 border-white/10 text-white" 
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-location">Location</Label>
+                    <Input 
+                      id="edit-location" 
+                      value={editEvent.location} 
+                      onChange={e => setEditEvent({ ...editEvent, location: e.target.value })} 
+                      className="bg-white/5 border-white/10 text-white" 
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit-hostedBy">Hosted By</Label>
+                    <Input 
+                      id="edit-hostedBy" 
+                      value={editEvent.hostedBy} 
+                      onChange={e => setEditEvent({ ...editEvent, hostedBy: e.target.value })} 
+                      className="bg-white/5 border-white/10 text-white" 
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="edit-tags">Tags (comma separated)</Label>
+                  <Input 
+                    id="edit-tags" 
+                    value={editEvent.tags} 
+                    onChange={e => setEditEvent({ ...editEvent, tags: e.target.value })} 
+                    className="bg-white/5 border-white/10 text-white" 
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <Button 
+                  variant="outline" 
+                  className="flex-1 border-white/20" 
+                  onClick={() => { setIsEditing(false); setEditEvent(null); }}
+                  disabled={saving}
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  className="flex-1 bg-cyan-600 hover:bg-cyan-700" 
+                  onClick={saveEventChanges}
+                  disabled={saving || !editEvent.title || !editEvent.date}
+                >
+                  {saving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                  Save Changes
+                </Button>
+              </div>
             </>
           )}
         </DialogContent>
