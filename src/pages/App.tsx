@@ -69,7 +69,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       
       {/* Header */}
       <header className="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-white/5">
-        <div className="flex items-center justify-between px-4 h-14 max-w-2xl mx-auto">
+        <div className="flex items-center justify-between px-6 lg:px-12 h-14">
           <button 
             onClick={() => navigate("/app")}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
@@ -98,7 +98,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="container max-w-2xl mx-auto px-4 py-6">
+      <main className="w-full">
         {children}
       </main>
     </div>
