@@ -3,23 +3,16 @@ import { ArrowRight } from "lucide-react";
 import venturesBg from "@/assets/ventures-bg.png";
 import { Link, useNavigate } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
-
 const VibeVentures = () => {
   const navigate = useNavigate();
-  
   const handleDoubleClick = () => {
     navigate("/app");
   };
-
-  return (
-    <div className="min-h-screen bg-background overflow-hidden">
+  return <div className="min-h-screen bg-background overflow-hidden">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black border-b-4 border-black">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <span 
-            className="text-2xl font-black tracking-tight text-white uppercase cursor-default select-none"
-            onDoubleClick={handleDoubleClick}
-          >
+          <span className="text-2xl font-black tracking-tight text-white uppercase cursor-default select-none" onDoubleClick={handleDoubleClick}>
             Vibe Ventures
           </span>
           <div className="hidden md:flex items-center gap-8 text-white/80 font-bold uppercase text-sm tracking-wide">
@@ -37,69 +30,67 @@ const VibeVentures = () => {
             </a>
           </div>
           <div className="flex items-center gap-4">
-            <Link
-              to="/thailand"
-              className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
-            >
-              Join Thailand
-            </Link>
+            <Link to="/thailand" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">🏝️ JOIN THAILAND</Link>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${venturesBg})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        />
+        <div className="absolute inset-0" style={{
+        backgroundImage: `url(${venturesBg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat"
+      }} />
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl">
-            <motion.h1
-              className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-foreground leading-[0.85] uppercase"
-              style={{ textShadow: "6px 6px 0px rgba(0,0,0,0.3)" }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <motion.h1 className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter text-foreground leading-[0.85] uppercase" style={{
+            textShadow: "6px 6px 0px rgba(0,0,0,0.3)"
+          }} initial={{
+            opacity: 0,
+            y: 30
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            duration: 0.8
+          }}>
               Build Dreams
               <br />
               <span className="text-foreground">That Catch Fire</span>
             </motion.h1>
 
-            <motion.p
-              className="mt-8 text-xl md:text-2xl text-foreground/90 max-w-xl leading-relaxed font-medium"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-            >
+            <motion.p className="mt-8 text-xl md:text-2xl text-foreground/90 max-w-xl leading-relaxed font-medium" initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            delay: 0.2,
+            duration: 0.8
+          }}>
               Bringing together the most ambitious builders, creators, and
               dreamers in stunning locations around the world.
             </motion.p>
 
-            <motion.div
-              className="mt-10 flex flex-wrap gap-4"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.8 }}
-            >
-              <Link
-                to="/thailand"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all"
-              >
+            <motion.div className="mt-10 flex flex-wrap gap-4" initial={{
+            opacity: 0,
+            y: 20
+          }} animate={{
+            opacity: 1,
+            y: 0
+          }} transition={{
+            delay: 0.4,
+            duration: 0.8
+          }}>
+              <Link to="/thailand" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
                 Join Thailand 2026
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <a
-                href="#about"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-foreground font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-foreground hover:text-background transition-all"
-              >
+              <a href="#about" className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-foreground font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-foreground hover:text-background transition-all">
                 Learn More
               </a>
             </motion.div>
@@ -110,13 +101,17 @@ const VibeVentures = () => {
       {/* About Section */}
       <section id="about" className="py-24 bg-foreground text-background">
         <div className="container mx-auto px-6">
-          <motion.div
-            className="max-w-4xl mx-auto text-center"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
+          <motion.div className="max-w-4xl mx-auto text-center" initial={{
+          opacity: 0,
+          y: 30
+        }} whileInView={{
+          opacity: 1,
+          y: 0
+        }} viewport={{
+          once: true
+        }} transition={{
+          duration: 0.8
+        }}>
             <h2 className="text-5xl md:text-7xl font-black mb-8 uppercase tracking-tight">
               More Than a Retreat.
               <br />
@@ -133,45 +128,36 @@ const VibeVentures = () => {
 
       {/* Photo Gallery */}
       <section className="py-8 bg-black">
-        <VibeGallery
-          images={[
-            "/lovable-uploads/thailand-1.png",
-            "/lovable-uploads/thailand-2.png",
-            "/lovable-uploads/thailand-3.png",
-            "/lovable-uploads/thailand-4.png",
-            "/lovable-uploads/thailand-5.png",
-            "/lovable-uploads/thailand-6.png",
-            "/lovable-uploads/thailand-7.png",
-            "/lovable-uploads/thailand-8.png",
-            "/lovable-uploads/thailand-9.png",
-            "/lovable-uploads/thailand-10.png",
-            "/lovable-uploads/thailand-11.png",
-            "/lovable-uploads/thailand-12.png",
-          ]}
-        />
+        <VibeGallery images={["/lovable-uploads/thailand-1.png", "/lovable-uploads/thailand-2.png", "/lovable-uploads/thailand-3.png", "/lovable-uploads/thailand-4.png", "/lovable-uploads/thailand-5.png", "/lovable-uploads/thailand-6.png", "/lovable-uploads/thailand-7.png", "/lovable-uploads/thailand-8.png", "/lovable-uploads/thailand-9.png", "/lovable-uploads/thailand-10.png", "/lovable-uploads/thailand-11.png", "/lovable-uploads/thailand-12.png"]} />
       </section>
 
       {/* Residencies Section - Neo-Brutalist Grid */}
       <section id="residencies" className="py-24 bg-black">
         <div className="container mx-auto px-6">
-          <motion.h2
-            className="text-5xl md:text-6xl font-black text-white text-center mb-16 uppercase tracking-tight"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <motion.h2 className="text-5xl md:text-6xl font-black text-white text-center mb-16 uppercase tracking-tight" initial={{
+          opacity: 0,
+          y: 30
+        }} whileInView={{
+          opacity: 1,
+          y: 0
+        }} viewport={{
+          once: true
+        }}>
             Upcoming Residencies
           </motion.h2>
 
           {/* Brutalist Grid */}
           <div className="grid md:grid-cols-2 gap-0 max-w-5xl mx-auto border-4 border-white">
             {/* Thailand Card */}
-            <motion.div
-              className="border-4 border-white bg-black p-0"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: -30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }}>
               <div className="bg-accent p-6 border-b-4 border-white">
                 <span className="inline-block px-4 py-2 bg-black text-white text-sm font-black uppercase tracking-wide mb-4">
                   Now Accepting
@@ -188,10 +174,7 @@ const VibeVentures = () => {
                   Two months of intensive building in paradise. Co-living,
                   co-working, co-creating with 50+ builders.
                 </p>
-                <Link
-                  to="/thailand"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
-                >
+                <Link to="/thailand" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
                   Apply Now
                   <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -199,12 +182,15 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Patagonia Card */}
-            <motion.div
-              className="border-4 border-white bg-black p-0"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: 30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }}>
               <div className="bg-secondary p-6 border-b-4 border-white">
                 <span className="inline-block px-4 py-2 bg-black/20 text-black text-sm font-black uppercase tracking-wide mb-4">
                   Coming Soon
@@ -229,13 +215,17 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Portugal Card */}
-            <motion.div
-              className="border-4 border-white bg-black p-0"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: -30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.1
+          }}>
               <div className="bg-primary p-6 border-b-4 border-white">
                 <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
                   Scouting
@@ -258,13 +248,17 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Japan Card */}
-            <motion.div
-              className="border-4 border-white bg-black p-0"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: 30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.1
+          }}>
               <div className="bg-gradient-to-br from-rose-500 to-orange-400 p-6 border-b-4 border-white">
                 <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
                   Scouting
@@ -293,20 +287,24 @@ const VibeVentures = () => {
       {/* Timeline Section - Converging Tree */}
       <section className="py-24 bg-black border-t-4 border-white overflow-hidden">
         <div className="container mx-auto px-6">
-          <motion.h2
-            className="text-5xl md:text-6xl font-black text-white text-center mb-4 uppercase tracking-tight"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+          <motion.h2 className="text-5xl md:text-6xl font-black text-white text-center mb-4 uppercase tracking-tight" initial={{
+          opacity: 0,
+          y: 30
+        }} whileInView={{
+          opacity: 1,
+          y: 0
+        }} viewport={{
+          once: true
+        }}>
             Our Journey
           </motion.h2>
-          <motion.p
-            className="text-white/60 text-center mb-12 md:mb-20 text-lg"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
+          <motion.p className="text-white/60 text-center mb-12 md:mb-20 text-lg" initial={{
+          opacity: 0
+        }} whileInView={{
+          opacity: 1
+        }} viewport={{
+          once: true
+        }}>
             Two paths converging into one movement
           </motion.p>
 
@@ -316,12 +314,15 @@ const VibeVentures = () => {
             <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-white/40 to-white/40 -translate-x-1/2" />
             
             {/* Jack's Branch (left) */}
-            <motion.div
-              className="relative mb-8"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <motion.div className="relative mb-8" initial={{
+            opacity: 0,
+            x: -20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }}>
               <div className="flex items-start gap-4">
                 <div className="flex-1 text-right pr-4">
                   <div className="inline-block px-3 py-1 bg-accent text-black font-black text-xs uppercase tracking-wide mb-2">
@@ -349,13 +350,17 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Mariella's Branch (right) */}
-            <motion.div
-              className="relative mb-8"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
+            <motion.div className="relative mb-8" initial={{
+            opacity: 0,
+            x: 20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.1
+          }}>
               <div className="flex items-start gap-4">
                 <div className="flex-1" />
                 {/* Branch connector */}
@@ -383,13 +388,17 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Convergence Point */}
-            <motion.div
-              className="relative py-8"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
+            <motion.div className="relative py-8" initial={{
+            opacity: 0,
+            scale: 0.8
+          }} whileInView={{
+            opacity: 1,
+            scale: 1
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.2
+          }}>
               {/* Merge visual */}
               <div className="absolute left-1/2 -translate-x-1/2 top-0">
                 <svg width="120" height="60" className="-ml-[60px]">
@@ -415,12 +424,15 @@ const VibeVentures = () => {
             <div className="relative pt-4">
               <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-white/40 -translate-x-1/2" />
               
-              <motion.div
-                className="relative text-center py-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
+              <motion.div className="relative text-center py-6" initial={{
+              opacity: 0,
+              y: 20
+            }} whileInView={{
+              opacity: 1,
+              y: 0
+            }} viewport={{
+              once: true
+            }}>
                 <div className="absolute left-1/2 top-6 w-4 h-4 bg-primary rounded-full -translate-x-1/2 border-2 border-black z-10" />
                 <div className="pt-8">
                   <span className="inline-block px-3 py-1 bg-primary text-white font-black text-xs uppercase">Nov 2025</span>
@@ -429,12 +441,15 @@ const VibeVentures = () => {
                 </div>
               </motion.div>
 
-              <motion.div
-                className="relative text-center py-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
+              <motion.div className="relative text-center py-6" initial={{
+              opacity: 0,
+              y: 20
+            }} whileInView={{
+              opacity: 1,
+              y: 0
+            }} viewport={{
+              once: true
+            }}>
                 <div className="absolute left-1/2 top-6 w-4 h-4 bg-accent rounded-full -translate-x-1/2 border-2 border-black z-10" />
                 <div className="pt-8">
                   <span className="inline-block px-3 py-1 bg-gradient-to-r from-accent to-secondary text-black font-black text-xs uppercase">2026</span>
@@ -443,12 +458,15 @@ const VibeVentures = () => {
                 </div>
               </motion.div>
 
-              <motion.div
-                className="relative text-center py-6"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
+              <motion.div className="relative text-center py-6" initial={{
+              opacity: 0,
+              y: 20
+            }} whileInView={{
+              opacity: 1,
+              y: 0
+            }} viewport={{
+              once: true
+            }}>
                 <div className="absolute left-1/2 top-6 w-4 h-4 bg-white/60 rounded-full -translate-x-1/2 border-2 border-black z-10" />
                 <div className="pt-8">
                   <span className="inline-block px-3 py-1 bg-white/20 text-white font-black text-xs uppercase border border-white/40">Future</span>
@@ -460,75 +478,156 @@ const VibeVentures = () => {
           </div>
 
           {/* Desktop Tree Layout */}
-          <div className="hidden md:block max-w-5xl mx-auto relative" style={{ minHeight: '700px' }}>
+          <div className="hidden md:block max-w-5xl mx-auto relative" style={{
+          minHeight: '700px'
+        }}>
             {/* SVG Tree Lines */}
-            <svg
-              className="absolute inset-0 w-full h-full pointer-events-none"
-              viewBox="0 0 1000 700"
-              preserveAspectRatio="xMidYMid meet"
-            >
+            <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
               {/* Jack's branch (left) - curved path */}
-              <motion.path
-                d="M 150 50 L 150 180 Q 150 280 500 320"
-                stroke="hsl(var(--accent))"
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: "easeInOut" }}
-              />
+              <motion.path d="M 150 50 L 150 180 Q 150 280 500 320" stroke="hsl(var(--accent))" strokeWidth="4" fill="none" strokeLinecap="round" initial={{
+              pathLength: 0
+            }} whileInView={{
+              pathLength: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              duration: 1.2,
+              ease: "easeInOut"
+            }} />
               {/* Jack's branch nodes */}
-              <motion.circle cx="150" cy="50" r="8" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} />
-              <motion.circle cx="150" cy="120" r="6" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.4 }} />
-              <motion.circle cx="150" cy="180" r="6" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.6 }} />
+              <motion.circle cx="150" cy="50" r="8" fill="hsl(var(--accent))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.2
+            }} />
+              <motion.circle cx="150" cy="120" r="6" fill="hsl(var(--accent))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.4
+            }} />
+              <motion.circle cx="150" cy="180" r="6" fill="hsl(var(--accent))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.6
+            }} />
 
               {/* Mariella's branch (right) - curved path */}
-              <motion.path
-                d="M 850 50 L 850 180 Q 850 280 500 320"
-                stroke="hsl(var(--secondary))"
-                strokeWidth="4"
-                fill="none"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.2, ease: "easeInOut", delay: 0.2 }}
-              />
+              <motion.path d="M 850 50 L 850 180 Q 850 280 500 320" stroke="hsl(var(--secondary))" strokeWidth="4" fill="none" strokeLinecap="round" initial={{
+              pathLength: 0
+            }} whileInView={{
+              pathLength: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              duration: 1.2,
+              ease: "easeInOut",
+              delay: 0.2
+            }} />
               {/* Mariella's branch nodes */}
-              <motion.circle cx="850" cy="50" r="8" fill="hsl(var(--secondary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }} />
-              <motion.circle cx="850" cy="120" r="6" fill="hsl(var(--secondary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }} />
-              <motion.circle cx="850" cy="180" r="6" fill="hsl(var(--secondary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.7 }} />
+              <motion.circle cx="850" cy="50" r="8" fill="hsl(var(--secondary))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.3
+            }} />
+              <motion.circle cx="850" cy="120" r="6" fill="hsl(var(--secondary))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.5
+            }} />
+              <motion.circle cx="850" cy="180" r="6" fill="hsl(var(--secondary))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.7
+            }} />
 
               {/* Convergence point */}
-              <motion.circle cx="500" cy="320" r="16" fill="white" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.8, type: "spring" }} />
+              <motion.circle cx="500" cy="320" r="16" fill="white" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 0.8,
+              type: "spring"
+            }} />
               
               {/* Main trunk after convergence */}
-              <motion.path
-                d="M 500 340 L 500 650"
-                stroke="white"
-                strokeWidth="5"
-                fill="none"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                whileInView={{ pathLength: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, ease: "easeInOut", delay: 1 }}
-              />
+              <motion.path d="M 500 340 L 500 650" stroke="white" strokeWidth="5" fill="none" strokeLinecap="round" initial={{
+              pathLength: 0
+            }} whileInView={{
+              pathLength: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              duration: 0.8,
+              ease: "easeInOut",
+              delay: 1
+            }} />
               {/* Post-convergence nodes */}
-              <motion.circle cx="500" cy="440" r="10" fill="hsl(var(--primary))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 }} />
-              <motion.circle cx="500" cy="540" r="10" fill="hsl(var(--accent))" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.4 }} />
-              <motion.circle cx="500" cy="640" r="10" fill="white" fillOpacity="0.6" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.6 }} />
+              <motion.circle cx="500" cy="440" r="10" fill="hsl(var(--primary))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 1.2
+            }} />
+              <motion.circle cx="500" cy="540" r="10" fill="hsl(var(--accent))" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 1.4
+            }} />
+              <motion.circle cx="500" cy="640" r="10" fill="white" fillOpacity="0.6" initial={{
+              scale: 0
+            }} whileInView={{
+              scale: 1
+            }} viewport={{
+              once: true
+            }} transition={{
+              delay: 1.6
+            }} />
             </svg>
 
             {/* Content Labels - Jack's Path */}
-            <motion.div
-              className="absolute left-0 top-0 w-[200px]"
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
+            <motion.div className="absolute left-0 top-0 w-[200px]" initial={{
+            opacity: 0,
+            x: -20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }}>
               <div className="inline-block px-3 py-1 bg-accent text-black font-black text-sm uppercase tracking-wide mb-4">
                 Jack's Path
               </div>
@@ -547,13 +646,17 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Content Labels - Mariella's Path */}
-            <motion.div
-              className="absolute right-0 top-0 w-[200px] text-right"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
+            <motion.div className="absolute right-0 top-0 w-[200px] text-right" initial={{
+            opacity: 0,
+            x: 20
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.2
+          }}>
               <div className="inline-block px-3 py-1 bg-secondary text-black font-black text-sm uppercase tracking-wide mb-4">
                 Mariella's Path
               </div>
@@ -572,14 +675,19 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Convergence Label */}
-            <motion.div
-              className="absolute left-1/2 -translate-x-1/2 text-center"
-              style={{ top: '280px' }}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.8 }}
-            >
+            <motion.div className="absolute left-1/2 -translate-x-1/2 text-center" style={{
+            top: '280px'
+          }} initial={{
+            opacity: 0,
+            scale: 0.9
+          }} whileInView={{
+            opacity: 1,
+            scale: 1
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.8
+          }}>
               <div className="inline-block px-6 py-3 bg-white text-black font-black text-xl uppercase tracking-wide">
                 May 2025
               </div>
@@ -592,14 +700,19 @@ const VibeVentures = () => {
             </motion.div>
 
             {/* Post-Convergence Labels */}
-            <motion.div
-              className="absolute left-1/2 -translate-x-1/2 text-center"
-              style={{ top: '420px' }}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 1.2 }}
-            >
+            <motion.div className="absolute left-1/2 -translate-x-1/2 text-center" style={{
+            top: '420px'
+          }} initial={{
+            opacity: 0,
+            y: 10
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 1.2
+          }}>
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <span className="inline-block px-3 py-1 bg-primary text-white font-black text-xs uppercase">Nov 2025</span>
@@ -609,14 +722,19 @@ const VibeVentures = () => {
               </div>
             </motion.div>
 
-            <motion.div
-              className="absolute left-1/2 -translate-x-1/2 text-center"
-              style={{ top: '520px' }}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 1.4 }}
-            >
+            <motion.div className="absolute left-1/2 -translate-x-1/2 text-center" style={{
+            top: '520px'
+          }} initial={{
+            opacity: 0,
+            y: 10
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 1.4
+          }}>
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <span className="inline-block px-3 py-1 bg-gradient-to-r from-accent to-secondary text-black font-black text-xs uppercase">2026</span>
@@ -626,14 +744,19 @@ const VibeVentures = () => {
               </div>
             </motion.div>
 
-            <motion.div
-              className="absolute left-1/2 -translate-x-1/2 text-center"
-              style={{ top: '620px' }}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 1.6 }}
-            >
+            <motion.div className="absolute left-1/2 -translate-x-1/2 text-center" style={{
+            top: '620px'
+          }} initial={{
+            opacity: 0,
+            y: 10
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 1.6
+          }}>
               <div className="flex items-center gap-4">
                 <div className="text-right">
                   <span className="inline-block px-3 py-1 bg-white/20 text-white font-black text-xs uppercase border border-white/40">Future</span>
@@ -650,11 +773,15 @@ const VibeVentures = () => {
       <section className="py-24 bg-foreground text-background">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
+            <motion.div initial={{
+            opacity: 0,
+            y: 30
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }}>
               <h2 className="text-5xl md:text-7xl font-black mb-8 uppercase tracking-tight">
                 It's About the People
               </h2>
@@ -665,30 +792,20 @@ const VibeVentures = () => {
               </p>
             </motion.div>
 
-            <motion.div
-              className="flex flex-wrap justify-center gap-3"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-            >
-              {[
-                "Founders",
-                "Engineers",
-                "Designers",
-                "Creators",
-                "Researchers",
-                "Artists",
-                "Writers",
-                "Builders",
-              ].map((role) => (
-                <div
-                  key={role}
-                  className="px-6 py-3 bg-background text-foreground font-black uppercase tracking-wide border-4 border-background"
-                >
+            <motion.div className="flex flex-wrap justify-center gap-3" initial={{
+            opacity: 0,
+            y: 30
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.2
+          }}>
+              {["Founders", "Engineers", "Designers", "Creators", "Researchers", "Artists", "Writers", "Builders"].map(role => <div key={role} className="px-6 py-3 bg-background text-foreground font-black uppercase tracking-wide border-4 border-background">
                   {role}
-                </div>
-              ))}
+                </div>)}
             </motion.div>
           </div>
         </div>
@@ -697,11 +814,15 @@ const VibeVentures = () => {
       {/* CTA Section */}
       <section id="join" className="py-24 bg-accent">
         <div className="container mx-auto px-6 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-          >
+          <motion.div initial={{
+          opacity: 0,
+          scale: 0.95
+        }} whileInView={{
+          opacity: 1,
+          scale: 1
+        }} viewport={{
+          once: true
+        }}>
             <h2 className="text-5xl md:text-7xl font-black text-black mb-6 uppercase tracking-tight">
               Ready to Build?
             </h2>
@@ -709,10 +830,7 @@ const VibeVentures = () => {
               Applications for Thailand 2026 are now open. Join 50+ builders for
               two months of creation and connection.
             </p>
-            <Link
-              to="/thailand"
-              className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all"
-            >
+            <Link to="/thailand" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all">
               Apply for Thailand
               <ArrowRight className="w-6 h-6" />
             </Link>
@@ -731,22 +849,13 @@ const VibeVentures = () => {
               <Link to="/" className="hover:text-background transition-colors">
                 Home
               </Link>
-              <Link
-                to="/thailand"
-                className="hover:text-background transition-colors"
-              >
+              <Link to="/thailand" className="hover:text-background transition-colors">
                 Thailand
               </Link>
-              <Link
-                to="/blog"
-                className="hover:text-background transition-colors"
-              >
+              <Link to="/blog" className="hover:text-background transition-colors">
                 Blog
               </Link>
-              <a
-                href="#about"
-                className="hover:text-background transition-colors"
-              >
+              <a href="#about" className="hover:text-background transition-colors">
                 About
               </a>
             </div>
@@ -756,8 +865,6 @@ const VibeVentures = () => {
           </div>
         </div>
       </footer>
-    </div>
-  );
+    </div>;
 };
-
 export default VibeVentures;
