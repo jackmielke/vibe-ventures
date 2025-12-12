@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Routes, Route, Navigate } from "react-router-dom";
+import { useNavigate, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useUserRole } from "@/hooks/use-user-role";
 import { OfflineIndicator } from "@/components/app/OfflineIndicator";
 import { VibeHubHome } from "@/components/app/VibeHubHome";
@@ -10,7 +10,6 @@ import { BlogManager } from "@/components/app/BlogManager";
 import { CommunitiesManager } from "@/components/app/CommunitiesManager";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { Button } from "@/components/ui/button";
-import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,7 +18,11 @@ import vibeHubLogo from "@/assets/vibe-hub-logo.png";
 function AppLayout({ children }: { children: React.ReactNode }) {
   const { session, isLoading } = useUserRole();
   const navigate = useNavigate();
+  const location = useLocation();
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  // Check if we're on the home page
+  const isHomePage = location.pathname === "/app" || location.pathname === "/app/";
 
   // Fetch user profile for avatar
   useEffect(() => {
@@ -34,11 +37,6 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         });
     }
   }, [session?.user?.id]);
-
-  const handleSignOut = async () => {
-    await supabase.auth.signOut();
-    navigate("/auth");
-  };
 
   if (isLoading) {
     return (
@@ -86,10 +84,13 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f5f0] text-black">
+    <div className={`min-h-screen ${isHomePage ? 'bg-[#f5f5f0] text-black' : 'bg-black text-white'}`}>
+      {/* Shooting stars only on sub-pages */}
+      {!isHomePage && <ShootingStars />}
+      
       <OfflineIndicator />
       
-      {/* Neo-brutalist Header */}
+      {/* Header - adapts to page */}
       <header className="sticky top-0 z-30 bg-black border-b-4 border-black">
         <div className="flex items-center justify-between px-4 md:px-8 h-14">
           <button 
@@ -152,11 +153,11 @@ export default function App() {
 function ComingSoon({ title, icon }: { title: string; icon: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20">
-      <div className="w-20 h-20 border-4 border-black bg-white flex items-center justify-center mb-6">
+      <div className="w-20 h-20 border-4 border-white/20 bg-white/5 flex items-center justify-center mb-6 backdrop-blur-sm">
         <span className="text-4xl">{icon}</span>
       </div>
-      <h2 className="text-xl font-black text-black uppercase mb-2">{title}</h2>
-      <p className="text-black/50">Coming soon...</p>
+      <h2 className="text-xl font-black text-white uppercase mb-2">{title}</h2>
+      <p className="text-white/50">Coming soon...</p>
     </div>
   );
 }
