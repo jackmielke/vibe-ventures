@@ -25,9 +25,7 @@ const Thailand = () => {
         <h1 className="font-instrument-serif text-5xl md:text-7xl mb-4 text-foreground dark:text-white leading-tight">
           Vibe Residency — Koh Phangan, Thailand
         </h1>
-        <p className="font-instrument-serif text-xl md:text-2xl text-muted-foreground dark:text-gray-200 italic mb-8">
-          Two months of building, living, and accelerating your creative life in paradise.
-        </p>
+        <p className="font-instrument-serif text-xl md:text-2xl text-muted-foreground dark:text-gray-200 italic mb-8">One month of building, living, and accelerating your creative life in paradise.</p>
       </section>
 
       {/* Sliding Gallery */}
