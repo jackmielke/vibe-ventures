@@ -197,15 +197,47 @@ const VibeVentures = () => {
         }} viewport={{
           once: true
         }}>
-            Upcoming Residencies
+            Our Residencies
           </motion.h2>
 
           {/* Brutalist Grid */}
-          <div className="grid md:grid-cols-2 gap-0 max-w-5xl mx-auto border-4 border-white">
-            {/* Thailand Card */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 max-w-6xl mx-auto border-4 border-white">
+            {/* Patagonia Card - Past */}
             <motion.div className="border-4 border-white bg-black p-0" initial={{
             opacity: 0,
             x: -30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }}>
+              <div className="bg-secondary p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-black text-sm font-black uppercase tracking-wide mb-4">
+                  Completed
+                </span>
+                <h3 className="text-4xl md:text-5xl font-black text-black uppercase">
+                  Patagonia
+                </h3>
+                <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
+                  Argentina • Oct 18 – Nov 15, 2025
+                </p>
+              </div>
+              <div className="p-6">
+                <p className="text-white/80 mb-6 text-lg">
+                  Our inaugural residency. Mountains, glaciers, and infinite inspiration.
+                </p>
+                <Link to="/blog" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
+                  Read More
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Thailand Card */}
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: 30
           }} whileInView={{
             opacity: 1,
             x: 0
@@ -220,13 +252,12 @@ const VibeVentures = () => {
                   Thailand
                 </h3>
                 <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
-                  Koh Phangan • Jan–Mar 2026
+                  Koh Phangan • Feb 2026
                 </p>
               </div>
               <div className="p-6">
                 <p className="text-white/80 mb-6 text-lg">
-                  Two months of intensive building in paradise. Co-living,
-                  co-working, co-creating with 50+ builders.
+                  Two months of intensive building in paradise. Co-living, co-working, co-creating.
                 </p>
                 <Link to="/thailand" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
                   Apply Now
@@ -235,40 +266,7 @@ const VibeVentures = () => {
               </div>
             </motion.div>
 
-            {/* Patagonia Card */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: 30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }}>
-              <div className="bg-secondary p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-black text-sm font-black uppercase tracking-wide mb-4">
-                  Coming Soon
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-black uppercase">
-                  Patagonia
-                </h3>
-                <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
-                  Argentina • TBD 2026
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  Mountains, glaciers, and infinite inspiration. Details coming
-                  soon.
-                </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Join Waitlist
-                  <ArrowRight className="w-4 h-4" />
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Portugal Card */}
+            {/* San Francisco Card */}
             <motion.div className="border-4 border-white bg-black p-0" initial={{
             opacity: 0,
             x: -30
@@ -280,23 +278,90 @@ const VibeVentures = () => {
           }} transition={{
             delay: 0.1
           }}>
-              <div className="bg-primary p-6 border-b-4 border-white">
+              <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-6 border-b-4 border-white">
                 <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Scouting
+                  Coming Soon
                 </span>
                 <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
-                  Portugal
+                  San Francisco
                 </h3>
                 <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  Lisbon • TBD
+                  California • Apr 2026
                 </p>
               </div>
               <div className="p-6">
                 <p className="text-white/80 mb-6 text-lg">
-                  Europe's creative capital. Surf, sun, and startups.
+                  The heart of innovation and creativity. Where builders build.
                 </p>
                 <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Coming 2027
+                  Join Waitlist
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Edge Esmeralda Card */}
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: 30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.1
+          }}>
+              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
+                  Partner Event
+                </span>
+                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
+                  Edge Esmeralda
+                </h3>
+                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
+                  Healdsburg, CA • May–Jun 2026
+                </p>
+              </div>
+              <div className="p-6">
+                <p className="text-white/80 mb-6 text-lg">
+                  A month-long popup village for people building a brighter future.
+                </p>
+                <a href="https://www.edgeesmeralda.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
+                  Learn More
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Koh Phangan Return Card */}
+            <motion.div className="border-4 border-white bg-black p-0" initial={{
+            opacity: 0,
+            x: -30
+          }} whileInView={{
+            opacity: 1,
+            x: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.2
+          }}>
+              <div className="bg-primary p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
+                  Coming Soon
+                </span>
+                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
+                  Koh Phangan
+                </h3>
+                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
+                  Thailand • Late 2026 TBD
+                </p>
+              </div>
+              <div className="p-6">
+                <p className="text-white/80 mb-6 text-lg">
+                  Return to paradise. More details coming soon.
+                </p>
+                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
+                  Join Waitlist
                 </span>
               </div>
             </motion.div>
@@ -311,7 +376,7 @@ const VibeVentures = () => {
           }} viewport={{
             once: true
           }} transition={{
-            delay: 0.1
+            delay: 0.2
           }}>
               <div className="bg-gradient-to-br from-rose-500 to-orange-400 p-6 border-b-4 border-white">
                 <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
@@ -321,16 +386,48 @@ const VibeVentures = () => {
                   Japan
                 </h3>
                 <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  Kyoto • TBD
+                  Tokyo • Sep 2026
                 </p>
               </div>
               <div className="p-6">
                 <p className="text-white/80 mb-6 text-lg">
-                  Ancient temples, future tech. Where tradition meets
-                  innovation.
+                  Ancient temples, future tech. Where tradition meets innovation.
                 </p>
                 <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Coming 2027
+                  Coming 2026
+                </span>
+              </div>
+            </motion.div>
+
+            {/* India Card */}
+            <motion.div className="border-4 border-white bg-black p-0 md:col-span-2 lg:col-span-1" initial={{
+            opacity: 0,
+            y: 30
+          }} whileInView={{
+            opacity: 1,
+            y: 0
+          }} viewport={{
+            once: true
+          }} transition={{
+            delay: 0.3
+          }}>
+              <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-6 border-b-4 border-white">
+                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
+                  Scouting
+                </span>
+                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
+                  India
+                </h3>
+                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
+                  Mumbai • Nov 2026
+                </p>
+              </div>
+              <div className="p-6">
+                <p className="text-white/80 mb-6 text-lg">
+                  A vibrant hub of culture, tech, and entrepreneurship.
+                </p>
+                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
+                  Coming 2026
                 </span>
               </div>
             </motion.div>
