@@ -1,8 +1,22 @@
+import { useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { VibeGallery } from "@/components/VibeGallery";
 import { Component as GlitterBackground } from "@/components/ui/animated-hero-with-web-gl-glitter";
+import { useTheme } from "@/components/theme-provider";
+
 const Thailand = () => {
+  const { setTheme } = useTheme();
+  
+  useEffect(() => {
+    // Default to light mode on first visit to Thailand page
+    const hasVisitedThailand = localStorage.getItem("thailand-theme-set");
+    if (!hasVisitedThailand) {
+      setTheme("light");
+      localStorage.setItem("thailand-theme-set", "true");
+    }
+  }, [setTheme]);
+
   return <div className="min-h-screen bg-background relative">
       <GlitterBackground speed={0.75} intensity={5.0} />
       <Navigation />

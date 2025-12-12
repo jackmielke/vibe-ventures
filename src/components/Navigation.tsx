@@ -61,10 +61,10 @@ export function Navigation() {
                 Portfolio
               </button>
               <button
-                onClick={() => window.location.href = '/form'}
+                onClick={() => window.location.href = '/app'}
                 className="block w-full text-left px-3 py-2 text-sm text-primary hover:bg-muted rounded-md transition-colors font-medium"
               >
-                Apply to Join
+                Apply Now
               </button>
               <button
                 onClick={() => window.location.href = '/checkout'}
