@@ -1,16 +1,25 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import venturesBg from "@/assets/ventures-bg.png";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 
 const VibeVentures = () => {
+  const navigate = useNavigate();
+  
+  const handleDoubleClick = () => {
+    navigate("/app");
+  };
+
   return (
     <div className="min-h-screen bg-background overflow-hidden">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black border-b-4 border-black">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-2xl font-black tracking-tight text-white uppercase cursor-default">
+          <span 
+            className="text-2xl font-black tracking-tight text-white uppercase cursor-default select-none"
+            onDoubleClick={handleDoubleClick}
+          >
             Vibe Ventures
           </span>
           <div className="hidden md:flex items-center gap-8 text-white/80 font-bold uppercase text-sm tracking-wide">
@@ -32,14 +41,8 @@ const VibeVentures = () => {
               to="/thailand"
               className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
             >
-              Apply Now
+              Join Thailand
             </Link>
-            {/* Secret access to Vibe Hub - triple click to access */}
-            <Link
-              to="/app"
-              className="w-2 h-2 opacity-0 hover:opacity-10 transition-opacity"
-              aria-label="Hub access"
-            />
           </div>
         </div>
       </nav>
