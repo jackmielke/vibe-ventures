@@ -12,18 +12,10 @@ interface AppTile {
 
 const apps: AppTile[] = [
   {
-    id: "communities",
-    name: "Communities",
-    description: "Browse all residencies",
-    icon: <Globe className="w-7 h-7" />,
-    href: "/app/communities",
-    gradient: "from-violet-400 to-purple-600"
-  },
-  {
     id: "team",
     name: "Team",
     description: "Manage members and profiles",
-    icon: <Users className="w-7 h-7" />,
+    icon: <Users className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/members",
     gradient: "from-cyan-400 to-cyan-600"
   },
@@ -31,7 +23,7 @@ const apps: AppTile[] = [
     id: "applications",
     name: "Applications",
     description: "Review and manage submissions",
-    icon: <FileText className="w-7 h-7" />,
+    icon: <FileText className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/applications",
     gradient: "from-purple-400 to-purple-600"
   },
@@ -39,7 +31,7 @@ const apps: AppTile[] = [
     id: "events",
     name: "Events",
     description: "Schedule and manage events",
-    icon: <Calendar className="w-7 h-7" />,
+    icon: <Calendar className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/events",
     gradient: "from-orange-400 to-orange-600"
   },
@@ -47,7 +39,7 @@ const apps: AppTile[] = [
     id: "gallery",
     name: "Gallery",
     description: "Upload and organize photos",
-    icon: <Image className="w-7 h-7" />,
+    icon: <Image className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/gallery",
     gradient: "from-pink-400 to-pink-600"
   },
@@ -55,7 +47,7 @@ const apps: AppTile[] = [
     id: "blog",
     name: "Blog",
     description: "Posts and newsletter",
-    icon: <BookOpen className="w-7 h-7" />,
+    icon: <BookOpen className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/blog",
     gradient: "from-blue-400 to-blue-600"
   },
@@ -63,7 +55,7 @@ const apps: AppTile[] = [
     id: "analytics",
     name: "Analytics",
     description: "Insights and reports",
-    icon: <BarChart3 className="w-7 h-7" />,
+    icon: <BarChart3 className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/analytics",
     gradient: "from-green-400 to-green-600"
   },
@@ -71,7 +63,7 @@ const apps: AppTile[] = [
     id: "portfolio",
     name: "Portfolio",
     description: "Community projects",
-    icon: <Star className="w-7 h-7" />,
+    icon: <Star className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/portfolio",
     gradient: "from-amber-400 to-amber-600"
   },
@@ -79,15 +71,23 @@ const apps: AppTile[] = [
     id: "settings",
     name: "Settings",
     description: "Hub configuration",
-    icon: <Settings className="w-7 h-7" />,
+    icon: <Settings className="w-5 h-5 md:w-7 md:h-7" />,
     href: "/app/settings",
     gradient: "from-gray-400 to-gray-600"
+  },
+  {
+    id: "communities",
+    name: "Communities",
+    description: "Browse all residencies",
+    icon: <Globe className="w-5 h-5 md:w-7 md:h-7" />,
+    href: "/app/communities",
+    gradient: "from-violet-400 to-purple-600"
   }
 ];
 export function VibeHubHome() {
   return <div className="w-full">
-      {/* App Grid - 3 columns like reference */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 lg:gap-6">
+      {/* App Grid - 4 columns on mobile, 3 on desktop */}
+      <div className="grid grid-cols-4 md:grid-cols-3 gap-3 md:gap-4 lg:gap-6">
         {apps.map(app => <AppTile key={app.id} app={app} />)}
       </div>
     </div>;
@@ -97,10 +97,10 @@ function AppTile({
 }: {
   app: AppTile;
 }) {
-  return <Link to={app.href} className="flex flex-col items-center text-center group p-6 lg:p-8 rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-200">
-      {/* Icon Container - larger like reference */}
+  return <Link to={app.href} className="flex flex-col items-center text-center group p-2 md:p-6 lg:p-8 rounded-xl md:rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-200">
+      {/* Icon Container - smaller on mobile */}
       <div className={`
-          w-16 h-16 lg:w-20 lg:h-20 rounded-2xl
+          w-10 h-10 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-xl md:rounded-2xl
           bg-gradient-to-br ${app.gradient}
           flex items-center justify-center
           text-white shadow-lg
@@ -110,13 +110,13 @@ function AppTile({
         {app.icon}
       </div>
       
-      {/* Name - uppercase like reference */}
-      <span className="mt-5 text-sm lg:text-base font-semibold text-white uppercase tracking-wide">
+      {/* Name - smaller on mobile */}
+      <span className="mt-2 md:mt-5 text-[10px] md:text-sm lg:text-base font-semibold text-white uppercase tracking-wide">
         {app.name}
       </span>
 
-      {/* Description */}
-      <span className="mt-2 text-xs lg:text-sm text-white/40 leading-relaxed">
+      {/* Description - hidden on mobile */}
+      <span className="hidden md:block mt-2 text-xs lg:text-sm text-white/40 leading-relaxed">
         {app.description}
       </span>
     </Link>;
