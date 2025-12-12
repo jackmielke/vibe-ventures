@@ -65,16 +65,16 @@ export function CommunitiesManager() {
     });
   };
 
-  const getStatusColor = (status: string) => {
+  const getStatusStyles = (status: string) => {
     switch (status) {
       case "upcoming":
-        return "bg-amber-500/20 text-amber-400 border-amber-500/30";
+        return "bg-lime-400 text-black border-black";
       case "active":
-        return "bg-green-500/20 text-green-400 border-green-500/30";
+        return "bg-cyan-400 text-black border-black";
       case "completed":
-        return "bg-white/10 text-white/60 border-white/20";
+        return "bg-white text-black border-black";
       default:
-        return "bg-white/10 text-white/50 border-white/20";
+        return "bg-white text-black border-black";
     }
   };
 
@@ -93,8 +93,8 @@ export function CommunitiesManager() {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h2 className="text-xl font-semibold text-white">Communities</h2>
-        <p className="text-sm text-white/50">
+        <h2 className="text-xl font-black text-black uppercase">Communities</h2>
+        <p className="text-sm text-black/50">
           All Vibe Ventures residencies and events
         </p>
       </div>
@@ -104,7 +104,7 @@ export function CommunitiesManager() {
         {sortedCommunities.map((community) => (
           <Card
             key={community.id}
-            className="bg-white/5 border-white/10 hover:bg-white/[0.07] transition-all overflow-hidden group"
+            className="bg-white border-4 border-black hover:translate-x-1 hover:-translate-y-1 hover:shadow-[4px_4px_0_0_#000] transition-all overflow-hidden group"
           >
             {/* Cover Image */}
             {community.coverImage && (
@@ -114,7 +114,7 @@ export function CommunitiesManager() {
                   alt={community.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white/90 to-transparent" />
               </div>
             )}
 
@@ -122,22 +122,21 @@ export function CommunitiesManager() {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-semibold text-white truncate">
+                    <h3 className="font-black text-black truncate">
                       {community.name}
                     </h3>
                     <Badge
-                      variant="outline"
-                      className={`text-xs ${getStatusColor(community.status)}`}
+                      className={`text-xs border-2 font-bold uppercase ${getStatusStyles(community.status)}`}
                     >
                       {community.status}
                     </Badge>
                   </div>
                   
-                  <p className="text-sm text-white/50 line-clamp-2 mb-3">
+                  <p className="text-sm text-black/50 line-clamp-2 mb-3">
                     {community.description}
                   </p>
 
-                  <div className="flex items-center gap-4 text-xs text-white/40">
+                  <div className="flex items-center gap-4 text-xs text-black/40">
                     <span className="flex items-center gap-1">
                       <MapPin className="h-3 w-3" />
                       {community.location}
@@ -152,7 +151,7 @@ export function CommunitiesManager() {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="shrink-0 h-8 w-8 text-white/40 hover:text-amber-400 hover:bg-white/5"
+                  className="shrink-0 h-8 w-8 text-black/40 hover:text-amber-500 hover:bg-amber-100"
                   onClick={(e) => {
                     e.preventDefault();
                     toggleFavorite(community.id);
@@ -166,10 +165,10 @@ export function CommunitiesManager() {
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/10">
+              <div className="flex items-center justify-between mt-4 pt-3 border-t-2 border-black/10">
                 <Link
                   to={`/app/members?community=${community.id}`}
-                  className="text-xs text-cyan-400 hover:text-cyan-300 flex items-center gap-1"
+                  className="text-xs text-cyan-600 hover:text-cyan-700 font-bold flex items-center gap-1"
                 >
                   View Members
                   <ChevronRight className="h-3 w-3" />

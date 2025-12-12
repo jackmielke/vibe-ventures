@@ -105,7 +105,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-3">
             <button 
               onClick={() => navigate("/app/settings")}
-              className="w-9 h-9 border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors"
+              className="w-9 h-9 rounded-full border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors"
             >
               {avatarUrl ? (
                 <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
@@ -152,11 +152,11 @@ export default function App() {
 function ComingSoon({ title, icon }: { title: string; icon: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20">
-      <div className="w-20 h-20 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6">
+      <div className="w-20 h-20 border-4 border-black bg-white flex items-center justify-center mb-6">
         <span className="text-4xl">{icon}</span>
       </div>
-      <h2 className="text-xl font-semibold text-white mb-2">{title}</h2>
-      <p className="text-white/40">Coming soon...</p>
+      <h2 className="text-xl font-black text-black uppercase mb-2">{title}</h2>
+      <p className="text-black/50">Coming soon...</p>
     </div>
   );
 }
