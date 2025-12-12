@@ -9,6 +9,7 @@ import { EventsManager } from "@/components/app/EventsManager";
 import { BlogManager } from "@/components/app/BlogManager";
 import { CommunitiesManager } from "@/components/app/CommunitiesManager";
 import { PortfolioManager } from "@/components/app/PortfolioManager";
+import { NotesManager } from "@/components/app/NotesManager";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -140,6 +141,7 @@ export default function App() {
         <Route path="/applications" element={<ApplicationsManager />} />
         <Route path="/events" element={<EventsManager />} />
         <Route path="/members" element={<TeamManager />} />
+        <Route path="/notes" element={<NotesManager />} />
         <Route path="/blog" element={<BlogManager />} />
         <Route path="/gallery" element={<ComingSoon title="Gallery" icon="🖼️" />} />
         <Route path="/analytics" element={<ComingSoon title="Analytics" icon="📊" />} />
