@@ -86,9 +86,9 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className={`min-h-screen ${isHomePage ? 'bg-[#f5f5f0] text-black' : 'bg-black text-white'}`}>
-      {/* Shooting stars only on sub-pages */}
-      {!isHomePage && <ShootingStars />}
+    <div className="min-h-screen bg-black text-white">
+      {/* Shooting stars on all pages */}
+      <ShootingStars />
       
       <OfflineIndicator />
       
