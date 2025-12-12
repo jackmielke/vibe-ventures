@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { useNavigate, Routes, Route, Navigate } from "react-router-dom";
 import { useUserRole } from "@/hooks/use-user-role";
 import { OfflineIndicator } from "@/components/app/OfflineIndicator";
@@ -16,9 +17,23 @@ import { Skeleton } from "@/components/ui/skeleton";
 import vibeHubLogo from "@/assets/vibe-hub-logo.png";
 
 function AppLayout({ children }: { children: React.ReactNode }) {
-  const { session, role, isLoading } = useUserRole();
+  const { session, isLoading } = useUserRole();
   const navigate = useNavigate();
-  
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
+
+  // Fetch user profile for avatar
+  useEffect(() => {
+    if (session?.user?.id) {
+      supabase
+        .from("users")
+        .select("avatar_url, profile_picture_url")
+        .eq("auth_user_id", session.user.id)
+        .maybeSingle()
+        .then(({ data }) => {
+          setAvatarUrl(data?.avatar_url || data?.profile_picture_url || null);
+        });
+    }
+  }, [session?.user?.id]);
 
   const handleSignOut = async () => {
     await supabase.auth.signOut();
@@ -91,19 +106,20 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             <h1 className="text-lg font-semibold">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-2">
-            {role && (
-              <span className="text-xs px-3 py-1 rounded-full bg-white/10 text-white/70 border border-white/10">
-                {role}
-              </span>
-            )}
-            <Button 
-              variant="ghost" 
-              size="icon" 
-              onClick={handleSignOut}
-              className="text-white/60 hover:text-white hover:bg-white/5"
+            <button 
+              onClick={() => navigate("/app/settings")}
+              className="w-8 h-8 rounded-full overflow-hidden border-2 border-white/20 hover:border-white/40 transition-colors"
             >
-              <LogOut className="h-5 w-5" />
-            </Button>
+              {avatarUrl ? (
+                <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
+              ) : (
+                <div className="w-full h-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
+                  <span className="text-xs font-medium text-white">
+                    {session?.user?.email?.charAt(0).toUpperCase() || "?"}
+                  </span>
+                </div>
+              )}
+            </button>
           </div>
         </div>
       </header>

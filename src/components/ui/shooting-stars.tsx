@@ -40,8 +40,8 @@ export function ShootingStars({ className = "" }: { className?: string }) {
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Spawn new stars occasionally
-      if (Math.random() < 0.02 && starsRef.current.length < 5) {
+      // Spawn new stars occasionally (reduced frequency)
+      if (Math.random() < 0.007 && starsRef.current.length < 3) {
         starsRef.current.push(createStar());
       }
 
