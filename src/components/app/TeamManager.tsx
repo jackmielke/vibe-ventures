@@ -11,7 +11,8 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { Plus, Mail, MessageCircle, Crown, User, Users } from "lucide-react";
+import { Plus, Mail, MessageCircle, Crown, User, Users, Pencil, X, Check } from "lucide-react";
+import { useUserRole } from "@/hooks/use-user-role";
 
 // Hardcoded Vibe Ventures communities
 const VIBE_COMMUNITIES = [
@@ -24,6 +25,9 @@ const VIBE_COMMUNITIES = [
     name: "Edge City Patagonia",
   },
 ];
+
+// Helper to strip @ from telegram username
+const sanitizeTelegramUsername = (value: string) => value.replace(/@/g, "").trim();
 
 interface TeamMember {
   id: string;
@@ -44,6 +48,7 @@ interface TeamMember {
 export function TeamManager() {
   const [searchParams, setSearchParams] = useSearchParams();
   const communityParam = searchParams.get("community");
+  const { isAdmin } = useUserRole();
   
   const [selectedCommunity, setSelectedCommunity] = useState(
     communityParam && VIBE_COMMUNITIES.find(c => c.id === communityParam)
@@ -56,6 +61,15 @@ export function TeamManager() {
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({
+    name: "",
+    email: "",
+    bio: "",
+    headline: "",
+    telegram_username: "",
+    role: "member",
+  });
   
   // New member form state
   const [newMember, setNewMember] = useState({
@@ -134,7 +148,7 @@ export function TeamManager() {
           email: newMember.email,
           bio: newMember.bio || null,
           headline: newMember.headline || null,
-          telegram_username: newMember.telegram_username || null,
+          telegram_username: sanitizeTelegramUsername(newMember.telegram_username) || null,
           universal_id: crypto.randomUUID().slice(0, 8),
         })
         .select()
@@ -167,6 +181,65 @@ export function TeamManager() {
     } catch (error: any) {
       console.error("Error adding member:", error);
       toast.error(error.message || "Failed to add member");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleStartEdit = () => {
+    if (selectedMember) {
+      setEditForm({
+        name: selectedMember.name || "",
+        email: selectedMember.email || "",
+        bio: selectedMember.bio || "",
+        headline: selectedMember.headline || "",
+        telegram_username: selectedMember.telegram_username || "",
+        role: selectedMember.role,
+      });
+      setIsEditing(true);
+    }
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+  };
+
+  const handleSaveEdit = async () => {
+    if (!selectedMember) return;
+    
+    setIsSubmitting(true);
+    try {
+      // Update user record
+      const { error: userError } = await supabase
+        .from("users")
+        .update({
+          name: editForm.name,
+          email: editForm.email,
+          bio: editForm.bio || null,
+          headline: editForm.headline || null,
+          telegram_username: sanitizeTelegramUsername(editForm.telegram_username) || null,
+        })
+        .eq("id", selectedMember.user_id);
+
+      if (userError) throw userError;
+
+      // Update member role if changed
+      if (editForm.role !== selectedMember.role) {
+        const { error: memberError } = await supabase
+          .from("community_members")
+          .update({ role: editForm.role })
+          .eq("id", selectedMember.id);
+
+        if (memberError) throw memberError;
+      }
+
+      toast.success("Member updated!");
+      setIsEditing(false);
+      setSelectedMember(null);
+      fetchMembers();
+    } catch (error: any) {
+      console.error("Error updating member:", error);
+      toast.error(error.message || "Failed to update member");
     } finally {
       setIsSubmitting(false);
     }
@@ -300,13 +373,16 @@ export function TeamManager() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="telegram">Telegram Username</Label>
-                <Input
-                  id="telegram"
-                  placeholder="@username"
-                  value={newMember.telegram_username}
-                  onChange={(e) => setNewMember({ ...newMember, telegram_username: e.target.value })}
-                  className="bg-white/5 border-white/20"
-                />
+                <div className="relative">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50">@</span>
+                  <Input
+                    id="telegram"
+                    placeholder="username"
+                    value={newMember.telegram_username}
+                    onChange={(e) => setNewMember({ ...newMember, telegram_username: sanitizeTelegramUsername(e.target.value) })}
+                    className="bg-white/5 border-white/20 pl-8"
+                  />
+                </div>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="role">Role</Label>
@@ -400,10 +476,20 @@ export function TeamManager() {
       </div>
 
       {/* Member Detail Dialog */}
-      <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
+      <Dialog open={!!selectedMember} onOpenChange={(open) => { if (!open) { setSelectedMember(null); setIsEditing(false); } }}>
         <DialogContent className="bg-zinc-900 border-white/10 text-white max-w-md">
-          {selectedMember && (
+          {selectedMember && !isEditing && (
             <>
+              {isAdmin && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute top-4 right-12 text-white/50 hover:text-white hover:bg-white/10"
+                  onClick={handleStartEdit}
+                >
+                  <Pencil className="h-4 w-4" />
+                </Button>
+              )}
               <div className="flex flex-col items-center text-center pt-4">
                 <Avatar className="h-24 w-24 border-4 border-white/10 mb-4">
                   <AvatarImage 
@@ -456,6 +542,102 @@ export function TeamManager() {
               <p className="text-xs text-white/30 text-center mt-4">
                 Joined {new Date(selectedMember.joined_at).toLocaleDateString()}
               </p>
+            </>
+          )}
+          
+          {selectedMember && isEditing && (
+            <>
+              <DialogHeader>
+                <DialogTitle>Edit Member</DialogTitle>
+              </DialogHeader>
+              <div className="space-y-4 pt-4">
+                <div className="space-y-2">
+                  <Label htmlFor="edit-name">Name</Label>
+                  <Input
+                    id="edit-name"
+                    value={editForm.name}
+                    onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                    className="bg-white/5 border-white/20"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-email">Email</Label>
+                  <Input
+                    id="edit-email"
+                    type="email"
+                    value={editForm.email}
+                    onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
+                    className="bg-white/5 border-white/20"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-headline">Headline</Label>
+                  <Input
+                    id="edit-headline"
+                    value={editForm.headline}
+                    onChange={(e) => setEditForm({ ...editForm, headline: e.target.value })}
+                    className="bg-white/5 border-white/20"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-bio">Bio</Label>
+                  <Textarea
+                    id="edit-bio"
+                    value={editForm.bio}
+                    onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
+                    className="bg-white/5 border-white/20 resize-none"
+                    rows={3}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-telegram">Telegram Username</Label>
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-white/50">@</span>
+                    <Input
+                      id="edit-telegram"
+                      placeholder="username"
+                      value={editForm.telegram_username}
+                      onChange={(e) => setEditForm({ ...editForm, telegram_username: sanitizeTelegramUsername(e.target.value) })}
+                      className="bg-white/5 border-white/20 pl-8"
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="edit-role">Role</Label>
+                  <Select
+                    value={editForm.role}
+                    onValueChange={(value) => setEditForm({ ...editForm, role: value })}
+                  >
+                    <SelectTrigger className="bg-white/5 border-white/20">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="bg-zinc-900 border-white/10">
+                      <SelectItem value="member">Member</SelectItem>
+                      <SelectItem value="moderator">Moderator</SelectItem>
+                      <SelectItem value="admin">Admin</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex gap-2 pt-2">
+                  <Button
+                    variant="outline"
+                    onClick={handleCancelEdit}
+                    className="flex-1 border-white/20 text-white hover:bg-white/10"
+                    disabled={isSubmitting}
+                  >
+                    <X className="h-4 w-4 mr-2" />
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleSaveEdit}
+                    className="flex-1 bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-90"
+                    disabled={isSubmitting}
+                  >
+                    <Check className="h-4 w-4 mr-2" />
+                    {isSubmitting ? "Saving..." : "Save"}
+                  </Button>
+                </div>
+              </div>
             </>
           )}
         </DialogContent>
