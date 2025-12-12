@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Users, FileText, Calendar, Image, BarChart3, Settings, Bot, Wallet, BookOpen, Star, Globe } from "lucide-react";
+import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe } from "lucide-react";
 
 interface AppTile {
   id: string;
@@ -7,117 +7,129 @@ interface AppTile {
   description: string;
   icon: React.ReactNode;
   href: string;
-  gradient: string;
+  color: string;
 }
 
 const apps: AppTile[] = [
   {
     id: "team",
     name: "Team",
-    description: "Manage members and profiles",
-    icon: <Users className="w-5 h-5 md:w-7 md:h-7" />,
+    description: "Members & profiles",
+    icon: <Users className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/members",
-    gradient: "from-cyan-400 to-cyan-600"
+    color: "bg-cyan-400 text-black"
   },
   {
     id: "applications",
-    name: "Applications",
-    description: "Review and manage submissions",
-    icon: <FileText className="w-5 h-5 md:w-7 md:h-7" />,
+    name: "Apps",
+    description: "Review submissions",
+    icon: <FileText className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/applications",
-    gradient: "from-purple-400 to-purple-600"
+    color: "bg-purple-400 text-black"
   },
   {
     id: "events",
     name: "Events",
-    description: "Schedule and manage events",
-    icon: <Calendar className="w-5 h-5 md:w-7 md:h-7" />,
+    description: "Schedule & manage",
+    icon: <Calendar className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/events",
-    gradient: "from-orange-400 to-orange-600"
+    color: "bg-orange-400 text-black"
   },
   {
     id: "gallery",
     name: "Gallery",
-    description: "Upload and organize photos",
-    icon: <Image className="w-5 h-5 md:w-7 md:h-7" />,
+    description: "Photos & media",
+    icon: <Image className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/gallery",
-    gradient: "from-pink-400 to-pink-600"
+    color: "bg-pink-400 text-black"
   },
   {
     id: "blog",
     name: "Blog",
-    description: "Posts and newsletter",
-    icon: <BookOpen className="w-5 h-5 md:w-7 md:h-7" />,
+    description: "Posts & newsletter",
+    icon: <BookOpen className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/blog",
-    gradient: "from-blue-400 to-blue-600"
+    color: "bg-blue-400 text-black"
   },
   {
     id: "analytics",
-    name: "Analytics",
-    description: "Insights and reports",
-    icon: <BarChart3 className="w-5 h-5 md:w-7 md:h-7" />,
+    name: "Stats",
+    description: "Insights & reports",
+    icon: <BarChart3 className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/analytics",
-    gradient: "from-green-400 to-green-600"
+    color: "bg-lime-400 text-black"
   },
   {
     id: "portfolio",
     name: "Portfolio",
     description: "Community projects",
-    icon: <Star className="w-5 h-5 md:w-7 md:h-7" />,
+    icon: <Star className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/portfolio",
-    gradient: "from-amber-400 to-amber-600"
+    color: "bg-amber-400 text-black"
   },
   {
     id: "settings",
     name: "Settings",
-    description: "Hub configuration",
-    icon: <Settings className="w-5 h-5 md:w-7 md:h-7" />,
+    description: "Hub config",
+    icon: <Settings className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/settings",
-    gradient: "from-gray-400 to-gray-600"
+    color: "bg-gray-300 text-black"
   },
   {
     id: "communities",
-    name: "Communities",
-    description: "Browse all residencies",
-    icon: <Globe className="w-5 h-5 md:w-7 md:h-7" />,
+    name: "Hubs",
+    description: "All residencies",
+    icon: <Globe className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/communities",
-    gradient: "from-violet-400 to-purple-600"
+    color: "bg-violet-400 text-black"
   }
 ];
+
 export function VibeHubHome() {
-  return <div className="w-full">
-      {/* App Grid - 4 columns on mobile, 3 on desktop */}
-      <div className="grid grid-cols-4 md:grid-cols-3 gap-3 md:gap-4 lg:gap-6">
+  return (
+    <div className="w-full">
+      {/* Neo-brutalist grid */}
+      <div className="grid grid-cols-3 md:grid-cols-3 gap-3 md:gap-4">
         {apps.map(app => <AppTile key={app.id} app={app} />)}
       </div>
-    </div>;
+    </div>
+  );
 }
-function AppTile({
-  app
-}: {
-  app: AppTile;
-}) {
-  return <Link to={app.href} className="flex flex-col items-center text-center group p-3 md:p-6 lg:p-8 md:rounded-2xl md:bg-white/[0.03] md:border md:border-white/10 md:hover:bg-white/[0.06] md:hover:border-white/20 transition-all duration-200">
-      {/* Icon Container - bigger on mobile, no container border */}
-      <div className={`
-          w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-2xl
-          bg-gradient-to-br ${app.gradient}
-          flex items-center justify-center
-          text-white shadow-lg
-          transition-transform duration-200
-          group-hover:scale-105
-        `}>
-        {app.icon}
-      </div>
-      
-      {/* Name */}
-      <span className="mt-2 md:mt-5 text-[11px] md:text-sm lg:text-base font-medium md:font-semibold text-white/80 md:text-white uppercase tracking-wide">
-        {app.name}
-      </span>
 
-      {/* Description - hidden on mobile */}
-      <span className="hidden md:block mt-2 text-xs lg:text-sm text-white/40 leading-relaxed">
-        {app.description}
-      </span>
-    </Link>;
+function AppTile({ app }: { app: AppTile }) {
+  return (
+    <Link 
+      to={app.href} 
+      className="group relative"
+    >
+      {/* Shadow layer */}
+      <div className="absolute inset-0 bg-black translate-x-1 translate-y-1 md:translate-x-2 md:translate-y-2" />
+      
+      {/* Main card */}
+      <div className={`
+        relative ${app.color}
+        border-2 md:border-3 border-black
+        p-3 md:p-5
+        flex flex-col items-center text-center
+        transition-transform duration-100
+        group-hover:-translate-x-0.5 group-hover:-translate-y-0.5
+        group-active:translate-x-1 group-active:translate-y-1
+      `}>
+        {/* Icon */}
+        <div className="mb-2 md:mb-3">
+          {app.icon}
+        </div>
+        
+        {/* Name */}
+        <span className="text-xs md:text-sm font-black uppercase tracking-tight leading-tight">
+          {app.name}
+        </span>
+
+        {/* Description - hidden on mobile */}
+        <span className="hidden md:block mt-1 text-[10px] font-medium opacity-70 leading-tight">
+          {app.description}
+        </span>
+      </div>
+    </Link>
+  );
 }

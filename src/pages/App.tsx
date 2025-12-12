@@ -86,35 +86,32 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white">
-      <ShootingStars />
+    <div className="min-h-screen bg-[#f5f5f0] text-black">
       <OfflineIndicator />
       
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-black/80 backdrop-blur-xl border-b border-white/5">
-        <div className="flex items-center justify-between px-6 lg:px-12 h-14">
+      {/* Neo-brutalist Header */}
+      <header className="sticky top-0 z-30 bg-black border-b-4 border-black">
+        <div className="flex items-center justify-between px-4 md:px-8 h-14">
           <button 
             onClick={() => navigate("/app")}
             onDoubleClick={() => navigate("/")}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
           >
-            <img 
-              src={vibeHubLogo} 
-              alt="Vibe Hub" 
-              className="w-8 h-8 rounded-lg object-cover"
-            />
-            <h1 className="text-lg font-semibold">Vibe Hub</h1>
+            <div className="w-8 h-8 bg-cyan-400 border-2 border-white flex items-center justify-center">
+              <span className="text-black font-black text-sm">VH</span>
+            </div>
+            <h1 className="text-white text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
           </button>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <button 
               onClick={() => navigate("/app/settings")}
-              className="w-8 h-8 rounded-full overflow-hidden border-2 border-white/20 hover:border-white/40 transition-colors"
+              className="w-9 h-9 border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors"
             >
               {avatarUrl ? (
                 <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
-                  <span className="text-xs font-medium text-white">
+                <div className="w-full h-full bg-lime-400 flex items-center justify-center">
+                  <span className="text-xs font-black text-black">
                     {session?.user?.email?.charAt(0).toUpperCase() || "?"}
                   </span>
                 </div>
@@ -125,7 +122,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="w-full px-6 lg:px-12 py-6 relative z-10">
+      <main className="w-full px-4 md:px-8 py-6 relative z-10">
         {children}
       </main>
     </div>
