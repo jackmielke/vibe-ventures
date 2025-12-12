@@ -97,10 +97,10 @@ function AppTile({
 }: {
   app: AppTile;
 }) {
-  return <Link to={app.href} className="flex flex-col items-center text-center group p-2 md:p-6 lg:p-8 rounded-xl md:rounded-2xl bg-white/[0.03] border border-white/10 hover:bg-white/[0.06] hover:border-white/20 transition-all duration-200">
-      {/* Icon Container - smaller on mobile */}
+  return <Link to={app.href} className="flex flex-col items-center text-center group p-3 md:p-6 lg:p-8 md:rounded-2xl md:bg-white/[0.03] md:border md:border-white/10 md:hover:bg-white/[0.06] md:hover:border-white/20 transition-all duration-200">
+      {/* Icon Container - bigger on mobile, no container border */}
       <div className={`
-          w-10 h-10 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-xl md:rounded-2xl
+          w-14 h-14 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-2xl
           bg-gradient-to-br ${app.gradient}
           flex items-center justify-center
           text-white shadow-lg
@@ -110,8 +110,8 @@ function AppTile({
         {app.icon}
       </div>
       
-      {/* Name - smaller on mobile */}
-      <span className="mt-2 md:mt-5 text-[10px] md:text-sm lg:text-base font-semibold text-white uppercase tracking-wide">
+      {/* Name */}
+      <span className="mt-2 md:mt-5 text-[11px] md:text-sm lg:text-base font-medium md:font-semibold text-white/80 md:text-white uppercase tracking-wide">
         {app.name}
       </span>
 
