@@ -72,6 +72,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="flex items-center justify-between px-6 lg:px-12 h-14">
           <button 
             onClick={() => navigate("/app")}
+            onDoubleClick={() => navigate("/")}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
           >
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
