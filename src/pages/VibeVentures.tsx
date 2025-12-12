@@ -308,170 +308,210 @@ const VibeVentures = () => {
             Two paths converging into one movement
           </motion.p>
 
-          {/* Mobile Tree Layout */}
-          <div className="md:hidden relative">
-            {/* Central trunk line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-transparent via-white/40 to-white/40 -translate-x-1/2" />
-            
-            {/* Jack's Branch (left) */}
-            <motion.div className="relative mb-8" initial={{
-            opacity: 0,
-            x: -20
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }}>
-              <div className="flex items-start gap-4">
-                <div className="flex-1 text-right pr-4">
-                  <div className="inline-block px-3 py-1 bg-accent text-black font-black text-xs uppercase tracking-wide mb-2">
+          {/* Mobile Tree Layout - Optimized */}
+          <div className="md:hidden relative px-2">
+            {/* Two Branches Side by Side */}
+            <div className="flex gap-2 mb-6">
+              {/* Jack's Path - Left */}
+              <motion.div 
+                className="flex-1 relative"
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+              >
+                {/* Branch line */}
+                <div className="absolute right-0 top-4 bottom-0 w-0.5 bg-gradient-to-b from-accent via-accent to-accent/30" />
+                
+                <div className="pr-3">
+                  <div className="inline-block px-2 py-1 bg-accent text-black font-black text-[10px] uppercase tracking-wide mb-3">
                     Jack's Path
                   </div>
                   <div className="space-y-3">
-                    <div>
-                      <span className="text-accent/80 font-bold text-xs">2024</span>
-                      <p className="text-white font-bold text-sm">Edge City Denver</p>
-                    </div>
-                    <div>
-                      <span className="text-accent/80 font-bold text-xs">2024</span>
-                      <p className="text-white font-bold text-sm">Edge City Lanna</p>
-                    </div>
+                    <motion.div 
+                      className="relative"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.1 }}
+                    >
+                      <div className="absolute right-0 top-1/2 w-2 h-2 bg-accent rounded-full -translate-y-1/2 translate-x-[calc(100%+0.125rem)]" />
+                      <span className="text-accent/80 font-bold text-[10px] block">2024</span>
+                      <p className="text-white font-bold text-xs leading-tight">Edge City Denver</p>
+                    </motion.div>
+                    <motion.div 
+                      className="relative"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <div className="absolute right-0 top-1/2 w-2 h-2 bg-accent rounded-full -translate-y-1/2 translate-x-[calc(100%+0.125rem)]" />
+                      <span className="text-accent/80 font-bold text-[10px] block">2024</span>
+                      <p className="text-white font-bold text-xs leading-tight">Edge City Lanna</p>
+                    </motion.div>
                   </div>
                 </div>
-                {/* Branch connector */}
-                <div className="relative flex flex-col items-center">
-                  <div className="w-4 h-4 bg-accent rounded-full border-2 border-black z-10" />
-                  <div className="w-1 h-20 bg-accent/50" />
-                  <div className="w-8 h-1 bg-accent absolute top-2 -left-4" />
-                </div>
-                <div className="flex-1" />
-              </div>
-            </motion.div>
+              </motion.div>
 
-            {/* Mariella's Branch (right) */}
-            <motion.div className="relative mb-8" initial={{
-            opacity: 0,
-            x: 20
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.1
-          }}>
-              <div className="flex items-start gap-4">
-                <div className="flex-1" />
-                {/* Branch connector */}
-                <div className="relative flex flex-col items-center">
-                  <div className="w-4 h-4 bg-secondary rounded-full border-2 border-black z-10" />
-                  <div className="w-1 h-20 bg-secondary/50" />
-                  <div className="w-8 h-1 bg-secondary absolute top-2 -right-4" />
-                </div>
-                <div className="flex-1 text-left pl-4">
-                  <div className="inline-block px-3 py-1 bg-secondary text-black font-black text-xs uppercase tracking-wide mb-2">
+              {/* Mariella's Path - Right */}
+              <motion.div 
+                className="flex-1 relative"
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+              >
+                {/* Branch line */}
+                <div className="absolute left-0 top-4 bottom-0 w-0.5 bg-gradient-to-b from-secondary via-secondary to-secondary/30" />
+                
+                <div className="pl-3">
+                  <div className="inline-block px-2 py-1 bg-secondary text-black font-black text-[10px] uppercase tracking-wide mb-3">
                     Mariella's Path
                   </div>
                   <div className="space-y-3">
-                    <div>
-                      <span className="text-secondary font-bold text-xs">2025</span>
-                      <p className="text-white font-bold text-sm">Edge City Austin</p>
-                    </div>
-                    <div>
-                      <span className="text-secondary font-bold text-xs">2024-25</span>
-                      <p className="text-white font-bold text-sm">Epic Adventures</p>
-                    </div>
+                    <motion.div 
+                      className="relative"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.2 }}
+                    >
+                      <div className="absolute left-0 top-1/2 w-2 h-2 bg-secondary rounded-full -translate-y-1/2 -translate-x-[calc(100%+0.125rem)]" />
+                      <span className="text-secondary font-bold text-[10px] block">2025</span>
+                      <p className="text-white font-bold text-xs leading-tight">Edge City Austin</p>
+                    </motion.div>
+                    <motion.div 
+                      className="relative"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.3 }}
+                    >
+                      <div className="absolute left-0 top-1/2 w-2 h-2 bg-secondary rounded-full -translate-y-1/2 -translate-x-[calc(100%+0.125rem)]" />
+                      <span className="text-secondary font-bold text-[10px] block">2024-25</span>
+                      <p className="text-white font-bold text-xs leading-tight">Epic Adventures</p>
+                    </motion.div>
                   </div>
                 </div>
-              </div>
+              </motion.div>
+            </div>
+
+            {/* Convergence SVG */}
+            <motion.div 
+              className="relative flex justify-center"
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+            >
+              <svg width="200" height="50" viewBox="0 0 200 50" className="overflow-visible">
+                {/* Left branch curve */}
+                <motion.path 
+                  d="M 50 0 Q 50 25 100 45" 
+                  stroke="hsl(var(--accent))" 
+                  strokeWidth="2" 
+                  fill="none"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.4 }}
+                />
+                {/* Right branch curve */}
+                <motion.path 
+                  d="M 150 0 Q 150 25 100 45" 
+                  stroke="hsl(var(--secondary))" 
+                  strokeWidth="2" 
+                  fill="none"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.5 }}
+                />
+                {/* Convergence point */}
+                <motion.circle 
+                  cx="100" 
+                  cy="45" 
+                  r="6" 
+                  fill="white"
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.7, type: "spring" }}
+                />
+              </svg>
             </motion.div>
 
-            {/* Convergence Point */}
-            <motion.div className="relative py-8" initial={{
-            opacity: 0,
-            scale: 0.8
-          }} whileInView={{
-            opacity: 1,
-            scale: 1
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.2
-          }}>
-              {/* Merge visual */}
-              <div className="absolute left-1/2 -translate-x-1/2 top-0">
-                <svg width="120" height="60" className="-ml-[60px]">
-                  <path d="M 20 0 Q 20 30 60 30" stroke="hsl(var(--accent))" strokeWidth="3" fill="none" />
-                  <path d="M 100 0 Q 100 30 60 30" stroke="hsl(var(--secondary))" strokeWidth="3" fill="none" />
-                  <path d="M 60 30 L 60 60" stroke="white" strokeWidth="4" fill="none" />
-                </svg>
+            {/* Edge Esmeralda - Convergence Point */}
+            <motion.div 
+              className="text-center py-4"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.6 }}
+            >
+              <div className="inline-block px-3 py-1 bg-white text-black font-black text-sm uppercase tracking-wide">
+                May 2025
               </div>
-              <div className="text-center pt-16">
-                <div className="inline-block px-4 py-2 bg-white text-black font-black text-lg uppercase tracking-wide">
-                  May 2025
-                </div>
-                <h3 className="text-2xl font-black text-white uppercase mt-3">
-                  Edge Esmeralda
-                </h3>
-                <p className="text-white/70 mt-2 text-sm px-4">
-                  Jack and Mariella meet. A shared vision emerges.
-                </p>
-              </div>
+              <h3 className="text-xl font-black text-white uppercase mt-2">
+                Edge Esmeralda
+              </h3>
+              <p className="text-white/60 text-xs mt-1">
+                Jack and Mariella meet. A shared vision emerges.
+              </p>
             </motion.div>
 
-            {/* Post-Convergence - Vertical Timeline */}
-            <div className="relative pt-4">
-              <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-white/40 -translate-x-1/2" />
+            {/* Post-Convergence Timeline */}
+            <div className="relative pt-2">
+              {/* Central trunk line */}
+              <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-white/40 -translate-x-1/2" />
               
-              <motion.div className="relative text-center py-6" initial={{
-              opacity: 0,
-              y: 20
-            }} whileInView={{
-              opacity: 1,
-              y: 0
-            }} viewport={{
-              once: true
-            }}>
-                <div className="absolute left-1/2 top-6 w-4 h-4 bg-primary rounded-full -translate-x-1/2 border-2 border-black z-10" />
-                <div className="pt-8">
-                  <span className="inline-block px-3 py-1 bg-primary text-white font-black text-xs uppercase">Nov 2025</span>
-                  <h4 className="text-lg font-black text-white uppercase mt-2">Patagonia Residency</h4>
-                  <p className="text-white/60 text-sm mt-1 px-8">First Vibe Code Residency</p>
+              {/* Patagonia */}
+              <motion.div 
+                className="relative text-center py-4"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+              >
+                <div className="absolute left-1/2 top-4 w-3 h-3 bg-primary rounded-full -translate-x-1/2 z-10" />
+                <div className="pt-6">
+                  <span className="inline-block px-2 py-0.5 bg-primary text-white font-black text-[10px] uppercase">Nov 2025</span>
+                  <h4 className="text-sm font-black text-white uppercase mt-1">Patagonia Residency</h4>
+                  <p className="text-white/50 text-[10px] mt-0.5">First Vibe Code Residency</p>
                 </div>
               </motion.div>
 
-              <motion.div className="relative text-center py-6" initial={{
-              opacity: 0,
-              y: 20
-            }} whileInView={{
-              opacity: 1,
-              y: 0
-            }} viewport={{
-              once: true
-            }}>
-                <div className="absolute left-1/2 top-6 w-4 h-4 bg-accent rounded-full -translate-x-1/2 border-2 border-black z-10" />
-                <div className="pt-8">
-                  <span className="inline-block px-3 py-1 bg-gradient-to-r from-accent to-secondary text-black font-black text-xs uppercase">2026</span>
-                  <h4 className="text-lg font-black text-white uppercase mt-2">Vibe Ventures</h4>
-                  <p className="text-white/60 text-sm mt-1 px-8">Thailand launch & Edge Esmeralda 2026</p>
+              {/* Vibe Ventures 2026 */}
+              <motion.div 
+                className="relative text-center py-4"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+              >
+                <div className="absolute left-1/2 top-4 w-3 h-3 bg-accent rounded-full -translate-x-1/2 z-10" />
+                <div className="pt-6">
+                  <span className="inline-block px-2 py-0.5 bg-gradient-to-r from-accent to-secondary text-black font-black text-[10px] uppercase">2026</span>
+                  <h4 className="text-sm font-black text-white uppercase mt-1">Vibe Ventures</h4>
+                  <p className="text-white/50 text-[10px] mt-0.5">Thailand launch & Edge Esmeralda 2026</p>
                 </div>
               </motion.div>
 
-              <motion.div className="relative text-center py-6" initial={{
-              opacity: 0,
-              y: 20
-            }} whileInView={{
-              opacity: 1,
-              y: 0
-            }} viewport={{
-              once: true
-            }}>
-                <div className="absolute left-1/2 top-6 w-4 h-4 bg-white/60 rounded-full -translate-x-1/2 border-2 border-black z-10" />
-                <div className="pt-8">
-                  <span className="inline-block px-3 py-1 bg-white/20 text-white font-black text-xs uppercase border border-white/40">Future</span>
-                  <h4 className="text-lg font-black text-white uppercase mt-2">Global Expansion</h4>
-                  <p className="text-white/60 text-sm mt-1 px-8">Portugal, Japan, and beyond</p>
+              {/* Future */}
+              <motion.div 
+                className="relative text-center py-4"
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+              >
+                <div className="absolute left-1/2 top-4 w-3 h-3 bg-white/50 rounded-full -translate-x-1/2 z-10" />
+                <div className="pt-6">
+                  <span className="inline-block px-2 py-0.5 bg-white/20 text-white font-black text-[10px] uppercase border border-white/30">Future</span>
+                  <h4 className="text-sm font-black text-white uppercase mt-1">Global Expansion</h4>
+                  <p className="text-white/50 text-[10px] mt-0.5">Portugal, Japan, and beyond</p>
                 </div>
               </motion.div>
             </div>
