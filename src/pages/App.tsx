@@ -6,6 +6,7 @@ import { ApplicationsManager } from "@/components/app/ApplicationsManager";
 import { TeamManager } from "@/components/app/TeamManager";
 import { EventsManager } from "@/components/app/EventsManager";
 import { BlogManager } from "@/components/app/BlogManager";
+import { CommunitiesManager } from "@/components/app/CommunitiesManager";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -111,12 +112,14 @@ export default function App() {
     <AppLayout>
       <Routes>
         <Route path="/" element={<VibeHubHome />} />
+        <Route path="/communities" element={<CommunitiesManager />} />
         <Route path="/applications" element={<ApplicationsManager />} />
         <Route path="/events" element={<EventsManager />} />
         <Route path="/members" element={<TeamManager />} />
         <Route path="/blog" element={<BlogManager />} />
         <Route path="/gallery" element={<ComingSoon title="Gallery" icon="🖼️" />} />
         <Route path="/analytics" element={<ComingSoon title="Analytics" icon="📊" />} />
+        <Route path="/portfolio" element={<ComingSoon title="Portfolio" icon="⭐" />} />
         <Route path="/settings" element={<ComingSoon title="Settings" icon="⚙️" />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Routes>

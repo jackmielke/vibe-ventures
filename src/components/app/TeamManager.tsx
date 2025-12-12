@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,9 +11,19 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { Plus, Mail, MessageCircle, Crown, User, Users } from "lucide-react";
+import { Plus, Mail, MessageCircle, Crown, User, Users, ChevronDown } from "lucide-react";
 
-const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
+// Hardcoded Vibe Ventures communities
+const VIBE_COMMUNITIES = [
+  {
+    id: "4202857f-13fd-4407-8906-3f8ffe63e510",
+    name: "Vibe Code Residency",
+  },
+  {
+    id: "f6850f7e-3744-4e3c-bac3-7fe63242ad42",
+    name: "Edge City Patagonia",
+  },
+];
 
 interface TeamMember {
   id: string;
@@ -31,6 +42,15 @@ interface TeamMember {
 }
 
 export function TeamManager() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const communityParam = searchParams.get("community");
+  
+  const [selectedCommunity, setSelectedCommunity] = useState(
+    communityParam && VIBE_COMMUNITIES.find(c => c.id === communityParam)
+      ? communityParam
+      : VIBE_COMMUNITIES[0].id
+  );
+  
   const [members, setMembers] = useState<TeamMember[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
@@ -49,7 +69,12 @@ export function TeamManager() {
 
   useEffect(() => {
     fetchMembers();
-  }, []);
+  }, [selectedCommunity]);
+
+  const handleCommunityChange = (communityId: string) => {
+    setSelectedCommunity(communityId);
+    setSearchParams({ community: communityId });
+  };
 
   const fetchMembers = async () => {
     setIsLoading(true);
@@ -63,7 +88,7 @@ export function TeamManager() {
             profile_picture_url, telegram_username
           )
         `)
-        .eq("community_id", COMMUNITY_ID)
+        .eq("community_id", selectedCommunity)
         .order("role", { ascending: false });
 
       if (error) throw error;
@@ -121,7 +146,7 @@ export function TeamManager() {
       const { error: memberError } = await supabase
         .from("community_members")
         .insert({
-          community_id: COMMUNITY_ID,
+          community_id: selectedCommunity,
           user_id: userData.id,
           role: newMember.role,
         });
@@ -198,9 +223,23 @@ export function TeamManager() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-xl font-semibold text-white">Team</h2>
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-3 mb-1">
+            <h2 className="text-xl font-semibold text-white">Team</h2>
+            <Select value={selectedCommunity} onValueChange={handleCommunityChange}>
+              <SelectTrigger className="w-auto max-w-[200px] bg-white/5 border-white/10 text-white text-sm h-8">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-zinc-900 border-white/10">
+                {VIBE_COMMUNITIES.map((community) => (
+                  <SelectItem key={community.id} value={community.id} className="text-white">
+                    {community.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
           <p className="text-sm text-white/50">{members.length} members</p>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
