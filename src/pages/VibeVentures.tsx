@@ -98,6 +98,58 @@ const VibeVentures = () => {
         </div>
       </section>
 
+      {/* Bold Tagline Section */}
+      <section className="py-16 md:py-24 bg-black border-y-4 border-white overflow-hidden">
+        <div className="container mx-auto px-6">
+          <motion.div 
+            className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            <motion.span 
+              className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+            >
+              Dreams
+            </motion.span>
+            
+            <motion.span 
+              className="text-4xl md:text-6xl lg:text-7xl text-accent"
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.4, type: "spring", stiffness: 200 }}
+            >
+              →
+            </motion.span>
+            
+            <motion.span 
+              className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+            >
+              Reality
+            </motion.span>
+            
+            <motion.span 
+              className="text-3xl md:text-5xl lg:text-6xl font-black text-secondary uppercase tracking-tight"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.8 }}
+            >
+              Fast.
+            </motion.span>
+          </motion.div>
+        </div>
+      </section>
+
       {/* About Section */}
       <section id="about" className="py-24 bg-foreground text-background">
         <div className="container mx-auto px-6">
