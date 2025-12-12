@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "sonner";
-import { Plus, Mail, MessageCircle, Crown, User, Users, ChevronDown } from "lucide-react";
+import { Plus, Mail, MessageCircle, Crown, User, Users } from "lucide-react";
 
 // Hardcoded Vibe Ventures communities
 const VIBE_COMMUNITIES = [
@@ -185,11 +185,11 @@ export function TeamManager() {
   const getRoleColor = (role: string) => {
     switch (role) {
       case "admin":
-        return "from-amber-500 to-orange-600";
+        return "bg-amber-400";
       case "moderator":
-        return "from-purple-500 to-pink-600";
+        return "bg-purple-400";
       default:
-        return "from-cyan-500 to-blue-600";
+        return "bg-cyan-400";
     }
   };
 
@@ -208,12 +208,12 @@ export function TeamManager() {
     return (
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <Skeleton className="h-8 w-32 bg-white/5" />
-          <Skeleton className="h-10 w-10 rounded-xl bg-white/5" />
+          <Skeleton className="h-8 w-32 bg-black/10" />
+          <Skeleton className="h-10 w-10 bg-black/10" />
         </div>
         <div className="grid gap-3">
           {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-24 w-full rounded-xl bg-white/5" />
+            <Skeleton key={i} className="h-24 w-full bg-black/10" />
           ))}
         </div>
       </div>
@@ -226,98 +226,98 @@ export function TeamManager() {
       <div className="flex items-center justify-between gap-4">
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 mb-1">
-            <h2 className="text-xl font-semibold text-white">Team</h2>
+            <h2 className="text-xl font-black text-black uppercase">Team</h2>
             <Select value={selectedCommunity} onValueChange={handleCommunityChange}>
-              <SelectTrigger className="w-auto max-w-[200px] bg-white/5 border-white/10 text-white text-sm h-8">
+              <SelectTrigger className="w-auto max-w-[200px] bg-white border-2 border-black text-black text-sm h-8 font-bold">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-zinc-900 border-white/10">
+              <SelectContent className="bg-white border-2 border-black">
                 {VIBE_COMMUNITIES.map((community) => (
-                  <SelectItem key={community.id} value={community.id} className="text-white">
+                  <SelectItem key={community.id} value={community.id} className="text-black font-bold">
                     {community.name}
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
           </div>
-          <p className="text-sm text-white/50">{members.length} members</p>
+          <p className="text-sm text-black/50">{members.length} members</p>
         </div>
         <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
           <DialogTrigger asChild>
             <Button 
               size="icon" 
-              className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 hover:opacity-90"
+              className="h-10 w-10 bg-cyan-400 border-4 border-black hover:bg-cyan-500"
             >
-              <Plus className="h-5 w-5" />
+              <Plus className="h-5 w-5 text-black" />
             </Button>
           </DialogTrigger>
-          <DialogContent className="bg-zinc-900 border-white/10 text-white max-w-md">
+          <DialogContent className="bg-[#f5f5f0] border-4 border-black text-black max-w-md">
             <DialogHeader>
-              <DialogTitle>Add Team Member</DialogTitle>
+              <DialogTitle className="font-black uppercase">Add Team Member</DialogTitle>
             </DialogHeader>
             <div className="space-y-4 pt-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Name *</Label>
+                <Label htmlFor="name" className="font-bold">Name *</Label>
                 <Input
                   id="name"
                   placeholder="Full name"
                   value={newMember.name}
                   onChange={(e) => setNewMember({ ...newMember, name: e.target.value })}
-                  className="bg-white/5 border-white/10"
+                  className="bg-white border-2 border-black"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="email">Email *</Label>
+                <Label htmlFor="email" className="font-bold">Email *</Label>
                 <Input
                   id="email"
                   type="email"
                   placeholder="email@example.com"
                   value={newMember.email}
                   onChange={(e) => setNewMember({ ...newMember, email: e.target.value })}
-                  className="bg-white/5 border-white/10"
+                  className="bg-white border-2 border-black"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="headline">Headline</Label>
+                <Label htmlFor="headline" className="font-bold">Headline</Label>
                 <Input
                   id="headline"
                   placeholder="e.g. Community Lead, Developer"
                   value={newMember.headline}
                   onChange={(e) => setNewMember({ ...newMember, headline: e.target.value })}
-                  className="bg-white/5 border-white/10"
+                  className="bg-white border-2 border-black"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="bio">Bio</Label>
+                <Label htmlFor="bio" className="font-bold">Bio</Label>
                 <Textarea
                   id="bio"
                   placeholder="Short bio..."
                   value={newMember.bio}
                   onChange={(e) => setNewMember({ ...newMember, bio: e.target.value })}
-                  className="bg-white/5 border-white/10 resize-none"
+                  className="bg-white border-2 border-black resize-none"
                   rows={3}
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="telegram">Telegram Username</Label>
+                <Label htmlFor="telegram" className="font-bold">Telegram Username</Label>
                 <Input
                   id="telegram"
                   placeholder="@username"
                   value={newMember.telegram_username}
                   onChange={(e) => setNewMember({ ...newMember, telegram_username: e.target.value })}
-                  className="bg-white/5 border-white/10"
+                  className="bg-white border-2 border-black"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="role">Role</Label>
+                <Label htmlFor="role" className="font-bold">Role</Label>
                 <Select
                   value={newMember.role}
                   onValueChange={(value) => setNewMember({ ...newMember, role: value })}
                 >
-                  <SelectTrigger className="bg-white/5 border-white/10">
+                  <SelectTrigger className="bg-white border-2 border-black">
                     <SelectValue />
                   </SelectTrigger>
-                  <SelectContent className="bg-zinc-900 border-white/10">
+                  <SelectContent className="bg-white border-2 border-black">
                     <SelectItem value="member">Member</SelectItem>
                     <SelectItem value="moderator">Moderator</SelectItem>
                     <SelectItem value="admin">Admin</SelectItem>
@@ -326,7 +326,7 @@ export function TeamManager() {
               </div>
               <Button 
                 onClick={handleAddMember} 
-                className="w-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:opacity-90"
+                className="w-full bg-black text-white hover:bg-black/80 border-4 border-black font-black uppercase"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Adding..." : "Add Member"}
@@ -341,42 +341,42 @@ export function TeamManager() {
         {members.map((member) => (
           <Card 
             key={member.id} 
-            className="bg-white/5 border-white/10 hover:bg-white/[0.07] transition-colors cursor-pointer"
+            className="bg-white border-4 border-black hover:translate-x-1 hover:-translate-y-1 hover:shadow-[4px_4px_0_0_#000] transition-all cursor-pointer"
             onClick={() => setSelectedMember(member)}
           >
             <CardContent className="p-4">
               <div className="flex items-center gap-4">
-                <Avatar className="h-14 w-14 border-2 border-white/10">
+                <Avatar className="h-14 w-14 border-2 border-black">
                   <AvatarImage 
                     src={member.avatar_url || member.profile_picture_url || undefined} 
                     alt={member.name || "Member"} 
                   />
-                  <AvatarFallback className={`bg-gradient-to-br ${getRoleColor(member.role)} text-white font-semibold`}>
+                  <AvatarFallback className={`${getRoleColor(member.role)} text-black font-black`}>
                     {getInitials(member.name)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-semibold text-white truncate">
+                    <h3 className="font-black text-black truncate">
                       {member.name || "Unknown"}
                     </h3>
-                    <span className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gradient-to-r ${getRoleColor(member.role)} text-white`}>
+                    <span className={`flex items-center gap-1 text-xs px-2 py-0.5 border-2 border-black ${getRoleColor(member.role)} text-black font-bold uppercase`}>
                       {getRoleIcon(member.role)}
                       {member.role}
                     </span>
                   </div>
                   {member.headline && (
-                    <p className="text-sm text-white/50 truncate">{member.headline}</p>
+                    <p className="text-sm text-black/50 truncate">{member.headline}</p>
                   )}
                   <div className="flex items-center gap-3 mt-1">
                     {member.email && (
-                      <span className="flex items-center gap-1 text-xs text-white/40">
+                      <span className="flex items-center gap-1 text-xs text-black/40">
                         <Mail className="h-3 w-3" />
                         <span className="truncate max-w-[150px]">{member.email}</span>
                       </span>
                     )}
                     {member.telegram_username && (
-                      <span className="flex items-center gap-1 text-xs text-white/40">
+                      <span className="flex items-center gap-1 text-xs text-black/40">
                         <MessageCircle className="h-3 w-3" />
                         @{member.telegram_username}
                       </span>
@@ -390,43 +390,43 @@ export function TeamManager() {
 
         {members.length === 0 && (
           <div className="text-center py-12">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
-              <Users className="h-8 w-8 text-white/20" />
+            <div className="w-16 h-16 mx-auto border-4 border-black bg-white flex items-center justify-center mb-4">
+              <Users className="h-8 w-8 text-black/20" />
             </div>
-            <p className="text-white/40">No team members yet</p>
-            <p className="text-sm text-white/30 mt-1">Add your first team member above</p>
+            <p className="text-black/40 font-bold">No team members yet</p>
+            <p className="text-sm text-black/30 mt-1">Add your first team member above</p>
           </div>
         )}
       </div>
 
       {/* Member Detail Dialog */}
       <Dialog open={!!selectedMember} onOpenChange={() => setSelectedMember(null)}>
-        <DialogContent className="bg-zinc-900 border-white/10 text-white max-w-md">
+        <DialogContent className="bg-[#f5f5f0] border-4 border-black text-black max-w-md">
           {selectedMember && (
             <>
               <div className="flex flex-col items-center text-center pt-4">
-                <Avatar className="h-24 w-24 border-4 border-white/10 mb-4">
+                <Avatar className="h-24 w-24 border-4 border-black mb-4">
                   <AvatarImage 
                     src={selectedMember.avatar_url || selectedMember.profile_picture_url || undefined} 
                     alt={selectedMember.name || "Member"} 
                   />
-                  <AvatarFallback className={`bg-gradient-to-br ${getRoleColor(selectedMember.role)} text-white text-2xl font-semibold`}>
+                  <AvatarFallback className={`${getRoleColor(selectedMember.role)} text-black text-2xl font-black`}>
                     {getInitials(selectedMember.name)}
                   </AvatarFallback>
                 </Avatar>
-                <h2 className="text-xl font-semibold">{selectedMember.name}</h2>
+                <h2 className="text-xl font-black">{selectedMember.name}</h2>
                 {selectedMember.headline && (
-                  <p className="text-white/50">{selectedMember.headline}</p>
+                  <p className="text-black/50">{selectedMember.headline}</p>
                 )}
-                <span className={`flex items-center gap-1 text-sm px-3 py-1 rounded-full bg-gradient-to-r ${getRoleColor(selectedMember.role)} text-white mt-2`}>
+                <span className={`flex items-center gap-1 text-sm px-3 py-1 border-2 border-black ${getRoleColor(selectedMember.role)} text-black font-bold uppercase mt-2`}>
                   {getRoleIcon(selectedMember.role)}
                   {selectedMember.role}
                 </span>
               </div>
               
               {selectedMember.bio && (
-                <div className="mt-4 p-4 rounded-xl bg-white/5">
-                  <p className="text-sm text-white/70">{selectedMember.bio}</p>
+                <div className="mt-4 p-4 bg-white border-2 border-black">
+                  <p className="text-sm text-black/70">{selectedMember.bio}</p>
                 </div>
               )}
 
@@ -434,9 +434,9 @@ export function TeamManager() {
                 {selectedMember.email && (
                   <a 
                     href={`mailto:${selectedMember.email}`}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-3 p-3 bg-white border-2 border-black hover:bg-black/5 transition-colors"
                   >
-                    <Mail className="h-5 w-5 text-white/50" />
+                    <Mail className="h-5 w-5 text-black/50" />
                     <span className="text-sm">{selectedMember.email}</span>
                   </a>
                 )}
@@ -445,15 +445,15 @@ export function TeamManager() {
                     href={`https://t.me/${selectedMember.telegram_username}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-3 p-3 bg-white border-2 border-black hover:bg-black/5 transition-colors"
                   >
-                    <MessageCircle className="h-5 w-5 text-white/50" />
+                    <MessageCircle className="h-5 w-5 text-black/50" />
                     <span className="text-sm">@{selectedMember.telegram_username}</span>
                   </a>
                 )}
               </div>
 
-              <p className="text-xs text-white/30 text-center mt-4">
+              <p className="text-xs text-black/30 text-center mt-4">
                 Joined {new Date(selectedMember.joined_at).toLocaleDateString()}
               </p>
             </>
