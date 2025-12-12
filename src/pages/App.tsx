@@ -7,11 +7,13 @@ import { TeamManager } from "@/components/app/TeamManager";
 import { EventsManager } from "@/components/app/EventsManager";
 import { BlogManager } from "@/components/app/BlogManager";
 import { CommunitiesManager } from "@/components/app/CommunitiesManager";
+import { ShootingStars } from "@/components/ui/shooting-stars";
 import { Button } from "@/components/ui/button";
 import { LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import vibeHubLogo from "@/assets/vibe-hub-logo.png";
 
 function AppLayout({ children }: { children: React.ReactNode }) {
   const { session, role, isLoading } = useUserRole();
@@ -26,8 +28,9 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   if (isLoading) {
     return (
       <div className="min-h-screen bg-black">
+        <ShootingStars />
         <OfflineIndicator />
-        <div className="container max-w-2xl mx-auto px-4 py-8">
+        <div className="container max-w-2xl mx-auto px-4 py-8 relative z-10">
           <div className="grid grid-cols-2 gap-4">
             {[1, 2, 3, 4, 5, 6].map((i) => (
               <Skeleton key={i} className="h-32 w-full rounded-2xl bg-white/5" />
@@ -41,11 +44,14 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   if (!session) {
     return (
       <div className="min-h-screen bg-black flex items-center justify-center p-4">
-        <Card className="w-full max-w-md bg-white/5 border-white/10 backdrop-blur-xl">
+        <ShootingStars />
+        <Card className="w-full max-w-md bg-white/5 border-white/10 backdrop-blur-xl relative z-10">
           <CardContent className="p-8 text-center space-y-6">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
-              <span className="text-2xl font-bold text-white">V</span>
-            </div>
+            <img 
+              src={vibeHubLogo} 
+              alt="Vibe Hub" 
+              className="w-20 h-20 mx-auto rounded-2xl object-cover"
+            />
             <div>
               <h1 className="text-2xl font-bold text-white mb-2">Vibe Hub</h1>
               <p className="text-white/60">
@@ -66,6 +72,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-black text-white">
+      <ShootingStars />
       <OfflineIndicator />
       
       {/* Header */}
@@ -76,9 +83,11 @@ function AppLayout({ children }: { children: React.ReactNode }) {
             onDoubleClick={() => navigate("/")}
             className="flex items-center gap-3 hover:opacity-80 transition-opacity"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center">
-              <span className="text-sm font-bold">V</span>
-            </div>
+            <img 
+              src={vibeHubLogo} 
+              alt="Vibe Hub" 
+              className="w-8 h-8 rounded-lg object-cover"
+            />
             <h1 className="text-lg font-semibold">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-2">
@@ -100,7 +109,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main Content */}
-      <main className="w-full px-6 lg:px-12 py-6">
+      <main className="w-full px-6 lg:px-12 py-6 relative z-10">
         {children}
       </main>
     </div>
