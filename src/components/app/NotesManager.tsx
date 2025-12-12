@@ -12,7 +12,10 @@ import {
   X, 
   Tag,
   FileText,
-  Search
+  Search,
+  Link,
+  Loader2,
+  ExternalLink
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -23,6 +26,13 @@ import {
 } from "@/components/ui/dialog";
 
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
+
+interface GranolaPreview {
+  title: string;
+  description: string;
+  content: string;
+  source_url: string;
+}
 
 interface Note {
   id: string;
@@ -44,6 +54,12 @@ export function NotesManager() {
   const [newTag, setNewTag] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [filterTag, setFilterTag] = useState<string | null>(null);
+  
+  // Granola import state
+  const [showGranolaImport, setShowGranolaImport] = useState(false);
+  const [granolaUrl, setGranolaUrl] = useState("");
+  const [granolaPreview, setGranolaPreview] = useState<GranolaPreview | null>(null);
+  const [isFetchingGranola, setIsFetchingGranola] = useState(false);
 
   // Fetch notes
   const { data: notes = [], isLoading } = useQuery({
@@ -198,19 +214,100 @@ export function NotesManager() {
     setIsEditing(false);
   };
 
+  // Fetch Granola notes
+  const handleFetchGranola = async () => {
+    if (!granolaUrl.trim()) {
+      toast.error("Please enter a Granola link");
+      return;
+    }
+
+    setIsFetchingGranola(true);
+    setGranolaPreview(null);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('scrape-granola', {
+        body: { url: granolaUrl.trim() }
+      });
+
+      if (error) throw error;
+      if (!data.success) throw new Error(data.error || "Failed to fetch Granola notes");
+
+      setGranolaPreview(data);
+      toast.success("Granola notes fetched!");
+    } catch (error: any) {
+      console.error("Granola fetch error:", error);
+      toast.error(error.message || "Failed to fetch Granola notes");
+    } finally {
+      setIsFetchingGranola(false);
+    }
+  };
+
+  // Import Granola notes as a new note
+  const handleImportGranola = async () => {
+    if (!granolaPreview) return;
+
+    try {
+      const { data: userData } = await supabase.auth.getUser();
+      if (!userData.user) throw new Error("Not authenticated");
+
+      const { data: userProfile } = await supabase
+        .from("users")
+        .select("id")
+        .eq("auth_user_id", userData.user.id)
+        .single();
+
+      if (!userProfile) throw new Error("User profile not found");
+
+      const { data, error } = await supabase
+        .from("notes")
+        .insert({
+          community_id: COMMUNITY_ID,
+          created_by: userProfile.id,
+          title: granolaPreview.title || "Granola Notes",
+          content: granolaPreview.content || granolaPreview.description,
+          tags: ["granola", "meeting-notes"],
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      setShowGranolaImport(false);
+      setGranolaUrl("");
+      setGranolaPreview(null);
+      toast.success("Granola notes imported!");
+      
+      // Open the new note
+      openNote(data);
+    } catch (error: any) {
+      toast.error("Failed to import: " + error.message);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <h2 className="text-2xl font-black uppercase tracking-tight">Notes</h2>
-        <Button
-          onClick={() => createMutation.mutate()}
-          disabled={createMutation.isPending}
-          className="bg-cyan-400 text-black border-2 border-black font-bold hover:bg-cyan-300"
-        >
-          <Plus className="w-4 h-4 mr-2" />
-          New Note
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            onClick={() => setShowGranolaImport(true)}
+            variant="outline"
+            className="border-2 border-amber-400 text-amber-400 font-bold hover:bg-amber-400/10"
+          >
+            <Link className="w-4 h-4 mr-2" />
+            Import Granola
+          </Button>
+          <Button
+            onClick={() => createMutation.mutate()}
+            disabled={createMutation.isPending}
+            className="bg-cyan-400 text-black border-2 border-black font-bold hover:bg-cyan-300"
+          >
+            <Plus className="w-4 h-4 mr-2" />
+            New Note
+          </Button>
+        </div>
       </div>
 
       {/* Search & Filter */}
@@ -442,6 +539,99 @@ export function NotesManager() {
               </div>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Granola Import Dialog */}
+      <Dialog open={showGranolaImport} onOpenChange={setShowGranolaImport}>
+        <DialogContent className="bg-black border-2 border-amber-400 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-amber-400 font-black uppercase flex items-center gap-2">
+              <Link className="w-5 h-5" />
+              Import from Granola
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4 pt-4">
+            <p className="text-white/70 text-sm">
+              Paste a Granola share link to preview and import meeting notes.
+            </p>
+
+            {/* URL Input */}
+            <div className="flex gap-2">
+              <Input
+                value={granolaUrl}
+                onChange={(e) => setGranolaUrl(e.target.value)}
+                placeholder="https://share.granola.ai/..."
+                className="flex-1 bg-white/5 border-white/20 text-white"
+                onKeyDown={(e) => e.key === "Enter" && handleFetchGranola()}
+              />
+              <Button
+                onClick={handleFetchGranola}
+                disabled={isFetchingGranola || !granolaUrl.trim()}
+                className="bg-amber-400 text-black font-bold hover:bg-amber-300"
+              >
+                {isFetchingGranola ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  "Fetch"
+                )}
+              </Button>
+            </div>
+
+            {/* Preview */}
+            {granolaPreview && (
+              <div className="space-y-4 pt-4 border-t border-white/10">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-bold text-lg">{granolaPreview.title}</h3>
+                    {granolaPreview.description && (
+                      <p className="text-white/60 text-sm mt-1">{granolaPreview.description}</p>
+                    )}
+                  </div>
+                  <a
+                    href={granolaPreview.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-400 hover:text-amber-300"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                </div>
+
+                {/* Content Preview */}
+                {granolaPreview.content && (
+                  <div className="bg-white/5 border border-white/10 rounded p-4 max-h-64 overflow-y-auto">
+                    <p className="text-sm text-white/80 whitespace-pre-wrap">
+                      {granolaPreview.content.slice(0, 1000)}
+                      {granolaPreview.content.length > 1000 && "..."}
+                    </p>
+                  </div>
+                )}
+
+                {/* Import Action */}
+                <div className="flex justify-end gap-2 pt-2">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setShowGranolaImport(false);
+                      setGranolaUrl("");
+                      setGranolaPreview(null);
+                    }}
+                    className="border-white/20 text-white"
+                  >
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleImportGranola}
+                    className="bg-amber-400 text-black font-bold hover:bg-amber-300"
+                  >
+                    Import as Note
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
         </DialogContent>
       </Dialog>
     </div>

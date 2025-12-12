@@ -38,3 +38,6 @@ verify_jwt = false
 
 [functions.application-chat]
 verify_jwt = true
+
+[functions.scrape-granola]
+verify_jwt = false
