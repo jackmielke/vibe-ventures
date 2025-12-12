@@ -9,7 +9,18 @@ interface Star {
   vy: number;
   life: number;
   maxLife: number;
+  color: "gold" | "silver";
 }
+
+const GOLD_COLORS = {
+  fill: "rgba(255, 215, 100, ",
+  glow: "rgba(255, 180, 50, 0.9)",
+};
+
+const SILVER_COLORS = {
+  fill: "rgba(220, 230, 255, ",
+  glow: "rgba(180, 200, 255, 0.9)",
+};
 
 export function StarCursorTrail() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,28 +47,38 @@ export function StarCursorTrail() {
       mouseRef.current = { x: e.clientX, y: e.clientY };
       
       const now = Date.now();
-      if (now - lastSpawnRef.current > 30) {
-        // Spawn 1-2 stars
-        const count = Math.random() > 0.5 ? 2 : 1;
+      if (now - lastSpawnRef.current > 20) {
+        // Spawn 2-3 stars
+        const count = Math.floor(Math.random() * 2) + 2;
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
-          const speed = Math.random() * 0.5 + 0.2;
+          const speed = Math.random() * 0.8 + 0.3;
           starsRef.current.push({
-            x: e.clientX + (Math.random() - 0.5) * 10,
-            y: e.clientY + (Math.random() - 0.5) * 10,
-            size: Math.random() * 2 + 1,
-            opacity: Math.random() * 0.4 + 0.3,
+            x: e.clientX + (Math.random() - 0.5) * 16,
+            y: e.clientY + (Math.random() - 0.5) * 16,
+            size: Math.random() * 4 + 2,
+            opacity: Math.random() * 0.5 + 0.5,
             vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.3,
+            vy: Math.sin(angle) * speed - 0.5,
             life: 0,
-            maxLife: Math.random() * 40 + 30,
+            maxLife: Math.random() * 50 + 40,
+            color: Math.random() > 0.5 ? "gold" : "silver",
           });
         }
         lastSpawnRef.current = now;
       }
     };
 
-    const drawStar = (ctx: CanvasRenderingContext2D, x: number, y: number, size: number, opacity: number) => {
+    const drawStar = (
+      ctx: CanvasRenderingContext2D, 
+      x: number, 
+      y: number, 
+      size: number, 
+      opacity: number,
+      color: "gold" | "silver"
+    ) => {
+      const colors = color === "gold" ? GOLD_COLORS : SILVER_COLORS;
+      
       ctx.save();
       ctx.translate(x, y);
       
@@ -80,9 +101,13 @@ export function StarCursorTrail() {
       }
       ctx.closePath();
       
-      ctx.fillStyle = `rgba(120, 220, 232, ${opacity})`;
-      ctx.shadowColor = "rgba(120, 220, 232, 0.8)";
-      ctx.shadowBlur = size * 2;
+      ctx.fillStyle = `${colors.fill}${opacity})`;
+      ctx.shadowColor = colors.glow;
+      ctx.shadowBlur = size * 3;
+      ctx.fill();
+      
+      // Add extra glow layer
+      ctx.shadowBlur = size * 6;
       ctx.fill();
       
       ctx.restore();
@@ -95,22 +120,22 @@ export function StarCursorTrail() {
         star.life++;
         star.x += star.vx;
         star.y += star.vy;
-        star.vy += 0.01; // slight gravity
+        star.vy += 0.015; // gentle gravity
         
         const lifeRatio = star.life / star.maxLife;
         const currentOpacity = star.opacity * (1 - lifeRatio);
-        const currentSize = star.size * (1 - lifeRatio * 0.5);
+        const currentSize = star.size * (1 - lifeRatio * 0.3);
         
         if (currentOpacity > 0.01) {
-          drawStar(ctx, star.x, star.y, currentSize, currentOpacity);
+          drawStar(ctx, star.x, star.y, currentSize, currentOpacity, star.color);
           return true;
         }
         return false;
       });
 
       // Limit max stars
-      if (starsRef.current.length > 50) {
-        starsRef.current = starsRef.current.slice(-50);
+      if (starsRef.current.length > 80) {
+        starsRef.current = starsRef.current.slice(-80);
       }
 
       animationRef.current = requestAnimationFrame(animate);
