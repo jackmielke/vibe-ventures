@@ -49,7 +49,8 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<VibeVentures />} />
+          <Route path="/patagonia-home" element={<Index />} />
           <Route path="/patagonia" element={<Patagonia />} />
           <Route path="/thailand" element={<Thailand />} />
           <Route path="/thailand-v1" element={<ThailandV1 />} />
