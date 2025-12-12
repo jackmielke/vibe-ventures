@@ -3,12 +3,14 @@ import { ArrowRight } from "lucide-react";
 import venturesBg from "@/assets/ventures-bg.png";
 import { Link, useNavigate } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
+import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
 const VibeVentures = () => {
   const navigate = useNavigate();
   const handleDoubleClick = () => {
     navigate("/app");
   };
   return <div className="min-h-screen bg-background overflow-hidden">
+      <StarCursorTrail />
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-black border-b-4 border-black">
         <div className="container mx-auto px-6 py-4 flex items-center justify-between">
