@@ -4,10 +4,10 @@ import { Footer } from "@/components/Footer";
 import { VibeGallery } from "@/components/VibeGallery";
 import { Component as GlitterBackground } from "@/components/ui/animated-hero-with-web-gl-glitter";
 import { useTheme } from "@/components/theme-provider";
-
 const Thailand = () => {
-  const { setTheme } = useTheme();
-  
+  const {
+    setTheme
+  } = useTheme();
   useEffect(() => {
     // Default to light mode on first visit to Thailand page
     const hasVisitedThailand = localStorage.getItem("thailand-theme-set");
@@ -16,7 +16,6 @@ const Thailand = () => {
       localStorage.setItem("thailand-theme-set", "true");
     }
   }, [setTheme]);
-
   return <div className="min-h-screen bg-background relative">
       <GlitterBackground speed={0.75} intensity={5.0} />
       <Navigation />
@@ -39,14 +38,12 @@ const Thailand = () => {
         <h2 className="font-instrument-serif text-3xl md:text-4xl mb-6 text-foreground dark:text-white">
           What is the Vibe Residency?
         </h2>
-        <p className="font-instrument-serif text-lg md:text-xl text-foreground/80 dark:text-gray-100 mb-6 leading-relaxed">
-          A two-month living lab on one of the most beautiful islands on earth — a space for passionate builders at the intersections of ai, crypto, and frontier vibes to live in community and build at the speed of intuition ⚡                                                                 
-        </p>
+        <p className="font-instrument-serif text-lg md:text-xl text-foreground/80 dark:text-gray-100 mb-6 leading-relaxed">A one-month living lab on one of the most beautiful islands on earth — a space for passionate builders at the intersections of ai, crypto, and frontier vibes to live in community and build at the speed of intuition ⚡                                                                 </p>
         <p className="font-instrument-serif text-lg md:text-xl text-foreground/80 dark:text-gray-100 mb-4 leading-relaxed">
           It's simple:
         </p>
         <ul className="font-instrument-serif text-lg md:text-xl text-foreground/80 dark:text-gray-100 space-y-3 mb-6 list-none">
-          <li className="leading-relaxed">• join us for an epic 2-month sprint in community</li>
+          <li className="leading-relaxed">• join us for an epic one-month sprint in community</li>
           <li className="leading-relaxed">• build your most ambitious ideas surrounded by sunshine, ocean, and coconuts</li>
           <li className="leading-relaxed">• tap into a supportive crew of founders, designers, devs, artists, and AI explorers</li>
           <li className="leading-relaxed">• co-create a community operating system for everyone here</li>
@@ -99,9 +96,7 @@ const Thailand = () => {
         <h2 className="font-instrument-serif text-3xl md:text-4xl mb-6 text-foreground dark:text-white">
           When
         </h2>
-        <p className="font-instrument-serif text-2xl md:text-3xl text-foreground dark:text-white mb-4 font-semibold">
-          January 10 → March 10, 2026
-        </p>
+        <p className="font-instrument-serif text-2xl md:text-3xl text-foreground dark:text-white mb-4 font-semibold">February 1 → March 1, 2026</p>
         <p className="font-instrument-serif text-lg md:text-xl text-foreground/80 dark:text-gray-100 leading-relaxed">
           Two months of sunshine, momentum, and good people.
         </p>
