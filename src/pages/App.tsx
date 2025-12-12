@@ -8,6 +8,7 @@ import { TeamManager } from "@/components/app/TeamManager";
 import { EventsManager } from "@/components/app/EventsManager";
 import { BlogManager } from "@/components/app/BlogManager";
 import { CommunitiesManager } from "@/components/app/CommunitiesManager";
+import { PortfolioManager } from "@/components/app/PortfolioManager";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -142,7 +143,7 @@ export default function App() {
         <Route path="/blog" element={<BlogManager />} />
         <Route path="/gallery" element={<ComingSoon title="Gallery" icon="🖼️" />} />
         <Route path="/analytics" element={<ComingSoon title="Analytics" icon="📊" />} />
-        <Route path="/portfolio" element={<ComingSoon title="Portfolio" icon="⭐" />} />
+        <Route path="/portfolio" element={<PortfolioManager />} />
         <Route path="/settings" element={<ComingSoon title="Settings" icon="⚙️" />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Routes>
