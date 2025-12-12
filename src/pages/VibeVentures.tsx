@@ -100,57 +100,6 @@ const VibeVentures = () => {
         </div>
       </section>
 
-      {/* Bold Tagline Section */}
-      <section className="py-16 md:py-24 bg-black border-y-4 border-white overflow-hidden">
-        <div className="container mx-auto px-6">
-          <motion.div 
-            className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-8"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-          >
-            <motion.span 
-              className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter"
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              Dreams
-            </motion.span>
-            
-            <motion.span 
-              className="text-4xl md:text-6xl lg:text-7xl text-accent"
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.4, type: "spring", stiffness: 200 }}
-            >
-              →
-            </motion.span>
-            
-            <motion.span 
-              className="text-5xl md:text-7xl lg:text-8xl font-black text-white uppercase tracking-tighter"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-            >
-              Reality
-            </motion.span>
-            
-            <motion.span 
-              className="text-3xl md:text-5xl lg:text-6xl font-black text-secondary uppercase tracking-tight"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.8 }}
-            >
-              Fast.
-            </motion.span>
-          </motion.div>
-        </div>
-      </section>
 
       {/* About Section */}
       <section id="about" className="py-24 bg-foreground text-background">
@@ -999,6 +948,186 @@ const VibeVentures = () => {
                 </div>)}
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Dreams → Reality Morphing Animation Section */}
+      <section className="py-32 md:py-48 bg-black overflow-hidden relative">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent/5 to-transparent" />
+        <div className="container mx-auto px-6">
+          <motion.div 
+            className="relative flex flex-col items-center justify-center"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true, margin: "-100px" }}
+          >
+            {/* DREAMS text that dissolves into particles */}
+            <motion.div
+              className="relative"
+              initial={{ opacity: 1 }}
+              whileInView={{ 
+                opacity: [1, 1, 0],
+              }}
+              viewport={{ once: true }}
+              transition={{ 
+                duration: 3,
+                times: [0, 0.6, 1],
+                delay: 0.3
+              }}
+            >
+              <motion.h2 
+                className="text-7xl md:text-9xl lg:text-[12rem] font-black text-white uppercase tracking-tighter"
+                style={{ textShadow: "0 0 100px rgba(255,255,255,0.3)" }}
+                whileInView={{
+                  filter: ["blur(0px)", "blur(0px)", "blur(20px)"],
+                  letterSpacing: ["0em", "0em", "0.5em"],
+                }}
+                viewport={{ once: true }}
+                transition={{ 
+                  duration: 3,
+                  times: [0, 0.6, 1],
+                  delay: 0.3
+                }}
+              >
+                Dreams
+              </motion.h2>
+              
+              {/* Particle explosion effect */}
+              {[...Array(20)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute w-2 h-2 md:w-3 md:h-3 rounded-full bg-white"
+                  style={{
+                    left: `${Math.random() * 100}%`,
+                    top: `${Math.random() * 100}%`,
+                  }}
+                  initial={{ opacity: 0, scale: 0 }}
+                  whileInView={{
+                    opacity: [0, 1, 0],
+                    scale: [0, 1.5, 0],
+                    x: (Math.random() - 0.5) * 400,
+                    y: (Math.random() - 0.5) * 300,
+                  }}
+                  viewport={{ once: true }}
+                  transition={{
+                    duration: 2,
+                    delay: 1.8 + Math.random() * 0.5,
+                    ease: "easeOut"
+                  }}
+                />
+              ))}
+            </motion.div>
+
+            {/* Morphing arrow that draws itself */}
+            <motion.div
+              className="my-8 md:my-12"
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ 
+                opacity: 1, 
+                scale: 1,
+                rotate: [0, 360, 360]
+              }}
+              viewport={{ once: true }}
+              transition={{ 
+                duration: 1.5, 
+                delay: 2.5,
+                rotate: {
+                  duration: 2,
+                  delay: 2.5
+                }
+              }}
+            >
+              <motion.svg 
+                width="120" 
+                height="120" 
+                viewBox="0 0 120 120"
+                className="md:w-40 md:h-40"
+              >
+                <motion.path
+                  d="M20 60 L80 60 L65 45 M80 60 L65 75"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-accent"
+                  initial={{ pathLength: 0 }}
+                  whileInView={{ pathLength: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.5, delay: 2.5 }}
+                />
+              </motion.svg>
+            </motion.div>
+
+            {/* REALITY text that materializes from nothing */}
+            <motion.div
+              className="relative"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 3.5, duration: 0.5 }}
+            >
+              <motion.h2 
+                className="text-7xl md:text-9xl lg:text-[12rem] font-black uppercase tracking-tighter"
+                style={{ 
+                  background: "linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--secondary)) 50%, hsl(var(--primary)) 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+                initial={{ 
+                  filter: "blur(30px)",
+                  letterSpacing: "0.3em",
+                  scale: 0.8
+                }}
+                whileInView={{ 
+                  filter: "blur(0px)",
+                  letterSpacing: "0em",
+                  scale: 1
+                }}
+                viewport={{ once: true }}
+                transition={{ 
+                  duration: 1.5, 
+                  delay: 3.5,
+                  type: "spring",
+                  stiffness: 50
+                }}
+              >
+                Reality
+              </motion.h2>
+              
+              {/* Glowing underline that draws */}
+              <motion.div
+                className="absolute -bottom-4 left-0 right-0 h-1 md:h-2 bg-gradient-to-r from-transparent via-accent to-transparent"
+                initial={{ scaleX: 0, opacity: 0 }}
+                whileInView={{ scaleX: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 4.5 }}
+              />
+              
+              {/* Pulsing glow behind */}
+              <motion.div
+                className="absolute inset-0 -z-10"
+                style={{
+                  background: "radial-gradient(ellipse at center, hsl(var(--accent) / 0.3) 0%, transparent 70%)",
+                  filter: "blur(60px)"
+                }}
+                initial={{ opacity: 0, scale: 0.5 }}
+                whileInView={{ 
+                  opacity: [0, 0.8, 0.4],
+                  scale: [0.5, 1.2, 1]
+                }}
+                viewport={{ once: true }}
+                transition={{ 
+                  duration: 2, 
+                  delay: 3.5,
+                  repeat: Infinity,
+                  repeatType: "reverse",
+                  repeatDelay: 1
+                }}
+              />
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
