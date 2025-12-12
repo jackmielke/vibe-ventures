@@ -96,7 +96,7 @@ export function VibeGallery({ images: propImages }: VibeGalleryProps) {
   );
 
   return (
-    <section className="relative py-12 bg-background/50 border-y border-border/20">
+    <section className="relative py-12">
       <div 
         ref={containerRef}
         className="overflow-x-auto overflow-y-hidden scrollbar-hide cursor-grab active:cursor-grabbing"
