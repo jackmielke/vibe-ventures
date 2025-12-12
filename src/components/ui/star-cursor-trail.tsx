@@ -47,9 +47,13 @@ export function StarCursorTrail() {
       mouseRef.current = { x: e.clientX, y: e.clientY };
       
       const now = Date.now();
-      if (now - lastSpawnRef.current > 40) {
-        // Spawn 1-2 stars
-        const count = Math.random() > 0.5 ? 2 : 1;
+      if (now - lastSpawnRef.current > 80) {
+        // Spawn 1 star occasionally
+        const count = Math.random() > 0.7 ? 1 : 0;
+        if (count === 0) {
+          lastSpawnRef.current = now;
+          return;
+        }
         for (let i = 0; i < count; i++) {
           const angle = Math.random() * Math.PI * 2;
           const speed = Math.random() * 0.8 + 0.3;
@@ -134,8 +138,8 @@ export function StarCursorTrail() {
       });
 
       // Limit max stars
-      if (starsRef.current.length > 40) {
-        starsRef.current = starsRef.current.slice(-40);
+      if (starsRef.current.length > 15) {
+        starsRef.current = starsRef.current.slice(-15);
       }
 
       animationRef.current = requestAnimationFrame(animate);
