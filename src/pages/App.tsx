@@ -76,7 +76,7 @@ function AppLayout({ children }: { children: React.ReactNode }) {
               </p>
             </div>
             <Button 
-              onClick={() => navigate("/auth")} 
+              onClick={() => navigate("/auth", { state: { from: "/app" } })} 
               className="w-full bg-white text-black hover:bg-white/90 font-semibold h-12"
             >
               Sign In
