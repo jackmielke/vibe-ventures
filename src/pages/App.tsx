@@ -10,6 +10,7 @@ import { BlogManager } from "@/components/app/BlogManager";
 import { CommunitiesManager } from "@/components/app/CommunitiesManager";
 import { PortfolioManager } from "@/components/app/PortfolioManager";
 import { NotesManager } from "@/components/app/NotesManager";
+import GalleryManager from "@/components/app/GalleryManager";
 import JourneyTimeline from "@/components/app/JourneyTimeline";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { Button } from "@/components/ui/button";
@@ -144,7 +145,7 @@ export default function App() {
         <Route path="/members" element={<TeamManager />} />
         <Route path="/notes" element={<NotesManager />} />
         <Route path="/blog" element={<BlogManager />} />
-        <Route path="/gallery" element={<ComingSoon title="Gallery" icon="🖼️" />} />
+        <Route path="/gallery" element={<GalleryManager />} />
         <Route path="/analytics" element={<ComingSoon title="Analytics" icon="📊" />} />
         <Route path="/portfolio" element={<PortfolioManager />} />
         <Route path="/journey" element={<JourneyTimeline />} />
