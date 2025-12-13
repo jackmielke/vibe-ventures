@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote } from "lucide-react";
+import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch } from "lucide-react";
 
 interface AppTile {
   id: string;
@@ -74,6 +74,14 @@ const apps: AppTile[] = [
     icon: <Star className="w-6 h-6 md:w-8 md:h-8" />,
     href: "/app/portfolio",
     color: "bg-amber-400 text-black"
+  },
+  {
+    id: "journey",
+    name: "Journey",
+    description: "Our story timeline",
+    icon: <GitBranch className="w-6 h-6 md:w-8 md:h-8" />,
+    href: "/app/journey",
+    color: "bg-emerald-400 text-black"
   },
   {
     id: "settings",
