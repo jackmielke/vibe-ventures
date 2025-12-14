@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Upload, X, Image, Filter, Trash2 } from 'lucide-react';
+import { Upload, X, Image, Filter, Trash2, Play } from 'lucide-react';
 import { ShootingStars } from '@/components/ui/shooting-stars';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -63,23 +63,29 @@ const GalleryManager: React.FC = () => {
     fetchPhotos();
   }, [filterResidency, filterTag]);
 
+  // Helper to check if file/URL is a video
+  const isVideoFile = (url: string) => {
+    const videoExtensions = ['.mp4', '.webm', '.mov', '.avi', '.mkv', '.m4v'];
+    return videoExtensions.some(ext => url.toLowerCase().includes(ext));
+  };
+
   // Paste event listener
   useEffect(() => {
     const handlePaste = (e: ClipboardEvent) => {
       const items = e.clipboardData?.items;
       if (!items) return;
       
-      const imageFiles: File[] = [];
+      const mediaFiles: File[] = [];
       for (let i = 0; i < items.length; i++) {
-        if (items[i].type.startsWith('image/')) {
+        if (items[i].type.startsWith('image/') || items[i].type.startsWith('video/')) {
           const file = items[i].getAsFile();
-          if (file) imageFiles.push(file);
+          if (file) mediaFiles.push(file);
         }
       }
       
-      if (imageFiles.length > 0) {
+      if (mediaFiles.length > 0) {
         e.preventDefault();
-        handleFilesDropped(imageFiles);
+        handleFilesDropped(mediaFiles);
       }
     };
 
@@ -448,12 +454,12 @@ const GalleryManager: React.FC = () => {
             >
               <Image className="w-16 h-16 mx-auto mb-4 text-zinc-400" />
             </motion.div>
-            <p className="text-zinc-300 text-lg">Drop photos here to get started</p>
+            <p className="text-zinc-300 text-lg">Drop photos or videos here to get started</p>
             <p className="text-zinc-400 text-sm mt-2">or click to browse • paste from clipboard</p>
             <input
               id="file-input"
               type="file"
-              accept="image/*"
+              accept="image/*,video/*"
               multiple
               className="hidden"
               onChange={(e) => {
@@ -474,11 +480,27 @@ const GalleryManager: React.FC = () => {
                 className="group relative aspect-square rounded-lg overflow-hidden border-2 border-zinc-800 hover:border-white transition-colors cursor-pointer"
                 onClick={() => setSelectedPhoto(photo)}
               >
-                <img 
-                  src={photo.image_url} 
-                  alt={photo.title || 'Gallery photo'} 
-                  className="w-full h-full object-cover"
-                />
+                {isVideoFile(photo.image_url) ? (
+                  <div className="w-full h-full bg-zinc-900 flex items-center justify-center relative">
+                    <video 
+                      src={photo.image_url}
+                      className="w-full h-full object-cover"
+                      muted
+                      preload="metadata"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-12 h-12 bg-black/60 rounded-full flex items-center justify-center">
+                        <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <img 
+                    src={photo.image_url} 
+                    alt={photo.title || 'Gallery photo'} 
+                    className="w-full h-full object-cover"
+                  />
+                )}
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
                   {photo.title && (
                     <p className="text-sm font-medium truncate">{photo.title}</p>
@@ -526,11 +548,20 @@ const GalleryManager: React.FC = () => {
                 className="max-w-4xl max-h-[90vh] overflow-auto"
                 onClick={(e) => e.stopPropagation()}
               >
-                <img 
-                  src={selectedPhoto.image_url} 
-                  alt={selectedPhoto.title || 'Gallery photo'}
-                  className="max-w-full max-h-[70vh] object-contain mx-auto rounded-lg"
-                />
+                {isVideoFile(selectedPhoto.image_url) ? (
+                  <video 
+                    src={selectedPhoto.image_url}
+                    controls
+                    autoPlay
+                    className="max-w-full max-h-[70vh] mx-auto rounded-lg"
+                  />
+                ) : (
+                  <img 
+                    src={selectedPhoto.image_url} 
+                    alt={selectedPhoto.title || 'Gallery photo'}
+                    className="max-w-full max-h-[70vh] object-contain mx-auto rounded-lg"
+                  />
+                )}
                 <div className="mt-4 text-center">
                   {selectedPhoto.title && (
                     <h3 className="text-xl font-bold">{selectedPhoto.title}</h3>
