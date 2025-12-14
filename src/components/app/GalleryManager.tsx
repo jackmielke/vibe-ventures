@@ -3,8 +3,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Upload, X, Image, Filter, Trash2 } from 'lucide-react';
+import { Upload, X, Image, Filter, Trash2, Link2, Loader2 } from 'lucide-react';
 import { ShootingStars } from '@/components/ui/shooting-stars';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -53,6 +55,12 @@ const GalleryManager: React.FC = () => {
   // Upload queue
   const [uploadingFiles, setUploadingFiles] = useState<UploadingFile[]>([]);
   const isUploading = uploadingFiles.some(f => f.status === 'uploading' || f.status === 'pending');
+  
+  // Google Photos import
+  const [googlePhotosDialogOpen, setGooglePhotosDialogOpen] = useState(false);
+  const [googlePhotosUrl, setGooglePhotosUrl] = useState('');
+  const [isImportingGooglePhotos, setIsImportingGooglePhotos] = useState(false);
+  const [googlePhotosPreview, setGooglePhotosPreview] = useState<string[]>([]);
   
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -273,6 +281,128 @@ const GalleryManager: React.FC = () => {
     }
   };
 
+  const handleGooglePhotosImport = async () => {
+    if (!googlePhotosUrl.trim()) {
+      toast.error('Please enter a Google Photos album URL');
+      return;
+    }
+
+    setIsImportingGooglePhotos(true);
+    setGooglePhotosPreview([]);
+
+    try {
+      const { data, error } = await supabase.functions.invoke('import-google-photos', {
+        body: { albumUrl: googlePhotosUrl.trim() }
+      });
+
+      if (error) throw error;
+      if (data.error) throw new Error(data.error);
+
+      const imageUrls = data.imageUrls || [];
+      if (imageUrls.length === 0) {
+        toast.error('No images found in album');
+        return;
+      }
+
+      setGooglePhotosPreview(imageUrls);
+      toast.success(`Found ${imageUrls.length} images. Click Import to add them.`);
+    } catch (error) {
+      console.error('Error fetching Google Photos:', error);
+      toast.error(error instanceof Error ? error.message : 'Failed to fetch album');
+    } finally {
+      setIsImportingGooglePhotos(false);
+    }
+  };
+
+  const handleImportGooglePhotosImages = async () => {
+    if (googlePhotosPreview.length === 0) return;
+
+    setIsImportingGooglePhotos(true);
+    
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error('Please log in to import photos');
+
+      const { data: userData } = await supabase
+        .from('users')
+        .select('id')
+        .eq('auth_user_id', user.id)
+        .single();
+
+      let successCount = 0;
+      let errorCount = 0;
+
+      // Import images in batches
+      for (let i = 0; i < googlePhotosPreview.length; i++) {
+        const imageUrl = googlePhotosPreview[i];
+        
+        try {
+          // Fetch the image
+          const response = await fetch(imageUrl);
+          if (!response.ok) throw new Error('Failed to fetch image');
+          
+          const blob = await response.blob();
+          const fileExt = 'jpg';
+          const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
+          const filePath = `${COMMUNITY_ID}/${fileName}`;
+
+          // Upload to storage
+          const { error: uploadError } = await supabase.storage
+            .from('gallery-photos')
+            .upload(filePath, blob, { contentType: 'image/jpeg' });
+
+          if (uploadError) throw uploadError;
+
+          // Get public URL
+          const { data: urlData } = supabase.storage
+            .from('gallery-photos')
+            .getPublicUrl(filePath);
+
+          // Insert into database
+          await supabase
+            .from('gallery_photos')
+            .insert({
+              community_id: COMMUNITY_ID,
+              uploaded_by: userData?.id || null,
+              image_url: urlData.publicUrl,
+              title: null,
+              description: null,
+              residency_name: 'general',
+              tags: ['google-photos-import'],
+            });
+
+          successCount++;
+          
+          // Show progress
+          if ((i + 1) % 5 === 0 || i === googlePhotosPreview.length - 1) {
+            toast.loading(`Importing ${i + 1}/${googlePhotosPreview.length} photos...`, { id: 'import-progress' });
+          }
+        } catch (err) {
+          console.error('Error importing image:', err);
+          errorCount++;
+        }
+      }
+
+      toast.dismiss('import-progress');
+      
+      if (successCount > 0) {
+        toast.success(`Imported ${successCount} photos${errorCount > 0 ? ` (${errorCount} failed)` : ''}`);
+        fetchPhotos();
+      } else {
+        toast.error('Failed to import any photos');
+      }
+
+      setGooglePhotosDialogOpen(false);
+      setGooglePhotosUrl('');
+      setGooglePhotosPreview([]);
+    } catch (error) {
+      console.error('Error importing photos:', error);
+      toast.error(error instanceof Error ? error.message : 'Failed to import photos');
+    } finally {
+      setIsImportingGooglePhotos(false);
+    }
+  };
+
   const allTags = [...new Set(photos.flatMap(p => p.tags))].sort();
 
   return (
@@ -398,7 +528,7 @@ const GalleryManager: React.FC = () => {
         </div>
 
         {/* Filters */}
-        <div className="flex flex-wrap gap-4 mb-6">
+        <div className="flex flex-wrap items-center gap-4 mb-6">
           <Select value={filterResidency} onValueChange={setFilterResidency}>
             <SelectTrigger className="w-48 bg-zinc-900 border-zinc-700 text-white">
               <Filter className="w-4 h-4 mr-2" />
@@ -411,6 +541,15 @@ const GalleryManager: React.FC = () => {
               ))}
             </SelectContent>
           </Select>
+
+          <Button
+            variant="outline"
+            onClick={() => setGooglePhotosDialogOpen(true)}
+            className="bg-zinc-900 border-zinc-700 text-white hover:bg-zinc-800"
+          >
+            <Link2 className="w-4 h-4 mr-2" />
+            Import from Google Photos
+          </Button>
 
           {allTags.length > 0 && (
             <div className="flex flex-wrap gap-2">
@@ -427,6 +566,79 @@ const GalleryManager: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* Google Photos Import Dialog */}
+        <Dialog open={googlePhotosDialogOpen} onOpenChange={setGooglePhotosDialogOpen}>
+          <DialogContent className="bg-zinc-900 border-zinc-700 text-white max-w-2xl">
+            <DialogHeader>
+              <DialogTitle className="text-xl">Import from Google Photos</DialogTitle>
+              <DialogDescription className="text-zinc-400">
+                Paste a shared Google Photos album URL to import all photos
+              </DialogDescription>
+            </DialogHeader>
+            
+            <div className="space-y-4">
+              <div className="flex gap-2">
+                <Input
+                  placeholder="https://photos.google.com/share/..."
+                  value={googlePhotosUrl}
+                  onChange={(e) => setGooglePhotosUrl(e.target.value)}
+                  className="bg-zinc-800 border-zinc-700 text-white placeholder:text-zinc-500"
+                />
+                <Button
+                  onClick={handleGooglePhotosImport}
+                  disabled={isImportingGooglePhotos || !googlePhotosUrl.trim()}
+                >
+                  {isImportingGooglePhotos ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    'Fetch'
+                  )}
+                </Button>
+              </div>
+
+              <p className="text-xs text-zinc-500">
+                Make sure the album is shared and set to "Anyone with the link can view"
+              </p>
+
+              {googlePhotosPreview.length > 0 && (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <p className="text-sm text-zinc-300">
+                      Found {googlePhotosPreview.length} photos
+                    </p>
+                    <Button
+                      onClick={handleImportGooglePhotosImages}
+                      disabled={isImportingGooglePhotos}
+                    >
+                      {isImportingGooglePhotos ? (
+                        <>
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                          Importing...
+                        </>
+                      ) : (
+                        <>Import All</>
+                      )}
+                    </Button>
+                  </div>
+                  
+                  <div className="grid grid-cols-6 gap-2 max-h-64 overflow-y-auto">
+                    {googlePhotosPreview.slice(0, 24).map((url, i) => (
+                      <div key={i} className="aspect-square rounded overflow-hidden bg-zinc-800">
+                        <img src={url} alt="" className="w-full h-full object-cover" />
+                      </div>
+                    ))}
+                    {googlePhotosPreview.length > 24 && (
+                      <div className="aspect-square rounded bg-zinc-800 flex items-center justify-center text-zinc-400 text-sm">
+                        +{googlePhotosPreview.length - 24}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </DialogContent>
+        </Dialog>
 
         {/* Photo Grid */}
         {loading ? (

@@ -41,3 +41,6 @@ verify_jwt = true
 
 [functions.scrape-granola]
 verify_jwt = false
+
+[functions.import-google-photos]
+verify_jwt = false
