@@ -400,14 +400,14 @@ const GalleryManager: React.FC = () => {
         {/* Filters */}
         <div className="flex flex-wrap gap-4 mb-6">
           <Select value={filterResidency} onValueChange={setFilterResidency}>
-            <SelectTrigger className="w-48 bg-zinc-900 border-zinc-700">
+            <SelectTrigger className="w-48 bg-zinc-900 border-zinc-700 text-white">
               <Filter className="w-4 h-4 mr-2" />
               <SelectValue placeholder="Filter by residency" />
             </SelectTrigger>
-            <SelectContent className="bg-zinc-800 border-zinc-700">
-              <SelectItem value="all">All Residencies</SelectItem>
+            <SelectContent className="bg-zinc-800 border-zinc-700 text-white">
+              <SelectItem value="all" className="text-white focus:text-white">All Residencies</SelectItem>
               {RESIDENCIES.map(r => (
-                <SelectItem key={r.value} value={r.value}>{r.label}</SelectItem>
+                <SelectItem key={r.value} value={r.value} className="text-white focus:text-white">{r.label}</SelectItem>
               ))}
             </SelectContent>
           </Select>
