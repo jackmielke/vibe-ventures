@@ -319,7 +319,7 @@ const GalleryManager: React.FC = () => {
               </motion.div>
               <div className="text-center">
                 <p className="text-2xl font-bold text-white">Drop photos here</p>
-                <p className="text-zinc-400 mt-2">Release to upload instantly</p>
+                <p className="text-zinc-300 mt-2">Release to upload instantly</p>
               </div>
             </motion.div>
           </motion.div>
@@ -391,7 +391,7 @@ const GalleryManager: React.FC = () => {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-bold">Gallery</h1>
-            <p className="text-muted-foreground mt-1">
+            <p className="text-zinc-400 mt-1">
               {photos.length} photos • Drag, drop, or paste to upload
             </p>
           </div>
@@ -435,17 +435,17 @@ const GalleryManager: React.FC = () => {
           </div>
         ) : photos.length === 0 ? (
           <div 
-            className="text-center py-20 border-2 border-dashed border-zinc-700 rounded-2xl cursor-pointer hover:border-zinc-500 transition-colors"
+            className="text-center py-20 border-2 border-dashed border-zinc-600 rounded-2xl cursor-pointer hover:border-zinc-400 transition-colors"
             onClick={() => document.getElementById('file-input')?.click()}
           >
             <motion.div
               animate={{ y: [0, -5, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Image className="w-16 h-16 mx-auto mb-4 text-zinc-600" />
+              <Image className="w-16 h-16 mx-auto mb-4 text-zinc-400" />
             </motion.div>
-            <p className="text-zinc-400 text-lg">Drop photos here to get started</p>
-            <p className="text-zinc-500 text-sm mt-2">or click to browse • paste from clipboard</p>
+            <p className="text-zinc-300 text-lg">Drop photos here to get started</p>
+            <p className="text-zinc-400 text-sm mt-2">or click to browse • paste from clipboard</p>
             <input
               id="file-input"
               type="file"
@@ -532,7 +532,7 @@ const GalleryManager: React.FC = () => {
                     <h3 className="text-xl font-bold">{selectedPhoto.title}</h3>
                   )}
                   {selectedPhoto.description && (
-                    <p className="text-zinc-400 mt-2">{selectedPhoto.description}</p>
+                    <p className="text-zinc-300 mt-2">{selectedPhoto.description}</p>
                   )}
                   <div className="flex flex-wrap gap-2 justify-center mt-3">
                     {selectedPhoto.residency_name && (
