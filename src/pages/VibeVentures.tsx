@@ -32,7 +32,7 @@ const VibeVentures = () => {
             </a>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/thailand" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">🏝️ JOIN THAILAND</Link>
+            <Link to="/thailand" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">JOIN</Link>
           </div>
         </div>
       </nav>
