@@ -1,23 +1,58 @@
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { useState, useEffect } from "react";
 import venturesBg from "@/assets/ventures-bg.png";
 import { Link, useNavigate } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
+
 const VibeVentures = () => {
   const navigate = useNavigate();
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   const handleDoubleClick = () => {
     navigate("/app");
   };
+
   return <div className="min-h-screen bg-background overflow-hidden">
       <StarCursorTrail />
+      
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-black border-b-4 border-black">
-        <div className="container mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-2xl font-black tracking-tight text-white uppercase cursor-default select-none" onDoubleClick={handleDoubleClick}>
+      <motion.nav 
+        className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm"
+        initial={false}
+        animate={{
+          height: isScrolled ? 56 : 72,
+          borderBottomWidth: isScrolled ? 2 : 4,
+        }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        style={{ borderColor: "white" }}
+      >
+        <div className="container mx-auto px-4 md:px-6 h-full flex items-center justify-between">
+          <motion.span 
+            className="font-black tracking-tight text-white uppercase cursor-default select-none"
+            animate={{ fontSize: isScrolled ? "1.25rem" : "1.5rem" }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            onDoubleClick={handleDoubleClick}
+          >
             Vibe Ventures
-          </span>
-          <div className="hidden md:flex items-center gap-8 text-white/80 font-bold uppercase text-sm tracking-wide">
+          </motion.span>
+          
+          {/* Desktop Navigation */}
+          <motion.div 
+            className="hidden md:flex items-center gap-8 text-white/80 font-bold uppercase text-sm tracking-wide"
+            animate={{ opacity: isScrolled ? 0.9 : 1 }}
+            transition={{ duration: 0.3 }}
+          >
             <a href="#about" className="hover:text-white transition-colors">
               About
             </a>
@@ -30,12 +65,85 @@ const VibeVentures = () => {
             <a href="#join" className="hover:text-white transition-colors">
               Join
             </a>
+          </motion.div>
+          
+          {/* Desktop CTA */}
+          <div className="hidden md:flex items-center gap-4">
+            <Link 
+              to="/thailand" 
+              className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all text-sm"
+            >
+              JOIN
+            </Link>
           </div>
-          <div className="flex items-center gap-4">
-            <Link to="/thailand" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">JOIN</Link>
-          </div>
+          
+          {/* Mobile Menu Button */}
+          <motion.button
+            className="md:hidden p-2 text-white"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            whileTap={{ scale: 0.95 }}
+          >
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </motion.button>
         </div>
-      </nav>
+      </motion.nav>
+      
+      {/* Mobile Menu Overlay */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            className="fixed inset-0 z-40 bg-black/98 backdrop-blur-md pt-20"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3, ease: "easeOut" }}
+          >
+            <div className="container mx-auto px-6 py-8">
+              <nav className="flex flex-col gap-6">
+                <a 
+                  href="#about" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors"
+                >
+                  About
+                </a>
+                <a 
+                  href="#residencies" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors"
+                >
+                  Residencies
+                </a>
+                <Link 
+                  to="/blog" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors"
+                >
+                  Blog
+                </Link>
+                <a 
+                  href="#join" 
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors"
+                >
+                  Join
+                </a>
+                
+                <div className="mt-8 pt-8 border-t border-white/20">
+                  <Link 
+                    to="/thailand" 
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
+                  >
+                    Join Thailand 2026
+                    <ArrowRight className="w-5 h-5" />
+                  </Link>
+                </div>
+              </nav>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
