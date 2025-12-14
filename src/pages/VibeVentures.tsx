@@ -1,14 +1,35 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X, ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import venturesBg from "@/assets/ventures-bg.png";
 import { Link, useNavigate } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
+import { supabase } from "@/integrations/supabase/client";
+
+const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
+
 const VibeVentures = () => {
   const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Fetch portfolio projects
+  const { data: projects } = useQuery({
+    queryKey: ["portfolio-projects", COMMUNITY_ID],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("projects")
+        .select("*")
+        .eq("community_id", COMMUNITY_ID)
+        .order("created_at", { ascending: false })
+        .limit(6);
+      
+      if (error) throw error;
+      return data;
+    },
+  });
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -504,6 +525,80 @@ const VibeVentures = () => {
           </div>
         </div>
       </section>
+
+      {/* Portfolio Section */}
+      {projects && projects.length > 0 && (
+        <section className="py-24 bg-black">
+          <div className="container mx-auto px-6">
+            <motion.div
+              className="text-center mb-16"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-5xl md:text-6xl font-black text-white uppercase tracking-tight mb-4">
+                Community Projects
+              </h2>
+              <p className="text-xl text-white/60 max-w-2xl mx-auto">
+                What our residents have built during their time with us
+              </p>
+            </motion.div>
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 max-w-6xl mx-auto border-4 border-white">
+              {projects.map((project, index) => (
+                <motion.a
+                  key={project.id}
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group border-4 border-white bg-black p-0 block"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                >
+                  {project.image_url && (
+                    <div className="aspect-video overflow-hidden bg-black/50 border-b-4 border-white">
+                      <img
+                        src={project.image_url}
+                        alt={project.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+                  <div className="p-6">
+                    <h3 className="text-xl font-black text-white uppercase mb-2 group-hover:text-accent transition-colors flex items-center gap-2">
+                      {project.title}
+                      <ExternalLink className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </h3>
+                    {project.description && (
+                      <p className="text-white/60 text-sm line-clamp-2">
+                        {project.description}
+                      </p>
+                    )}
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+
+            <motion.div
+              className="text-center mt-12"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+            >
+              <Link
+                to="/portfolio"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-black uppercase tracking-wide border-4 border-white hover:bg-white hover:text-black transition-all"
+              >
+                View All Projects
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
 
       {/* CTA Section */}

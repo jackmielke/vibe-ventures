@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon, ExternalLink, Upload, Pencil } from "lucide-react";
+import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon, ExternalLink, Upload, Pencil, FileText, CheckCircle, AlertCircle } from "lucide-react";
 import { toast } from "sonner";
 import { useUserRole } from "@/hooks/use-user-role";
 import {
@@ -42,6 +42,9 @@ export function PortfolioManager() {
   const [tagInput, setTagInput] = useState("");
   const [urlToFetch, setUrlToFetch] = useState("");
   const [isImporting, setIsImporting] = useState(false);
+  const [isBulkImporting, setIsBulkImporting] = useState(false);
+  const [bulkUrls, setBulkUrls] = useState("");
+  const [bulkImportStatus, setBulkImportStatus] = useState<{url: string; status: 'pending' | 'fetching' | 'done' | 'error'; title?: string}[]>([]);
 
   const { data: projects, isLoading } = useQuery({
     queryKey: ["hub-projects", COMMUNITY_ID],
@@ -245,6 +248,78 @@ export function PortfolioManager() {
     }
   };
 
+  const handleBulkImport = async () => {
+    const urls = bulkUrls
+      .split('\n')
+      .map(url => url.trim())
+      .filter(url => url && (url.startsWith('http://') || url.startsWith('https://')));
+
+    if (urls.length === 0) {
+      toast.error("No valid URLs found");
+      return;
+    }
+
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      toast.error("Not authenticated");
+      return;
+    }
+
+    const { data: userData } = await supabase
+      .from("users")
+      .select("id")
+      .eq("auth_user_id", user.id)
+      .single();
+
+    // Initialize status for all URLs
+    setBulkImportStatus(urls.map(url => ({ url, status: 'pending' })));
+
+    let successCount = 0;
+
+    for (let i = 0; i < urls.length; i++) {
+      const url = urls[i];
+      
+      // Update status to fetching
+      setBulkImportStatus(prev => 
+        prev.map((item, idx) => idx === i ? { ...item, status: 'fetching' } : item)
+      );
+
+      try {
+        // Fetch metadata
+        const { data, error } = await supabase.functions.invoke("fetch-url-metadata", {
+          body: { url },
+        });
+
+        if (error) throw error;
+
+        // Insert project
+        await supabase.from("projects").insert({
+          title: data?.title || new URL(url).hostname,
+          description: data?.description || "",
+          url: url,
+          image_url: data?.image_url || "",
+          tags: [],
+          community_id: COMMUNITY_ID,
+          created_by: userData?.id || null,
+          status: "active",
+        });
+
+        successCount++;
+        setBulkImportStatus(prev => 
+          prev.map((item, idx) => idx === i ? { ...item, status: 'done', title: data?.title } : item)
+        );
+      } catch (error) {
+        console.error(`Failed to import ${url}:`, error);
+        setBulkImportStatus(prev => 
+          prev.map((item, idx) => idx === i ? { ...item, status: 'error' } : item)
+        );
+      }
+    }
+
+    queryClient.invalidateQueries({ queryKey: ["hub-projects"] });
+    toast.success(`Imported ${successCount} of ${urls.length} projects`);
+  };
+
   const openEditDialog = (project: any) => {
     setFormData({
       title: project.title || "",
@@ -271,6 +346,15 @@ export function PortfolioManager() {
         
         {isAdmin && (
           <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              size="sm"
+              className="gap-2 border-white/20 text-white hover:bg-white/10" 
+              onClick={() => setIsBulkImporting(true)}
+            >
+              <FileText className="w-4 h-4" />
+              Bulk Import
+            </Button>
             <label htmlFor="csv-upload-hub">
               <Button 
                 variant="outline" 
@@ -285,7 +369,7 @@ export function PortfolioManager() {
                   ) : (
                     <Upload className="w-4 h-4" />
                   )}
-                  Import
+                  CSV
                 </span>
               </Button>
             </label>
@@ -302,7 +386,7 @@ export function PortfolioManager() {
               className="gap-2 bg-amber-400 text-black hover:bg-amber-500 font-bold"
             >
               <Plus className="w-4 h-4" />
-              Add Project
+              Add
             </Button>
           </div>
         )}
@@ -542,6 +626,69 @@ export function PortfolioManager() {
                 <Save className="w-4 h-4" />
               )}
               {editingProject ? "Update Project" : "Add Project"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Bulk Import Dialog */}
+      <Dialog open={isBulkImporting} onOpenChange={(open) => {
+        if (!open) {
+          setIsBulkImporting(false);
+          setBulkUrls("");
+          setBulkImportStatus([]);
+        }
+      }}>
+        <DialogContent className="bg-black/95 border-white/20 text-white max-w-lg max-h-[80vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-black uppercase">
+              Bulk Import Projects
+            </DialogTitle>
+          </DialogHeader>
+
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label className="text-white/80">Paste URLs (one per line)</Label>
+              <Textarea
+                value={bulkUrls}
+                onChange={(e) => setBulkUrls(e.target.value)}
+                placeholder={"https://project1.lovable.app\nhttps://project2.lovable.app\nhttps://project3.lovable.app"}
+                rows={8}
+                className="bg-white/5 border-white/20 text-white font-mono text-sm"
+              />
+              <p className="text-xs text-white/50">
+                Each URL will be fetched for metadata (title, description, image)
+              </p>
+            </div>
+
+            {bulkImportStatus.length > 0 && (
+              <div className="space-y-2 max-h-48 overflow-y-auto">
+                <Label className="text-white/80">Import Progress</Label>
+                {bulkImportStatus.map((item, i) => (
+                  <div key={i} className="flex items-center gap-2 text-sm p-2 bg-white/5 rounded">
+                    {item.status === 'pending' && <div className="w-4 h-4 rounded-full bg-white/20" />}
+                    {item.status === 'fetching' && <Loader2 className="w-4 h-4 animate-spin text-amber-400" />}
+                    {item.status === 'done' && <CheckCircle className="w-4 h-4 text-green-400" />}
+                    {item.status === 'error' && <AlertCircle className="w-4 h-4 text-red-400" />}
+                    <span className="truncate flex-1 text-white/70">
+                      {item.title || item.url}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <Button
+              onClick={handleBulkImport}
+              disabled={!bulkUrls.trim() || bulkImportStatus.some(s => s.status === 'fetching')}
+              className="w-full gap-2 bg-amber-400 text-black hover:bg-amber-500 font-bold"
+            >
+              {bulkImportStatus.some(s => s.status === 'fetching') ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Upload className="w-4 h-4" />
+              )}
+              Import Projects
             </Button>
           </div>
         </DialogContent>
