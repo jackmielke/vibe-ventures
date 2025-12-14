@@ -13,6 +13,7 @@ import { NotesManager } from "@/components/app/NotesManager";
 import GalleryManager from "@/components/app/GalleryManager";
 import JourneyTimeline from "@/components/app/JourneyTimeline";
 import { SettingsManager } from "@/components/app/SettingsManager";
+import { AdminManager } from "@/components/app/AdminManager";
 import { ShootingStars } from "@/components/ui/shooting-stars";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -151,6 +152,7 @@ export default function App() {
         <Route path="/portfolio" element={<PortfolioManager />} />
         <Route path="/journey" element={<JourneyTimeline />} />
         <Route path="/settings" element={<SettingsManager />} />
+        <Route path="/admin" element={<AdminManager />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Routes>
     </AppLayout>
