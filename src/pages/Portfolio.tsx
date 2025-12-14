@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Card } from "@/components/ui/card";
-import { ExternalLink, Heart, MessageCircle } from "lucide-react";
-import portfolioHero from "@/assets/portfolio-hero.png";
+import { ExternalLink, Heart, MessageCircle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +8,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatDistanceToNow } from "date-fns";
+import { Link } from "react-router-dom";
+import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
 
 interface Creator {
   username: string;
@@ -226,198 +226,234 @@ const Portfolio = () => {
     }
   });
   console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
-   return <div className="min-h-screen bg-background">
-
-      {/* Hero Section with Image */}
-      <motion.div className="relative h-[35vh] overflow-hidden" initial={{
-      opacity: 0
-    }} animate={{
-      opacity: 1
-    }} transition={{
-      duration: 1
-    }}>
-        {/* Background Image */}
-        <div className="absolute inset-0 bg-cover bg-center" style={{
-        backgroundImage: `url(${portfolioHero})`
-      }} />
-        
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-background/60 to-background" />
-        
-        {/* Content */}
-        <div className="relative h-full flex flex-col items-center justify-center px-4">
-          <motion.div initial={{
-          y: 20,
-          opacity: 0
-        }} animate={{
-          y: 0,
-          opacity: 1
-        }} transition={{
-          delay: 0.3,
-          duration: 0.8
-        }} className="text-center space-y-3 max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">
-              Community Portfolio
-            </h1>
-            <p className="text-base md:text-lg text-foreground/90 max-w-2xl mx-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)]">
-              Explore exciting projects from our community ⚡
-            </p>
-          </motion.div>
+   return <div className="min-h-screen bg-black text-white">
+      <StarCursorTrail />
+      
+      {/* Navigation Header */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b-4 border-white">
+        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3 text-white hover:text-white/80 transition-colors">
+            <ArrowLeft className="w-5 h-5" />
+            <span className="font-black uppercase tracking-tight">Back</span>
+          </Link>
+          <span className="font-black text-xl uppercase tracking-tight">Portfolio</span>
+          <div className="w-20" />
         </div>
-      </motion.div>
+      </nav>
 
-      {/* Projects Section */}
-      <div className="container mx-auto px-4 py-12">
-        {/* Sort Controls */}
-        <div className="flex justify-center gap-2 mb-8">
-          <Button variant={sortBy === "likes" ? "default" : "outline"} onClick={() => setSortBy("likes")} className="gap-2">
-            <Heart className="w-4 h-4" />
+      {/* Hero Section */}
+      <section className="pt-32 pb-16 px-6">
+        <div className="container mx-auto text-center">
+          <motion.h1 
+            className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter"
+            style={{ textShadow: "4px 4px 0px rgba(255,255,255,0.1)" }}
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            Community Portfolio
+          </motion.h1>
+          <motion.p 
+            className="mt-6 text-xl text-white/70 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2, duration: 0.8 }}
+          >
+            Explore projects built by our community of dreamers and builders.
+          </motion.p>
+        </div>
+      </section>
+
+      {/* Sort Controls */}
+      <div className="container mx-auto px-6 pb-8">
+        <div className="flex justify-center gap-4">
+          <button 
+            onClick={() => setSortBy("likes")}
+            className={`px-6 py-3 font-black uppercase tracking-wide border-4 border-white transition-all ${
+              sortBy === "likes" 
+                ? "bg-white text-black" 
+                : "bg-transparent text-white hover:bg-white hover:text-black"
+            }`}
+          >
+            <Heart className="w-4 h-4 inline-block mr-2" />
             Most Liked
-          </Button>
-          <Button variant={sortBy === "recent" ? "default" : "outline"} onClick={() => setSortBy("recent")} className="gap-2">
+          </button>
+          <button 
+            onClick={() => setSortBy("recent")}
+            className={`px-6 py-3 font-black uppercase tracking-wide border-4 border-white transition-all ${
+              sortBy === "recent" 
+                ? "bg-white text-black" 
+                : "bg-transparent text-white hover:bg-white hover:text-black"
+            }`}
+          >
             Most Recent
-          </Button>
+          </button>
         </div>
+      </div>
 
-        {error ? <motion.div className="text-center py-20" initial={{
-        opacity: 0
-      }} animate={{
-        opacity: 1
-      }} transition={{
-        duration: 0.6
-      }}>
-            <p className="text-2xl text-destructive mb-4">Error loading projects</p>
-            <p className="text-muted-foreground">{error.message}</p>
-          </motion.div> : isLoading ? <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map(i => <div key={i} className="h-[420px] bg-card animate-pulse rounded-xl" />)}
-          </div> : sortedProjects.length > 0 ? <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" initial={{
-        opacity: 0,
-        y: 20
-      }} animate={{
-        opacity: 1,
-        y: 0
-      }} transition={{
-        duration: 0.6
-      }}>
-            {sortedProjects.map((project, index) => <motion.div key={project.id} initial={{
-          opacity: 0,
-          y: 20
-        }} animate={{
-          opacity: 1,
-          y: 0
-        }} transition={{
-          duration: 0.5,
-          delay: index * 0.05
-        }}>
-                <Card className="group h-full overflow-hidden hover:shadow-xl transition-all duration-300 border-border/50 bg-card/50 backdrop-blur-sm cursor-pointer" onClick={() => window.open(project.play_url, '_blank')}>
-                  {/* Project Thumbnail */}
-                  <div className="relative h-56 overflow-hidden bg-muted">
-                    {project.thumbnail_url ? <img src={project.thumbnail_url} alt={project.title} className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" /> : <div className="w-full h-full flex items-center justify-center">
-                        <ExternalLink className="w-12 h-12 text-muted-foreground" />
-                      </div>}
-                    <div className="absolute inset-0 bg-gradient-to-t from-card/90 via-card/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      {/* Projects Grid */}
+      <section className="container mx-auto px-6 pb-24">
+        {error ? (
+          <motion.div 
+            className="text-center py-20" 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }}
+          >
+            <p className="text-2xl text-red-400 mb-4">Error loading projects</p>
+            <p className="text-white/60">{error.message}</p>
+          </motion.div>
+        ) : isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-4 border-white">
+            {[1, 2, 3, 4, 5, 6].map(i => (
+              <div key={i} className="h-[400px] bg-white/5 animate-pulse border-4 border-white" />
+            ))}
+          </div>
+        ) : sortedProjects.length > 0 ? (
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-4 border-white"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            {sortedProjects.map((project, index) => (
+              <motion.div 
+                key={project.id} 
+                className="border-4 border-white bg-black group cursor-pointer"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                onClick={() => window.open(project.play_url, '_blank')}
+              >
+                {/* Project Thumbnail */}
+                <div className="relative h-48 overflow-hidden border-b-4 border-white">
+                  {project.thumbnail_url ? (
+                    <img 
+                      src={project.thumbnail_url} 
+                      alt={project.title} 
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" 
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-white/10">
+                      <ExternalLink className="w-12 h-12 text-white/40" />
+                    </div>
+                  )}
+                </div>
+                
+                {/* Project Content */}
+                <div className="p-6 space-y-4">
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-black uppercase tracking-tight text-white group-hover:text-accent transition-colors line-clamp-2">
+                      {project.title}
+                    </h3>
+                    {project.description && (
+                      <p className="text-sm text-white/60 line-clamp-3">
+                        {project.description}
+                      </p>
+                    )}
                   </div>
                   
-                  {/* Project Content */}
-                  <div className="p-5 space-y-4">
-                    {/* Title & Description */}
-                    <div className="space-y-2">
-                      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors line-clamp-2">
-                        {project.title}
-                      </h3>
-                      {project.description && <p className="text-sm text-muted-foreground line-clamp-3">
-                          {project.description}
-                        </p>}
-                    </div>
+                  {/* Engagement Actions */}
+                  <div className="flex items-center gap-4 pt-2">
+                    <button 
+                      className={`flex items-center gap-2 font-bold uppercase text-sm transition-colors ${
+                        likedProjects.has(project.id) 
+                          ? "text-accent" 
+                          : "text-white/60 hover:text-white"
+                      }`}
+                      onClick={e => handleLike(e, project.id)}
+                      disabled={likedProjects.has(project.id)}
+                    >
+                      <Heart className={`w-4 h-4 ${likedProjects.has(project.id) ? "fill-current" : ""}`} />
+                      <span>{project.likes_count}</span>
+                    </button>
                     
-                    {/* Engagement Actions */}
-                    <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm" className={`gap-1.5 transition-colors ${likedProjects.has(project.id) ? "text-primary hover:text-primary" : "hover:text-primary"}`} onClick={e => handleLike(e, project.id)} disabled={likedProjects.has(project.id)}>
-                        <Heart className={`w-4 h-4 ${likedProjects.has(project.id) ? "fill-current" : ""}`} />
-                        <span>{project.likes_count}</span>
-                      </Button>
-                      
-                      <Dialog open={commentDialogOpen === project.id} onOpenChange={open => {
-                  setCommentDialogOpen(open ? project.id : null);
-                  if (!open) setCommentText("");
-                }}>
-                        <DialogTrigger asChild>
-                          <Button variant="ghost" size="sm" className="gap-1.5 hover:text-primary" onClick={e => e.stopPropagation()}>
-                            <MessageCircle className="w-4 h-4" />
-                            <span>{project.comments_count}</span>
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent onClick={e => e.stopPropagation()} className="max-w-lg">
-                          <DialogHeader>
-                            <DialogTitle>Comments</DialogTitle>
-                          </DialogHeader>
-                          <div className="space-y-4">
-                            {/* Existing Comments */}
-                            {commentsData && commentsData.data.length > 0 ? (
-                              <ScrollArea className="h-[300px] pr-4">
-                                <div className="space-y-4">
-                                  {commentsData.data.map((comment) => (
-                                    <div key={comment.id} className="space-y-1">
-                                      <div className="flex items-start gap-2">
-                                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                                          <MessageCircle className="w-4 h-4 text-primary" />
-                                        </div>
-                                        <div className="flex-1 min-w-0">
-                                          <p className="text-sm text-foreground break-words">{comment.content}</p>
-                                          <p className="text-xs text-muted-foreground mt-1">
-                                            {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
-                                          </p>
-                                        </div>
+                    <Dialog 
+                      open={commentDialogOpen === project.id} 
+                      onOpenChange={open => {
+                        setCommentDialogOpen(open ? project.id : null);
+                        if (!open) setCommentText("");
+                      }}
+                    >
+                      <DialogTrigger asChild>
+                        <button 
+                          className="flex items-center gap-2 font-bold uppercase text-sm text-white/60 hover:text-white transition-colors"
+                          onClick={e => e.stopPropagation()}
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                          <span>{project.comments_count}</span>
+                        </button>
+                      </DialogTrigger>
+                      <DialogContent onClick={e => e.stopPropagation()} className="max-w-lg bg-black border-4 border-white">
+                        <DialogHeader>
+                          <DialogTitle className="text-white font-black uppercase">Comments</DialogTitle>
+                        </DialogHeader>
+                        <div className="space-y-4">
+                          {commentsData && commentsData.data.length > 0 ? (
+                            <ScrollArea className="h-[300px] pr-4">
+                              <div className="space-y-4">
+                                {commentsData.data.map((comment) => (
+                                  <div key={comment.id} className="space-y-1">
+                                    <div className="flex items-start gap-3">
+                                      <div className="w-8 h-8 border-2 border-white flex items-center justify-center flex-shrink-0">
+                                        <MessageCircle className="w-4 h-4 text-white" />
+                                      </div>
+                                      <div className="flex-1 min-w-0">
+                                        <p className="text-sm text-white break-words">{comment.content}</p>
+                                        <p className="text-xs text-white/40 mt-1">
+                                          {formatDistanceToNow(new Date(comment.created_at), { addSuffix: true })}
+                                        </p>
                                       </div>
                                     </div>
-                                  ))}
-                                </div>
-                              </ScrollArea>
-                            ) : (
-                              <div className="h-[100px] flex items-center justify-center text-muted-foreground text-sm">
-                                No comments yet. Be the first to comment!
+                                  </div>
+                                ))}
                               </div>
-                            )}
-                            
-                            {/* Add Comment Form */}
-                            <div className="border-t pt-4 space-y-3">
-                              <Textarea 
-                                placeholder="Share your thoughts... (1-1000 characters)" 
-                                value={commentText} 
-                                onChange={e => setCommentText(e.target.value)} 
-                                maxLength={1000} 
-                                rows={3} 
-                                className="resize-none" 
-                              />
-                              <div className="flex justify-between items-center">
-                                <span className="text-sm text-muted-foreground">
-                                  {commentText.length}/1000
-                                </span>
-                                <Button 
-                                  onClick={() => handleCommentSubmit(project.id)} 
-                                  disabled={commentMutation.isPending || commentText.trim().length < 1}
-                                >
-                                  {commentMutation.isPending ? "Posting..." : "Post Comment"}
-                                </Button>
-                              </div>
+                            </ScrollArea>
+                          ) : (
+                            <div className="h-[100px] flex items-center justify-center text-white/40 text-sm">
+                              No comments yet. Be the first to comment!
+                            </div>
+                          )}
+                          
+                          <div className="border-t-4 border-white pt-4 space-y-3">
+                            <Textarea 
+                              placeholder="Share your thoughts..." 
+                              value={commentText} 
+                              onChange={e => setCommentText(e.target.value)} 
+                              maxLength={1000} 
+                              rows={3} 
+                              className="resize-none bg-black border-2 border-white text-white placeholder:text-white/40" 
+                            />
+                            <div className="flex justify-between items-center">
+                              <span className="text-sm text-white/40">
+                                {commentText.length}/1000
+                              </span>
+                              <button 
+                                onClick={() => handleCommentSubmit(project.id)} 
+                                disabled={commentMutation.isPending || commentText.trim().length < 1}
+                                className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                              >
+                                {commentMutation.isPending ? "Posting..." : "Post"}
+                              </button>
                             </div>
                           </div>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
                   </div>
-                </Card>
-              </motion.div>)}
-          </motion.div> : <motion.div className="text-center py-20" initial={{
-        opacity: 0
-      }} animate={{
-        opacity: 1
-      }} transition={{
-        duration: 0.6
-      }}>
-            <p className="text-2xl text-muted-foreground">No projects available at the moment.</p>
-          </motion.div>}
-      </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        ) : (
+          <motion.div 
+            className="text-center py-20 border-4 border-white" 
+            initial={{ opacity: 0 }} 
+            animate={{ opacity: 1 }}
+          >
+            <p className="text-2xl text-white/60 font-black uppercase">No projects available yet.</p>
+          </motion.div>
+        )}
+      </section>
     </div>;
 };
 export default Portfolio;
