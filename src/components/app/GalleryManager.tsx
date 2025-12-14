@@ -422,7 +422,7 @@ const GalleryManager: React.FC = () => {
                 <Badge
                   key={tag}
                   variant={filterTag === tag ? 'default' : 'outline'}
-                  className="cursor-pointer"
+                  className="cursor-pointer text-zinc-200 border-zinc-600 hover:bg-zinc-800"
                   onClick={() => setFilterTag(filterTag === tag ? '' : tag)}
                 >
                   {tag}
@@ -484,7 +484,7 @@ const GalleryManager: React.FC = () => {
                     <p className="text-sm font-medium truncate">{photo.title}</p>
                   )}
                   {photo.residency_name && (
-                    <Badge variant="outline" className="w-fit mt-1 text-xs">
+                    <Badge variant="outline" className="w-fit mt-1 text-xs text-zinc-200 border-zinc-600">
                       {RESIDENCIES.find(r => r.value === photo.residency_name)?.label || photo.residency_name}
                     </Badge>
                   )}
@@ -540,12 +540,12 @@ const GalleryManager: React.FC = () => {
                   )}
                   <div className="flex flex-wrap gap-2 justify-center mt-3">
                     {selectedPhoto.residency_name && (
-                      <Badge variant="outline">
+                      <Badge variant="outline" className="text-zinc-200 border-zinc-500">
                         {RESIDENCIES.find(r => r.value === selectedPhoto.residency_name)?.label}
                       </Badge>
                     )}
                     {selectedPhoto.tags.map(tag => (
-                      <Badge key={tag} variant="secondary">{tag}</Badge>
+                      <Badge key={tag} variant="secondary" className="text-zinc-200 bg-zinc-700">{tag}</Badge>
                     ))}
                   </div>
                 </div>
