@@ -103,7 +103,7 @@ serve(async (req) => {
     }
 
     // Pattern 3: Look for URLs with double-encoded slashes
-    const doubleEncodedPattern = /https:\\/\\/lh3\.googleusercontent\.com\\/[^"'\s\\]+/g;
+    const doubleEncodedPattern = new RegExp('https:\\\\\\\\/?\\\\/?lh3\\.googleusercontent\\.com\\\\/[^"\'\\s\\\\]+', 'g');
     const doubleMatches = html.match(doubleEncodedPattern) || [];
     for (const match of doubleMatches) {
       const cleaned = match.replace(/\\/g, '');
