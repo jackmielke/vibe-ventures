@@ -1,6 +1,9 @@
 import { useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
+import { supabase } from "@/integrations/supabase/client";
+
+const COMMUNITY_ID = '4202857f-13fd-4407-8906-3f8ffe63e510';
 
 const defaultImages = [
   "/lovable-uploads/59934c7a-2e16-4fcc-bda0-c3a1348521c2.png",
@@ -17,10 +20,10 @@ const defaultImages = [
 
 interface VibeGalleryProps {
   images?: string[];
+  residency?: string;
 }
 
-export function VibeGallery({ images: propImages }: VibeGalleryProps) {
-  const images = propImages || defaultImages;
+export function VibeGallery({ images: propImages, residency }: VibeGalleryProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -28,9 +31,51 @@ export function VibeGallery({ images: propImages }: VibeGalleryProps) {
   const [scrollLeft, setScrollLeft] = useState(0);
   const [isAutoScrolling, setIsAutoScrolling] = useState(true);
   const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
+  const [dbImages, setDbImages] = useState<string[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // Fetch gallery photos from database
+  useEffect(() => {
+    const fetchGalleryPhotos = async () => {
+      try {
+        let query = supabase
+          .from('gallery_photos')
+          .select('image_url')
+          .eq('community_id', COMMUNITY_ID)
+          .order('created_at', { ascending: false });
+
+        if (residency) {
+          query = query.eq('residency_name', residency);
+        }
+
+        const { data, error } = await query;
+
+        if (error) {
+          console.error('Error fetching gallery photos:', error);
+          setDbImages([]);
+        } else if (data && data.length > 0) {
+          setDbImages(data.map(photo => photo.image_url));
+        } else {
+          setDbImages([]);
+        }
+      } catch (error) {
+        console.error('Error fetching gallery photos:', error);
+        setDbImages([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchGalleryPhotos();
+  }, [residency]);
+
+  // Use database images if available, otherwise fall back to prop images or defaults
+  const images = propImages || (dbImages.length > 0 ? dbImages : defaultImages);
 
   // Preload images for better performance - prioritize first image
   useEffect(() => {
+    if (images.length === 0) return;
+    
     // Load first image immediately
     const firstImg = new Image();
     firstImg.onload = () => {
@@ -46,7 +91,7 @@ export function VibeGallery({ images: propImages }: VibeGalleryProps) {
       };
       img.src = src;
     });
-  }, []);
+  }, [images]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
@@ -94,6 +139,18 @@ export function VibeGallery({ images: propImages }: VibeGalleryProps) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
     </div>
   );
+
+  if (isLoading) {
+    return (
+      <section className="relative py-12">
+        <div className="flex gap-4 px-4 overflow-hidden">
+          {[...Array(5)].map((_, i) => (
+            <Skeleton key={i} className="flex-shrink-0 h-64 w-64 rounded-lg" />
+          ))}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="relative py-12">
