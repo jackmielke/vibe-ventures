@@ -105,9 +105,9 @@ const VibeVentures = () => {
           
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Link to="/thailand" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all text-sm">
+            <a href="https://t.me/+1nl8VxnwNONkOGIx" target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all text-sm">
               JOIN
-            </Link>
+            </a>
           </div>
           
           {/* Mobile Menu Button */}
