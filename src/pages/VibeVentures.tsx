@@ -688,13 +688,12 @@ const VibeVentures = () => {
               Ready to Build?
             </h2>
             <p className="text-xl text-black/80 max-w-xl mx-auto mb-10">
-              Applications for Thailand 2026 are now open. Join 50+ builders for
-              two months of creation and connection.
+              Join our community of builders, creators, and dreamers. Connect with us on Telegram.
             </p>
-            <Link to="/thailand" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all">
-              Apply for Thailand
+            <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all">
+              Join Community
               <ArrowRight className="w-6 h-6" />
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>
