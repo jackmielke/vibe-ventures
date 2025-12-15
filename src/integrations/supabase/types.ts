@@ -1019,6 +1019,7 @@ export type Database = {
           event_type: string | null
           hosted_by: string | null
           id: string
+          is_featured: boolean | null
           is_public: boolean | null
           max_attendees: number | null
           metadata: Json | null
@@ -1041,6 +1042,7 @@ export type Database = {
           event_type?: string | null
           hosted_by?: string | null
           id?: string
+          is_featured?: boolean | null
           is_public?: boolean | null
           max_attendees?: number | null
           metadata?: Json | null
@@ -1063,6 +1065,7 @@ export type Database = {
           event_type?: string | null
           hosted_by?: string | null
           id?: string
+          is_featured?: boolean | null
           is_public?: boolean | null
           max_attendees?: number | null
           metadata?: Json | null

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
-import { Calendar, Clock, MapPin, Users, Plus, ChevronLeft, Loader2, Search, ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, Plus, ChevronLeft, Loader2, Search, ExternalLink, Pencil, Trash2, Star } from "lucide-react";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -30,6 +30,7 @@ interface DatabaseEvent {
   max_attendees: number | null;
   metadata: any;
   is_public: boolean | null;
+  is_featured: boolean | null;
   created_at: string;
 }
 
@@ -54,6 +55,7 @@ export function EventsManager() {
     hostedBy: string;
     tags: string;
     isPublic: boolean;
+    isFeatured: boolean;
   } | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -168,7 +170,8 @@ export function EventsManager() {
       location: event.event_location || "",
       hostedBy: event.hosted_by || "",
       tags: event.tags?.join(", ") || "",
-      isPublic: event.is_public ?? true
+      isPublic: event.is_public ?? true,
+      isFeatured: event.is_featured ?? false
     });
     setIsEditing(true);
   };
@@ -190,7 +193,8 @@ export function EventsManager() {
         event_location: editEvent.location || null,
         hosted_by: editEvent.hostedBy || null,
         tags: tags.length > 0 ? tags : null,
-        is_public: editEvent.isPublic
+        is_public: editEvent.isPublic,
+        is_featured: editEvent.isFeatured
       })
       .eq("id", selectedEvent.id);
 
@@ -350,7 +354,10 @@ export function EventsManager() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="font-semibold text-white truncate">{event.title}</h3>
-                      {isPast(parseISO(event.event_end_time)) && <Badge className="bg-white/10 text-white/60 text-xs">Past</Badge>}
+                      <div className="flex items-center gap-2">
+                        {event.is_featured && <Badge className="bg-yellow-500/20 text-yellow-300 text-xs"><Star className="w-3 h-3 mr-1" />Featured</Badge>}
+                        {isPast(parseISO(event.event_end_time)) && <Badge className="bg-white/10 text-white/60 text-xs">Past</Badge>}
+                      </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-white/50">
                       <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{format(parseISO(event.event_start_time), "h:mm a")}</span>
@@ -395,6 +402,19 @@ export function EventsManager() {
                   <div className="flex flex-wrap gap-1">{selectedEvent.tags.map(tag => <span key={tag} className="text-xs px-2 py-1 bg-cyan-500/20 text-cyan-300 rounded">{tag}</span>)}</div>
                 )}
                 <div className="flex gap-2 pt-4 border-t border-white/10">
+                  <Button 
+                    variant="outline" 
+                    className={`border-white/20 hover:bg-white/10 ${selectedEvent.is_featured ? 'text-yellow-400 bg-yellow-500/10' : 'text-white/60'}`}
+                    onClick={async () => {
+                      const newFeatured = !selectedEvent.is_featured;
+                      await supabase.from("events").update({ is_featured: newFeatured }).eq("id", selectedEvent.id);
+                      setSelectedEvent({ ...selectedEvent, is_featured: newFeatured });
+                      fetchEvents();
+                      toast({ title: newFeatured ? "Event featured on homepage" : "Event removed from homepage" });
+                    }}
+                  >
+                    <Star className={`w-4 h-4 ${selectedEvent.is_featured ? 'fill-yellow-400' : ''}`} />
+                  </Button>
                   <Button variant="outline" className="flex-1 border-white/20 text-white hover:bg-white/10" onClick={() => startEditing(selectedEvent)}><Pencil className="w-4 h-4 mr-2" />Edit</Button>
                   <AlertDialog>
                     <AlertDialogTrigger asChild><Button variant="outline" className="border-white/20 text-red-400 hover:bg-red-500/10"><Trash2 className="w-4 h-4" /></Button></AlertDialogTrigger>
