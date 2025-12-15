@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus, ArrowLeft, Filter } from "lucide-react";
+import { Calendar, Clock, MapPin, Users, ExternalLink, LogIn, Plus, CalendarIcon, Edit, MoreHorizontal, Trash2, CalendarPlus, Filter } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,6 +23,7 @@ import { generateGoogleCalendarUrl, downloadICalFile, type CalendarEvent } from 
 import { updatePageMetadata, createStructuredData, getDefaultEventImage } from "@/lib/seo-utils";
 import { ImageUpload } from "@/components/ui/image-upload";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
+import PublicNav from "@/components/PublicNav";
 import type { User, Session } from '@supabase/supabase-js';
 
 interface Event {
@@ -430,17 +431,12 @@ const Events = () => {
   return (
     <div className="min-h-screen bg-black text-white">
       <StarCursorTrail />
+      <PublicNav title="Events" />
       
-      {/* Header */}
-      <header className="border-b border-white/20 sticky top-0 z-50 bg-black/95 backdrop-blur">
+      {/* Sub Header with filters and actions */}
+      <div className="pt-16 border-b border-white/20 sticky top-16 z-40 bg-black/95 backdrop-blur">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Link to="/" className="text-white/60 hover:text-white transition-colors">
-                <ArrowLeft className="w-5 h-5" />
-              </Link>
-              <h1 className="text-xl font-bold uppercase tracking-wider">Events</h1>
-            </div>
             
             <div className="flex items-center gap-3">
               {user && (
@@ -640,7 +636,7 @@ const Events = () => {
             </div>
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-12">
