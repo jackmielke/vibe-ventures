@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { format } from "date-fns";
 import venturesBg from "@/assets/ventures-bg.png";
+import PublicNav from "@/components/PublicNav";
 
 interface BlogPost {
   id: string;
@@ -39,9 +40,11 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-black text-white">
+      <PublicNav title="Blog" />
+      
       {/* Hero Banner */}
       <div 
-        className="relative h-[50vh] flex items-center justify-center"
+        className="relative h-[50vh] flex items-center justify-center pt-16"
         style={{
           backgroundImage: `url(${venturesBg})`,
           backgroundSize: 'cover',
@@ -126,13 +129,13 @@ const Blog = () => {
         )}
       </div>
 
-      {/* Back to Ventures */}
+      {/* Footer */}
       <div className="border-t-4 border-white py-12 text-center">
         <Link 
-          to="/ventures"
+          to="/"
           className="inline-block px-8 py-4 border-4 border-white text-white uppercase tracking-widest font-bold hover:bg-white hover:text-black transition-colors"
         >
-          Back to Ventures
+          Back to Home
         </Link>
       </div>
     </div>

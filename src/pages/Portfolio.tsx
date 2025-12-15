@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { ExternalLink, Heart, MessageCircle, ArrowLeft } from "lucide-react";
+import { ExternalLink, Heart, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
@@ -10,6 +10,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatDistanceToNow } from "date-fns";
 import { Link } from "react-router-dom";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
+import PublicNav from "@/components/PublicNav";
 
 interface Creator {
   username: string;
@@ -228,18 +229,7 @@ const Portfolio = () => {
   console.log("Projects:", projects.length, "Loading:", isLoading, "Error:", error);
    return <div className="min-h-screen bg-black text-white">
       <StarCursorTrail />
-      
-      {/* Navigation Header */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b-4 border-white">
-        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3 text-white hover:text-white/80 transition-colors">
-            <ArrowLeft className="w-5 h-5" />
-            <span className="font-black uppercase tracking-tight">Back</span>
-          </Link>
-          <span className="font-black text-xl uppercase tracking-tight">Portfolio</span>
-          <div className="w-20" />
-        </div>
-      </nav>
+      <PublicNav title="Portfolio" />
 
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-6">
