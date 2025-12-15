@@ -48,6 +48,7 @@ const GalleryManager: React.FC = () => {
   // Filters
   const [filterResidency, setFilterResidency] = useState<string>('all');
   const [filterTag, setFilterTag] = useState<string>('');
+  const [filterVisibility, setFilterVisibility] = useState<string>('all'); // 'all', 'visible', 'hidden'
   
   // Drag state
   const [isDragging, setIsDragging] = useState(false);
@@ -62,12 +63,17 @@ const GalleryManager: React.FC = () => {
 
   useEffect(() => {
     fetchPhotos();
-  }, [filterResidency, filterTag]);
+  }, [filterResidency, filterTag, filterVisibility]);
 
   // Helper to check if file/URL is a video
   const isVideoFile = (url: string) => {
     const videoExtensions = ['.mp4', '.webm', '.mov', '.avi', '.mkv', '.m4v'];
     return videoExtensions.some(ext => url.toLowerCase().includes(ext));
+  };
+
+  // Helper to check if a file is an image or video
+  const isMediaFile = (file: File) => {
+    return file.type.startsWith('image/') || file.type.startsWith('video/');
   };
 
   // Paste event listener
@@ -111,6 +117,12 @@ const GalleryManager: React.FC = () => {
         query = query.contains('tags', [filterTag]);
       }
 
+      if (filterVisibility === 'visible') {
+        query = query.eq('is_visible', true);
+      } else if (filterVisibility === 'hidden') {
+        query = query.eq('is_visible', false);
+      }
+
       const { data, error } = await query;
 
       if (error) throw error;
@@ -149,15 +161,74 @@ const GalleryManager: React.FC = () => {
     e.stopPropagation();
   }, []);
 
-  const handleDrop = useCallback((e: React.DragEvent) => {
+  // Recursively get files from directory entries
+  const getFilesFromEntry = async (entry: FileSystemEntry): Promise<File[]> => {
+    if (entry.isFile) {
+      return new Promise((resolve) => {
+        (entry as FileSystemFileEntry).file((file) => {
+          if (isMediaFile(file)) {
+            resolve([file]);
+          } else {
+            resolve([]);
+          }
+        }, () => resolve([]));
+      });
+    } else if (entry.isDirectory) {
+      const dirReader = (entry as FileSystemDirectoryEntry).createReader();
+      return new Promise((resolve) => {
+        const allFiles: File[] = [];
+        const readEntries = () => {
+          dirReader.readEntries(async (entries) => {
+            if (entries.length === 0) {
+              resolve(allFiles);
+            } else {
+              for (const subEntry of entries) {
+                const files = await getFilesFromEntry(subEntry);
+                allFiles.push(...files);
+              }
+              readEntries(); // Continue reading (directories can return entries in batches)
+            }
+          }, () => resolve(allFiles));
+        };
+        readEntries();
+      });
+    }
+    return [];
+  };
+
+  const handleDrop = useCallback(async (e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
     setDragCounter(0);
     
-    const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
-    if (files.length > 0) {
-      handleFilesDropped(files);
+    const items = e.dataTransfer.items;
+    const allFiles: File[] = [];
+    
+    // Check if we have directory entries (for folder drops)
+    if (items && items.length > 0) {
+      const entries: FileSystemEntry[] = [];
+      for (let i = 0; i < items.length; i++) {
+        const entry = items[i].webkitGetAsEntry?.();
+        if (entry) entries.push(entry);
+      }
+      
+      if (entries.length > 0) {
+        for (const entry of entries) {
+          const files = await getFilesFromEntry(entry);
+          allFiles.push(...files);
+        }
+      }
+    }
+    
+    // Fallback to regular files if no entries found
+    if (allFiles.length === 0) {
+      const files = Array.from(e.dataTransfer.files).filter(isMediaFile);
+      allFiles.push(...files);
+    }
+    
+    if (allFiles.length > 0) {
+      handleFilesDropped(allFiles);
     }
   }, []);
 
@@ -347,7 +418,7 @@ const GalleryManager: React.FC = () => {
                 <Upload className="w-16 h-16 text-primary" />
               </motion.div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-white">Drop photos here</p>
+                <p className="text-2xl font-bold text-white">Drop photos, videos, or folders</p>
                 <p className="text-zinc-300 mt-2">Release to upload instantly</p>
               </div>
             </motion.div>
@@ -438,6 +509,18 @@ const GalleryManager: React.FC = () => {
               {RESIDENCIES.map(r => (
                 <SelectItem key={r.value} value={r.value} className="text-white focus:text-white">{r.label}</SelectItem>
               ))}
+            </SelectContent>
+          </Select>
+
+          <Select value={filterVisibility} onValueChange={setFilterVisibility}>
+            <SelectTrigger className="w-40 bg-zinc-900 border-zinc-700 text-white">
+              <Eye className="w-4 h-4 mr-2" />
+              <SelectValue placeholder="Visibility" />
+            </SelectTrigger>
+            <SelectContent className="bg-zinc-800 border-zinc-700 text-white">
+              <SelectItem value="all" className="text-white focus:text-white">All Photos</SelectItem>
+              <SelectItem value="visible" className="text-white focus:text-white">Visible Only</SelectItem>
+              <SelectItem value="hidden" className="text-white focus:text-white">Hidden Only</SelectItem>
             </SelectContent>
           </Select>
 
