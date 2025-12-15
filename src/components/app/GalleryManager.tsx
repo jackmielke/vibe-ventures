@@ -274,11 +274,20 @@ const GalleryManager: React.FC = () => {
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
       const filePath = `${COMMUNITY_ID}/${fileName}`;
 
-      const { error: uploadError } = await supabase.storage
-        .from('gallery-photos')
-        .upload(filePath, item.file);
+      console.log('Uploading file:', { name: item.file.name, type: item.file.type, size: item.file.size, filePath });
 
-      if (uploadError) throw uploadError;
+      const { error: uploadError, data: uploadData } = await supabase.storage
+        .from('gallery-photos')
+        .upload(filePath, item.file, {
+          contentType: item.file.type,
+        });
+
+      if (uploadError) {
+        console.error('Storage upload error:', uploadError);
+        throw uploadError;
+      }
+      
+      console.log('Upload successful:', uploadData);
 
       // Update progress
       setUploadingFiles(prev => 
