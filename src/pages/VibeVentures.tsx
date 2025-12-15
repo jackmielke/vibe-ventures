@@ -32,6 +32,21 @@ const VibeVentures = () => {
       return data;
     },
   });
+
+  // Fetch residencies
+  const { data: residencies } = useQuery({
+    queryKey: ["residencies"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("residencies")
+        .select("*")
+        .eq("is_visible", true)
+        .order("display_order", { ascending: true });
+      
+      if (error) throw error;
+      return data;
+    },
+  });
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
@@ -292,233 +307,98 @@ const VibeVentures = () => {
 
           {/* Brutalist Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 max-w-6xl mx-auto border-4 border-white">
-            {/* Patagonia Card - Past */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: -30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }}>
-              <div className="bg-secondary p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-black text-sm font-black uppercase tracking-wide mb-4">
-                  Completed
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-black uppercase">
-                  Patagonia
-                </h3>
-                <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
-                  Argentina • Oct 18 – Nov 15, 2025
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">Our inaugural residency. A beautiful mountain town and infinite inspiration.</p>
-                <Link to="/blog" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
-                  Read More
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </motion.div>
+            {residencies?.map((residency, index) => {
+              const formatDateRange = () => {
+                if (!residency.start_date) return residency.country || '';
+                const start = new Date(residency.start_date);
+                const end = residency.end_date ? new Date(residency.end_date) : null;
+                const startMonth = start.toLocaleDateString('en-US', { month: 'short' });
+                const startDay = start.getDate();
+                const startYear = start.getFullYear();
+                
+                if (end) {
+                  const endMonth = end.toLocaleDateString('en-US', { month: 'short' });
+                  const endDay = end.getDate();
+                  const endYear = end.getFullYear();
+                  if (startYear === endYear) {
+                    return `${startMonth} ${startDay} – ${endMonth} ${endDay}, ${startYear}`;
+                  }
+                  return `${startMonth} ${startDay}, ${startYear} – ${endMonth} ${endDay}, ${endYear}`;
+                }
+                return `${startMonth} ${startYear}`;
+              };
 
-            {/* Thailand Card */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: 30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }}>
-              <div className="bg-accent p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Now Accepting
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-black uppercase">
-                  Thailand
-                </h3>
-                <p className="text-black/80 mt-2 font-bold uppercase tracking-wide">
-                  Koh Phangan • Feb 2026
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  Two months of intensive building in paradise. Co-living, co-working, co-creating.
-                </p>
-                <Link to="/thailand" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
-                  Apply Now
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </motion.div>
+              const getStatusLabel = () => {
+                switch (residency.status) {
+                  case 'completed': return 'Completed';
+                  case 'upcoming': return 'Coming Soon';
+                  case 'partner': return 'Partner Event';
+                  case 'scouting': return 'Scouting';
+                  default: return 'Coming Soon';
+                }
+              };
 
-            {/* San Francisco Card */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: -30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.1
-          }}>
-              <div className="bg-gradient-to-br from-blue-500 to-indigo-600 p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Coming Soon
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
-                  San Francisco
-                </h3>
-                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  California • Apr 2026
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  The heart of innovation and creativity. Where builders build.
-                </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Join Waitlist
-                </span>
-              </div>
-            </motion.div>
+              const isCompleted = residency.status === 'completed';
+              const hasAction = residency.internal_path || residency.external_url;
 
-            {/* Edge Esmeralda Card */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: 30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.1
-          }}>
-              <div className="bg-gradient-to-br from-emerald-500 to-teal-600 p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Partner Event
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
-                  Edge Esmeralda
-                </h3>
-                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  Healdsburg, CA • May–Jun 2026
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  A month-long popup village for people building a brighter future.
-                </p>
-                <a href="https://www.edgeesmeralda.com/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
-                  Learn More
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Koh Phangan Return Card */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: -30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.2
-          }}>
-              <div className="bg-primary p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Coming Soon
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
-                  Koh Phangan
-                </h3>
-                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  Thailand • Late 2026 TBD
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  Return to paradise. More details coming soon.
-                </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Join Waitlist
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Japan Card */}
-            <motion.div className="border-4 border-white bg-black p-0" initial={{
-            opacity: 0,
-            x: 30
-          }} whileInView={{
-            opacity: 1,
-            x: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.2
-          }}>
-              <div className="bg-gradient-to-br from-rose-500 to-orange-400 p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Scouting
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
-                  Japan
-                </h3>
-                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  Tokyo • Sep 2026
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  Ancient temples, future tech. Where tradition meets innovation.
-                </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Coming 2026
-                </span>
-              </div>
-            </motion.div>
-
-            {/* India Card */}
-            <motion.div className="border-4 border-white bg-black p-0 md:col-span-2 lg:col-span-1" initial={{
-            opacity: 0,
-            y: 30
-          }} whileInView={{
-            opacity: 1,
-            y: 0
-          }} viewport={{
-            once: true
-          }} transition={{
-            delay: 0.3
-          }}>
-              <div className="bg-gradient-to-br from-amber-500 to-orange-600 p-6 border-b-4 border-white">
-                <span className="inline-block px-4 py-2 bg-black/20 text-white text-sm font-black uppercase tracking-wide mb-4">
-                  Scouting
-                </span>
-                <h3 className="text-4xl md:text-5xl font-black text-white uppercase">
-                  India
-                </h3>
-                <p className="text-white/80 mt-2 font-bold uppercase tracking-wide">
-                  Mumbai • Nov 2026
-                </p>
-              </div>
-              <div className="p-6">
-                <p className="text-white/80 mb-6 text-lg">
-                  A vibrant hub of culture, tech, and entrepreneurship.
-                </p>
-                <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
-                  Coming 2026
-                </span>
-              </div>
-            </motion.div>
+              return (
+                <motion.div 
+                  key={residency.id}
+                  className="border-4 border-white bg-black p-0" 
+                  initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }} 
+                  whileInView={{ opacity: 1, x: 0 }} 
+                  viewport={{ once: true }}
+                  transition={{ delay: Math.floor(index / 2) * 0.1 }}
+                >
+                  <div 
+                    className="p-6 border-b-4 border-white"
+                    style={{ 
+                      background: isCompleted 
+                        ? 'hsl(var(--secondary))' 
+                        : `linear-gradient(135deg, ${residency.gradient_from}, ${residency.gradient_to})`
+                    }}
+                  >
+                    <span className={`inline-block px-4 py-2 ${isCompleted ? 'bg-black/20 text-black' : 'bg-black/20 text-white'} text-sm font-black uppercase tracking-wide mb-4`}>
+                      {getStatusLabel()}
+                    </span>
+                    <h3 className={`text-4xl md:text-5xl font-black ${isCompleted ? 'text-black' : 'text-white'} uppercase`}>
+                      {residency.name}
+                    </h3>
+                    <p className={`${isCompleted ? 'text-black/80' : 'text-white/80'} mt-2 font-bold uppercase tracking-wide`}>
+                      {residency.location} • {formatDateRange()}
+                    </p>
+                  </div>
+                  <div className="p-6">
+                    <p className="text-white/80 mb-6 text-lg">{residency.description}</p>
+                    {hasAction ? (
+                      residency.external_url ? (
+                        <a 
+                          href={residency.external_url} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
+                        >
+                          Learn More
+                          <ArrowRight className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <Link 
+                          to={residency.internal_path!} 
+                          className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all"
+                        >
+                          {isCompleted ? 'Read More' : 'Apply Now'}
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      )
+                    ) : (
+                      <span className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white/60 font-black uppercase tracking-wide border-4 border-white/30 cursor-not-allowed">
+                        Coming Soon
+                      </span>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>

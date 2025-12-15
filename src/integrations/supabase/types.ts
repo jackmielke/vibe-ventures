@@ -1760,6 +1760,74 @@ export type Database = {
         }
         Relationships: []
       }
+      residencies: {
+        Row: {
+          community_id: string | null
+          country: string | null
+          created_at: string
+          description: string | null
+          display_order: number | null
+          end_date: string | null
+          external_url: string | null
+          gradient_from: string | null
+          gradient_to: string | null
+          id: string
+          internal_path: string | null
+          is_visible: boolean
+          location: string
+          name: string
+          start_date: string | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          community_id?: string | null
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          end_date?: string | null
+          external_url?: string | null
+          gradient_from?: string | null
+          gradient_to?: string | null
+          id?: string
+          internal_path?: string | null
+          is_visible?: boolean
+          location: string
+          name: string
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          community_id?: string | null
+          country?: string | null
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          end_date?: string | null
+          external_url?: string | null
+          gradient_from?: string | null
+          gradient_to?: string | null
+          id?: string
+          internal_path?: string | null
+          is_visible?: boolean
+          location?: string
+          name?: string
+          start_date?: string | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "residencies_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sponsors: {
         Row: {
           company_name: string
