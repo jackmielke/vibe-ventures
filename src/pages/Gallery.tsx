@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowLeft, X, Filter } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Badge } from "@/components/ui/badge";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
 
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
@@ -20,38 +19,25 @@ interface GalleryPhoto {
   is_visible: boolean;
 }
 
-const RESIDENCIES = [
-  { value: "all", label: "All Residencies" },
-  { value: "patagonia", label: "Patagonia" },
-  { value: "thailand", label: "Thailand" },
-  { value: "san-francisco", label: "San Francisco" },
-];
-
 const Gallery = () => {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
-  const [selectedResidency, setSelectedResidency] = useState("all");
 
   useEffect(() => {
     fetchPhotos();
-  }, [selectedResidency]);
+  }, []);
 
   const fetchPhotos = async () => {
     setLoading(true);
     try {
-      let query = supabase
+      const { data, error } = await supabase
         .from("gallery_photos")
         .select("*")
         .eq("community_id", COMMUNITY_ID)
         .eq("is_visible", true)
+        .eq("residency_name", "patagonia")
         .order("created_at", { ascending: false });
-
-      if (selectedResidency !== "all") {
-        query = query.eq("residency_name", selectedResidency);
-      }
-
-      const { data, error } = await query;
 
       if (error) throw error;
       setPhotos(data || []);
@@ -109,27 +95,6 @@ const Gallery = () => {
         </div>
       </section>
 
-      {/* Filters */}
-      <section className="pb-8 px-6">
-        <div className="container mx-auto">
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            <Filter className="w-5 h-5 text-white/60" />
-            {RESIDENCIES.map((residency) => (
-              <button
-                key={residency.value}
-                onClick={() => setSelectedResidency(residency.value)}
-                className={`px-4 py-2 font-bold uppercase text-sm tracking-wide border-2 transition-all ${
-                  selectedResidency === residency.value
-                    ? "bg-white text-black border-white"
-                    : "bg-transparent text-white border-white/30 hover:border-white"
-                }`}
-              >
-                {residency.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Gallery Grid */}
       <section className="pb-24 px-6">
@@ -171,13 +136,6 @@ const Gallery = () => {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  {photo.residency_name && (
-                    <div className="absolute bottom-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <Badge variant="secondary" className="bg-white/90 text-black text-xs">
-                        {photo.residency_name}
-                      </Badge>
-                    </div>
-                  )}
                 </motion.div>
               ))}
             </div>
