@@ -21,9 +21,15 @@ import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import vibeHubLogo from "@/assets/vibe-hub-logo.png";
-
-function AppLayout({ children }: { children: React.ReactNode }) {
-  const { session, isLoading } = useUserRole();
+function AppLayout({
+  children
+}: {
+  children: React.ReactNode;
+}) {
+  const {
+    session,
+    isLoading
+  } = useUserRole();
   const navigate = useNavigate();
   const location = useLocation();
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
@@ -34,64 +40,48 @@ function AppLayout({ children }: { children: React.ReactNode }) {
   // Fetch user profile for avatar
   useEffect(() => {
     if (session?.user?.id) {
-      supabase
-        .from("users")
-        .select("avatar_url, profile_picture_url")
-        .eq("auth_user_id", session.user.id)
-        .maybeSingle()
-        .then(({ data }) => {
-          setAvatarUrl(data?.avatar_url || data?.profile_picture_url || null);
-        });
+      supabase.from("users").select("avatar_url, profile_picture_url").eq("auth_user_id", session.user.id).maybeSingle().then(({
+        data
+      }) => {
+        setAvatarUrl(data?.avatar_url || data?.profile_picture_url || null);
+      });
     }
   }, [session?.user?.id]);
-
   if (isLoading) {
-    return (
-      <div className="min-h-screen bg-black">
+    return <div className="min-h-screen bg-black">
         <ShootingStars />
         <OfflineIndicator />
         <div className="container max-w-2xl mx-auto px-4 py-8 relative z-10">
           <div className="grid grid-cols-2 gap-4">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <Skeleton key={i} className="h-32 w-full rounded-2xl bg-white/5" />
-            ))}
+            {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-32 w-full rounded-2xl bg-white/5" />)}
           </div>
         </div>
-      </div>
-    );
+      </div>;
   }
-
   if (!session) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center p-4">
+    return <div className="min-h-screen bg-black flex items-center justify-center p-4">
         <ShootingStars />
         <Card className="w-full max-w-md bg-white/5 border-white/10 backdrop-blur-xl relative z-10">
           <CardContent className="p-8 text-center space-y-6">
-            <img 
-              src={vibeHubLogo} 
-              alt="Vibe Hub" 
-              className="w-20 h-20 mx-auto rounded-2xl object-cover"
-            />
+            <img src={vibeHubLogo} alt="Vibe Hub" className="w-20 h-20 mx-auto rounded-2xl object-cover" />
             <div>
               <h1 className="text-2xl font-bold text-white mb-2">Vibe Hub</h1>
               <p className="text-white/60">
                 Your command center for the residency
               </p>
             </div>
-            <Button 
-              onClick={() => navigate("/auth", { state: { from: "/app" } })} 
-              className="w-full bg-white text-black hover:bg-white/90 font-semibold h-12"
-            >
+            <Button onClick={() => navigate("/auth", {
+            state: {
+              from: "/app"
+            }
+          })} className="w-full bg-white text-black hover:bg-white/90 font-semibold h-12">
               Sign In
             </Button>
           </CardContent>
         </Card>
-      </div>
-    );
+      </div>;
   }
-
-  return (
-    <div className="min-h-screen bg-black text-white">
+  return <div className="min-h-screen bg-black text-white">
       {/* Shooting stars on all pages */}
       <ShootingStars />
       
@@ -100,30 +90,17 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       {/* Header - adapts to page */}
       <header className="sticky top-0 z-30 bg-black border-b-4 border-black">
         <div className="flex items-center justify-between px-4 md:px-8 h-14">
-          <button 
-            onClick={() => navigate("/app")}
-            onDoubleClick={() => navigate("/")}
-            className="flex items-center gap-3 hover:opacity-80 transition-opacity"
-          >
-            <div className="w-8 h-8 bg-cyan-400 border-2 border-white flex items-center justify-center">
-              <span className="text-black font-black text-sm">VH</span>
-            </div>
+          <button onClick={() => navigate("/app")} onDoubleClick={() => navigate("/")} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
+            
             <h1 className="text-white text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-3">
-            <button 
-              onClick={() => navigate("/app/settings")}
-              className="w-9 h-9 rounded-full border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors"
-            >
-              {avatarUrl ? (
-                <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" />
-              ) : (
-                <div className="w-full h-full bg-lime-400 flex items-center justify-center">
+            <button onClick={() => navigate("/app/settings")} className="w-9 h-9 rounded-full border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors">
+              {avatarUrl ? <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" /> : <div className="w-full h-full bg-lime-400 flex items-center justify-center">
                   <span className="text-xs font-black text-black">
                     {session?.user?.email?.charAt(0).toUpperCase() || "?"}
                   </span>
-                </div>
-              )}
+                </div>}
             </button>
           </div>
         </div>
@@ -133,13 +110,10 @@ function AppLayout({ children }: { children: React.ReactNode }) {
       <main className="w-full px-4 md:px-8 py-6 relative z-10">
         {children}
       </main>
-    </div>
-  );
+    </div>;
 }
-
 export default function App() {
-  return (
-    <AppLayout>
+  return <AppLayout>
       <Routes>
         <Route path="/" element={<VibeHubHome />} />
         <Route path="/communities" element={<CommunitiesManager />} />
@@ -157,18 +131,20 @@ export default function App() {
         <Route path="/admin" element={<AdminManager />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Routes>
-    </AppLayout>
-  );
+    </AppLayout>;
 }
-
-function ComingSoon({ title, icon }: { title: string; icon: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center py-20">
+function ComingSoon({
+  title,
+  icon
+}: {
+  title: string;
+  icon: string;
+}) {
+  return <div className="flex flex-col items-center justify-center py-20">
       <div className="w-20 h-20 border-4 border-white/20 bg-white/5 flex items-center justify-center mb-6 backdrop-blur-sm">
         <span className="text-4xl">{icon}</span>
       </div>
       <h2 className="text-xl font-black text-white uppercase mb-2">{title}</h2>
       <p className="text-white/50">Coming soon...</p>
-    </div>
-  );
+    </div>;
 }
