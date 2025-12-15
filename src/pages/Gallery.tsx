@@ -17,6 +17,7 @@ interface GalleryPhoto {
   residency_name: string | null;
   tags: string[] | null;
   created_at: string;
+  is_visible: boolean;
 }
 
 const RESIDENCIES = [
@@ -43,6 +44,7 @@ const Gallery = () => {
         .from("gallery_photos")
         .select("*")
         .eq("community_id", COMMUNITY_ID)
+        .eq("is_visible", true)
         .order("created_at", { ascending: false });
 
       if (selectedResidency !== "all") {

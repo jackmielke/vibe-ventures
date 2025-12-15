@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Upload, X, Image, Filter, Trash2, Play } from 'lucide-react';
+import { Upload, X, Image, Filter, Trash2, Play, Eye, EyeOff } from 'lucide-react';
 import { ShootingStars } from '@/components/ui/shooting-stars';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -29,6 +29,7 @@ interface GalleryPhoto {
   tags: string[];
   created_at: string;
   uploaded_by: string | null;
+  is_visible: boolean;
 }
 
 interface UploadingFile {
@@ -282,6 +283,24 @@ const GalleryManager: React.FC = () => {
     }
   };
 
+  const handleToggleVisibility = async (photo: GalleryPhoto, e: React.MouseEvent) => {
+    e.stopPropagation();
+    try {
+      const { error } = await supabase
+        .from('gallery_photos')
+        .update({ is_visible: !photo.is_visible })
+        .eq('id', photo.id);
+
+      if (error) throw error;
+
+      toast.success(photo.is_visible ? 'Hidden from public gallery' : 'Visible in public gallery');
+      fetchPhotos();
+    } catch (error) {
+      console.error('Error toggling visibility:', error);
+      toast.error('Failed to update visibility');
+    }
+  };
+
 
   const allTags = [...new Set(photos.flatMap(p => p.tags))].sort();
 
@@ -477,7 +496,9 @@ const GalleryManager: React.FC = () => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.02 }}
-                className="group relative aspect-square rounded-lg overflow-hidden border-2 border-zinc-800 hover:border-white transition-colors cursor-pointer"
+                className={`group relative aspect-square rounded-lg overflow-hidden border-2 transition-colors cursor-pointer ${
+                  photo.is_visible ? 'border-zinc-800 hover:border-white' : 'border-zinc-800/50 opacity-60'
+                }`}
                 onClick={() => setSelectedPhoto(photo)}
               >
                 {isVideoFile(photo.image_url) ? (
@@ -511,15 +532,29 @@ const GalleryManager: React.FC = () => {
                     </Badge>
                   )}
                 </div>
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDelete(photo);
-                  }}
-                  className="absolute top-2 right-2 p-1.5 bg-red-600 rounded opacity-0 group-hover:opacity-100 transition-opacity"
-                >
-                  <Trash2 className="w-4 h-4" />
-                </button>
+                <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <button
+                    onClick={(e) => handleToggleVisibility(photo, e)}
+                    className={`p-1.5 rounded ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
+                    title={photo.is_visible ? 'Visible in public gallery' : 'Hidden from public gallery'}
+                  >
+                    {photo.is_visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+                  </button>
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDelete(photo);
+                    }}
+                    className="p-1.5 bg-red-600 rounded"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+                {!photo.is_visible && (
+                  <div className="absolute top-2 left-2">
+                    <EyeOff className="w-5 h-5 text-zinc-400" />
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>
