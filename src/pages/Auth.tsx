@@ -4,9 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { Session } from "@supabase/supabase-js";
+import { ArrowLeft } from "lucide-react";
+
+type AuthMode = "signin" | "signup" | "forgot";
 
 const Auth = () => {
   const [session, setSession] = useState<Session | null>(null);
@@ -14,13 +16,12 @@ const Auth = () => {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [username, setUsername] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [mode, setMode] = useState<AuthMode>("signin");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
   const { toast } = useToast();
 
-  // Get the redirect destination from state, default to /admin
   const redirectTo = (location.state as { from?: string })?.from || "/admin";
 
   useEffect(() => {
@@ -48,7 +49,19 @@ const Auth = () => {
     setLoading(true);
 
     try {
-      if (isSignUp) {
+      if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/auth`,
+        });
+        
+        if (error) throw error;
+        
+        toast({
+          title: "Check your email",
+          description: "We've sent you a password reset link.",
+        });
+        setMode("signin");
+      } else if (mode === "signup") {
         const redirectUrl = `${window.location.origin}${redirectTo}`;
         const { error } = await supabase.auth.signUp({
           email,
@@ -92,82 +105,149 @@ const Auth = () => {
     }
   };
 
+  const getTitle = () => {
+    switch (mode) {
+      case "signup": return "Create Account";
+      case "forgot": return "Reset Password";
+      default: return "Welcome Back";
+    }
+  };
+
+  const getDescription = () => {
+    switch (mode) {
+      case "signup": return "Sign up to join the community";
+      case "forgot": return "Enter your email to receive a reset link";
+      default: return "Sign in to your account";
+    }
+  };
+
+  const getButtonText = () => {
+    if (loading) return "Loading...";
+    switch (mode) {
+      case "signup": return "Sign Up";
+      case "forgot": return "Send Reset Link";
+      default: return "Sign In";
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>{isSignUp ? "Create Account" : "Welcome Back"}</CardTitle>
-          <CardDescription>
-            {isSignUp 
-              ? "Sign up to access the admin dashboard" 
-              : "Sign in to your admin account"
-            }
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleAuth} className="space-y-4">
-            {isSignUp && (
-              <>
-                <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
-                  <Input
-                    id="name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="username">Username</Label>
-                  <Input
-                    id="username"
-                    type="text"
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    required
-                  />
-                </div>
-              </>
-            )}
+    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">
+      <div className="w-full max-w-md">
+        {/* Back button */}
+        <button
+          onClick={() => navigate("/")}
+          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span className="text-sm">Back to home</span>
+        </button>
+
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold tracking-tight mb-2">{getTitle()}</h1>
+          <p className="text-zinc-400">{getDescription()}</p>
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleAuth} className="space-y-5">
+          {mode === "signup" && (
+            <>
+              <div className="space-y-2">
+                <Label htmlFor="name" className="text-zinc-300">Full Name</Label>
+                <Input
+                  id="name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                  className="bg-zinc-900 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:ring-zinc-500"
+                  placeholder="Your name"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="username" className="text-zinc-300">Username</Label>
+                <Input
+                  id="username"
+                  type="text"
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
+                  required
+                  className="bg-zinc-900 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:ring-zinc-500"
+                  placeholder="Choose a username"
+                />
+              </div>
+            </>
+          )}
+          
+          <div className="space-y-2">
+            <Label htmlFor="email" className="text-zinc-300">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="bg-zinc-900 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:ring-zinc-500"
+              placeholder="you@example.com"
+            />
+          </div>
+          
+          {mode !== "forgot" && (
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password" className="text-zinc-300">Password</Label>
               <Input
                 id="password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
+                className="bg-zinc-900 border-zinc-700 text-white placeholder:text-zinc-500 focus:border-zinc-500 focus:ring-zinc-500"
+                placeholder="••••••••"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Loading..." : isSignUp ? "Sign Up" : "Sign In"}
-            </Button>
-          </form>
-          <div className="mt-4 text-center">
-            <Button
-              variant="link"
-              onClick={() => setIsSignUp(!isSignUp)}
-              className="text-sm"
+          )}
+
+          {mode === "signin" && (
+            <button
+              type="button"
+              onClick={() => setMode("forgot")}
+              className="text-sm text-zinc-400 hover:text-white transition-colors"
             >
-              {isSignUp 
-                ? "Already have an account? Sign in" 
-                : "Don't have an account? Sign up"
+              Forgot your password?
+            </button>
+          )}
+
+          <Button 
+            type="submit" 
+            className="w-full bg-white text-black hover:bg-zinc-200 font-medium"
+            disabled={loading}
+          >
+            {getButtonText()}
+          </Button>
+        </form>
+
+        {/* Mode toggle */}
+        <div className="mt-6 text-center">
+          {mode === "forgot" ? (
+            <button
+              onClick={() => setMode("signin")}
+              className="text-sm text-zinc-400 hover:text-white transition-colors"
+            >
+              Back to sign in
+            </button>
+          ) : (
+            <button
+              onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
+              className="text-sm text-zinc-400 hover:text-white transition-colors"
+            >
+              {mode === "signin" 
+                ? "Don't have an account? Sign up" 
+                : "Already have an account? Sign in"
               }
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+            </button>
+          )}
+        </div>
+      </div>
     </div>
   );
 };
