@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Patagonia from "./pages/Patagonia";
 import Thailand from "./pages/Thailand";
@@ -48,8 +49,9 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<VibeVentures />} />
+          <ScrollToTop />
+          <Routes>
+            <Route path="/" element={<VibeVentures />} />
           <Route path="/patagonia-home" element={<Index />} />
           <Route path="/patagonia" element={<Patagonia />} />
           <Route path="/thailand" element={<Thailand />} />
