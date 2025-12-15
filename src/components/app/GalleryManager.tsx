@@ -6,9 +6,26 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { toast } from 'sonner';
-import { Upload, X, Image, Filter, Trash2, Play, Eye, EyeOff } from 'lucide-react';
+import { Upload, X, Image, Filter, Trash2, Play, Eye, EyeOff, ChevronLeft, ChevronRight, GripVertical } from 'lucide-react';
 import { ShootingStars } from '@/components/ui/shooting-stars';
 import { motion, AnimatePresence } from 'framer-motion';
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  rectSortingStrategy,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 
 const COMMUNITY_ID = '4202857f-13fd-4407-8906-3f8ffe63e510';
 
@@ -41,17 +58,138 @@ interface UploadingFile {
   status: 'pending' | 'uploading' | 'done' | 'error';
 }
 
+// Sortable photo item component
+interface SortablePhotoProps {
+  photo: GalleryPhoto;
+  index: number;
+  isVideoFile: (url: string) => boolean;
+  onSelect: (photo: GalleryPhoto) => void;
+  onToggleVisibility: (photo: GalleryPhoto, e: React.MouseEvent) => void;
+  onDelete: (photo: GalleryPhoto) => void;
+}
+
+const SortablePhoto: React.FC<SortablePhotoProps> = ({
+  photo,
+  index,
+  isVideoFile,
+  onSelect,
+  onToggleVisibility,
+  onDelete,
+}) => {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging: isSortDragging,
+  } = useSortable({ id: photo.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    zIndex: isSortDragging ? 50 : undefined,
+    opacity: isSortDragging ? 0.8 : 1,
+  };
+
+  return (
+    <motion.div
+      ref={setNodeRef}
+      style={style}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: index * 0.02 }}
+      className={`group relative aspect-square rounded-lg overflow-hidden border-2 transition-colors ${
+        photo.is_visible ? 'border-zinc-800 hover:border-white' : 'border-zinc-800/50 opacity-60'
+      } ${isSortDragging ? 'ring-2 ring-primary shadow-2xl' : ''}`}
+    >
+      {/* Drag handle */}
+      <div
+        {...attributes}
+        {...listeners}
+        className="absolute top-2 left-2 z-10 p-1.5 bg-black/60 rounded cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        <GripVertical className="w-4 h-4 text-white" />
+      </div>
+
+      {/* Clickable content area */}
+      <div 
+        className="w-full h-full cursor-pointer"
+        onClick={() => onSelect(photo)}
+      >
+        {isVideoFile(photo.image_url) ? (
+          <div className="w-full h-full bg-zinc-900 flex items-center justify-center relative">
+            <video 
+              src={photo.image_url}
+              className="w-full h-full object-cover"
+              muted
+              preload="metadata"
+            />
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-12 h-12 bg-black/60 rounded-full flex items-center justify-center">
+                <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <img 
+            src={photo.image_url} 
+            alt={photo.title || 'Gallery photo'} 
+            className="w-full h-full object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3 pointer-events-none">
+          {photo.title && (
+            <p className="text-sm font-medium truncate">{photo.title}</p>
+          )}
+          {photo.residency_name && (
+            <Badge variant="outline" className="w-fit mt-1 text-xs text-zinc-200 border-zinc-600">
+              {RESIDENCIES.find(r => r.value === photo.residency_name)?.label || photo.residency_name}
+            </Badge>
+          )}
+        </div>
+      </div>
+
+      {/* Action buttons */}
+      <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+        <button
+          onClick={(e) => onToggleVisibility(photo, e)}
+          className={`p-1.5 rounded ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
+          title={photo.is_visible ? 'Visible in public gallery' : 'Hidden from public gallery'}
+        >
+          {photo.is_visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+        </button>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            onDelete(photo);
+          }}
+          className="p-1.5 bg-red-600 rounded"
+        >
+          <Trash2 className="w-4 h-4" />
+        </button>
+      </div>
+      {!photo.is_visible && (
+        <div className="absolute top-10 left-2">
+          <EyeOff className="w-5 h-5 text-zinc-400" />
+        </div>
+      )}
+    </motion.div>
+  );
+};
+
 const GalleryManager: React.FC = () => {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
   
   // Filters
   const [filterResidency, setFilterResidency] = useState<string>('all');
   const [filterTag, setFilterTag] = useState<string>('');
   const [filterVisibility, setFilterVisibility] = useState<string>('all'); // 'all', 'visible', 'hidden'
   
-  // Drag state
+  // Drag state for file upload
   const [isDragging, setIsDragging] = useState(false);
   const [dragCounter, setDragCounter] = useState(0);
   
@@ -59,12 +197,61 @@ const GalleryManager: React.FC = () => {
   const [uploadingFiles, setUploadingFiles] = useState<UploadingFile[]>([]);
   const isUploading = uploadingFiles.some(f => f.status === 'uploading' || f.status === 'pending');
   
-  
   const containerRef = useRef<HTMLDivElement>(null);
+
+  // DnD sensors
+  const sensors = useSensors(
+    useSensor(PointerSensor, {
+      activationConstraint: {
+        distance: 8,
+      },
+    }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
 
   useEffect(() => {
     fetchPhotos();
   }, [filterResidency, filterTag, filterVisibility]);
+
+  // Keyboard navigation for modal
+  useEffect(() => {
+    if (!selectedPhoto) return;
+    
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowLeft') {
+        navigatePrev();
+      } else if (e.key === 'ArrowRight') {
+        navigateNext();
+      } else if (e.key === 'Escape') {
+        setSelectedPhoto(null);
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPhoto, selectedIndex, photos]);
+
+  const navigatePrev = () => {
+    if (photos.length === 0) return;
+    const newIndex = selectedIndex > 0 ? selectedIndex - 1 : photos.length - 1;
+    setSelectedIndex(newIndex);
+    setSelectedPhoto(photos[newIndex]);
+  };
+
+  const navigateNext = () => {
+    if (photos.length === 0) return;
+    const newIndex = selectedIndex < photos.length - 1 ? selectedIndex + 1 : 0;
+    setSelectedIndex(newIndex);
+    setSelectedPhoto(photos[newIndex]);
+  };
+
+  const handleSelectPhoto = (photo: GalleryPhoto) => {
+    const index = photos.findIndex(p => p.id === photo.id);
+    setSelectedIndex(index);
+    setSelectedPhoto(photo);
+  };
 
   // Helper to check if file/URL is a video
   const isVideoFile = (url: string) => {
@@ -384,6 +571,42 @@ const GalleryManager: React.FC = () => {
   };
 
 
+  // Handle drag end for reordering
+  const handleDragEnd = async (event: DragEndEvent) => {
+    const { active, over } = event;
+    
+    if (!over || active.id === over.id) return;
+    
+    const oldIndex = photos.findIndex(p => p.id === active.id);
+    const newIndex = photos.findIndex(p => p.id === over.id);
+    
+    // Optimistically update UI
+    const newPhotos = arrayMove(photos, oldIndex, newIndex);
+    setPhotos(newPhotos);
+    
+    // Update display_order in database
+    try {
+      const updates = newPhotos.map((photo, index) => ({
+        id: photo.id,
+        display_order: index,
+      }));
+      
+      // Update each photo's display_order
+      for (const update of updates) {
+        await supabase
+          .from('gallery_photos')
+          .update({ display_order: update.display_order })
+          .eq('id', update.id);
+      }
+      
+      toast.success('Gallery order updated');
+    } catch (error) {
+      console.error('Error updating order:', error);
+      toast.error('Failed to update order');
+      fetchPhotos(); // Revert to server state
+    }
+  };
+
   const allTags = [...new Set(photos.flatMap(p => p.tags))].sort();
 
   return (
@@ -583,75 +806,27 @@ const GalleryManager: React.FC = () => {
             />
           </div>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {photos.map((photo, index) => (
-              <motion.div 
-                key={photo.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.02 }}
-                className={`group relative aspect-square rounded-lg overflow-hidden border-2 transition-colors cursor-pointer ${
-                  photo.is_visible ? 'border-zinc-800 hover:border-white' : 'border-zinc-800/50 opacity-60'
-                }`}
-                onClick={() => setSelectedPhoto(photo)}
-              >
-                {isVideoFile(photo.image_url) ? (
-                  <div className="w-full h-full bg-zinc-900 flex items-center justify-center relative">
-                    <video 
-                      src={photo.image_url}
-                      className="w-full h-full object-cover"
-                      muted
-                      preload="metadata"
-                    />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-12 h-12 bg-black/60 rounded-full flex items-center justify-center">
-                        <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <img 
-                    src={photo.image_url} 
-                    alt={photo.title || 'Gallery photo'} 
-                    className="w-full h-full object-cover"
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleDragEnd}
+          >
+            <SortableContext items={photos.map(p => p.id)} strategy={rectSortingStrategy}>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {photos.map((photo, index) => (
+                  <SortablePhoto
+                    key={photo.id}
+                    photo={photo}
+                    index={index}
+                    isVideoFile={isVideoFile}
+                    onSelect={handleSelectPhoto}
+                    onToggleVisibility={handleToggleVisibility}
+                    onDelete={handleDelete}
                   />
-                )}
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3">
-                  {photo.title && (
-                    <p className="text-sm font-medium truncate">{photo.title}</p>
-                  )}
-                  {photo.residency_name && (
-                    <Badge variant="outline" className="w-fit mt-1 text-xs text-zinc-200 border-zinc-600">
-                      {RESIDENCIES.find(r => r.value === photo.residency_name)?.label || photo.residency_name}
-                    </Badge>
-                  )}
-                </div>
-                <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <button
-                    onClick={(e) => handleToggleVisibility(photo, e)}
-                    className={`p-1.5 rounded ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
-                    title={photo.is_visible ? 'Visible in public gallery' : 'Hidden from public gallery'}
-                  >
-                    {photo.is_visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDelete(photo);
-                    }}
-                    className="p-1.5 bg-red-600 rounded"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
-                </div>
-                {!photo.is_visible && (
-                  <div className="absolute top-2 left-2">
-                    <EyeOff className="w-5 h-5 text-zinc-400" />
-                  </div>
-                )}
-              </motion.div>
-            ))}
-          </div>
+                ))}
+              </div>
+            </SortableContext>
+          </DndContext>
         )}
 
         {/* Full Photo Modal */}
@@ -664,13 +839,45 @@ const GalleryManager: React.FC = () => {
               className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
               onClick={() => setSelectedPhoto(null)}
             >
+              {/* Close button */}
               <button 
-                className="absolute top-4 right-4 p-2 bg-zinc-800 rounded-full"
+                className="absolute top-4 right-4 p-2 bg-zinc-800 rounded-full z-10 hover:bg-zinc-700 transition-colors"
                 onClick={() => setSelectedPhoto(null)}
               >
                 <X className="w-6 h-6" />
               </button>
+
+              {/* Navigation buttons */}
+              {photos.length > 1 && (
+                <>
+                  <button
+                    className="absolute left-4 top-1/2 -translate-y-1/2 p-3 bg-zinc-800/80 rounded-full z-10 hover:bg-zinc-700 transition-colors"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigatePrev();
+                    }}
+                  >
+                    <ChevronLeft className="w-8 h-8" />
+                  </button>
+                  <button
+                    className="absolute right-4 top-1/2 -translate-y-1/2 p-3 bg-zinc-800/80 rounded-full z-10 hover:bg-zinc-700 transition-colors"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigateNext();
+                    }}
+                  >
+                    <ChevronRight className="w-8 h-8" />
+                  </button>
+                </>
+              )}
+
+              {/* Counter */}
+              <div className="absolute top-4 left-4 px-3 py-1 bg-zinc-800/80 rounded-full text-sm text-zinc-300">
+                {selectedIndex + 1} / {photos.length}
+              </div>
+
               <motion.div 
+                key={selectedPhoto.id}
                 initial={{ scale: 0.9, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.9, opacity: 0 }}
