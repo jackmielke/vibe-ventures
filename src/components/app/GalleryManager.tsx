@@ -17,6 +17,8 @@ import {
   useSensor,
   useSensors,
   DragEndEvent,
+  DragStartEvent,
+  DragOverlay,
 } from '@dnd-kit/core';
 import {
   arrayMove,
@@ -66,6 +68,7 @@ interface SortablePhotoProps {
   onSelect: (photo: GalleryPhoto) => void;
   onToggleVisibility: (photo: GalleryPhoto, e: React.MouseEvent) => void;
   onDelete: (photo: GalleryPhoto) => void;
+  isDragOverlay?: boolean;
 }
 
 const SortablePhoto: React.FC<SortablePhotoProps> = ({
@@ -75,6 +78,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
   onSelect,
   onToggleVisibility,
   onDelete,
+  isDragOverlay = false,
 }) => {
   const {
     attributes,
@@ -82,40 +86,51 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
     setNodeRef,
     transform,
     transition,
-    isDragging: isSortDragging,
+    isDragging,
   } = useSortable({ id: photo.id });
 
   const style = {
     transform: CSS.Transform.toString(transform),
-    transition,
-    zIndex: isSortDragging ? 50 : undefined,
-    opacity: isSortDragging ? 0.8 : 1,
+    transition: transition || 'transform 200ms cubic-bezier(0.25, 1, 0.5, 1)',
   };
+
+  // When this item is being dragged, show a placeholder
+  if (isDragging && !isDragOverlay) {
+    return (
+      <div
+        ref={setNodeRef}
+        style={style}
+        className="aspect-square rounded-lg border-2 border-dashed border-primary/50 bg-primary/10"
+      />
+    );
+  }
 
   return (
     <motion.div
-      ref={setNodeRef}
-      style={style}
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: index * 0.02 }}
-      className={`group relative aspect-square rounded-lg overflow-hidden border-2 transition-colors ${
+      ref={!isDragOverlay ? setNodeRef : undefined}
+      style={!isDragOverlay ? style : undefined}
+      initial={isDragOverlay ? false : { opacity: 0, scale: 0.9 }}
+      animate={isDragOverlay ? false : { opacity: 1, scale: 1 }}
+      transition={{ delay: isDragOverlay ? 0 : index * 0.02 }}
+      className={`group relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-200 ${
         photo.is_visible ? 'border-zinc-800 hover:border-white' : 'border-zinc-800/50 opacity-60'
-      } ${isSortDragging ? 'ring-2 ring-primary shadow-2xl' : ''}`}
+      } ${isDragOverlay ? 'shadow-2xl shadow-black/50 scale-105 ring-2 ring-primary cursor-grabbing' : ''}`}
     >
-      {/* Drag handle */}
-      <div
-        {...attributes}
-        {...listeners}
-        className="absolute top-2 left-2 z-10 p-1.5 bg-black/60 rounded cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
-      >
-        <GripVertical className="w-4 h-4 text-white" />
-      </div>
+      {/* Drag handle - only show when not overlay */}
+      {!isDragOverlay && (
+        <div
+          {...attributes}
+          {...listeners}
+          className="absolute top-2 left-2 z-10 p-1.5 bg-black/60 rounded cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+        >
+          <GripVertical className="w-4 h-4 text-white" />
+        </div>
+      )}
 
       {/* Clickable content area */}
       <div 
-        className="w-full h-full cursor-pointer"
-        onClick={() => onSelect(photo)}
+        className={`w-full h-full ${isDragOverlay ? '' : 'cursor-pointer'}`}
+        onClick={() => !isDragOverlay && onSelect(photo)}
       >
         {isVideoFile(photo.image_url) ? (
           <div className="w-full h-full bg-zinc-900 flex items-center justify-center relative">
@@ -138,41 +153,47 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
             className="w-full h-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3 pointer-events-none">
-          {photo.title && (
-            <p className="text-sm font-medium truncate">{photo.title}</p>
-          )}
-          {photo.residency_name && (
-            <Badge variant="outline" className="w-fit mt-1 text-xs text-zinc-200 border-zinc-600">
-              {RESIDENCIES.find(r => r.value === photo.residency_name)?.label || photo.residency_name}
-            </Badge>
-          )}
-        </div>
+        {!isDragOverlay && (
+          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-3 pointer-events-none">
+            {photo.title && (
+              <p className="text-sm font-medium truncate">{photo.title}</p>
+            )}
+            {photo.residency_name && (
+              <Badge variant="outline" className="w-fit mt-1 text-xs text-zinc-200 border-zinc-600">
+                {RESIDENCIES.find(r => r.value === photo.residency_name)?.label || photo.residency_name}
+              </Badge>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Action buttons */}
-      <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-        <button
-          onClick={(e) => onToggleVisibility(photo, e)}
-          className={`p-1.5 rounded ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
-          title={photo.is_visible ? 'Visible in public gallery' : 'Hidden from public gallery'}
-        >
-          {photo.is_visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            onDelete(photo);
-          }}
-          className="p-1.5 bg-red-600 rounded"
-        >
-          <Trash2 className="w-4 h-4" />
-        </button>
-      </div>
-      {!photo.is_visible && (
-        <div className="absolute top-10 left-2">
-          <EyeOff className="w-5 h-5 text-zinc-400" />
-        </div>
+      {/* Action buttons - only show when not overlay */}
+      {!isDragOverlay && (
+        <>
+          <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+            <button
+              onClick={(e) => onToggleVisibility(photo, e)}
+              className={`p-1.5 rounded ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
+              title={photo.is_visible ? 'Visible in public gallery' : 'Hidden from public gallery'}
+            >
+              {photo.is_visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
+            </button>
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onDelete(photo);
+              }}
+              className="p-1.5 bg-red-600 rounded"
+            >
+              <Trash2 className="w-4 h-4" />
+            </button>
+          </div>
+          {!photo.is_visible && (
+            <div className="absolute top-10 left-2">
+              <EyeOff className="w-5 h-5 text-zinc-400" />
+            </div>
+          )}
+        </>
       )}
     </motion.div>
   );
@@ -192,6 +213,9 @@ const GalleryManager: React.FC = () => {
   // Drag state for file upload
   const [isDragging, setIsDragging] = useState(false);
   const [dragCounter, setDragCounter] = useState(0);
+  
+  // Active drag item for reordering
+  const [activeId, setActiveId] = useState<string | null>(null);
   
   // Upload queue
   const [uploadingFiles, setUploadingFiles] = useState<UploadingFile[]>([]);
@@ -571,8 +595,15 @@ const GalleryManager: React.FC = () => {
   };
 
 
+  // Handle drag start for reordering
+  const handleDragStart = (event: DragStartEvent) => {
+    setActiveId(event.active.id as string);
+  };
+
   // Handle drag end for reordering
   const handleDragEnd = async (event: DragEndEvent) => {
+    setActiveId(null);
+    
     const { active, over } = event;
     
     if (!over || active.id === over.id) return;
@@ -606,6 +637,8 @@ const GalleryManager: React.FC = () => {
       fetchPhotos(); // Revert to server state
     }
   };
+
+  const activePhoto = activeId ? photos.find(p => p.id === activeId) : null;
 
   const allTags = [...new Set(photos.flatMap(p => p.tags))].sort();
 
@@ -809,7 +842,9 @@ const GalleryManager: React.FC = () => {
           <DndContext
             sensors={sensors}
             collisionDetection={closestCenter}
+            onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
+            onDragCancel={() => setActiveId(null)}
           >
             <SortableContext items={photos.map(p => p.id)} strategy={rectSortingStrategy}>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -826,6 +861,38 @@ const GalleryManager: React.FC = () => {
                 ))}
               </div>
             </SortableContext>
+            
+            {/* Drag overlay - floating preview */}
+            <DragOverlay dropAnimation={{
+              duration: 200,
+              easing: 'cubic-bezier(0.18, 0.67, 0.6, 1.22)',
+            }}>
+              {activePhoto ? (
+                <div className="aspect-square w-full rounded-lg overflow-hidden shadow-2xl shadow-black/80 ring-2 ring-primary scale-105 rotate-3">
+                  {isVideoFile(activePhoto.image_url) ? (
+                    <div className="w-full h-full bg-zinc-900 flex items-center justify-center relative">
+                      <video 
+                        src={activePhoto.image_url}
+                        className="w-full h-full object-cover"
+                        muted
+                        preload="metadata"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="w-12 h-12 bg-black/60 rounded-full flex items-center justify-center">
+                          <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <img 
+                      src={activePhoto.image_url} 
+                      alt={activePhoto.title || 'Gallery photo'} 
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                </div>
+              ) : null}
+            </DragOverlay>
           </DndContext>
         )}
 
