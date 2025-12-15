@@ -1098,6 +1098,7 @@ export type Database = {
           description: string | null
           id: string
           image_url: string
+          is_visible: boolean
           residency_name: string | null
           tags: string[] | null
           title: string | null
@@ -1110,6 +1111,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url: string
+          is_visible?: boolean
           residency_name?: string | null
           tags?: string[] | null
           title?: string | null
@@ -1122,6 +1124,7 @@ export type Database = {
           description?: string | null
           id?: string
           image_url?: string
+          is_visible?: boolean
           residency_name?: string | null
           tags?: string[] | null
           title?: string | null
