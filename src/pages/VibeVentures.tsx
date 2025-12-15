@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X, ExternalLink } from "lucide-react";
+import { ArrowRight, Menu, X, ExternalLink, Twitter, MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import venturesBg from "@/assets/ventures-bg.png";
@@ -9,6 +9,8 @@ import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
 import { supabase } from "@/integrations/supabase/client";
 
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
+const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
+const TWITTER_LINK = "https://x.com/VibeResidency";
 
 const VibeVentures = () => {
   const navigate = useNavigate();
@@ -75,6 +77,9 @@ const VibeVentures = () => {
             <a href="#residencies" className="hover:text-white transition-colors">
               Residencies
             </a>
+            <Link to="/gallery" className="hover:text-white transition-colors">
+              Gallery
+            </Link>
             <Link to="/blog" className="hover:text-white transition-colors">
               Blog
             </Link>
@@ -122,6 +127,9 @@ const VibeVentures = () => {
                 <a href="#residencies" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   Residencies
                 </a>
+                <Link to="/gallery" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
+                  Gallery
+                </Link>
                 <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   Blog
                 </Link>
@@ -129,11 +137,32 @@ const VibeVentures = () => {
                   Join
                 </a>
                 
-                <div className="mt-8 pt-8 border-t border-white/20">
+                <div className="mt-8 pt-8 border-t border-white/20 flex flex-col gap-4">
                   <Link to="/thailand" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
                     Join Thailand 2026
                     <ArrowRight className="w-5 h-5" />
                   </Link>
+                  
+                  <div className="flex items-center gap-4 mt-4">
+                    <a 
+                      href={TWITTER_LINK} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors"
+                      aria-label="Follow us on X"
+                    >
+                      <Twitter className="w-6 h-6" />
+                    </a>
+                    <a 
+                      href={TELEGRAM_LINK} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors"
+                      aria-label="Join our Telegram"
+                    >
+                      <MessageCircle className="w-6 h-6" />
+                    </a>
+                  </div>
                 </div>
               </nav>
             </div>
@@ -234,7 +263,16 @@ const VibeVentures = () => {
 
       {/* Photo Gallery */}
       <section className="py-8 bg-black">
-        <VibeGallery images={["/lovable-uploads/thailand-1.png", "/lovable-uploads/thailand-2.png", "/lovable-uploads/thailand-3.png", "/lovable-uploads/thailand-4.png", "/lovable-uploads/thailand-5.png", "/lovable-uploads/thailand-6.png", "/lovable-uploads/thailand-7.png", "/lovable-uploads/thailand-8.png", "/lovable-uploads/thailand-9.png", "/lovable-uploads/thailand-10.png", "/lovable-uploads/thailand-11.png", "/lovable-uploads/thailand-12.png"]} />
+        <VibeGallery />
+        <div className="container mx-auto px-6 text-center mt-8">
+          <Link 
+            to="/gallery" 
+            className="inline-flex items-center gap-2 px-6 py-3 bg-transparent text-white font-bold uppercase tracking-wide border-2 border-white/30 hover:border-white transition-all"
+          >
+            View Full Gallery
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
       </section>
 
       {/* Residencies Section - Neo-Brutalist Grid */}
@@ -642,13 +680,35 @@ const VibeVentures = () => {
               <Link to="/thailand" className="hover:text-background transition-colors">
                 Thailand
               </Link>
+              <Link to="/gallery" className="hover:text-background transition-colors">
+                Gallery
+              </Link>
               <Link to="/blog" className="hover:text-background transition-colors">
                 Blog
               </Link>
-              <a href="#about" className="hover:text-background transition-colors">
-                About
+            </div>
+            <div className="flex items-center gap-4">
+              <a 
+                href={TWITTER_LINK} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 hover:text-accent transition-colors"
+                aria-label="Follow us on X"
+              >
+                <Twitter className="w-5 h-5" />
+              </a>
+              <a 
+                href={TELEGRAM_LINK} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="p-2 hover:text-accent transition-colors"
+                aria-label="Join our Telegram"
+              >
+                <MessageCircle className="w-5 h-5" />
               </a>
             </div>
+          </div>
+          <div className="mt-6 pt-6 border-t border-background/20 text-center">
             <p className="text-background/40 text-sm font-bold uppercase">
               © 2025 Vibe Ventures
             </p>
