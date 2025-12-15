@@ -138,10 +138,10 @@ const VibeVentures = () => {
                 </a>
                 
                 <div className="mt-8 pt-8 border-t border-white/20 flex flex-col gap-4">
-                  <Link to="/thailand" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
-                    Join Thailand 2026
+                  <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
+                    Join Community
                     <ArrowRight className="w-5 h-5" />
-                  </Link>
+                  </a>
                   
                   <div className="flex items-center gap-4 mt-4">
                     <a 
@@ -220,10 +220,10 @@ const VibeVentures = () => {
             delay: 0.4,
             duration: 0.8
           }}>
-              <Link to="/thailand" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
-                Join Thailand 2026
+              <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
+                Join Community
                 <ArrowRight className="w-5 h-5" />
-              </Link>
+              </a>
               <a href="#about" className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-foreground font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-foreground hover:text-background transition-all">
                 Learn More
               </a>
