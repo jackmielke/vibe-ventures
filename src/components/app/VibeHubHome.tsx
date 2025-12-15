@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch, Shield } from "lucide-react";
+import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch, Shield, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface AppTile {
@@ -93,6 +93,15 @@ const apps: AppTile[] = [
     href: "/app/journey",
     color: "bg-emerald-400",
     glow: "shadow-emerald-400/50"
+  },
+  {
+    id: "residencies",
+    name: "Residencies",
+    description: "Manage locations",
+    icon: <MapPin className="w-6 h-6 md:w-8 md:h-8" />,
+    href: "/app/residencies",
+    color: "bg-teal-400",
+    glow: "shadow-teal-400/50"
   },
   {
     id: "admin",

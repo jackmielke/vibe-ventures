@@ -1,0 +1,1 @@
+UPDATE public.residencies SET external_url = 'https://www.edgeesmeralda.com/' WHERE name = 'Edge Esmeralda';
