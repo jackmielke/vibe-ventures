@@ -1096,6 +1096,7 @@ export type Database = {
           community_id: string
           created_at: string
           description: string | null
+          display_order: number | null
           id: string
           image_url: string
           is_visible: boolean
@@ -1109,6 +1110,7 @@ export type Database = {
           community_id: string
           created_at?: string
           description?: string | null
+          display_order?: number | null
           id?: string
           image_url: string
           is_visible?: boolean
@@ -1122,6 +1124,7 @@ export type Database = {
           community_id?: string
           created_at?: string
           description?: string | null
+          display_order?: number | null
           id?: string
           image_url?: string
           is_visible?: boolean

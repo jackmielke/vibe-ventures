@@ -30,6 +30,7 @@ interface GalleryPhoto {
   created_at: string;
   uploaded_by: string | null;
   is_visible: boolean;
+  display_order: number;
 }
 
 interface UploadingFile {
@@ -107,6 +108,7 @@ const GalleryManager: React.FC = () => {
         .from('gallery_photos')
         .select('*')
         .eq('community_id', COMMUNITY_ID)
+        .order('display_order', { ascending: true })
         .order('created_at', { ascending: false });
 
       if (filterResidency && filterResidency !== 'all') {

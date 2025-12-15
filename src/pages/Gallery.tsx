@@ -37,6 +37,7 @@ const Gallery = () => {
         .eq("community_id", COMMUNITY_ID)
         .eq("is_visible", true)
         .eq("residency_name", "patagonia")
+        .order("display_order", { ascending: true })
         .order("created_at", { ascending: false });
 
       if (error) throw error;
