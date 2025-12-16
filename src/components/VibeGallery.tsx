@@ -42,6 +42,8 @@ export function VibeGallery({ images: propImages, residency }: VibeGalleryProps)
           .from('gallery_photos')
           .select('image_url')
           .eq('community_id', COMMUNITY_ID)
+          .eq('is_visible', true)
+          .order('display_order', { ascending: true })
           .order('created_at', { ascending: false });
 
         if (residency) {
