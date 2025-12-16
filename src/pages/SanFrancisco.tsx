@@ -1,20 +1,36 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Calendar, MapPin, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState } from "react";
+
+const backgrounds = [
+  { id: 1, url: "/images/bay-bridge-loop.gif", label: "Bay Bridge" },
+  { id: 2, url: "/images/sf-background-2.gif", label: "City Lights" },
+  { id: 3, url: "/images/sf-background-3.gif", label: "Snowboard" },
+];
 
 const SanFrancisco = () => {
+  const [currentBg, setCurrentBg] = useState(0);
+
   return (
     <div className="min-h-screen relative overflow-hidden">
-      {/* Animated GIF Background */}
-      <div 
-        className="fixed inset-0 z-0"
-        style={{
-          backgroundImage: "url('/images/bay-bridge-loop.gif')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
+      {/* Animated GIF Background with crossfade */}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={currentBg}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          className="fixed inset-0 z-0"
+          style={{
+            backgroundImage: `url('${backgrounds[currentBg].url}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+      </AnimatePresence>
       
       {/* Dark overlay for readability */}
       <div className="fixed inset-0 z-10 bg-black/60" />
@@ -126,6 +142,30 @@ const SanFrancisco = () => {
                 Demo day with the Bay Area tech community and potential investors.
               </p>
             </div>
+          </div>
+        </motion.div>
+
+        {/* Background Switcher */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1 }}
+          className="p-6 flex justify-center"
+        >
+          <div className="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2">
+            <span className="text-white/50 text-xs uppercase tracking-wider mr-2">Background</span>
+            {backgrounds.map((bg, index) => (
+              <button
+                key={bg.id}
+                onClick={() => setCurrentBg(index)}
+                className={`w-3 h-3 rounded-full transition-all duration-300 ${
+                  currentBg === index
+                    ? "bg-white scale-125"
+                    : "bg-white/30 hover:bg-white/50"
+                }`}
+                title={bg.label}
+              />
+            ))}
           </div>
         </motion.div>
 
