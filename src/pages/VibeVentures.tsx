@@ -586,18 +586,21 @@ const VibeVentures = () => {
               Vibe Ventures
             </span>
             <div className="flex items-center gap-6 text-background/60 font-bold uppercase text-sm">
-              <Link to="/" className="hover:text-background transition-colors">
-                Home
-              </Link>
-              <Link to="/thailand" className="hover:text-background transition-colors">
-                Thailand
-              </Link>
               <Link to="/gallery" className="hover:text-background transition-colors">
                 Gallery
+              </Link>
+              <Link to="/portfolio" className="hover:text-background transition-colors">
+                Portfolio
               </Link>
               <Link to="/blog" className="hover:text-background transition-colors">
                 Blog
               </Link>
+              <Link to="/events" className="hover:text-background transition-colors">
+                Events
+              </Link>
+              <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-background transition-colors">
+                Join
+              </a>
             </div>
             <div className="flex items-center gap-4">
               <a 
