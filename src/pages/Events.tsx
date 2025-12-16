@@ -145,7 +145,7 @@ const Events = () => {
       const { data, error } = await supabase
         .from('events')
         .select(`*, communities!inner(name)`)
-        .eq('event_status', 'published')
+        .in('event_status', ['published', 'completed'])
         .eq('is_public', true)
         .order('event_start_time', { ascending: true });
 
