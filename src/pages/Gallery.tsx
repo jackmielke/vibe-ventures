@@ -146,7 +146,19 @@ const Gallery = () => {
                       loading="lazy"
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  {/* Caption overlay - shows on hover */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end">
+                    {photo.description && (
+                      <motion.p 
+                        className="p-3 text-sm text-white/90 font-light leading-relaxed line-clamp-3"
+                        initial={{ y: 10, opacity: 0 }}
+                        whileInView={{ y: 0, opacity: 1 }}
+                        transition={{ delay: 0.1 }}
+                      >
+                        "{photo.description}"
+                      </motion.p>
+                    )}
+                  </div>
                 </motion.div>
               ))}
             </div>
