@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
-import { X } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
@@ -52,6 +52,22 @@ const Gallery = () => {
   const isVideoFile = (url: string) => {
     const videoExtensions = ['.mp4', '.webm', '.mov', '.avi', '.mkv'];
     return videoExtensions.some(ext => url.toLowerCase().includes(ext));
+  };
+
+  const currentIndex = selectedPhoto ? photos.findIndex(p => p.id === selectedPhoto.id) : -1;
+
+  const goToPrevious = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (currentIndex > 0) {
+      setSelectedPhoto(photos[currentIndex - 1]);
+    }
+  };
+
+  const goToNext = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (currentIndex < photos.length - 1) {
+      setSelectedPhoto(photos[currentIndex + 1]);
+    }
   };
 
   return (
@@ -139,11 +155,31 @@ const Gallery = () => {
             onClick={() => setSelectedPhoto(null)}
           >
             <button
-              className="absolute top-4 right-4 p-2 text-white hover:text-accent transition-colors"
+              className="absolute top-4 right-4 p-2 text-white hover:text-accent transition-colors z-10"
               onClick={() => setSelectedPhoto(null)}
             >
               <X className="w-8 h-8" />
             </button>
+
+            {/* Previous button */}
+            {currentIndex > 0 && (
+              <button
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-2 text-white hover:text-accent transition-colors z-10 bg-black/50 rounded-full"
+                onClick={goToPrevious}
+              >
+                <ChevronLeft className="w-8 h-8" />
+              </button>
+            )}
+
+            {/* Next button */}
+            {currentIndex < photos.length - 1 && (
+              <button
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-white hover:text-accent transition-colors z-10 bg-black/50 rounded-full"
+                onClick={goToNext}
+              >
+                <ChevronRight className="w-8 h-8" />
+              </button>
+            )}
             
             <motion.div
               className="max-w-5xl max-h-[90vh] relative"
