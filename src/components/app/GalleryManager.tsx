@@ -188,11 +188,6 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
               <Trash2 className="w-4 h-4" />
             </button>
           </div>
-          {!photo.is_visible && (
-            <div className="absolute top-10 left-2">
-              <EyeOff className="w-5 h-5 text-zinc-400" />
-            </div>
-          )}
         </>
       )}
     </motion.div>
@@ -966,46 +961,22 @@ const GalleryManager: React.FC = () => {
                   />
                 )}
                 <div className="mt-4 bg-zinc-900/80 rounded-lg p-4">
-                  <div className="space-y-3">
-                    <div>
-                      <label className="text-xs text-zinc-500 uppercase tracking-wider">Caption</label>
-                      <Input
-                        value={selectedPhoto.description || ''}
-                        onChange={(e) => setSelectedPhoto({ ...selectedPhoto, description: e.target.value })}
-                        onBlur={async () => {
-                          const { error } = await supabase
-                            .from('gallery_photos')
-                            .update({ description: selectedPhoto.description })
-                            .eq('id', selectedPhoto.id);
-                          if (!error) {
-                            setPhotos(photos.map(p => p.id === selectedPhoto.id ? { ...p, description: selectedPhoto.description } : p));
-                            toast.success('Caption saved');
-                          }
-                        }}
-                        placeholder="Add a caption..."
-                        className="bg-zinc-800 border-zinc-700 text-white mt-1"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs text-zinc-500 uppercase tracking-wider">Title</label>
-                      <Input
-                        value={selectedPhoto.title || ''}
-                        onChange={(e) => setSelectedPhoto({ ...selectedPhoto, title: e.target.value })}
-                        onBlur={async () => {
-                          const { error } = await supabase
-                            .from('gallery_photos')
-                            .update({ title: selectedPhoto.title })
-                            .eq('id', selectedPhoto.id);
-                          if (!error) {
-                            setPhotos(photos.map(p => p.id === selectedPhoto.id ? { ...p, title: selectedPhoto.title } : p));
-                            toast.success('Title saved');
-                          }
-                        }}
-                        placeholder="Add a title..."
-                        className="bg-zinc-800 border-zinc-700 text-white mt-1"
-                      />
-                    </div>
-                  </div>
+                  <Input
+                    value={selectedPhoto.description || ''}
+                    onChange={(e) => setSelectedPhoto({ ...selectedPhoto, description: e.target.value })}
+                    onBlur={async () => {
+                      const { error } = await supabase
+                        .from('gallery_photos')
+                        .update({ description: selectedPhoto.description })
+                        .eq('id', selectedPhoto.id);
+                      if (!error) {
+                        setPhotos(photos.map(p => p.id === selectedPhoto.id ? { ...p, description: selectedPhoto.description } : p));
+                        toast.success('Caption saved');
+                      }
+                    }}
+                    placeholder="Add a caption..."
+                    className="bg-zinc-800 border-zinc-600 text-white placeholder:text-zinc-500"
+                  />
                   <div className="flex flex-wrap gap-2 justify-center mt-4">
                     {selectedPhoto.residency_name && (
                       <Badge variant="outline" className="text-zinc-200 border-zinc-500">
