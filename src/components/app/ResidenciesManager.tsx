@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { toast } from "sonner";
-import { Plus, Pencil, Trash2, MapPin, Calendar, ExternalLink } from "lucide-react";
+import { Plus, Pencil, Trash2, MapPin, Calendar, ExternalLink, Upload, X, Image } from "lucide-react";
 
 interface Residency {
   id: string;
@@ -26,12 +26,15 @@ interface Residency {
   internal_path: string | null;
   is_visible: boolean;
   display_order: number | null;
+  background_image_url: string | null;
 }
 
 const ResidenciesManager = () => {
   const queryClient = useQueryClient();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingResidency, setEditingResidency] = useState<Residency | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     location: "",
@@ -46,6 +49,7 @@ const ResidenciesManager = () => {
     internal_path: "",
     is_visible: true,
     display_order: 0,
+    background_image_url: "",
   });
 
   const { data: residencies, isLoading } = useQuery({
@@ -59,6 +63,60 @@ const ResidenciesManager = () => {
       return data as Residency[];
     },
   });
+
+  const uploadImage = useCallback(async (file: File): Promise<string | null> => {
+    try {
+      setIsUploading(true);
+      const fileExt = file.name.split('.').pop();
+      const fileName = `residency-bg-${Date.now()}.${fileExt}`;
+      const filePath = `residencies/${fileName}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from('gallery-photos')
+        .upload(filePath, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: { publicUrl } } = supabase.storage
+        .from('gallery-photos')
+        .getPublicUrl(filePath);
+
+      return publicUrl;
+    } catch (error) {
+      console.error('Upload error:', error);
+      toast.error('Failed to upload image');
+      return null;
+    } finally {
+      setIsUploading(false);
+    }
+  }, []);
+
+  const handleDrop = useCallback(async (e: React.DragEvent) => {
+    e.preventDefault();
+    setIsDragging(false);
+    
+    const files = Array.from(e.dataTransfer.files);
+    const imageFile = files.find(f => f.type.startsWith('image/') || f.type === 'image/gif');
+    
+    if (imageFile) {
+      const url = await uploadImage(imageFile);
+      if (url) {
+        setFormData(prev => ({ ...prev, background_image_url: url }));
+        toast.success('Background image uploaded');
+      }
+    }
+  }, [uploadImage]);
+
+  const handleFileSelect = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const url = await uploadImage(file);
+      if (url) {
+        setFormData(prev => ({ ...prev, background_image_url: url }));
+        toast.success('Background image uploaded');
+      }
+    }
+  }, [uploadImage]);
 
   const createMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
@@ -76,6 +134,7 @@ const ResidenciesManager = () => {
         internal_path: data.internal_path || null,
         is_visible: data.is_visible,
         display_order: data.display_order,
+        background_image_url: data.background_image_url || null,
       });
       if (error) throw error;
     },
@@ -105,6 +164,7 @@ const ResidenciesManager = () => {
         internal_path: data.internal_path || null,
         is_visible: data.is_visible,
         display_order: data.display_order,
+        background_image_url: data.background_image_url || null,
       }).eq("id", id);
       if (error) throw error;
     },
@@ -146,6 +206,7 @@ const ResidenciesManager = () => {
       internal_path: "",
       is_visible: true,
       display_order: 0,
+      background_image_url: "",
     });
     setEditingResidency(null);
   };
@@ -166,6 +227,7 @@ const ResidenciesManager = () => {
       internal_path: residency.internal_path || "",
       is_visible: residency.is_visible,
       display_order: residency.display_order || 0,
+      background_image_url: residency.background_image_url || "",
     });
     setIsDialogOpen(true);
   };
@@ -294,6 +356,62 @@ const ResidenciesManager = () => {
                 />
               </div>
 
+              {/* Background Image Upload */}
+              <div>
+                <Label className="text-zinc-300">Background Image (supports GIFs)</Label>
+                <div
+                  onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
+                  onDragLeave={() => setIsDragging(false)}
+                  onDrop={handleDrop}
+                  className={`mt-2 relative border-2 border-dashed rounded-lg transition-colors ${
+                    isDragging 
+                      ? 'border-primary bg-primary/10' 
+                      : 'border-zinc-700 hover:border-zinc-600'
+                  }`}
+                >
+                  {formData.background_image_url ? (
+                    <div className="relative">
+                      <img 
+                        src={formData.background_image_url} 
+                        alt="Background preview" 
+                        className="w-full h-40 object-cover rounded-lg"
+                      />
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="destructive"
+                        className="absolute top-2 right-2"
+                        onClick={() => setFormData({ ...formData, background_image_url: "" })}
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <label className="flex flex-col items-center justify-center h-32 cursor-pointer">
+                      <input
+                        type="file"
+                        accept="image/*,.gif"
+                        onChange={handleFileSelect}
+                        className="hidden"
+                      />
+                      {isUploading ? (
+                        <div className="text-zinc-400">Uploading...</div>
+                      ) : (
+                        <>
+                          <Upload className="w-8 h-8 text-zinc-500 mb-2" />
+                          <span className="text-sm text-zinc-400">
+                            Drag & drop or click to upload
+                          </span>
+                          <span className="text-xs text-zinc-500 mt-1">
+                            Supports images and GIFs
+                          </span>
+                        </>
+                      )}
+                    </label>
+                  )}
+                </div>
+              </div>
+
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label className="text-zinc-300">Gradient From</Label>
@@ -378,12 +496,17 @@ const ResidenciesManager = () => {
             className="border border-zinc-800 bg-zinc-900/50 rounded-lg overflow-hidden"
           >
             <div
-              className="p-4"
+              className="p-4 relative"
               style={{
-                background: `linear-gradient(135deg, ${residency.gradient_from}, ${residency.gradient_to})`
+                background: residency.background_image_url 
+                  ? `url(${residency.background_image_url}) center/cover` 
+                  : `linear-gradient(135deg, ${residency.gradient_from}, ${residency.gradient_to})`
               }}
             >
-              <div className="flex items-start justify-between">
+              {residency.background_image_url && (
+                <div className="absolute inset-0 bg-black/40" />
+              )}
+              <div className="flex items-start justify-between relative z-10">
                 <div>
                   <span className={`inline-block px-2 py-1 text-xs font-bold uppercase rounded mb-2 ${getStatusColor(residency.status)}`}>
                     {residency.status}
@@ -412,10 +535,15 @@ const ResidenciesManager = () => {
             </div>
             <div className="p-4">
               <p className="text-zinc-400 text-sm mb-2">{residency.description}</p>
-              <div className="flex items-center gap-4 text-xs text-zinc-500">
+              <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-500">
                 <span>Order: {residency.display_order}</span>
                 <span>{residency.is_visible ? "✓ Visible" : "Hidden"}</span>
                 {residency.internal_path && <span>Path: {residency.internal_path}</span>}
+                {residency.background_image_url && (
+                  <span className="flex items-center gap-1 text-primary">
+                    <Image className="w-3 h-3" /> Has background
+                  </span>
+                )}
                 {residency.external_url && (
                   <a href={residency.external_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-primary hover:underline">
                     <ExternalLink className="w-3 h-3" /> External Link
