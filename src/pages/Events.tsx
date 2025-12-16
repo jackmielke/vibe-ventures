@@ -717,21 +717,25 @@ const Events = () => {
                 <Card 
                   key={event.id} 
                   className={cn(
-                    "group border-2 border-white/20 bg-black hover:border-white/60 transition-all duration-300 overflow-hidden cursor-pointer",
+                    "group border-2 border-white/20 bg-black hover:border-white/60 transition-all duration-300 overflow-hidden cursor-pointer flex flex-col",
                     isPast && "opacity-70"
                   )}
                   onClick={() => navigate(`/events/${event.id}`)}
                 >
-                  {event.event_image_url && (
-                    <div className="aspect-video w-full overflow-hidden">
+                  <div className="aspect-video w-full overflow-hidden bg-gradient-to-br from-zinc-800 to-zinc-900 relative">
+                    {event.event_image_url ? (
                       <img 
                         src={event.event_image_url} 
                         alt={event.title} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" 
                       />
-                    </div>
-                  )}
-                  <CardHeader className="pb-3">
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Calendar className="w-12 h-12 text-white/20" />
+                      </div>
+                    )}
+                  </div>
+                  <CardHeader className="pb-3 flex-1">
                     <div className="flex items-start justify-between mb-2">
                       <div className="flex items-center gap-2 flex-wrap">
                         <Badge className={getEventTypeColor(event.event_type)}>
