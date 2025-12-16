@@ -56,19 +56,29 @@ const Gallery = () => {
 
   const currentIndex = selectedPhoto ? photos.findIndex(p => p.id === selectedPhoto.id) : -1;
 
-  const goToPrevious = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const goToPrevious = () => {
     if (currentIndex > 0) {
       setSelectedPhoto(photos[currentIndex - 1]);
     }
   };
 
-  const goToNext = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const goToNext = () => {
     if (currentIndex < photos.length - 1) {
       setSelectedPhoto(photos[currentIndex + 1]);
     }
   };
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!selectedPhoto) return;
+      if (e.key === 'ArrowLeft') goToPrevious();
+      if (e.key === 'ArrowRight') goToNext();
+      if (e.key === 'Escape') setSelectedPhoto(null);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPhoto, currentIndex, photos]);
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -164,8 +174,8 @@ const Gallery = () => {
             {/* Previous button */}
             {currentIndex > 0 && (
               <button
-                className="absolute left-4 top-1/2 -translate-y-1/2 p-2 text-white hover:text-accent transition-colors z-10 bg-black/50 rounded-full"
-                onClick={goToPrevious}
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 text-white hover:text-accent transition-colors z-20 bg-black/70 rounded-full hover:bg-black/90"
+                onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
               >
                 <ChevronLeft className="w-8 h-8" />
               </button>
@@ -174,8 +184,8 @@ const Gallery = () => {
             {/* Next button */}
             {currentIndex < photos.length - 1 && (
               <button
-                className="absolute right-4 top-1/2 -translate-y-1/2 p-2 text-white hover:text-accent transition-colors z-10 bg-black/50 rounded-full"
-                onClick={goToNext}
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 text-white hover:text-accent transition-colors z-20 bg-black/70 rounded-full hover:bg-black/90"
+                onClick={(e) => { e.stopPropagation(); goToNext(); }}
               >
                 <ChevronRight className="w-8 h-8" />
               </button>
