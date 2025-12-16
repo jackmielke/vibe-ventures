@@ -26,9 +26,6 @@ export function Footer() {
             <Link to="/portfolio" className="text-zinc-400 hover:text-white transition-colors">
               Portfolio
             </Link>
-            <Link to="/blog" className="text-zinc-400 hover:text-white transition-colors">
-              Blog
-            </Link>
             <Link to="/events" className="text-zinc-400 hover:text-white transition-colors">
               Events
             </Link>
