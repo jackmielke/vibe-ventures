@@ -40,6 +40,7 @@ import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import VibeCamp from "./pages/VibeCamp";
 import Store from "./pages/Store";
+import SanFrancisco from "./pages/SanFrancisco";
 
 const queryClient = new QueryClient();
 
@@ -87,6 +88,7 @@ const App = () => (
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/camp" element={<VibeCamp />} />
           <Route path="/store" element={<Store />} />
+          <Route path="/sf" element={<SanFrancisco />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
