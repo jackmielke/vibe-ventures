@@ -1762,6 +1762,7 @@ export type Database = {
       }
       residencies: {
         Row: {
+          background_image_url: string | null
           community_id: string | null
           country: string | null
           created_at: string
@@ -1781,6 +1782,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          background_image_url?: string | null
           community_id?: string | null
           country?: string | null
           created_at?: string
@@ -1800,6 +1802,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          background_image_url?: string | null
           community_id?: string | null
           country?: string | null
           created_at?: string
