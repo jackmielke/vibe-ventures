@@ -98,9 +98,9 @@ const VibeVentures = () => {
             <Link to="/blog" className="hover:text-white transition-colors">
               Blog
             </Link>
-            <a href="#join" className="hover:text-white transition-colors">
-              Join
-            </a>
+            <Link to="/events" className="hover:text-white transition-colors">
+              Events
+            </Link>
           </motion.div>
           
           {/* Desktop CTA */}
@@ -148,9 +148,9 @@ const VibeVentures = () => {
                 <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   Blog
                 </Link>
-                <a href="#join" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
-                  Join
-                </a>
+                <Link to="/events" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
+                  Events
+                </Link>
                 
                 <div className="mt-8 pt-8 border-t border-white/20 flex flex-col gap-4">
                   <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
