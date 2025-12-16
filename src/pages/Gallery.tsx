@@ -225,15 +225,10 @@ const Gallery = () => {
                 />
               )}
               
-              {(selectedPhoto.title || selectedPhoto.description) && (
-                <div className="mt-4 text-center">
-                  {selectedPhoto.title && (
-                    <h3 className="text-xl font-bold text-white">{selectedPhoto.title}</h3>
-                  )}
-                  {selectedPhoto.description && (
-                    <p className="text-white/70 mt-1">{selectedPhoto.description}</p>
-                  )}
-                </div>
+              {selectedPhoto.description && (
+                <p className="mt-4 text-center text-white/80 text-lg font-light italic max-w-2xl mx-auto">
+                  "{selectedPhoto.description}"
+                </p>
               )}
             </motion.div>
           </motion.div>
