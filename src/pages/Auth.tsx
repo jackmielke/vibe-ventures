@@ -142,8 +142,20 @@ const Auth = () => {
           <span className="text-sm">Back to home</span>
         </button>
 
+        {/* Logo */}
+        <div className="flex justify-center mb-8">
+          <div className="relative">
+            <div className="absolute inset-0 blur-2xl bg-white/20 rounded-full scale-150" />
+            <img 
+              src="/vibe-app-icon.png" 
+              alt="Vibe Hub" 
+              className="relative w-20 h-20 object-contain"
+            />
+          </div>
+        </div>
+
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-8 text-center">
           <h1 className="text-3xl font-bold tracking-tight mb-2">{getTitle()}</h1>
           <p className="text-zinc-400">{getDescription()}</p>
         </div>
