@@ -15,25 +15,25 @@ export default defineConfig(({ mode }) => ({
     mode === 'development' && componentTagger(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['vibe-logo.png'],
+      includeAssets: ['vibe-app-icon.png'],
       manifest: {
-        name: 'Vibe Code Residency Admin',
-        short_name: 'Vibe Admin',
-        description: 'Admin dashboard for Vibe Code Residency',
+        name: 'Vibe Hub',
+        short_name: 'Vibe Hub',
+        description: 'Community operating system for Vibe Ventures',
         theme_color: '#2dd4bf',
         background_color: '#000000',
         display: 'standalone',
-        start_url: '/admin',
+        start_url: '/app',
         scope: '/',
         icons: [
           {
-            src: '/vibe-logo.png',
+            src: '/vibe-app-icon.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: '/vibe-logo.png',
+            src: '/vibe-app-icon.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'
