@@ -16,7 +16,6 @@ import ResidenciesManager from "@/components/app/ResidenciesManager";
 import { SettingsManager } from "@/components/app/SettingsManager";
 import { AdminManager } from "@/components/app/AdminManager";
 import { ShootingStars } from "@/components/ui/shooting-stars";
-import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
 function AppLayout({
@@ -57,49 +56,8 @@ function AppLayout({
       </div>;
   }
   if (!session) {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center p-4 relative">
-        <ShootingStars />
-        
-        <div className="w-full max-w-md relative z-10">
-          {/* Logo with glow */}
-          <div className="flex justify-center mb-8">
-            <div className="relative">
-              <div className="absolute inset-0 blur-2xl bg-white/20 rounded-full scale-150" />
-              <img 
-                src="/vibe-app-icon.png" 
-                alt="Vibe Hub" 
-                className="relative w-24 h-24 object-contain"
-              />
-            </div>
-          </div>
-
-          {/* Header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-3xl font-bold tracking-tight text-white mb-2">Vibe Hub</h1>
-            <p className="text-zinc-400">Your command center for the residency</p>
-          </div>
-
-          {/* Sign In Button */}
-          <Button 
-            onClick={() => navigate("/auth", { state: { from: "/app" } })} 
-            className="w-full bg-white text-black hover:bg-zinc-200 font-medium h-12"
-          >
-            Sign In
-          </Button>
-
-          {/* Sign up link */}
-          <div className="mt-6 text-center">
-            <button
-              onClick={() => navigate("/auth", { state: { from: "/app" } })}
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
-            >
-              Don't have an account? Sign up
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    navigate("/auth", { state: { from: "/app" } });
+    return null;
   }
   return <div className="min-h-screen bg-black text-white">
       {/* Shooting stars on all pages */}
