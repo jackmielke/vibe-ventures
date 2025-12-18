@@ -1,6 +1,8 @@
 "use client";
 import { cn } from "@/lib/utils";
-import React, { ReactNode } from "react";
+import React, { ReactNode, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Play, Pause } from "lucide-react";
 
 interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
   children: ReactNode;
@@ -13,6 +15,8 @@ export const AuroraBackground = ({
   showRadialGradient = true,
   ...props
 }: AuroraBackgroundProps) => {
+  const [isAnimated, setIsAnimated] = useState(false);
+
   return (
     <main>
       <div
@@ -22,9 +26,33 @@ export const AuroraBackground = ({
         )}
         {...props}
       >
-        <div className="absolute inset-0 overflow-hidden">
+        {/* GIF Background Layer */}
+        <AnimatePresence>
+          {isAnimated && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+              className="absolute inset-0 z-0"
+            >
+              <img
+                src="/images/aurora-animated.gif"
+                alt=""
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-background/30" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Original Aurora Effect */}
+        <motion.div 
+          className="absolute inset-0 overflow-hidden"
+          animate={{ opacity: isAnimated ? 0 : 1 }}
+          transition={{ duration: 0.8 }}
+        >
           <div
-            //   I'm sorry but this is what peak developer performance looks like // trigger warning
             className={cn(
               `
             [--white-gradient:repeating-linear-gradient(100deg,var(--white)_0%,var(--white)_7%,var(--transparent)_10%,var(--transparent)_12%,var(--white)_16%)]
@@ -46,7 +74,27 @@ export const AuroraBackground = ({
                 `[mask-image:radial-gradient(ellipse_at_100%_0%,black_10%,var(--transparent)_70%)]`
             )}
           ></div>
-        </div>
+        </motion.div>
+
+        {/* Toggle Button */}
+        <button
+          onClick={() => setIsAnimated(!isAnimated)}
+          className="absolute bottom-6 right-6 z-50 p-3 rounded-full bg-background/20 backdrop-blur-md border border-border/30 text-foreground/60 hover:text-foreground hover:bg-background/40 transition-all duration-300 group"
+          aria-label={isAnimated ? "Pause background animation" : "Play background animation"}
+        >
+          <motion.div
+            initial={false}
+            animate={{ rotate: isAnimated ? 0 : 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            {isAnimated ? (
+              <Pause className="w-4 h-4" />
+            ) : (
+              <Play className="w-4 h-4" />
+            )}
+          </motion.div>
+        </button>
+
         {children}
       </div>
     </main>
