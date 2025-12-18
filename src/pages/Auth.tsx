@@ -22,7 +22,7 @@ const Auth = () => {
   const location = useLocation();
   const { toast } = useToast();
 
-  const redirectTo = (location.state as { from?: string })?.from || "/admin";
+  const redirectTo = (location.state as { from?: string })?.from || "/app";
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
@@ -131,16 +131,17 @@ const Auth = () => {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4">
+    <div className="min-h-screen bg-black text-white flex items-center justify-center px-4 relative">
+      {/* Back button - fixed at top */}
+      <button
+        onClick={() => navigate("/")}
+        className="absolute top-6 left-6 flex items-center gap-2 text-zinc-400 hover:text-white transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span className="text-sm">Back to home</span>
+      </button>
+
       <div className="w-full max-w-md">
-        {/* Back button */}
-        <button
-          onClick={() => navigate("/")}
-          className="flex items-center gap-2 text-zinc-400 hover:text-white transition-colors mb-8"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span className="text-sm">Back to home</span>
-        </button>
 
         {/* Logo */}
         <div className="flex justify-center mb-8">
