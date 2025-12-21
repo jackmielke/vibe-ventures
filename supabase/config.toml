@@ -44,3 +44,15 @@ verify_jwt = false
 
 [functions.import-google-photos]
 verify_jwt = false
+
+[functions.api-verify-key]
+verify_jwt = false
+
+[functions.api-user-profile]
+verify_jwt = false
+
+[functions.api-token-exchange]
+verify_jwt = false
+
+[functions.api-create-key]
+verify_jwt = true
