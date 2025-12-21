@@ -42,6 +42,7 @@ import VibeCamp from "./pages/VibeCamp";
 import Store from "./pages/Store";
 import ProductDetail from "./pages/ProductDetail";
 import SanFrancisco from "./pages/SanFrancisco";
+import VibeOSDocs from "./pages/VibeOSDocs";
 
 const queryClient = new QueryClient();
 
@@ -91,6 +92,7 @@ const App = () => (
           <Route path="/store" element={<Store />} />
           <Route path="/store/product/:handle" element={<ProductDetail />} />
           <Route path="/sf" element={<SanFrancisco />} />
+          <Route path="/docs" element={<VibeOSDocs />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
