@@ -77,6 +77,158 @@ export type Database = {
           },
         ]
       }
+      api_keys: {
+        Row: {
+          app_id: string
+          created_at: string | null
+          expires_at: string | null
+          id: string
+          is_active: boolean | null
+          key_hash: string
+          key_prefix: string
+          last_used_at: string | null
+          name: string
+          rate_limit_per_minute: number | null
+          scopes: Database["public"]["Enums"]["api_scope"][] | null
+        }
+        Insert: {
+          app_id: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          key_hash: string
+          key_prefix: string
+          last_used_at?: string | null
+          name: string
+          rate_limit_per_minute?: number | null
+          scopes?: Database["public"]["Enums"]["api_scope"][] | null
+        }
+        Update: {
+          app_id?: string
+          created_at?: string | null
+          expires_at?: string | null
+          id?: string
+          is_active?: boolean | null
+          key_hash?: string
+          key_prefix?: string
+          last_used_at?: string | null
+          name?: string
+          rate_limit_per_minute?: number | null
+          scopes?: Database["public"]["Enums"]["api_scope"][] | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_keys_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "registered_apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      api_request_logs: {
+        Row: {
+          api_key_id: string | null
+          app_id: string | null
+          created_at: string | null
+          endpoint: string
+          id: string
+          ip_address: string | null
+          method: string
+          response_time_ms: number | null
+          status_code: number | null
+          user_agent: string | null
+        }
+        Insert: {
+          api_key_id?: string | null
+          app_id?: string | null
+          created_at?: string | null
+          endpoint: string
+          id?: string
+          ip_address?: string | null
+          method: string
+          response_time_ms?: number | null
+          status_code?: number | null
+          user_agent?: string | null
+        }
+        Update: {
+          api_key_id?: string | null
+          app_id?: string | null
+          created_at?: string | null
+          endpoint?: string
+          id?: string
+          ip_address?: string | null
+          method?: string
+          response_time_ms?: number | null
+          status_code?: number | null
+          user_agent?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "api_request_logs_api_key_id_fkey"
+            columns: ["api_key_id"]
+            isOneToOne: false
+            referencedRelation: "api_keys"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "api_request_logs_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "registered_apps"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      app_access_tokens: {
+        Row: {
+          app_id: string
+          created_at: string | null
+          expires_at: string
+          id: string
+          revoked_at: string | null
+          scopes: Database["public"]["Enums"]["api_scope"][]
+          token_hash: string
+          user_id: string
+        }
+        Insert: {
+          app_id: string
+          created_at?: string | null
+          expires_at: string
+          id?: string
+          revoked_at?: string | null
+          scopes: Database["public"]["Enums"]["api_scope"][]
+          token_hash: string
+          user_id: string
+        }
+        Update: {
+          app_id?: string
+          created_at?: string | null
+          expires_at?: string
+          id?: string
+          revoked_at?: string | null
+          scopes?: Database["public"]["Enums"]["api_scope"][]
+          token_hash?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "app_access_tokens_app_id_fkey"
+            columns: ["app_id"]
+            isOneToOne: false
+            referencedRelation: "registered_apps"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "app_access_tokens_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       applications: {
         Row: {
           accept_invitation: boolean | null
@@ -1760,6 +1912,50 @@ export type Database = {
         }
         Relationships: []
       }
+      registered_apps: {
+        Row: {
+          allowed_origins: string[] | null
+          created_at: string | null
+          description: string | null
+          id: string
+          is_active: boolean | null
+          name: string
+          owner_user_id: string | null
+          redirect_uris: string[] | null
+          updated_at: string | null
+        }
+        Insert: {
+          allowed_origins?: string[] | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name: string
+          owner_user_id?: string | null
+          redirect_uris?: string[] | null
+          updated_at?: string | null
+        }
+        Update: {
+          allowed_origins?: string[] | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          owner_user_id?: string | null
+          redirect_uris?: string[] | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "registered_apps_owner_user_id_fkey"
+            columns: ["owner_user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       residencies: {
         Row: {
           background_image_url: string | null
@@ -2376,8 +2572,24 @@ export type Database = {
           user_id: string
         }[]
       }
+      verify_api_key: {
+        Args: { key_hash: string; key_prefix: string }
+        Returns: {
+          app_id: string
+          app_name: string
+          is_valid: boolean
+          rate_limit: number
+          scopes: Database["public"]["Enums"]["api_scope"][]
+        }[]
+      }
     }
     Enums: {
+      api_scope:
+        | "read:users"
+        | "write:users"
+        | "read:profile"
+        | "auth:login"
+        | "auth:verify"
       app_role: "admin" | "moderator" | "member"
     }
     CompositeTypes: {
@@ -2506,6 +2718,13 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      api_scope: [
+        "read:users",
+        "write:users",
+        "read:profile",
+        "auth:login",
+        "auth:verify",
+      ],
       app_role: ["admin", "moderator", "member"],
     },
   },
