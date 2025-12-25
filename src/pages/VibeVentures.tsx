@@ -169,15 +169,13 @@ const VibeVentures = () => {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
-        <div 
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url(${venturesBg})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat"
-          }}
-        />
+        <div className="absolute inset-0 overflow-hidden">
+          <img 
+            src={venturesBg}
+            alt=""
+            className="w-full h-full object-cover"
+          />
+        </div>
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl">
