@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Menu, X, ExternalLink, Twitter, MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import venturesBg from "@/assets/ventures-bg.png";
+import venturesBgVideo from "@/assets/ventures-bg-video.mp4";
 import { Link, useNavigate } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
@@ -169,12 +169,16 @@ const VibeVentures = () => {
 
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center pt-20">
-        <div className="absolute inset-0" style={{
-        backgroundImage: `url(${venturesBg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat"
-      }} />
+        <div className="absolute inset-0 overflow-hidden">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover"
+            src={venturesBgVideo}
+          />
+        </div>
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl">
