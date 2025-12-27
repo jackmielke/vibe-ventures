@@ -177,79 +177,70 @@ const VibeVentures = () => {
           backgroundRepeat: "no-repeat"
         }} />
         
-        {/* Animated Gradient Overlay */}
+        {/* Animated shimmer overlay */}
         <motion.div 
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none overflow-hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 1 }}
+          transition={{ duration: 0.5 }}
         >
-          {/* Slow drifting color orbs */}
+          {/* Sweeping light beam */}
           <motion.div
-            className="absolute w-[600px] h-[600px] rounded-full blur-[120px] opacity-30"
+            className="absolute w-[200%] h-[200%] -top-1/2 -left-1/2"
             style={{
-              background: "radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)",
-              top: "10%",
-              left: "-10%",
+              background: "conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(255,255,255,0.08) 10deg, transparent 20deg, transparent 180deg, rgba(255,255,255,0.05) 190deg, transparent 200deg)",
             }}
             animate={{
-              x: [0, 50, 0],
-              y: [0, 30, 0],
-              scale: [1, 1.1, 1],
+              rotate: [0, 360],
             }}
             transition={{
-              duration: 15,
+              duration: 20,
               repeat: Infinity,
-              ease: "easeInOut",
+              ease: "linear",
             }}
           />
+          
+          {/* Floating light particles */}
+          {[...Array(6)].map((_, i) => (
+            <motion.div
+              key={i}
+              className="absolute w-2 h-2 rounded-full bg-white/40"
+              style={{
+                top: `${20 + (i * 15)}%`,
+                left: `${10 + (i * 15)}%`,
+                filter: "blur(1px)",
+              }}
+              animate={{
+                y: [0, -30, 0],
+                x: [0, 15, 0],
+                opacity: [0.2, 0.6, 0.2],
+                scale: [1, 1.5, 1],
+              }}
+              transition={{
+                duration: 4 + i,
+                repeat: Infinity,
+                ease: "easeInOut",
+                delay: i * 0.5,
+              }}
+            />
+          ))}
+          
+          {/* Pulsing vignette effect */}
           <motion.div
-            className="absolute w-[500px] h-[500px] rounded-full blur-[100px] opacity-25"
+            className="absolute inset-0"
             style={{
-              background: "radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)",
-              bottom: "5%",
-              right: "-5%",
+              background: "radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.3) 100%)",
             }}
             animate={{
-              x: [0, -40, 0],
-              y: [0, -20, 0],
-              scale: [1, 1.15, 1],
+              opacity: [0.5, 0.8, 0.5],
             }}
             transition={{
-              duration: 12,
+              duration: 8,
               repeat: Infinity,
               ease: "easeInOut",
-              delay: 2,
-            }}
-          />
-          <motion.div
-            className="absolute w-[400px] h-[400px] rounded-full blur-[80px] opacity-20"
-            style={{
-              background: "radial-gradient(circle, hsl(280, 70%, 50%) 0%, transparent 70%)",
-              top: "40%",
-              right: "20%",
-            }}
-            animate={{
-              x: [0, 30, -20, 0],
-              y: [0, -40, 20, 0],
-              scale: [1, 1.05, 0.95, 1],
-            }}
-            transition={{
-              duration: 18,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 5,
             }}
           />
         </motion.div>
-        
-        {/* Subtle grain texture overlay */}
-        <div 
-          className="absolute inset-0 pointer-events-none opacity-[0.03]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          }}
-        />
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl">
