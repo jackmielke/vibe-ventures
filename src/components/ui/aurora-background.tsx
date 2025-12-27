@@ -9,19 +9,21 @@ interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
   showRadialGradient?: boolean;
 }
 
-// SVG Displacement Filter Component
+// SVG Displacement Filter Component with dramatic animation
 const WavyFilter = () => {
-  const [baseFrequency, setBaseFrequency] = useState(0.015);
+  const [seed, setSeed] = useState(42);
+  const [scale, setScale] = useState(25);
   
   useEffect(() => {
     let animationId: number;
     let time = 0;
     
     const animate = () => {
-      time += 0.008;
-      // Oscillate between 0.01 and 0.025 for subtle wave movement
-      const newFreq = 0.015 + Math.sin(time) * 0.008;
-      setBaseFrequency(newFreq);
+      time += 0.02;
+      // Animate seed for morphing effect
+      setSeed(Math.floor(42 + Math.sin(time * 0.5) * 20));
+      // Animate scale for breathing effect
+      setScale(25 + Math.sin(time) * 12);
       animationId = requestAnimationFrame(animate);
     };
     
@@ -34,18 +36,41 @@ const WavyFilter = () => {
       <defs>
         <filter id="wavy-displacement" x="-20%" y="-20%" width="140%" height="140%">
           <feTurbulence
-            type="fractalNoise"
-            baseFrequency={`${baseFrequency} ${baseFrequency * 0.8}`}
+            type="turbulence"
+            baseFrequency="0.008 0.012"
             numOctaves="3"
-            seed="42"
+            seed={seed}
+            result="noise"
+          >
+            <animate
+              attributeName="baseFrequency"
+              values="0.008 0.012;0.015 0.02;0.008 0.012"
+              dur="8s"
+              repeatCount="indefinite"
+            />
+          </feTurbulence>
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale={scale}
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+        <filter id="wavy-strong" x="-30%" y="-30%" width="160%" height="160%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.006"
+            numOctaves="4"
+            seed={seed}
             result="noise"
           />
           <feDisplacementMap
             in="SourceGraphic"
             in2="noise"
-            scale="12"
+            scale={scale * 1.5}
             xChannelSelector="R"
-            yChannelSelector="G"
+            yChannelSelector="B"
           />
         </filter>
       </defs>
@@ -92,9 +117,10 @@ export const AuroraBackground = ({
           )}
         </AnimatePresence>
 
-        {/* Original Aurora Effect */}
+        {/* Original Aurora Effect with Wavy Distortion */}
         <motion.div 
           className="absolute inset-0 overflow-hidden"
+          style={{ filter: 'url(#wavy-strong)' }}
           animate={{ opacity: isAnimated ? 0 : 1 }}
           transition={{ duration: 0.8 }}
         >
