@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import React, { ReactNode, useState } from "react";
+import React, { ReactNode, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause } from "lucide-react";
 
@@ -8,6 +8,50 @@ interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
   children: ReactNode;
   showRadialGradient?: boolean;
 }
+
+// SVG Displacement Filter Component
+const WavyFilter = () => {
+  const [baseFrequency, setBaseFrequency] = useState(0.015);
+  
+  useEffect(() => {
+    let animationId: number;
+    let time = 0;
+    
+    const animate = () => {
+      time += 0.008;
+      // Oscillate between 0.01 and 0.025 for subtle wave movement
+      const newFreq = 0.015 + Math.sin(time) * 0.008;
+      setBaseFrequency(newFreq);
+      animationId = requestAnimationFrame(animate);
+    };
+    
+    animate();
+    return () => cancelAnimationFrame(animationId);
+  }, []);
+
+  return (
+    <svg className="absolute w-0 h-0" aria-hidden="true">
+      <defs>
+        <filter id="wavy-displacement" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={`${baseFrequency} ${baseFrequency * 0.8}`}
+            numOctaves="3"
+            seed="42"
+            result="noise"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="12"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+    </svg>
+  );
+};
 
 export const AuroraBackground = ({
   className,
@@ -19,6 +63,7 @@ export const AuroraBackground = ({
 
   return (
     <main>
+      <WavyFilter />
       <div
         className={cn(
           "relative flex flex-col h-[100vh] items-center justify-center bg-background text-foreground transition-bg",
@@ -26,7 +71,7 @@ export const AuroraBackground = ({
         )}
         {...props}
       >
-        {/* GIF Background Layer */}
+        {/* GIF Background Layer with Wavy Effect */}
         <AnimatePresence>
           {isAnimated && (
             <motion.div
@@ -35,6 +80,7 @@ export const AuroraBackground = ({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.8 }}
               className="absolute inset-0 z-0"
+              style={{ filter: 'url(#wavy-displacement)' }}
             >
               <img
                 src="/images/aurora-animated.gif"
