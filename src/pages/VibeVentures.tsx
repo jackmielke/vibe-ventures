@@ -168,13 +168,88 @@ const VibeVentures = () => {
       </AnimatePresence>
 
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center pt-20">
+      <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        {/* Background Image */}
         <div className="absolute inset-0" style={{
-        backgroundImage: `url(${venturesBg})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat"
-      }} />
+          backgroundImage: `url(${venturesBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat"
+        }} />
+        
+        {/* Animated Gradient Overlay */}
+        <motion.div 
+          className="absolute inset-0 pointer-events-none"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1 }}
+        >
+          {/* Slow drifting color orbs */}
+          <motion.div
+            className="absolute w-[600px] h-[600px] rounded-full blur-[120px] opacity-30"
+            style={{
+              background: "radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%)",
+              top: "10%",
+              left: "-10%",
+            }}
+            animate={{
+              x: [0, 50, 0],
+              y: [0, 30, 0],
+              scale: [1, 1.1, 1],
+            }}
+            transition={{
+              duration: 15,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
+          <motion.div
+            className="absolute w-[500px] h-[500px] rounded-full blur-[100px] opacity-25"
+            style={{
+              background: "radial-gradient(circle, hsl(var(--accent)) 0%, transparent 70%)",
+              bottom: "5%",
+              right: "-5%",
+            }}
+            animate={{
+              x: [0, -40, 0],
+              y: [0, -20, 0],
+              scale: [1, 1.15, 1],
+            }}
+            transition={{
+              duration: 12,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 2,
+            }}
+          />
+          <motion.div
+            className="absolute w-[400px] h-[400px] rounded-full blur-[80px] opacity-20"
+            style={{
+              background: "radial-gradient(circle, hsl(280, 70%, 50%) 0%, transparent 70%)",
+              top: "40%",
+              right: "20%",
+            }}
+            animate={{
+              x: [0, 30, -20, 0],
+              y: [0, -40, 20, 0],
+              scale: [1, 1.05, 0.95, 1],
+            }}
+            transition={{
+              duration: 18,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: 5,
+            }}
+          />
+        </motion.div>
+        
+        {/* Subtle grain texture overlay */}
+        <div 
+          className="absolute inset-0 pointer-events-none opacity-[0.03]"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          }}
+        />
 
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl">

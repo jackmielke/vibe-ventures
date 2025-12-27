@@ -1,6 +1,6 @@
 "use client";
 import { cn } from "@/lib/utils";
-import React, { ReactNode, useState, useEffect } from "react";
+import React, { ReactNode, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause } from "lucide-react";
 
@@ -8,75 +8,6 @@ interface AuroraBackgroundProps extends React.HTMLProps<HTMLDivElement> {
   children: ReactNode;
   showRadialGradient?: boolean;
 }
-
-// SVG Displacement Filter Component with dramatic animation
-const WavyFilter = () => {
-  const [seed, setSeed] = useState(42);
-  const [scale, setScale] = useState(25);
-  
-  useEffect(() => {
-    let animationId: number;
-    let time = 0;
-    
-    const animate = () => {
-      time += 0.02;
-      // Animate seed for morphing effect
-      setSeed(Math.floor(42 + Math.sin(time * 0.5) * 20));
-      // Animate scale for breathing effect
-      setScale(25 + Math.sin(time) * 12);
-      animationId = requestAnimationFrame(animate);
-    };
-    
-    animate();
-    return () => cancelAnimationFrame(animationId);
-  }, []);
-
-  return (
-    <svg className="absolute w-0 h-0" aria-hidden="true">
-      <defs>
-        <filter id="wavy-displacement" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence
-            type="turbulence"
-            baseFrequency="0.008 0.012"
-            numOctaves="3"
-            seed={seed}
-            result="noise"
-          >
-            <animate
-              attributeName="baseFrequency"
-              values="0.008 0.012;0.015 0.02;0.008 0.012"
-              dur="8s"
-              repeatCount="indefinite"
-            />
-          </feTurbulence>
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="noise"
-            scale={scale}
-            xChannelSelector="R"
-            yChannelSelector="G"
-          />
-        </filter>
-        <filter id="wavy-strong" x="-30%" y="-30%" width="160%" height="160%">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.006"
-            numOctaves="4"
-            seed={seed}
-            result="noise"
-          />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="noise"
-            scale={scale * 1.5}
-            xChannelSelector="R"
-            yChannelSelector="B"
-          />
-        </filter>
-      </defs>
-    </svg>
-  );
-};
 
 export const AuroraBackground = ({
   className,
@@ -88,7 +19,6 @@ export const AuroraBackground = ({
 
   return (
     <main>
-      <WavyFilter />
       <div
         className={cn(
           "relative flex flex-col h-[100vh] items-center justify-center bg-background text-foreground transition-bg",
@@ -96,7 +26,7 @@ export const AuroraBackground = ({
         )}
         {...props}
       >
-        {/* GIF Background Layer with Wavy Effect */}
+        {/* GIF Background Layer */}
         <AnimatePresence>
           {isAnimated && (
             <motion.div
@@ -105,7 +35,6 @@ export const AuroraBackground = ({
               exit={{ opacity: 0 }}
               transition={{ duration: 0.8 }}
               className="absolute inset-0 z-0"
-              style={{ filter: 'url(#wavy-displacement)' }}
             >
               <img
                 src="/images/aurora-animated.gif"
@@ -117,10 +46,9 @@ export const AuroraBackground = ({
           )}
         </AnimatePresence>
 
-        {/* Original Aurora Effect with Wavy Distortion */}
+        {/* Original Aurora Effect */}
         <motion.div 
           className="absolute inset-0 overflow-hidden"
-          style={{ filter: 'url(#wavy-strong)' }}
           animate={{ opacity: isAnimated ? 0 : 1 }}
           transition={{ duration: 0.8 }}
         >
