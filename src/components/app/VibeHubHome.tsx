@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch, Shield, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
+import { QuickNotepad } from "./QuickNotepad";
 
 interface AppTile {
   id: string;
@@ -163,7 +164,7 @@ const tileVariants = {
 
 export function VibeHubHome() {
   return (
-    <div className="w-full">
+    <div className="w-full space-y-6">
       {/* Neo-brutalist grid container */}
       <motion.div 
         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0 border-4 border-white"
@@ -172,6 +173,15 @@ export function VibeHubHome() {
         animate="visible"
       >
         {apps.map((app, index) => <AppTile key={app.id} app={app} index={index} />)}
+      </motion.div>
+
+      {/* Quick Notepad Section */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.5 }}
+      >
+        <QuickNotepad />
       </motion.div>
     </div>
   );

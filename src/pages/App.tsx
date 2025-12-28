@@ -66,10 +66,9 @@ function AppLayout({
       <OfflineIndicator />
       
       {/* Header - adapts to page */}
-      <header className="sticky top-0 z-30 bg-black border-b-4 border-black">
+      <header className="sticky top-0 z-30 bg-black">
         <div className="flex items-center justify-between px-4 md:px-8 h-14">
           <button onClick={() => navigate("/app")} onDoubleClick={() => navigate("/")} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            
             <h1 className="text-white text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-3">
@@ -82,6 +81,8 @@ function AppLayout({
             </button>
           </div>
         </div>
+        {/* Separator line */}
+        <div className="h-1 bg-white" />
       </header>
 
       {/* Main Content */}
