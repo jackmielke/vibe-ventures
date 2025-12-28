@@ -188,7 +188,7 @@ function AppTile({ app, index }: { app: AppTile; index: number }) {
         className="group block"
       >
         {/* Main block - brutalist style matching landing page */}
-        <motion.div 
+        <div 
           className={`
             relative ${app.bgColor} ${app.textColor}
             border-4 border-white
@@ -196,39 +196,26 @@ function AppTile({ app, index }: { app: AppTile; index: number }) {
             min-h-[120px] md:min-h-[160px]
             flex flex-col justify-between
             overflow-hidden
+            transition-all duration-200 ease-out
+            group-hover:bg-black group-hover:text-white
+            group-active:scale-[0.98]
           `}
-          whileHover={{ 
-            scale: 1.02,
-            transition: { type: "spring", stiffness: 400, damping: 25 }
-          }}
-          whileTap={{ scale: 0.98 }}
         >
           {/* Status tag style header */}
           <div className="flex items-start justify-between">
-            <span className="inline-block px-2 py-1 md:px-3 md:py-1.5 bg-black/20 text-xs md:text-sm font-black uppercase tracking-wide">
+            <span className="inline-block px-2 py-1 md:px-3 md:py-1.5 bg-black/20 group-hover:bg-white/20 text-xs md:text-sm font-black uppercase tracking-wide transition-colors duration-200">
               {app.name}
             </span>
-            <motion.div
-              className="opacity-60 group-hover:opacity-100 transition-opacity"
-              whileHover={{
-                rotate: [0, -10, 10, 0],
-                transition: { duration: 0.3 }
-              }}
-            >
+            <div className="transition-transform duration-200 group-hover:scale-110">
               {app.icon}
-            </motion.div>
+            </div>
           </div>
           
           {/* Description at bottom */}
-          <p className="text-xs md:text-sm font-bold uppercase tracking-wide opacity-70 group-hover:opacity-100 transition-opacity mt-4">
+          <p className="text-xs md:text-sm font-bold uppercase tracking-wide opacity-70 group-hover:opacity-100 transition-opacity duration-200 mt-4">
             {app.description}
           </p>
-          
-          {/* Hover shine effect */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-            <div className="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/20 to-white/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-          </div>
-        </motion.div>
+        </div>
       </Link>
     </motion.div>
   );
