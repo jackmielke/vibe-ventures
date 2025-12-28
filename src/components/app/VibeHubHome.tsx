@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch, Shield, MapPin } from "lucide-react";
 import { motion } from "framer-motion";
 import { QuickNotepad } from "./QuickNotepad";
+import { HubGreeting } from "./HubGreeting";
+import { HubSearch } from "./HubSearch";
+import { UpcomingEvents } from "./UpcomingEvents";
 
 interface AppTile {
   id: string;
@@ -165,6 +168,10 @@ const tileVariants = {
 export function VibeHubHome() {
   return (
     <div className="w-full space-y-6">
+      {/* Greeting and Search */}
+      <HubGreeting />
+      <HubSearch />
+
       {/* Neo-brutalist grid container */}
       <motion.div 
         className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0 border-4 border-white"
@@ -183,6 +190,9 @@ export function VibeHubHome() {
       >
         <QuickNotepad />
       </motion.div>
+
+      {/* Upcoming Events */}
+      <UpcomingEvents />
     </div>
   );
 }
@@ -221,8 +231,8 @@ function AppTile({ app, index }: { app: AppTile; index: number }) {
             </div>
           </div>
           
-          {/* Description at bottom */}
-          <p className="text-xs md:text-sm font-bold uppercase tracking-wide opacity-70 group-hover:opacity-100 transition-opacity duration-200 mt-4">
+          {/* Description at bottom - hidden on mobile */}
+          <p className="hidden md:block text-sm font-bold uppercase tracking-wide opacity-70 group-hover:opacity-100 transition-opacity duration-200 mt-4">
             {app.description}
           </p>
         </div>
