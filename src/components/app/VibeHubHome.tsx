@@ -214,15 +214,16 @@ function AppTile({ app }: { app: AppTile }) {
             border-4 border-black/20
             p-4 md:p-6
             min-h-[140px] md:min-h-[180px]
-            flex flex-col justify-between
+            flex flex-col
             overflow-hidden
             transition-all duration-200 ease-out
             group-hover:bg-black group-hover:text-white
             group-active:scale-[0.98]
+            justify-center items-center md:justify-between md:items-stretch
           `}
         >
-          {/* Mobile: stacked layout, Desktop: side by side */}
-          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2">
+          {/* Mobile: centered stacked layout, Desktop: side by side at top */}
+          <div className="flex flex-col items-center gap-2 md:flex-row md:items-start md:justify-between md:w-full">
             <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
               {app.icon}
             </div>
