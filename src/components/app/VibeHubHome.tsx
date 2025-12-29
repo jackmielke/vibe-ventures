@@ -174,12 +174,12 @@ export function VibeHubHome() {
 
       {/* Neo-brutalist grid container */}
       <motion.div 
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-0 border-4 border-white"
+        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        {apps.map((app, index) => <AppTile key={app.id} app={app} index={index} />)}
+        {apps.map((app) => <AppTile key={app.id} app={app} />)}
       </motion.div>
 
       {/* Quick Notepad Section */}
@@ -197,7 +197,7 @@ export function VibeHubHome() {
   );
 }
 
-function AppTile({ app, index }: { app: AppTile; index: number }) {
+function AppTile({ app }: { app: AppTile }) {
   return (
     <motion.div
       variants={tileVariants}
@@ -211,9 +211,9 @@ function AppTile({ app, index }: { app: AppTile; index: number }) {
         <div 
           className={`
             relative ${app.bgColor} ${app.textColor}
-            border-4 border-white
+            border-4 border-black/20
             p-4 md:p-6
-            min-h-[120px] md:min-h-[160px]
+            min-h-[140px] md:min-h-[180px]
             flex flex-col justify-between
             overflow-hidden
             transition-all duration-200 ease-out
@@ -223,10 +223,10 @@ function AppTile({ app, index }: { app: AppTile; index: number }) {
         >
           {/* Status tag style header */}
           <div className="flex items-start justify-between">
-            <span className="inline-block px-2 py-1 md:px-3 md:py-1.5 bg-black/20 group-hover:bg-white/20 text-xs md:text-sm font-black uppercase tracking-wide transition-colors duration-200">
+            <span className="inline-block px-3 py-1.5 md:px-4 md:py-2 bg-black/20 group-hover:bg-white/20 text-sm md:text-base font-black uppercase tracking-wide transition-colors duration-200">
               {app.name}
             </span>
-            <div className="transition-transform duration-200 group-hover:scale-110">
+            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 md:[&>svg]:w-10 md:[&>svg]:h-10">
               {app.icon}
             </div>
           </div>
