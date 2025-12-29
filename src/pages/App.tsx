@@ -69,7 +69,7 @@ function AppLayout({
       <header className="sticky top-0 z-30 bg-black">
         <div className="flex items-center justify-between px-4 md:px-8 h-14">
           <button onClick={() => navigate("/app")} onDoubleClick={() => navigate("/")} className="flex items-center gap-3 hover:opacity-80 transition-opacity">
-            <h1 className="text-white text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
+            <h1 className="text-white text-[21px] md:text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-3">
             <button onClick={() => navigate("/app/settings")} className="w-9 h-9 rounded-full border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors">

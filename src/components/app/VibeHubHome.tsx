@@ -224,10 +224,10 @@ function AppTile({ app }: { app: AppTile }) {
         >
           {/* Mobile: centered stacked layout, Desktop: side by side at top */}
           <div className="flex flex-col items-center gap-1 md:gap-2 md:flex-row md:items-start md:justify-between md:w-full">
-            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-6 [&>svg]:h-6 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
+            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-7 [&>svg]:h-7 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
               {app.icon}
             </div>
-            <span className="inline-block px-2 py-1 md:px-4 md:py-2 bg-black/20 group-hover:bg-white/20 text-[10px] md:text-base font-black uppercase tracking-wide transition-colors duration-200 w-fit md:order-1">
+            <span className="text-[11px] md:inline-block md:px-4 md:py-2 md:bg-black/20 group-hover:md:bg-white/20 md:text-base font-black uppercase tracking-wide transition-colors duration-200 w-fit md:order-1">
               {app.name}
             </span>
           </div>
