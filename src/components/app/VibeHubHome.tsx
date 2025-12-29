@@ -174,7 +174,7 @@ export function VibeHubHome() {
 
       {/* Neo-brutalist grid container */}
       <motion.div 
-        className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
@@ -211,9 +211,9 @@ function AppTile({ app }: { app: AppTile }) {
         <div 
           className={`
             relative ${app.bgColor} ${app.textColor}
-            border-4 border-black/20
-            p-4 md:p-6
-            min-h-[140px] md:min-h-[180px]
+            border-2 md:border-4 border-black/20
+            p-2 md:p-6
+            min-h-[100px] md:min-h-[180px]
             flex flex-col
             overflow-hidden
             transition-all duration-200 ease-out
@@ -223,11 +223,11 @@ function AppTile({ app }: { app: AppTile }) {
           `}
         >
           {/* Mobile: centered stacked layout, Desktop: side by side at top */}
-          <div className="flex flex-col items-center gap-2 md:flex-row md:items-start md:justify-between md:w-full">
-            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
+          <div className="flex flex-col items-center gap-1 md:gap-2 md:flex-row md:items-start md:justify-between md:w-full">
+            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-6 [&>svg]:h-6 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
               {app.icon}
             </div>
-            <span className="inline-block px-3 py-1.5 md:px-4 md:py-2 bg-black/20 group-hover:bg-white/20 text-sm md:text-base font-black uppercase tracking-wide transition-colors duration-200 w-fit md:order-1">
+            <span className="inline-block px-2 py-1 md:px-4 md:py-2 bg-black/20 group-hover:bg-white/20 text-[10px] md:text-base font-black uppercase tracking-wide transition-colors duration-200 w-fit md:order-1">
               {app.name}
             </span>
           </div>
