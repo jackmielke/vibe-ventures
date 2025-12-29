@@ -221,14 +221,14 @@ function AppTile({ app }: { app: AppTile }) {
             group-active:scale-[0.98]
           `}
         >
-          {/* Status tag style header */}
-          <div className="flex items-start justify-between">
-            <span className="inline-block px-3 py-1.5 md:px-4 md:py-2 bg-black/20 group-hover:bg-white/20 text-sm md:text-base font-black uppercase tracking-wide transition-colors duration-200">
-              {app.name}
-            </span>
-            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 md:[&>svg]:w-10 md:[&>svg]:h-10">
+          {/* Mobile: stacked layout, Desktop: side by side */}
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2">
+            <div className="transition-transform duration-200 group-hover:scale-110 [&>svg]:w-8 [&>svg]:h-8 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
               {app.icon}
             </div>
+            <span className="inline-block px-3 py-1.5 md:px-4 md:py-2 bg-black/20 group-hover:bg-white/20 text-sm md:text-base font-black uppercase tracking-wide transition-colors duration-200 w-fit md:order-1">
+              {app.name}
+            </span>
           </div>
           
           {/* Description at bottom - hidden on mobile */}
