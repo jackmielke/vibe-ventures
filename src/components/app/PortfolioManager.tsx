@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon, ExternalLink, Upload, Pencil, FileText, CheckCircle, AlertCircle } from "lucide-react";
+import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon, ExternalLink, Upload, Pencil, FileText, CheckCircle, AlertCircle, GripVertical } from "lucide-react";
 import { toast } from "sonner";
 import { useUserRole } from "@/hooks/use-user-role";
 import {
@@ -15,6 +15,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  useSortable,
+  rectSortingStrategy,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
 
@@ -24,6 +41,120 @@ interface ProjectForm {
   url: string;
   image_url: string;
   tags: string[];
+}
+
+interface SortableProjectCardProps {
+  project: any;
+  isAdmin: boolean;
+  onEdit: (project: any) => void;
+  onDelete: (id: string) => void;
+}
+
+function SortableProjectCard({ project, isAdmin, onEdit, onDelete }: SortableProjectCardProps) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: project.id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="group relative bg-white/5 border-2 border-white/20 hover:border-amber-400/50 transition-colors"
+    >
+      {/* Drag Handle - only for admins */}
+      {isAdmin && (
+        <button
+          {...attributes}
+          {...listeners}
+          className="absolute top-2 right-2 z-10 p-1.5 bg-black/60 hover:bg-black/80 text-white/60 hover:text-white cursor-grab active:cursor-grabbing transition-colors"
+        >
+          <GripVertical className="w-4 h-4" />
+        </button>
+      )}
+
+      {/* Image */}
+      {project.image_url && (
+        <div className="aspect-video overflow-hidden bg-black/50">
+          <img
+            src={project.image_url}
+            alt={project.title}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+        </div>
+      )}
+      
+      {/* Content */}
+      <div className="p-4 space-y-2">
+        <h3 className="font-bold text-white text-lg line-clamp-1">{project.title}</h3>
+        {project.description && (
+          <p className="text-white/60 text-sm line-clamp-2">
+            {project.description}
+          </p>
+        )}
+        
+        {/* Tags */}
+        {project.tags && project.tags.length > 0 && (
+          <div className="flex flex-wrap gap-1">
+            {project.tags.slice(0, 3).map((tag: string, i: number) => (
+              <Badge key={i} variant="outline" className="text-xs border-white/30 text-white/70">
+                {tag}
+              </Badge>
+            ))}
+            {project.tags.length > 3 && (
+              <Badge variant="outline" className="text-xs border-white/30 text-white/70">
+                +{project.tags.length - 3}
+              </Badge>
+            )}
+          </div>
+        )}
+
+        {/* Actions */}
+        <div className="flex items-center justify-between pt-2">
+          <a 
+            href={project.url} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-amber-400 hover:text-amber-300 text-sm font-medium flex items-center gap-1"
+          >
+            <ExternalLink className="w-3 h-3" />
+            View
+          </a>
+          
+          {isAdmin && (
+            <div className="flex gap-1">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => onEdit(project)}
+                className="h-8 w-8 text-white/60 hover:text-white hover:bg-white/10"
+              >
+                <Pencil className="w-3 h-3" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => onDelete(project.id)}
+                className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-400/10"
+              >
+                <Trash2 className="w-3 h-3" />
+              </Button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function PortfolioManager() {
@@ -53,12 +184,51 @@ export function PortfolioManager() {
         .from("projects")
         .select("*")
         .eq("community_id", COMMUNITY_ID)
-        .order("created_at", { ascending: false });
+        .order("display_order", { ascending: true });
       
       if (error) throw error;
       return data;
     },
   });
+
+  const updateOrder = useMutation({
+    mutationFn: async (updates: { id: string; display_order: number }[]) => {
+      for (const update of updates) {
+        const { error } = await supabase
+          .from("projects")
+          .update({ display_order: update.display_order })
+          .eq("id", update.id);
+        if (error) throw error;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["hub-projects"] });
+      toast.success("Order saved!");
+    },
+    onError: (error) => {
+      toast.error("Failed to save order: " + error.message);
+    },
+  });
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates })
+  );
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    const { active, over } = event;
+    if (!over || active.id === over.id || !projects) return;
+
+    const oldIndex = projects.findIndex((p) => p.id === active.id);
+    const newIndex = projects.findIndex((p) => p.id === over.id);
+    
+    const newProjects = arrayMove(projects, oldIndex, newIndex);
+    const updates = newProjects.map((p, i) => ({ id: p.id, display_order: i }));
+    
+    // Optimistic update
+    queryClient.setQueryData(["hub-projects", COMMUNITY_ID], newProjects);
+    updateOrder.mutate(updates);
+  };
 
   const createProject = useMutation({
     mutationFn: async (project: ProjectForm) => {
@@ -400,85 +570,21 @@ export function PortfolioManager() {
           ))}
         </div>
       ) : projects && projects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {projects.map((project) => (
-            <div 
-              key={project.id} 
-              className="group relative bg-white/5 border-2 border-white/20 hover:border-amber-400/50 transition-colors"
-            >
-              {/* Image */}
-              {project.image_url && (
-                <div className="aspect-video overflow-hidden bg-black/50">
-                  <img
-                    src={project.image_url}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-              )}
-              
-              {/* Content */}
-              <div className="p-4 space-y-2">
-                <h3 className="font-bold text-white text-lg line-clamp-1">{project.title}</h3>
-                {project.description && (
-                  <p className="text-white/60 text-sm line-clamp-2">
-                    {project.description}
-                  </p>
-                )}
-                
-                {/* Tags */}
-                {project.tags && project.tags.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
-                    {project.tags.slice(0, 3).map((tag: string, i: number) => (
-                      <Badge key={i} variant="outline" className="text-xs border-white/30 text-white/70">
-                        {tag}
-                      </Badge>
-                    ))}
-                    {project.tags.length > 3 && (
-                      <Badge variant="outline" className="text-xs border-white/30 text-white/70">
-                        +{project.tags.length - 3}
-                      </Badge>
-                    )}
-                  </div>
-                )}
-
-                {/* Actions */}
-                <div className="flex items-center justify-between pt-2">
-                  <a 
-                    href={project.url} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="text-amber-400 hover:text-amber-300 text-sm font-medium flex items-center gap-1"
-                  >
-                    <ExternalLink className="w-3 h-3" />
-                    View
-                  </a>
-                  
-                  {isAdmin && (
-                    <div className="flex gap-1">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => openEditDialog(project)}
-                        className="h-8 w-8 text-white/60 hover:text-white hover:bg-white/10"
-                      >
-                        <Pencil className="w-3 h-3" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => deleteProject.mutate(project.id)}
-                        className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-400/10"
-                      >
-                        <Trash2 className="w-3 h-3" />
-                      </Button>
-                    </div>
-                  )}
-                </div>
-              </div>
+        <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+          <SortableContext items={projects.map(p => p.id)} strategy={rectSortingStrategy}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {projects.map((project) => (
+                <SortableProjectCard
+                  key={project.id}
+                  project={project}
+                  isAdmin={isAdmin}
+                  onEdit={openEditDialog}
+                  onDelete={(id) => deleteProject.mutate(id)}
+                />
+              ))}
             </div>
-          ))}
-        </div>
+          </SortableContext>
+        </DndContext>
       ) : (
         <div className="text-center py-16 border-2 border-dashed border-white/20">
           <p className="text-white/50 mb-4">No projects yet</p>
