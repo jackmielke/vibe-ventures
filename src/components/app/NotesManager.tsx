@@ -350,7 +350,7 @@ export function NotesManager() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3, 4, 5, 6].map(i => (
-            <div key={i} className="h-40 bg-white/5 animate-pulse rounded" />
+            <div key={i} className="h-40 bg-white/5 animate-pulse" />
           ))}
         </div>
       ) : filteredNotes.length === 0 ? (
@@ -443,7 +443,7 @@ export function NotesManager() {
                   className="min-h-[200px] bg-white/5 border-white/20 text-white resize-none"
                 />
               ) : (
-                <div className="min-h-[200px] p-4 bg-white/5 border border-white/20 rounded whitespace-pre-wrap">
+                <div className="min-h-[200px] p-4 bg-white/5 border border-white/20 whitespace-pre-wrap">
                   {selectedNote.content || "No content"}
                 </div>
               )}

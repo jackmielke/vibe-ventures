@@ -282,11 +282,11 @@ export function TeamManager() {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <Skeleton className="h-8 w-32 bg-white/5" />
-          <Skeleton className="h-10 w-10 rounded-xl bg-white/5" />
+          <Skeleton className="h-10 w-10 bg-white/5" />
         </div>
         <div className="grid gap-3">
           {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-24 w-full rounded-xl bg-white/5" />
+            <Skeleton key={i} className="h-24 w-full bg-white/5" />
           ))}
         </div>
       </div>
@@ -319,7 +319,7 @@ export function TeamManager() {
           <DialogTrigger asChild>
             <Button 
               size="icon" 
-              className="h-10 w-10 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 hover:opacity-90"
+              className="h-10 w-10 bg-gradient-to-br from-cyan-500 to-purple-600 hover:opacity-90"
             >
               <Plus className="h-5 w-5" />
             </Button>
@@ -436,7 +436,7 @@ export function TeamManager() {
                     <h3 className="font-semibold text-white truncate">
                       {member.name || "Unknown"}
                     </h3>
-                    <span className={`flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gradient-to-r ${getRoleColor(member.role)} text-white`}>
+                    <span className={`flex items-center gap-1 text-xs px-2 py-0.5 bg-gradient-to-r ${getRoleColor(member.role)} text-white`}>
                       {getRoleIcon(member.role)}
                       {member.role}
                     </span>
@@ -466,7 +466,7 @@ export function TeamManager() {
 
         {members.length === 0 && (
           <div className="text-center py-12">
-            <div className="w-16 h-16 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+            <div className="w-16 h-16 mx-auto bg-white/5 border border-white/10 flex items-center justify-center mb-4">
               <Users className="h-8 w-8 text-white/20" />
             </div>
             <p className="text-white/40">No team members yet</p>
@@ -504,14 +504,14 @@ export function TeamManager() {
                 {selectedMember.headline && (
                   <p className="text-white/50">{selectedMember.headline}</p>
                 )}
-                <span className={`flex items-center gap-1 text-sm px-3 py-1 rounded-full bg-gradient-to-r ${getRoleColor(selectedMember.role)} text-white mt-2`}>
+                <span className={`flex items-center gap-1 text-sm px-3 py-1 bg-gradient-to-r ${getRoleColor(selectedMember.role)} text-white mt-2`}>
                   {getRoleIcon(selectedMember.role)}
                   {selectedMember.role}
                 </span>
               </div>
               
               {selectedMember.bio && (
-                <div className="mt-4 p-4 rounded-xl bg-white/5">
+                <div className="mt-4 p-4 bg-white/5">
                   <p className="text-sm text-white/70">{selectedMember.bio}</p>
                 </div>
               )}
@@ -520,7 +520,7 @@ export function TeamManager() {
                 {selectedMember.email && (
                   <a 
                     href={`mailto:${selectedMember.email}`}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 transition-colors"
                   >
                     <Mail className="h-5 w-5 text-white/50" />
                     <span className="text-sm">{selectedMember.email}</span>
@@ -531,7 +531,7 @@ export function TeamManager() {
                     href={`https://t.me/${selectedMember.telegram_username}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 transition-colors"
+                    className="flex items-center gap-3 p-3 bg-white/5 hover:bg-white/10 transition-colors"
                   >
                     <MessageCircle className="h-5 w-5 text-white/50" />
                     <span className="text-sm">@{selectedMember.telegram_username}</span>

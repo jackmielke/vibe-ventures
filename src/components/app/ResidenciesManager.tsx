@@ -363,7 +363,7 @@ const ResidenciesManager = () => {
                   onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
                   onDragLeave={() => setIsDragging(false)}
                   onDrop={handleDrop}
-                  className={`mt-2 relative border-2 border-dashed rounded-lg transition-colors ${
+                  className={`mt-2 relative border-2 border-dashed transition-colors ${
                     isDragging 
                       ? 'border-primary bg-primary/10' 
                       : 'border-zinc-700 hover:border-zinc-600'
@@ -374,7 +374,7 @@ const ResidenciesManager = () => {
                       <img 
                         src={formData.background_image_url} 
                         alt="Background preview" 
-                        className="w-full h-40 object-cover rounded-lg"
+                        className="w-full h-40 object-cover"
                       />
                       <Button
                         type="button"
@@ -493,7 +493,7 @@ const ResidenciesManager = () => {
         {residencies?.map((residency) => (
           <div
             key={residency.id}
-            className="border border-zinc-800 bg-zinc-900/50 rounded-lg overflow-hidden"
+            className="border border-zinc-800 bg-zinc-900/50 overflow-hidden"
           >
             <div
               className="p-4 relative"
@@ -508,7 +508,7 @@ const ResidenciesManager = () => {
               )}
               <div className="flex items-start justify-between relative z-10">
                 <div>
-                  <span className={`inline-block px-2 py-1 text-xs font-bold uppercase rounded mb-2 ${getStatusColor(residency.status)}`}>
+                  <span className={`inline-block px-2 py-1 text-xs font-bold uppercase mb-2 ${getStatusColor(residency.status)}`}>
                     {residency.status}
                   </span>
                   <h3 className="text-2xl font-black text-white uppercase">{residency.name}</h3>

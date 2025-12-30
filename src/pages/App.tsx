@@ -50,7 +50,7 @@ function AppLayout({
         <OfflineIndicator />
         <div className="container max-w-2xl mx-auto px-4 py-8 relative z-10">
           <div className="grid grid-cols-2 gap-4">
-            {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-32 w-full rounded-2xl bg-white/5" />)}
+            {[1, 2, 3, 4, 5, 6].map(i => <Skeleton key={i} className="h-32 w-full bg-white/5" />)}
           </div>
         </div>
       </div>;
@@ -72,7 +72,7 @@ function AppLayout({
             <h1 className="text-white text-[21px] md:text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate("/app/settings")} className="w-9 h-9 rounded-full border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors">
+            <button onClick={() => navigate("/app/settings")} className="w-9 h-9 border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors">
               {avatarUrl ? <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" /> : <div className="w-full h-full bg-lime-400 flex items-center justify-center">
                   <span className="text-xs font-black text-black">
                     {session?.user?.email?.charAt(0).toUpperCase() || "?"}

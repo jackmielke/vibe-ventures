@@ -100,7 +100,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
       <div
         ref={setNodeRef}
         style={style}
-        className="aspect-square rounded-lg border-2 border-dashed border-primary/50 bg-primary/10"
+        className="aspect-square border-2 border-dashed border-primary/50 bg-primary/10"
       />
     );
   }
@@ -112,7 +112,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
       initial={isDragOverlay ? false : { opacity: 0, scale: 0.9 }}
       animate={isDragOverlay ? false : { opacity: 1, scale: 1 }}
       transition={{ delay: isDragOverlay ? 0 : index * 0.02 }}
-      className={`group relative aspect-square rounded-lg overflow-hidden border-2 transition-all duration-200 ${
+      className={`group relative aspect-square overflow-hidden border-2 transition-all duration-200 ${
         photo.is_visible ? 'border-zinc-800 hover:border-white' : 'border-zinc-800/50 opacity-60'
       } ${isDragOverlay ? 'shadow-2xl shadow-black/50 scale-105 ring-2 ring-primary cursor-grabbing' : ''}`}
     >
@@ -121,7 +121,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
         <div
           {...attributes}
           {...listeners}
-          className="absolute top-2 left-2 z-10 p-1.5 bg-black/60 rounded cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
+          className="absolute top-2 left-2 z-10 p-1.5 bg-black/60 cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100 transition-opacity"
         >
           <GripVertical className="w-4 h-4 text-white" />
         </div>
@@ -141,7 +141,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
               preload="metadata"
             />
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-12 h-12 bg-black/60 rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 bg-black/60 flex items-center justify-center">
                 <Play className="w-6 h-6 text-white ml-0.5" fill="white" />
               </div>
             </div>
@@ -173,7 +173,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
           <div className="absolute top-2 right-2 flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
             <button
               onClick={(e) => onToggleVisibility(photo, e)}
-              className={`p-1.5 rounded ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
+              className={`p-1.5 ${photo.is_visible ? 'bg-green-600' : 'bg-zinc-600'}`}
               title={photo.is_visible ? 'Visible in public gallery' : 'Hidden from public gallery'}
             >
               {photo.is_visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
@@ -183,7 +183,7 @@ const SortablePhoto: React.FC<SortablePhotoProps> = ({
                 e.stopPropagation();
                 onDelete(photo);
               }}
-              className="p-1.5 bg-red-600 rounded"
+              className="p-1.5 bg-red-600"
             >
               <Trash2 className="w-4 h-4" />
             </button>
@@ -675,7 +675,7 @@ const GalleryManager: React.FC = () => {
                   repeat: Infinity,
                   ease: "easeInOut"
                 }}
-                className="w-32 h-32 rounded-2xl border-4 border-dashed border-primary bg-primary/20 flex items-center justify-center"
+                className="w-32 h-32 border-4 border-dashed border-primary bg-primary/20 flex items-center justify-center"
               >
                 <Upload className="w-16 h-16 text-primary" />
               </motion.div>
@@ -695,10 +695,10 @@ const GalleryManager: React.FC = () => {
             initial={{ opacity: 0, y: 50, x: '-50%' }}
             animate={{ opacity: 1, y: 0, x: '-50%' }}
             exit={{ opacity: 0, y: 50, x: '-50%' }}
-            className="fixed bottom-6 left-1/2 z-40 bg-zinc-900 border border-zinc-700 rounded-xl p-4 shadow-2xl min-w-[300px] max-w-md"
+            className="fixed bottom-6 left-1/2 z-40 bg-zinc-900 border border-zinc-700 p-4 shadow-2xl min-w-[300px] max-w-md"
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+              <div className="w-8 h-8 bg-primary/20 flex items-center justify-center">
                 <Upload className="w-4 h-4 text-primary" />
               </div>
               <div>
@@ -713,7 +713,7 @@ const GalleryManager: React.FC = () => {
                   key={item.id}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
-                  className="relative aspect-square rounded overflow-hidden"
+                  className="relative aspect-square overflow-hidden"
                 >
                   <img 
                     src={item.preview} 
@@ -722,7 +722,7 @@ const GalleryManager: React.FC = () => {
                   />
                   {item.status === 'uploading' && (
                     <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent animate-spin" />
                     </div>
                   )}
                   {item.status === 'done' && (
@@ -805,11 +805,11 @@ const GalleryManager: React.FC = () => {
         {/* Photo Grid */}
         {loading ? (
           <div className="flex items-center justify-center py-20">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+            <div className="animate-spin h-8 w-8 border-b-2 border-white"></div>
           </div>
         ) : photos.length === 0 ? (
           <div 
-            className="text-center py-20 border-2 border-dashed border-zinc-600 rounded-2xl cursor-pointer hover:border-zinc-400 transition-colors"
+            className="text-center py-20 border-2 border-dashed border-zinc-600 cursor-pointer hover:border-zinc-400 transition-colors"
             onClick={() => document.getElementById('file-input')?.click()}
           >
             <motion.div

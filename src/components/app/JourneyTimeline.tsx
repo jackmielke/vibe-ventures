@@ -19,7 +19,7 @@ const JourneyTimeline = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <div className="bg-accent/20 border-2 border-accent p-3 rounded-lg mb-3">
+            <div className="bg-accent/20 border-2 border-accent p-3 mb-3">
               <span className="text-accent font-black text-xs uppercase block mb-1">Jack's Path</span>
             </div>
             
@@ -48,7 +48,7 @@ const JourneyTimeline = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <div className="bg-secondary/20 border-2 border-secondary p-3 rounded-lg mb-3">
+            <div className="bg-secondary/20 border-2 border-secondary p-3 mb-3">
               <span className="text-secondary font-black text-xs uppercase block mb-1">Mariella's Path</span>
             </div>
             
@@ -79,7 +79,7 @@ const JourneyTimeline = () => {
           transition={{ delay: 0.2 }}
         >
           {/* Connecting lines to center */}
-          <div className="absolute top-0 left-1/4 right-1/4 h-4 border-l-2 border-r-2 border-t-2 border-white/30 rounded-t-lg" />
+          <div className="absolute top-0 left-1/4 right-1/4 h-4 border-l-2 border-r-2 border-t-2 border-white/30" />
           
           <div className="text-center pt-6">
             <div className="inline-block px-4 py-2 bg-white text-black font-black text-sm uppercase tracking-wide mb-2">
