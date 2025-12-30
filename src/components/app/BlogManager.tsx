@@ -342,7 +342,7 @@ export function BlogManager() {
                     <div className="flex items-center gap-2 mb-1">
                       <h3 className="font-bold text-white truncate">{post.title}</h3>
                       <span
-                        className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                        className={`text-xs px-2 py-0.5 font-medium ${
                           post.is_published
                             ? "bg-cyan-500/20 text-cyan-400"
                             : "bg-lime-500/20 text-lime-400"
@@ -357,7 +357,7 @@ export function BlogManager() {
                       {post.tags && post.tags.length > 0 && (
                         <div className="flex gap-1">
                           {post.tags.slice(0, 3).map((tag) => (
-                            <span key={tag} className="text-xs bg-white/10 text-white/60 px-1.5 py-0.5 rounded">
+                            <span key={tag} className="text-xs bg-white/10 text-white/60 px-1.5 py-0.5">
                               {tag}
                             </span>
                           ))}

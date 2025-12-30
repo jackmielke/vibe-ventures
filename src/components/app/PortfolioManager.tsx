@@ -771,8 +771,8 @@ export function PortfolioManager() {
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 <Label className="text-white/80">Import Progress</Label>
                 {bulkImportStatus.map((item, i) => (
-                  <div key={i} className="flex items-center gap-2 text-sm p-2 bg-white/5 rounded">
-                    {item.status === 'pending' && <div className="w-4 h-4 rounded-full bg-white/20" />}
+                  <div key={i} className="flex items-center gap-2 text-sm p-2 bg-white/5">
+                    {item.status === 'pending' && <div className="w-4 h-4 bg-white/20" />}
                     {item.status === 'fetching' && <Loader2 className="w-4 h-4 animate-spin text-amber-400" />}
                     {item.status === 'done' && <CheckCircle className="w-4 h-4 text-green-400" />}
                     {item.status === 'error' && <AlertCircle className="w-4 h-4 text-red-400" />}

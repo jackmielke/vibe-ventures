@@ -317,7 +317,7 @@ export function EventsManager() {
           <Input placeholder="Search events..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="pl-9 bg-white/5 border-white/20 text-white placeholder:text-white/40" />
         </div>
         <div className="flex gap-2">
-          <div className="flex gap-1 bg-white/5 rounded-lg p-1">
+          <div className="flex gap-1 bg-white/5 p-1">
             {(["all", "upcoming", "past"] as const).map(status => (
               <Button key={status} variant="ghost" size="sm" onClick={() => setFilterStatus(status)} className={`text-xs capitalize ${filterStatus === status ? "bg-white/10 text-white" : "text-white/60"}`}>
                 {status}
@@ -347,7 +347,7 @@ export function EventsManager() {
             <Card key={event.id} className="bg-white/5 border-white/10 hover:bg-white/10 transition-colors cursor-pointer backdrop-blur-sm" onClick={() => setSelectedEvent(event)}>
               <CardContent className="p-4">
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex flex-col items-center justify-center">
+                  <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 flex flex-col items-center justify-center">
                     <span className="text-xs font-bold text-white">{format(parseISO(event.event_start_time), "MMM")}</span>
                     <span className="text-lg font-bold text-white leading-none">{format(parseISO(event.event_start_time), "d")}</span>
                   </div>

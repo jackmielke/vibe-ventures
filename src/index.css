@@ -46,7 +46,7 @@ All colors MUST be HSL.
     --input: 23 5% 82%;
     --ring: 180 70% 45%;
 
-    --radius: 1rem;
+    --radius: 0rem;
 
     /* Beautiful gradients for light mode */
     --gradient-primary: linear-gradient(135deg, hsl(180 70% 50%), hsl(190 65% 55%));
