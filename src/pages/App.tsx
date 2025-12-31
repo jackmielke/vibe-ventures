@@ -72,7 +72,7 @@ function AppLayout({
             <h1 className="text-white text-[21px] md:text-lg font-black uppercase tracking-tight">Vibe Hub</h1>
           </button>
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate("/app/settings")} className="w-9 h-9 border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors">
+            <button onClick={() => navigate("/app/settings")} className="w-9 h-9 rounded-full border-2 border-white overflow-hidden hover:border-cyan-400 transition-colors">
               {avatarUrl ? <img src={avatarUrl} alt="Profile" className="w-full h-full object-cover" /> : <div className="w-full h-full bg-lime-400 flex items-center justify-center">
                   <span className="text-xs font-black text-black">
                     {session?.user?.email?.charAt(0).toUpperCase() || "?"}
