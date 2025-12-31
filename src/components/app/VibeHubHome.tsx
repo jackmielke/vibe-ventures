@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch, Shield, MapPin } from "lucide-react";
-import { motion } from "framer-motion";
+import { Users, FileText, Calendar, Image, BarChart3, Settings, BookOpen, Star, Globe, StickyNote, GitBranch, Shield, MapPin, Folder, FolderOpen } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { QuickNotepad } from "./QuickNotepad";
 import { HubGreeting } from "./HubGreeting";
 import { HubSearch } from "./HubSearch";
@@ -180,8 +181,12 @@ const tileVariants = {
 };
 
 export function VibeHubHome() {
+  // Separate apps into primary (most used) and secondary
+  const primaryApps = apps.slice(0, 7); // First 7 apps
+  const secondaryApps = apps.slice(7); // Remaining apps (will be in folder)
+
   return (
-    <div className="w-full space-y-6">
+    <div className="w-full space-y-4 md:space-y-6">
       <style>{`
         .group:hover [data-hover-bg="bg-cyan-500"] { background-color: rgb(6 182 212) !important; }
         .group:hover [data-hover-bg="bg-purple-500"] { background-color: rgb(168 85 247) !important; }
@@ -196,29 +201,23 @@ export function VibeHubHome() {
         .group:hover [data-hover-bg="bg-red-500"] { background-color: rgb(239 68 68) !important; }
         .group:hover [data-hover-bg="bg-gray-100"] { background-color: rgb(243 244 246) !important; }
         .group:hover [data-hover-bg="bg-violet-500"] { background-color: rgb(139 92 246) !important; }
+        .group:hover [data-hover-bg="bg-slate-500"] { background-color: rgb(100 116 139) !important; }
       `}</style>
       {/* Greeting and Search */}
       <HubGreeting />
       <HubSearch />
 
-      {/* Neo-brutalist grid container */}
-      <motion.div 
-        className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-4"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {apps.map((app) => <AppTile key={app.id} app={app} />)}
-      </motion.div>
-
-      {/* Quick Notepad Section */}
+      {/* Quick Notepad Section - Moved higher for better visibility */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
+        transition={{ delay: 0.2, duration: 0.5 }}
       >
         <QuickNotepad />
       </motion.div>
+
+      {/* Apps Grid with Folder - Shows 7 apps + folder tile */}
+      <AppsGridWithFolder primaryApps={primaryApps} secondaryApps={secondaryApps} />
 
       {/* Upcoming Events */}
       <UpcomingEvents />
@@ -235,41 +234,143 @@ function AppTile({ app }: { app: AppTile }) {
       <Link 
         to={app.href} 
         className="group block"
+        title={app.description}
       >
-        {/* Main block - brutalist style matching landing page */}
+        {/* Compact tile - icon-focused design */}
         <div 
           data-hover-bg={app.hoverBgColor}
           className={`
             relative ${app.bgColor} ${app.textColor}
-            border-2 md:border-4 border-black/20
-            p-2 md:p-6
-            min-h-[100px] md:min-h-[180px]
+            border-2 border-black/20
+            p-2 md:p-3
+            aspect-square
             flex flex-col
+            items-center
+            justify-center
+            gap-1.5
             overflow-hidden
             transition-all duration-300 ease-out
             group-hover:border-black/40
-            group-hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]
-            group-hover:scale-[1.02]
-            group-active:scale-[0.98]
-            justify-center items-center md:justify-between md:items-stretch
+            group-hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)]
+            group-hover:scale-[1.05]
+            group-active:scale-[0.95]
           `}
         >
-          {/* Mobile: centered stacked layout, Desktop: side by side at top */}
-          <div className="flex flex-col items-center gap-1 md:gap-2 md:flex-row md:items-start md:justify-between md:w-full">
-            <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 [&>svg]:w-7 [&>svg]:h-7 md:[&>svg]:w-10 md:[&>svg]:h-10 md:order-2">
-              {app.icon}
-            </div>
-            <span className="text-[11px] md:inline-block md:px-4 md:py-2 md:bg-black/20 group-hover:md:bg-black/30 md:text-base font-black uppercase tracking-wide transition-all duration-300 w-fit md:order-1">
-              {app.name}
-            </span>
+          {/* Icon - larger and centered */}
+          <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 [&>svg]:w-6 [&>svg]:h-6 md:[&>svg]:w-7 md:[&>svg]:h-7">
+            {app.icon}
           </div>
           
-          {/* Description at bottom - hidden on mobile */}
-          <p className="hidden md:block text-sm font-bold uppercase tracking-wide opacity-70 group-hover:opacity-100 transition-opacity duration-300 mt-4">
-            {app.description}
-          </p>
+          {/* App name - smaller, centered */}
+          <span className="text-[10px] md:text-xs font-black uppercase tracking-wide text-center leading-tight px-1">
+            {app.name}
+          </span>
         </div>
       </Link>
+    </motion.div>
+  );
+}
+
+// Component for apps grid with folder tile
+function AppsGridWithFolder({ primaryApps, secondaryApps }: { primaryApps: AppTile[]; secondaryApps: AppTile[] }) {
+  const [isFolderOpen, setIsFolderOpen] = useState(false);
+
+  return (
+    <div className="space-y-2">
+      {/* Main grid with primary apps + folder */}
+      <motion.div 
+        className="grid grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-1.5 md:gap-2"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+        {primaryApps.map((app) => <AppTile key={app.id} app={app} />)}
+        
+        {/* Folder tile - only show if there are secondary apps */}
+        {secondaryApps.length > 0 && (
+          <FolderTile 
+            appCount={secondaryApps.length} 
+            isOpen={isFolderOpen}
+            onToggle={() => setIsFolderOpen(!isFolderOpen)}
+          />
+        )}
+      </motion.div>
+
+      {/* Expanded apps from folder - appears inline */}
+      <AnimatePresence>
+        {isFolderOpen && secondaryApps.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+            animate={{ opacity: 1, height: "auto", marginTop: 8 }}
+            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
+            className="overflow-hidden"
+          >
+            <motion.div 
+              className="grid grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-1.5 md:gap-2"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              {secondaryApps.map((app) => <AppTile key={app.id} app={app} />)}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+// Folder tile component - looks like an app tile but opens/closes
+function FolderTile({ appCount, isOpen, onToggle }: { appCount: number; isOpen: boolean; onToggle: () => void }) {
+  return (
+    <motion.div
+      variants={tileVariants}
+      className="relative"
+    >
+      <button
+        onClick={onToggle}
+        className="group block w-full"
+        title={`${appCount} more app${appCount !== 1 ? 's' : ''}`}
+      >
+        <div 
+          data-hover-bg="bg-slate-500"
+          className={`
+            relative bg-slate-400 text-black
+            border-2 border-black/20
+            p-2 md:p-3
+            aspect-square
+            flex flex-col
+            items-center
+            justify-center
+            gap-1.5
+            overflow-hidden
+            transition-all duration-300 ease-out
+            group-hover:border-black/40
+            group-hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,0.3)]
+            group-hover:scale-[1.05]
+            active:scale-[0.95]
+          `}
+        >
+          {/* Folder icon - changes to open folder when expanded */}
+          <motion.div
+            animate={{ rotate: isOpen ? [0, -10, 10, 0] : 0 }}
+            transition={{ duration: 0.3 }}
+            className="transition-transform duration-300 group-hover:scale-110 [&>svg]:w-6 [&>svg]:h-6 md:[&>svg]:w-7 md:[&>svg]:h-7"
+          >
+            {isOpen ? (
+              <FolderOpen className="w-6 h-6 md:w-7 md:h-7" />
+            ) : (
+              <Folder className="w-6 h-6 md:w-7 md:h-7" />
+            )}
+          </motion.div>
+          
+          {/* Folder label */}
+          <span className="text-[10px] md:text-xs font-black uppercase tracking-wide text-center leading-tight px-1">
+            More ({appCount})
+          </span>
+        </div>
+      </button>
     </motion.div>
   );
 }
