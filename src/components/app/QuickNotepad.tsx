@@ -1,15 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Textarea } from "@/components/ui/textarea";
-import { ChevronDown, FileText, Save, Loader2 } from "lucide-react";
+import { ChevronDown, FileText, Plus, Star, Loader2, Search, GripVertical } from "lucide-react";
 import { toast } from "sonner";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
 
@@ -18,13 +13,18 @@ interface Note {
   title: string;
   content: string | null;
   updated_at: string;
+  is_pinned: boolean | null;
 }
 
 export function QuickNotepad() {
   const queryClient = useQueryClient();
   const [selectedNoteId, setSelectedNoteId] = useState<string | null>(null);
   const [content, setContent] = useState("");
-  const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+  const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Fetch notes
   const { data: notes = [], isLoading } = useQuery({
@@ -32,17 +32,18 @@ export function QuickNotepad() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("notes")
-        .select("id, title, content, updated_at")
+        .select("id, title, content, updated_at, is_pinned")
         .eq("community_id", COMMUNITY_ID)
+        .order("is_pinned", { ascending: false, nullsFirst: false })
         .order("updated_at", { ascending: false })
-        .limit(20);
+        .limit(50);
 
       if (error) throw error;
       return data as Note[];
     },
   });
 
-  // Set initial note (most recently updated)
+  // Set initial note (first pinned or most recently updated)
   useEffect(() => {
     if (notes.length > 0 && !selectedNoteId) {
       const firstNote = notes[0];
@@ -51,10 +52,22 @@ export function QuickNotepad() {
     }
   }, [notes, selectedNoteId]);
 
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+        setSearchQuery("");
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   // Get selected note
   const selectedNote = notes.find(n => n.id === selectedNoteId);
 
-  // Update note mutation
+  // Update note mutation (for content)
   const updateMutation = useMutation({
     mutationFn: async ({ id, content }: { id: string; content: string }) => {
       const { error } = await supabase
@@ -67,44 +80,116 @@ export function QuickNotepad() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes-quick"] });
       queryClient.invalidateQueries({ queryKey: ["notes"] });
-      setHasUnsavedChanges(false);
-      toast.success("Note saved");
     },
     onError: (error) => {
       toast.error("Failed to save: " + error.message);
     },
   });
 
-  // Handle content change
+  // Toggle favorite mutation
+  const toggleFavoriteMutation = useMutation({
+    mutationFn: async ({ id, is_pinned }: { id: string; is_pinned: boolean }) => {
+      const { error } = await supabase
+        .from("notes")
+        .update({ is_pinned, updated_at: new Date().toISOString() })
+        .eq("id", id);
+
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["notes-quick"] });
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+    },
+    onError: (error) => {
+      toast.error("Failed to update: " + error.message);
+    },
+  });
+
+  // Create note mutation
+  const createMutation = useMutation({
+    mutationFn: async () => {
+      const { data, error } = await supabase
+        .from("notes")
+        .insert({
+          title: "Untitled",
+          content: "",
+          community_id: COMMUNITY_ID,
+          is_pinned: false,
+        })
+        .select()
+        .single();
+
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["notes-quick"] });
+      queryClient.invalidateQueries({ queryKey: ["notes"] });
+      setSelectedNoteId(data.id);
+      setContent("");
+      setIsDropdownOpen(false);
+      toast.success("New note created");
+    },
+    onError: (error) => {
+      toast.error("Failed to create note: " + error.message);
+    },
+  });
+
+  // Auto-save with debounce
   const handleContentChange = (value: string) => {
     setContent(value);
-    setHasUnsavedChanges(true);
-  };
-
-  // Handle save
-  const handleSave = () => {
-    if (selectedNoteId && hasUnsavedChanges) {
-      updateMutation.mutate({ id: selectedNoteId, content });
+    
+    // Clear existing timeout
+    if (saveTimeoutRef.current) {
+      clearTimeout(saveTimeoutRef.current);
     }
+    
+    // Set new timeout for auto-save (1 second debounce)
+    saveTimeoutRef.current = setTimeout(() => {
+      if (selectedNoteId) {
+        updateMutation.mutate({ id: selectedNoteId, content: value });
+      }
+    }, 1000);
   };
 
   // Handle note selection
   const handleSelectNote = (note: Note) => {
-    // Save current note if there are unsaved changes
-    if (selectedNoteId && hasUnsavedChanges) {
+    // Save current note immediately if there are changes
+    if (selectedNoteId && content !== (selectedNote?.content || "")) {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
       updateMutation.mutate({ id: selectedNoteId, content });
     }
     setSelectedNoteId(note.id);
     setContent(note.content || "");
-    setHasUnsavedChanges(false);
+    setIsDropdownOpen(false);
+    setSearchQuery("");
   };
 
-  // Auto-save on blur
-  const handleBlur = () => {
-    if (hasUnsavedChanges && selectedNoteId) {
-      updateMutation.mutate({ id: selectedNoteId, content });
-    }
+  // Handle favorite toggle
+  const handleToggleFavorite = (e: React.MouseEvent, note: Note) => {
+    e.stopPropagation();
+    toggleFavoriteMutation.mutate({ id: note.id, is_pinned: !note.is_pinned });
   };
+
+  // Filter notes based on search and favorites
+  const filteredNotes = notes.filter(note => {
+    const matchesSearch = searchQuery === "" || 
+      note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (note.content?.toLowerCase().includes(searchQuery.toLowerCase()));
+    const matchesFavorites = !showFavoritesOnly || note.is_pinned;
+    return matchesSearch && matchesFavorites;
+  });
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (saveTimeoutRef.current) {
+        clearTimeout(saveTimeoutRef.current);
+      }
+    };
+  }, []);
 
   if (isLoading) {
     return (
@@ -120,12 +205,24 @@ export function QuickNotepad() {
   if (notes.length === 0) {
     return (
       <div className="border-4 border-white bg-black">
-        <div className="p-4 border-b-4 border-white bg-amber-400 text-black">
+        <div className="flex items-center justify-between p-3 md:p-4 border-b-4 border-white bg-amber-400 text-black">
           <span className="font-black uppercase text-sm">Notepad</span>
+          <button
+            onClick={() => createMutation.mutate()}
+            disabled={createMutation.isPending}
+            className="flex items-center gap-1 px-3 py-1 text-xs font-black uppercase bg-black text-amber-400 hover:bg-black/80 transition-all"
+          >
+            {createMutation.isPending ? (
+              <Loader2 className="w-3 h-3 animate-spin" />
+            ) : (
+              <Plus className="w-3 h-3" />
+            )}
+            New
+          </button>
         </div>
         <div className="p-8 text-center">
           <FileText className="w-8 h-8 mx-auto mb-3 text-white/30" />
-          <p className="text-white/50 text-sm">No notes yet. Create one in Notes!</p>
+          <p className="text-white/50 text-sm">No notes yet</p>
         </div>
       </div>
     );
@@ -135,50 +232,93 @@ export function QuickNotepad() {
     <div className="border-4 border-white bg-black">
       {/* Header with dropdown */}
       <div className="flex items-center justify-between p-3 md:p-4 border-b-4 border-white bg-amber-400 text-black">
-        <DropdownMenu>
-          <DropdownMenuTrigger className="flex items-center gap-2 font-black uppercase text-sm md:text-base hover:opacity-80 transition-opacity focus:outline-none">
+        <div className="relative flex-1" ref={dropdownRef}>
+          <button
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="flex items-center gap-2 font-black uppercase text-sm md:text-base hover:opacity-80 transition-opacity focus:outline-none"
+          >
             <FileText className="w-4 h-4" />
             <span className="truncate max-w-[150px] md:max-w-[250px]">
               {selectedNote?.title || "Select Note"}
             </span>
-            <ChevronDown className="w-4 h-4 flex-shrink-0" />
-          </DropdownMenuTrigger>
-          <DropdownMenuContent 
-            align="start" 
-            className="w-64 bg-black border-2 border-white max-h-64 overflow-y-auto z-50"
-          >
-            {notes.map(note => (
-              <DropdownMenuItem
-                key={note.id}
-                onClick={() => handleSelectNote(note)}
-                className={`cursor-pointer font-bold text-sm py-2 ${
-                  note.id === selectedNoteId 
-                    ? "bg-amber-400 text-black" 
-                    : "text-white hover:bg-white/10"
-                }`}
-              >
-                <span className="truncate">{note.title}</span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
+            {selectedNote?.is_pinned && <Star className="w-3 h-3 fill-current" />}
+            <ChevronDown className={`w-4 h-4 flex-shrink-0 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`} />
+          </button>
 
-        {/* Save button */}
+          {/* Custom dropdown */}
+          {isDropdownOpen && (
+            <div className="absolute top-full left-0 mt-2 w-72 bg-black border-4 border-white z-50 max-h-80 overflow-hidden flex flex-col">
+              {/* Search and filter bar */}
+              <div className="p-2 border-b-2 border-white/20 space-y-2">
+                <div className="relative">
+                  <Search className="absolute left-2 top-1/2 -translate-y-1/2 w-4 h-4 text-white/50" />
+                  <Input
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search notes..."
+                    className="pl-8 h-8 bg-white/10 border-white/20 text-white text-sm placeholder:text-white/40"
+                    autoFocus
+                  />
+                </div>
+                <button
+                  onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
+                  className={`flex items-center gap-1 px-2 py-1 text-xs font-bold uppercase transition-all ${
+                    showFavoritesOnly 
+                      ? "bg-amber-400 text-black" 
+                      : "bg-white/10 text-white/70 hover:bg-white/20"
+                  }`}
+                >
+                  <Star className={`w-3 h-3 ${showFavoritesOnly ? 'fill-current' : ''}`} />
+                  Favorites
+                </button>
+              </div>
+
+              {/* Notes list */}
+              <div className="overflow-y-auto flex-1">
+                {filteredNotes.length === 0 ? (
+                  <div className="p-4 text-center text-white/50 text-sm">
+                    No notes found
+                  </div>
+                ) : (
+                  filteredNotes.map(note => (
+                    <div
+                      key={note.id}
+                      onClick={() => handleSelectNote(note)}
+                      className={`flex items-center gap-2 px-3 py-2 cursor-pointer transition-colors ${
+                        note.id === selectedNoteId 
+                          ? "bg-amber-400 text-black" 
+                          : "text-white hover:bg-white/10"
+                      }`}
+                    >
+                      <GripVertical className="w-3 h-3 opacity-30 flex-shrink-0" />
+                      <span className="truncate flex-1 font-bold text-sm">{note.title}</span>
+                      <button
+                        onClick={(e) => handleToggleFavorite(e, note)}
+                        className={`p-1 transition-opacity hover:opacity-100 ${
+                          note.is_pinned ? 'opacity-100' : 'opacity-30'
+                        }`}
+                      >
+                        <Star className={`w-3 h-3 ${note.is_pinned ? 'fill-current' : ''}`} />
+                      </button>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* New note button */}
         <button
-          onClick={handleSave}
-          disabled={!hasUnsavedChanges || updateMutation.isPending}
-          className={`flex items-center gap-1 px-3 py-1 text-xs font-black uppercase transition-all ${
-            hasUnsavedChanges 
-              ? "bg-black text-amber-400 hover:bg-black/80" 
-              : "bg-black/20 text-black/50 cursor-not-allowed"
-          }`}
+          onClick={() => createMutation.mutate()}
+          disabled={createMutation.isPending}
+          className="flex items-center gap-1 px-3 py-1 text-xs font-black uppercase bg-black text-amber-400 hover:bg-black/80 transition-all"
         >
-          {updateMutation.isPending ? (
+          {createMutation.isPending ? (
             <Loader2 className="w-3 h-3 animate-spin" />
           ) : (
-            <Save className="w-3 h-3" />
+            <Plus className="w-3 h-3" />
           )}
-          Save
         </button>
       </div>
 
@@ -187,15 +327,15 @@ export function QuickNotepad() {
         <Textarea
           value={content}
           onChange={(e) => handleContentChange(e.target.value)}
-          onBlur={handleBlur}
           placeholder="Start typing..."
-          className="min-h-[200px] md:min-h-[250px] bg-white/5 border-0 text-white resize-none rounded-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-sm leading-relaxed"
+          className="min-h-[200px] md:min-h-[250px] bg-white/5 border-0 text-white resize-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-sm leading-relaxed"
         />
         
-        {/* Unsaved indicator */}
-        {hasUnsavedChanges && (
-          <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-amber-400/20 text-amber-400 text-[10px] font-bold uppercase">
-            Unsaved
+        {/* Auto-save indicator */}
+        {updateMutation.isPending && (
+          <div className="absolute bottom-2 right-2 px-2 py-0.5 bg-white/10 text-white/50 text-[10px] font-bold uppercase flex items-center gap-1">
+            <Loader2 className="w-2 h-2 animate-spin" />
+            Saving
           </div>
         )}
       </div>
