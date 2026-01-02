@@ -193,7 +193,7 @@ export function QuickNotepad() {
 
   if (isLoading) {
     return (
-      <div className="border-4 border-white bg-black">
+      <div className="border-4 border-white/30 bg-black/40 backdrop-blur-sm">
         <div className="p-4 border-b-4 border-white bg-amber-400">
           <div className="h-6 w-32 bg-black/20 animate-pulse" />
         </div>
@@ -204,7 +204,7 @@ export function QuickNotepad() {
 
   if (notes.length === 0) {
     return (
-      <div className="border-4 border-white bg-black">
+      <div className="border-4 border-white/30 bg-black/40 backdrop-blur-sm">
         <div className="flex items-center justify-between p-3 md:p-4 border-b-4 border-white bg-amber-400 text-black">
           <span className="font-black uppercase text-sm">Notepad</span>
           <button
@@ -229,9 +229,9 @@ export function QuickNotepad() {
   }
 
   return (
-    <div className="border-4 border-white bg-black">
+    <div className="border-4 border-white/30 bg-black/40 backdrop-blur-sm">
       {/* Header with dropdown */}
-      <div className="flex items-center justify-between p-3 md:p-4 border-b-4 border-white bg-amber-400 text-black">
+        <div className="flex items-center justify-between p-3 md:p-4 border-b-4 border-white/30 bg-amber-400/90 text-black">
         <div className="relative flex-1" ref={dropdownRef}>
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -328,7 +328,7 @@ export function QuickNotepad() {
           value={content}
           onChange={(e) => handleContentChange(e.target.value)}
           placeholder="Start typing..."
-          className="min-h-[200px] md:min-h-[250px] bg-white/5 border-0 text-white resize-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-sm leading-relaxed"
+          className="min-h-[200px] md:min-h-[250px] bg-transparent border-0 text-white resize-none focus:ring-0 focus-visible:ring-0 focus-visible:ring-offset-0 p-4 text-sm leading-relaxed"
         />
         
         {/* Auto-save indicator */}
