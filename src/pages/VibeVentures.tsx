@@ -270,8 +270,7 @@ const VibeVentures = () => {
             delay: 0.2,
             duration: 0.8
           }}>
-              Bringing together the most ambitious builders, creators, and
-              dreamers in stunning locations around the world.
+              A home for visionaries, believers, and builders. In locations that expand and inspire what is possible.
             </motion.p>
 
             <motion.div className="mt-10 flex flex-wrap gap-4" initial={{

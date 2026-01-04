@@ -5,6 +5,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { ChevronDown, FileText, Plus, Star, Loader2, Search, GripVertical } from "lucide-react";
 import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
 
@@ -23,8 +25,11 @@ export function QuickNotepad() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [newNoteTitle, setNewNoteTitle] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
   const saveTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const newNoteInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch notes
   const { data: notes = [], isLoading } = useQuery({
@@ -107,11 +112,11 @@ export function QuickNotepad() {
 
   // Create note mutation
   const createMutation = useMutation({
-    mutationFn: async () => {
+    mutationFn: async (title: string) => {
       const { data, error } = await supabase
         .from("notes")
         .insert({
-          title: "Untitled",
+          title: title || "Untitled",
           content: "",
           community_id: COMMUNITY_ID,
           is_pinned: false,
@@ -128,12 +133,37 @@ export function QuickNotepad() {
       setSelectedNoteId(data.id);
       setContent("");
       setIsDropdownOpen(false);
+      setIsCreateDialogOpen(false);
+      setNewNoteTitle("");
       toast.success("New note created");
     },
     onError: (error) => {
       toast.error("Failed to create note: " + error.message);
     },
   });
+
+  // Handle create note button click
+  const handleCreateNoteClick = () => {
+    setIsCreateDialogOpen(true);
+  };
+
+  // Handle create note confirmation
+  const handleCreateNoteConfirm = () => {
+    if (newNoteTitle.trim()) {
+      createMutation.mutate(newNoteTitle.trim());
+    } else {
+      createMutation.mutate("Untitled");
+    }
+  };
+
+  // Focus input when dialog opens
+  useEffect(() => {
+    if (isCreateDialogOpen && newNoteInputRef.current) {
+      setTimeout(() => {
+        newNoteInputRef.current?.focus();
+      }, 100);
+    }
+  }, [isCreateDialogOpen]);
 
   // Auto-save with debounce
   const handleContentChange = (value: string) => {
@@ -208,7 +238,7 @@ export function QuickNotepad() {
         <div className="flex items-center justify-between p-3 md:p-4 border-b-4 border-white bg-amber-400 text-black">
           <span className="font-black uppercase text-sm">Notepad</span>
           <button
-            onClick={() => createMutation.mutate()}
+            onClick={handleCreateNoteClick}
             disabled={createMutation.isPending}
             className="flex items-center gap-1 px-3 py-1 text-xs font-black uppercase bg-black text-amber-400 hover:bg-black/80 transition-all"
           >
@@ -310,7 +340,7 @@ export function QuickNotepad() {
 
         {/* New note button */}
         <button
-          onClick={() => createMutation.mutate()}
+          onClick={handleCreateNoteClick}
           disabled={createMutation.isPending}
           className="flex items-center gap-1 px-3 py-1 text-xs font-black uppercase bg-black text-amber-400 hover:bg-black/80 transition-all"
         >
@@ -321,6 +351,62 @@ export function QuickNotepad() {
           )}
         </button>
       </div>
+
+      {/* Create Note Dialog */}
+      <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+        <DialogContent className="bg-black border-4 border-white text-white">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-black uppercase text-white">
+              New Note
+            </DialogTitle>
+            <DialogDescription className="text-white/70">
+              Give your note a name to get started
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4">
+            <Input
+              ref={newNoteInputRef}
+              value={newNoteTitle}
+              onChange={(e) => setNewNoteTitle(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  handleCreateNoteConfirm();
+                }
+              }}
+              placeholder="Note name..."
+              className="bg-white/10 border-white/30 text-white placeholder:text-white/40 focus:border-amber-400"
+              autoFocus
+            />
+          </div>
+          <DialogFooter className="gap-2">
+            <Button
+              variant="outline"
+              onClick={() => {
+                setIsCreateDialogOpen(false);
+                setNewNoteTitle("");
+              }}
+              className="border-white/30 text-white hover:bg-white/10"
+            >
+              Cancel
+            </Button>
+            <Button
+              onClick={handleCreateNoteConfirm}
+              disabled={createMutation.isPending}
+              className="bg-amber-400 text-black hover:bg-amber-500 font-black uppercase"
+            >
+              {createMutation.isPending ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin mr-2" />
+                  Creating...
+                </>
+              ) : (
+                "Create Note"
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {/* Content area */}
       <div className="relative">
