@@ -111,9 +111,9 @@ const Gallery = () => {
       <section className="pb-24 px-6">
         <div className="container mx-auto">
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-1 md:gap-4">
               {[...Array(12)].map((_, i) => (
-                <Skeleton key={i} className="aspect-square rounded-lg bg-white/10" />
+                <Skeleton key={i} className="aspect-square bg-white/10" />
               ))}
             </div>
           ) : photos.length === 0 ? (
@@ -122,11 +122,11 @@ const Gallery = () => {
               <p className="text-white/40 mt-2">Photos added via Vibe Hub will appear here.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-1 md:gap-4">
               {photos.map((photo, index) => (
                 <motion.div
                   key={photo.id}
-                  className="relative aspect-square overflow-hidden rounded-lg border-2 border-white/20 hover:border-white/60 transition-all cursor-pointer group"
+                  className="relative aspect-square overflow-hidden border border-white/20 hover:border-white/60 transition-all cursor-pointer group"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.05 }}
