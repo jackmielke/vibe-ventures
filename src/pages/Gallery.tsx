@@ -101,15 +101,15 @@ const Gallery = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            Explore photos and videos from our community residencies around the world.
+            Explore photos and visions from our community residencies around the world.
           </motion.p>
         </div>
       </section>
 
 
       {/* Gallery Grid */}
-      <section className="pb-24 px-6">
-        <div className="container mx-auto">
+      <section className="pb-24 px-0 md:px-6">
+        <div className="md:container md:mx-auto">
           {loading ? (
             <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-1 md:gap-4">
               {[...Array(12)].map((_, i) => (
