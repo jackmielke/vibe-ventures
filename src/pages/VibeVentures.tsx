@@ -260,16 +260,14 @@ const VibeVentures = () => {
               <span className="text-foreground">That Catch Fire</span>
             </motion.h1>
 
-            <motion.div 
-              className="mt-8 backdrop-blur-xl bg-white/70 border border-white/50 rounded-2xl px-6 py-5 max-w-xl shadow-xl"
+            <motion.p 
+              className="mt-8 text-xl md:text-2xl text-gray-900 leading-relaxed font-medium max-w-xl"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
             >
-              <p className="text-xl md:text-2xl text-gray-800 leading-relaxed font-medium">
-                A home for visionaries, believers, and builders. In locations that expand and inspire what is possible.
-              </p>
-            </motion.div>
+              A home for visionaries, believers, and builders. In locations that expand and inspire what is possible.
+            </motion.p>
 
             <motion.div className="mt-10 flex flex-wrap gap-4" initial={{
             opacity: 0,
