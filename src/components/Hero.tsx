@@ -23,27 +23,19 @@ export function Hero() {
           </span>
         </motion.h1>
 
-        <motion.p initial={{
-        opacity: 0,
-        y: 30
-      }} animate={{
-        opacity: 1,
-        y: 0
-      }} transition={{
-        delay: 0.6,
-        duration: 1
-      }} className="text-lg md:text-xl lg:text-2xl text-center text-foreground max-w-4xl mx-auto mb-3 md:mb-4 leading-relaxed font-medium">Build at the speed of intuition...</motion.p>
-
-        <motion.p initial={{
-        opacity: 0,
-        y: 30
-      }} animate={{
-        opacity: 1,
-        y: 0
-      }} transition={{
-        delay: 0.8,
-        duration: 1
-      }} className="text-sm md:text-base lg:text-lg text-center text-muted-foreground max-w-3xl mx-auto mb-6 md:mb-8 leading-relaxed">15 residents. 30 days. A living lab for AI, community, crypto, and frontier vibes ⚡️</motion.p>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }} 
+          animate={{ opacity: 1, y: 0 }} 
+          transition={{ delay: 0.6, duration: 1 }}
+          className="backdrop-blur-md bg-white/10 border border-white/20 rounded-2xl px-6 py-4 md:px-8 md:py-5 max-w-4xl mx-auto mb-6 md:mb-8 shadow-lg"
+        >
+          <p className="text-lg md:text-xl lg:text-2xl text-center text-white max-w-4xl mx-auto leading-relaxed font-medium mb-2">
+            Build at the speed of intuition...
+          </p>
+          <p className="text-sm md:text-base lg:text-lg text-center text-white/80 max-w-3xl mx-auto leading-relaxed">
+            15 residents. 30 days. A living lab for AI, community, crypto, and frontier vibes ⚡️
+          </p>
+        </motion.div>
 
 
         <motion.div initial={{
