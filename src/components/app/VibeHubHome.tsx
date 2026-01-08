@@ -6,7 +6,7 @@ import { QuickNotepad } from "./QuickNotepad";
 import { HubGreeting } from "./HubGreeting";
 import { HubSearch } from "./HubSearch";
 import { UpcomingEvents } from "./UpcomingEvents";
-
+import { useIsMobile } from "@/hooks/use-mobile";
 interface AppTile {
   id: string;
   name: string;
@@ -181,9 +181,12 @@ const tileVariants = {
 };
 
 export function VibeHubHome() {
-  // Separate apps into primary (most used) and secondary
-  const primaryApps = apps.slice(0, 7); // First 7 apps
-  const secondaryApps = apps.slice(7); // Remaining apps (will be in folder)
+  const isMobile = useIsMobile();
+  
+  // On mobile: separate into primary (7 apps) + folder with rest
+  // On desktop: show all apps directly
+  const primaryApps = isMobile ? apps.slice(0, 7) : apps;
+  const secondaryApps = isMobile ? apps.slice(7) : [];
 
   return (
     <div className="w-full space-y-4 md:space-y-6">
@@ -216,7 +219,7 @@ export function VibeHubHome() {
         <QuickNotepad />
       </motion.div>
 
-      {/* Apps Grid with Folder - Shows 7 apps + folder tile */}
+      {/* Apps Grid - folder only on mobile */}
       <AppsGridWithFolder primaryApps={primaryApps} secondaryApps={secondaryApps} />
 
       {/* Upcoming Events */}
