@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { Plus, Edit, Trash2, Eye, ExternalLink, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
+import { BlogImageUpload } from "./BlogImageUpload";
 
 interface BlogPost {
   id: string;
@@ -254,13 +255,14 @@ export function BlogManager() {
                 />
               </div>
               <div>
-                <Label className="text-white/70">Cover Image URL</Label>
-                <Input
-                  value={newPost.cover_image_url}
-                  onChange={(e) => setNewPost({ ...newPost, cover_image_url: e.target.value })}
-                  className="bg-white/5 border-white/20 text-white mt-1"
-                  placeholder="https://..."
-                />
+                <Label className="text-white/70">Cover Image</Label>
+                <div className="mt-1">
+                  <BlogImageUpload
+                    value={newPost.cover_image_url}
+                    onChange={(url) => setNewPost({ ...newPost, cover_image_url: url })}
+                    placeholder="Drag and drop a cover image, or click to upload"
+                  />
+                </div>
               </div>
               <div>
                 <Label className="text-white/70">Author Name</Label>
@@ -447,12 +449,14 @@ export function BlogManager() {
               />
             </div>
             <div>
-              <Label className="text-white/70">Cover Image URL</Label>
-              <Input
-                value={editFormData.cover_image_url}
-                onChange={(e) => setEditFormData({ ...editFormData, cover_image_url: e.target.value })}
-                className="bg-white/5 border-white/20 text-white mt-1"
-              />
+              <Label className="text-white/70">Cover Image</Label>
+              <div className="mt-1">
+                <BlogImageUpload
+                  value={editFormData.cover_image_url}
+                  onChange={(url) => setEditFormData({ ...editFormData, cover_image_url: url })}
+                  placeholder="Drag and drop a cover image, or click to upload"
+                />
+              </div>
             </div>
             <div>
               <Label className="text-white/70">Author Name</Label>
