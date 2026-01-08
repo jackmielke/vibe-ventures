@@ -155,26 +155,83 @@ const BlogPost = () => {
   );
 };
 
-// Simple markdown-like formatting
+// Enhanced markdown formatting with support for bold, italic, line breaks, links, and more
 function formatContent(content: string): string {
-  return content
-    .split('\n\n')
-    .map(para => {
-      if (para.startsWith('# ')) {
-        return `<h1>${para.slice(2)}</h1>`;
-      }
-      if (para.startsWith('## ')) {
-        return `<h2>${para.slice(3)}</h2>`;
-      }
-      if (para.startsWith('### ')) {
-        return `<h3>${para.slice(4)}</h3>`;
-      }
-      if (para.startsWith('> ')) {
-        return `<blockquote>${para.slice(2)}</blockquote>`;
-      }
-      return `<p>${para}</p>`;
-    })
-    .join('');
+  // Process inline formatting (bold, italic, links, code)
+  const processInline = (text: string): string => {
+    return text
+      // Bold: **text** or __text__
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/__(.+?)__/g, '<strong>$1</strong>')
+      // Italic: *text* or _text_
+      .replace(/\*(.+?)\*/g, '<em>$1</em>')
+      .replace(/_(.+?)_/g, '<em>$1</em>')
+      // Inline code: `code`
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      // Links: [text](url)
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  };
+
+  // Split content into blocks (separated by double newlines)
+  const blocks = content.split(/\n\n+/);
+  
+  return blocks.map(block => {
+    const trimmed = block.trim();
+    if (!trimmed) return '';
+    
+    // Headers
+    if (trimmed.startsWith('### ')) {
+      return `<h3>${processInline(trimmed.slice(4))}</h3>`;
+    }
+    if (trimmed.startsWith('## ')) {
+      return `<h2>${processInline(trimmed.slice(3))}</h2>`;
+    }
+    if (trimmed.startsWith('# ')) {
+      return `<h1>${processInline(trimmed.slice(2))}</h1>`;
+    }
+    
+    // Blockquotes (can be multiline)
+    if (trimmed.startsWith('> ')) {
+      const quoteContent = trimmed
+        .split('\n')
+        .map(line => line.replace(/^>\s?/, ''))
+        .join('<br />');
+      return `<blockquote>${processInline(quoteContent)}</blockquote>`;
+    }
+    
+    // Unordered lists
+    if (trimmed.match(/^[-*]\s/)) {
+      const items = trimmed
+        .split('\n')
+        .filter(line => line.match(/^[-*]\s/))
+        .map(line => `<li>${processInline(line.replace(/^[-*]\s/, ''))}</li>`)
+        .join('');
+      return `<ul>${items}</ul>`;
+    }
+    
+    // Ordered lists
+    if (trimmed.match(/^\d+\.\s/)) {
+      const items = trimmed
+        .split('\n')
+        .filter(line => line.match(/^\d+\.\s/))
+        .map(line => `<li>${processInline(line.replace(/^\d+\.\s/, ''))}</li>`)
+        .join('');
+      return `<ol>${items}</ol>`;
+    }
+    
+    // Horizontal rule
+    if (trimmed.match(/^[-*_]{3,}$/)) {
+      return '<hr />';
+    }
+    
+    // Regular paragraph - preserve single line breaks within
+    const paragraphContent = trimmed
+      .split('\n')
+      .map(line => processInline(line))
+      .join('<br />');
+    
+    return `<p>${paragraphContent}</p>`;
+  }).join('');
 }
 
 export default BlogPost;
