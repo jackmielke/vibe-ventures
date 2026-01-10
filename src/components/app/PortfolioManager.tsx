@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Save, X, Trash2, Loader2, Link as LinkIcon, ExternalLink, Upload, Pencil, FileText, CheckCircle, AlertCircle, GripVertical } from "lucide-react";
 import { toast } from "sonner";
+import { PortfolioImageUpload } from "./PortfolioImageUpload";
 import { useUserRole } from "@/hooks/use-user-role";
 import {
   Dialog,
@@ -677,21 +678,12 @@ export function PortfolioManager() {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-white/80">Image URL</Label>
-              <Input
-                type="url"
+              <Label className="text-white/80">Cover Image</Label>
+              <PortfolioImageUpload
                 value={formData.image_url}
-                onChange={(e) => setFormData(prev => ({ ...prev, image_url: e.target.value }))}
-                placeholder="https://example.com/image.jpg"
-                className="bg-white/5 border-white/20 text-white"
+                onChange={(url) => setFormData(prev => ({ ...prev, image_url: url }))}
+                placeholder="Drag and drop a cover image, or click to upload"
               />
-              {formData.image_url && (
-                <img 
-                  src={formData.image_url} 
-                  alt="Preview" 
-                  className="w-full h-32 object-cover border border-white/20 mt-2"
-                />
-              )}
             </div>
 
             <div className="space-y-2">
