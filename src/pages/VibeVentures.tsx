@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X, ExternalLink, Twitter, MessageCircle } from "lucide-react";
+import { ArrowRight, Menu, X as CloseIcon, ExternalLink, MessageCircle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import venturesBg from "@/assets/ventures-bg.png";
@@ -99,6 +99,12 @@ const VibeVentures = () => {
             <Link to="/events" className="hover:text-white transition-colors">
               Events
             </Link>
+            <Link to="/portfolio" className="hover:text-white transition-colors">
+              Portfolio
+            </Link>
+            <Link to="/blog" className="hover:text-white transition-colors">
+              Blog
+            </Link>
           </motion.div>
           
           {/* Desktop CTA */}
@@ -112,7 +118,7 @@ const VibeVentures = () => {
           <motion.button className="md:hidden p-2 text-white" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} whileTap={{
           scale: 0.95
         }}>
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <CloseIcon size={24} /> : <Menu size={24} />}
           </motion.button>
         </div>
       </motion.nav>
@@ -133,7 +139,7 @@ const VibeVentures = () => {
         ease: "easeOut"
       }}>
             <div className="container mx-auto px-6 py-8">
-              <nav className="flex flex-col gap-6">
+            <nav className="flex flex-col gap-6">
                 <a href="#about" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   About
                 </a>
@@ -146,6 +152,12 @@ const VibeVentures = () => {
                 <Link to="/events" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   Events
                 </Link>
+                <Link to="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
+                  Portfolio
+                </Link>
+                <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
+                  Blog
+                </Link>
                 
                 <div className="mt-8 pt-8 border-t border-white/20 flex flex-col gap-4">
                   <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
@@ -155,7 +167,9 @@ const VibeVentures = () => {
                   
                   <div className="flex items-center gap-4 mt-4">
                     <a href={TWITTER_LINK} target="_blank" rel="noopener noreferrer" className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors" aria-label="Follow us on X">
-                      <Twitter className="w-6 h-6" />
+                      <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                      </svg>
                     </a>
                     <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors" aria-label="Join our Telegram">
                       <MessageCircle className="w-6 h-6" />
@@ -589,7 +603,9 @@ const VibeVentures = () => {
             </div>
             <div className="flex items-center gap-4">
               <a href={TWITTER_LINK} target="_blank" rel="noopener noreferrer" className="p-2 hover:text-accent transition-colors" aria-label="Follow us on X">
-                <Twitter className="w-5 h-5" />
+                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
               </a>
               <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="p-2 hover:text-accent transition-colors" aria-label="Join our Telegram">
                 <MessageCircle className="w-5 h-5" />
