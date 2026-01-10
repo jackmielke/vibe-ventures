@@ -254,6 +254,32 @@ const Portfolio = () => {
         </div>
       </section>
 
+      {/* Sort Controls */}
+      <div className="container mx-auto px-6 pb-8">
+        <div className="flex justify-center gap-4">
+          <button 
+            onClick={() => setSortBy("likes")}
+            className={`px-6 py-3 font-black uppercase tracking-wide border-4 border-white transition-all ${
+              sortBy === "likes" 
+                ? "bg-white text-black" 
+                : "bg-transparent text-white hover:bg-white hover:text-black"
+            }`}
+          >
+            <Heart className="w-4 h-4 inline-block mr-2" />
+            Most Liked
+          </button>
+          <button 
+            onClick={() => setSortBy("recent")}
+            className={`px-6 py-3 font-black uppercase tracking-wide border-4 border-white transition-all ${
+              sortBy === "recent" 
+                ? "bg-white text-black" 
+                : "bg-transparent text-white hover:bg-white hover:text-black"
+            }`}
+          >
+            Most Recent
+          </button>
+        </div>
+      </div>
 
       {/* Projects Grid */}
       <section className="container mx-auto px-6 pb-24">
