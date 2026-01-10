@@ -31,6 +31,7 @@ import ResidencyCalendar from "./pages/ResidencyCalendar";
 import Payment from "./pages/Payment";
 import Coin from "./pages/Coin";
 import Portfolio from "./pages/Portfolio";
+import PortfolioOld from "./pages/PortfolioOld";
 import PortfolioAdmin from "./pages/PortfolioAdmin";
 import MeditationArtifacts from "./pages/MeditationArtifacts";
 import NotFound from "./pages/NotFound";
@@ -83,6 +84,7 @@ const App = () => (
           <Route path="/payment" element={<Payment />} />
           <Route path="/coin" element={<Coin />} />
           <Route path="/portfolio" element={<Portfolio />} />
+          <Route path="/portfolio-old" element={<PortfolioOld />} />
           <Route path="/portfolio/admin" element={<PortfolioAdmin />} />
           <Route path="/app/*" element={<VibeApp />} />
           <Route path="/ventures" element={<VibeVentures />} />
