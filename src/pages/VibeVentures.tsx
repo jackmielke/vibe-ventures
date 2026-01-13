@@ -96,9 +96,6 @@ const VibeVentures = () => {
             <Link to="/gallery" className="hover:text-white transition-colors">
               Gallery
             </Link>
-            <Link to="/events" className="hover:text-white transition-colors">
-              Events
-            </Link>
             <Link to="/portfolio" className="hover:text-white transition-colors">
               Portfolio
             </Link>
@@ -148,9 +145,6 @@ const VibeVentures = () => {
                 </a>
                 <Link to="/gallery" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   Gallery
-                </Link>
-                <Link to="/events" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
-                  Events
                 </Link>
                 <Link to="/portfolio" onClick={() => setIsMobileMenuOpen(false)} className="text-3xl font-black text-white uppercase tracking-tight hover:text-accent transition-colors">
                   Portfolio
