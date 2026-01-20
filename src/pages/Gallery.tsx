@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -19,6 +18,44 @@ interface GalleryPhoto {
   created_at: string;
   is_visible: boolean;
 }
+
+// Progressive image component with loading state
+const GalleryImage = ({ 
+  src, 
+  alt, 
+  className,
+  priority = false 
+}: { 
+  src: string; 
+  alt: string; 
+  className?: string;
+  priority?: boolean;
+}) => {
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState(false);
+
+  return (
+    <div className="relative w-full h-full bg-white/5">
+      {!loaded && !error && (
+        <div className="absolute inset-0 bg-white/5 animate-pulse" />
+      )}
+      <img
+        src={src}
+        alt={alt}
+        className={`${className} ${loaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setError(true)}
+      />
+      {error && (
+        <div className="absolute inset-0 flex items-center justify-center bg-white/5 text-white/40 text-sm">
+          Failed to load
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Gallery = () => {
   const [photos, setPhotos] = useState<GalleryPhoto[]>([]);
@@ -127,9 +164,9 @@ const Gallery = () => {
                 <motion.div
                   key={photo.id}
                   className="relative aspect-square overflow-hidden border border-white/20 hover:border-white/60 transition-all cursor-pointer group"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.05 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: Math.min(index * 0.02, 0.3) }}
                   onClick={() => setSelectedPhoto(photo)}
                 >
                   {isVideoFile(photo.image_url) ? (
@@ -137,13 +174,14 @@ const Gallery = () => {
                       src={photo.image_url}
                       className="w-full h-full object-cover"
                       muted
+                      preload="metadata"
                     />
                   ) : (
-                    <img
+                    <GalleryImage
                       src={photo.image_url}
                       alt={photo.title || "Gallery photo"}
                       className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                      loading="lazy"
+                      priority={index < 8}
                     />
                   )}
                   {/* Caption overlay - shows on hover */}
