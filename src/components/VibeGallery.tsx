@@ -1,5 +1,4 @@
 import { useRef, useState, useEffect } from "react";
-import { motion } from "framer-motion";
 import { Skeleton } from "@/components/ui/skeleton";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -23,16 +22,41 @@ interface VibeGalleryProps {
   residency?: string;
 }
 
+// Optimized image component with loading state
+const GalleryImage = ({ 
+  src, 
+  index,
+  priority = false 
+}: { 
+  src: string; 
+  index: number;
+  priority?: boolean;
+}) => {
+  const [loaded, setLoaded] = useState(false);
+
+  return (
+    <div className="flex-shrink-0 h-64 relative overflow-hidden rounded-lg border border-border/20">
+      {!loaded && (
+        <Skeleton className="absolute inset-0 w-64 h-full" />
+      )}
+      <img
+        src={src}
+        alt={`Residency vibe ${index + 1}`}
+        className={`h-full w-auto object-cover select-none transition-opacity duration-300 ${loaded ? 'opacity-100' : 'opacity-0'}`}
+        loading={priority ? "eager" : "lazy"}
+        decoding="async"
+        draggable={false}
+        onLoad={() => setLoaded(true)}
+      />
+    </div>
+  );
+};
+
 export function VibeGallery({ images: propImages, residency }: VibeGalleryProps) {
-  const scrollRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-  const [isAutoScrolling, setIsAutoScrolling] = useState(true);
-  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const [dbImages, setDbImages] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isPaused, setIsPaused] = useState(false);
 
   // Fetch gallery photos from database
   useEffect(() => {
@@ -74,73 +98,8 @@ export function VibeGallery({ images: propImages, residency }: VibeGalleryProps)
   // Use database images if available, otherwise fall back to prop images or defaults
   const images = propImages || (dbImages.length > 0 ? dbImages : defaultImages);
 
-  // Preload images for better performance - prioritize first image
-  useEffect(() => {
-    if (images.length === 0) return;
-    
-    // Load first image immediately
-    const firstImg = new Image();
-    firstImg.onload = () => {
-      setLoadedImages(prev => new Set(prev).add(images[0]));
-    };
-    firstImg.src = images[0];
-    
-    // Load remaining images
-    images.slice(1).forEach((src) => {
-      const img = new Image();
-      img.onload = () => {
-        setLoadedImages(prev => new Set(prev).add(src));
-      };
-      img.src = src;
-    });
-  }, [images]);
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    if (!containerRef.current) return;
-    setIsDragging(true);
-    setIsAutoScrolling(false);
-    setStartX(e.pageX - containerRef.current.offsetLeft);
-    setScrollLeft(containerRef.current.scrollLeft);
-    e.preventDefault();
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging || !containerRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - containerRef.current.offsetLeft;
-    const walk = (x - startX) * 2;
-    containerRef.current.scrollLeft = scrollLeft - walk;
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-    setTimeout(() => setIsAutoScrolling(true), 2000); // Resume auto-scroll after 2s
-  };
-
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-    setTimeout(() => setIsAutoScrolling(true), 2000);
-  };
-
-  const ImageComponent = ({ image, index, keyPrefix = "" }: { image: string; index: number; keyPrefix?: string }) => (
-    <div
-      key={`${keyPrefix}${index}`}
-      className="flex-shrink-0 h-64 relative overflow-hidden rounded-lg border border-border/20 hover:border-primary/30 transition-colors duration-300"
-    >
-      {!loadedImages.has(image) ? (
-        <Skeleton className="h-full w-64" />
-      ) : (
-        <img
-          src={image}
-          alt={`Residency vibe ${index + 1}`}
-          className="h-full w-auto object-cover select-none"
-          loading={index < 3 ? "eager" : "lazy"}
-          draggable={false}
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
-    </div>
-  );
+  // Calculate animation duration based on number of images (more images = slower)
+  const animationDuration = Math.max(30, images.length * 4);
 
   if (isLoading) {
     return (
@@ -155,41 +114,55 @@ export function VibeGallery({ images: propImages, residency }: VibeGalleryProps)
   }
 
   return (
-    <section className="relative py-12">
+    <section className="relative py-12 overflow-hidden">
+      {/* CSS-based infinite scroll - much more performant than JS animation */}
       <div 
         ref={containerRef}
-        className="overflow-x-auto overflow-y-hidden scrollbar-hide cursor-grab active:cursor-grabbing"
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={handleMouseUp}
-        onMouseLeave={handleMouseLeave}
-        style={{ 
-          scrollbarWidth: 'none',
-          msOverflowStyle: 'none'
-        }}
+        className="relative"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={() => setIsPaused(true)}
+        onTouchEnd={() => setIsPaused(false)}
       >
-        <motion.div
-          ref={scrollRef}
+        <div 
           className="flex gap-4 px-4"
-          animate={isAutoScrolling ? {
-            x: [0, -50 * images.length]
-          } : {}}
-          transition={{
-            duration: 40,
-            repeat: Infinity,
-            ease: "linear"
+          style={{
+            animation: `scroll ${animationDuration}s linear infinite`,
+            animationPlayState: isPaused ? 'paused' : 'running',
+            width: 'max-content',
           }}
         >
           {/* First set of images */}
           {images.map((image, index) => (
-            <ImageComponent image={image} index={index} key={index} />
+            <GalleryImage 
+              key={`first-${index}`}
+              src={image} 
+              index={index} 
+              priority={index < 4}
+            />
           ))}
           {/* Duplicate set for seamless loop */}
           {images.map((image, index) => (
-            <ImageComponent image={image} index={index} keyPrefix="duplicate-" key={`duplicate-${index}`} />
+            <GalleryImage 
+              key={`second-${index}`}
+              src={image} 
+              index={index} 
+            />
           ))}
-        </motion.div>
+        </div>
       </div>
+      
+      {/* CSS keyframes for smooth scrolling */}
+      <style>{`
+        @keyframes scroll {
+          0% {
+            transform: translateX(0);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+      `}</style>
     </section>
   );
 }
