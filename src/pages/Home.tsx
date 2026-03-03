@@ -32,7 +32,7 @@ const Home = () => {
           <motion.img
             src="/images/vibe-logo-smiley.png"
             alt="Vibe Code Residency logo"
-            className="w-20 h-20 md:w-28 md:h-28 mb-6 invert opacity-80"
+            className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 0.8, scale: 1 }}
             transition={{ duration: 1, ease: "easeOut" }}
@@ -61,7 +61,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 1 }}
           >
-            A month-long residency for builders, families, and dreamers.
+            Arrive with a dream, leave with something real.
           </motion.p>
 
           <motion.p
