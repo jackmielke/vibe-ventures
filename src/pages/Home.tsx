@@ -265,7 +265,6 @@ const Home = () => {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
                   { title: "Weekly Guest Workshops", desc: "Practitioners running hands-on sessions" },
-                  { title: "Weekly Guest Workshops", desc: "Practitioners running hands-on sessions" },
                   { title: "2x/week OS Build Sessions", desc: "Bring real businesses, build together" },
                   { title: "2x/week Vibe Camp Crossover", desc: "Adult-kid collaborative creation" },
                   { title: "Weekly Edge Theme Sync", desc: "Our cadence syncs with Esmeralda's arc" },
