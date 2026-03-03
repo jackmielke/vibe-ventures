@@ -11,7 +11,7 @@ const Home = () => {
 
   return (
     <div className="relative min-h-screen bg-black text-white">
-      {/* Fixed Background - video on desktop, CSS gradient on mobile */}
+      {/* Fixed Background - video on desktop, cloud image on mobile */}
       <div className="fixed inset-0 z-0">
         {!isMobile ? (
           <video
@@ -25,8 +25,11 @@ const Home = () => {
             <source src="/videos/edge-bg.mp4" type="video/mp4" />
           </video>
         ) : null}
-        {/* Gradient fallback (always rendered, behind video on desktop) */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-800 to-black" style={{ filter: "brightness(0.7)" }} />
+        {/* Cloud image fallback (always rendered, behind video on desktop) */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(0.45)" }}
+        />
       </div>
 
       {/* Scrollable Content */}
