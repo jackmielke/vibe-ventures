@@ -54,8 +54,15 @@ const Home = () => {
             transition={{ delay: 0.6, duration: 1 }}
           >
             A month-long residency for builders, families, and dreamers.
-            <br className="hidden md:block" />
-            June 2026 · Healdsburg, California.
+          </motion.p>
+
+          <motion.p
+            className="mt-3 text-base md:text-lg text-white/50 font-medium tracking-widest uppercase"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.8, duration: 1 }}
+          >
+            June 2026 · Healdsburg, California
           </motion.p>
 
           <motion.div
@@ -91,6 +98,42 @@ const Home = () => {
               <div className="w-1.5 h-3 bg-white/60 rounded-full" />
             </div>
           </motion.div>
+        </section>
+
+        {/* Track Quick Links */}
+        <section className="py-16 px-6">
+          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <a href="#os-builders" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
+                <Cpu className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
+                <h3 className="text-2xl font-black uppercase tracking-tight mb-2">OS Builders</h3>
+                <p className="text-white/50">Ship an AI-native company OS in a month. Sponsored builders, real businesses.</p>
+                <span className="inline-flex items-center gap-1 mt-4 text-white/60 group-hover:text-white text-sm font-bold uppercase tracking-wide transition-colors">
+                  Learn more <ArrowRight className="w-4 h-4" />
+                </span>
+              </a>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+            >
+              <a href="#vibe-camp" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
+                <Sparkles className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
+                <h3 className="text-2xl font-black uppercase tracking-tight mb-2">Vibe Camp</h3>
+                <p className="text-white/50">A little school of magic. Kids and adults building apps, games, and worlds together.</p>
+                <span className="inline-flex items-center gap-1 mt-4 text-white/60 group-hover:text-white text-sm font-bold uppercase tracking-wide transition-colors">
+                  Learn more <ArrowRight className="w-4 h-4" />
+                </span>
+              </a>
+            </motion.div>
+          </div>
         </section>
 
         {/* What Is This Section */}
