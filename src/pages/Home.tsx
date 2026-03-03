@@ -17,9 +17,8 @@ const Home = () => {
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
           style={{ filter: "brightness(0.5)" }}
-          ref={(el) => { if (el) el.playbackRate = 0.5; }}
         >
-          <source src="/videos/cloud-bg.mp4" type="video/mp4" />
+          <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
         {/* Fallback gradient if video doesn't load */}
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-800 to-black -z-10" />
@@ -63,7 +62,7 @@ const Home = () => {
             className="mt-10 flex flex-wrap gap-4 justify-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.9, duration: 1 }}
+            transition={{ delay: 1.1, duration: 1 }}
           >
             <Link
               to="/form"
