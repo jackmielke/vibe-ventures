@@ -239,13 +239,15 @@ const Home = () => {
                   Vibe Camp
                 </h2>
               </div>
-              <p className="text-xl text-white/70 leading-relaxed mb-4">
-                This isn't school. It's a little school of magic.
+              <p className="text-2xl md:text-3xl text-white font-bold leading-tight mb-4">
+                This isn't school.
               </p>
-              <p className="text-lg text-white/50 leading-relaxed mb-8">
-                Kids are rocket fuel for creativity. Intergenerational building - adults build, 
-                kids build, and together we create apps, games, and worlds. Curiosity is the 
-                only thing that gets hungrier the more you feed it.
+              <p className="text-xl text-white/70 leading-relaxed mb-4">
+                We take children and their creativity seriously. Together we create 
+                completely new types of apps, games, and worlds.
+              </p>
+              <p className="text-lg text-white/50 leading-relaxed mb-8 italic">
+                Freedom is the starting point, not the reward.
               </p>
               <div className="border border-white/10 bg-white/5 backdrop-blur-sm p-6">
                 <h3 className="text-lg font-bold uppercase mb-3">The rhythm</h3>
@@ -253,7 +255,6 @@ const Home = () => {
                   <li>• 2x/week adult-kid crossover build sessions</li>
                   <li>• Studios: Build, Art + Story, Nature + Wonder, Game + Logic, Vibe Coding</li>
                   <li>• A simple arc that produces a demo day</li>
-                  <li>• Freedom is the starting point, not the reward</li>
                 </ul>
               </div>
             </motion.div>
