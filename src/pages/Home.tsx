@@ -14,7 +14,8 @@ const Home = () => {
         muted
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
-        style={{ filter: "brightness(0.7)" }}
+        style={{ filter: "brightness(0.7)", playbackRate: 0.5 } as React.CSSProperties}
+        ref={(el) => { if (el) el.playbackRate = 0.5; }}
       >
         <source src="/videos/cloud-bg.mp4" type="video/mp4" />
       </video>
