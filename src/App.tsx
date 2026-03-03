@@ -37,6 +37,7 @@ import MeditationArtifacts from "./pages/MeditationArtifacts";
 import NotFound from "./pages/NotFound";
 import VibeApp from "./pages/App";
 import VibeVentures from "./pages/VibeVentures";
+import Home from "./pages/Home";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import VibeCamp from "./pages/VibeCamp";
