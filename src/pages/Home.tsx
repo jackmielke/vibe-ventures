@@ -13,23 +13,23 @@ const Home = () => {
     <div className="relative min-h-screen bg-black text-white">
       {/* Fixed Background - video on desktop, cloud image on mobile */}
       <div className="fixed inset-0 z-0">
-        {!isMobile ? (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ filter: "brightness(0.5)" }}
-          >
+        {!isMobile ?
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ filter: "brightness(0.5)" }}>
+          
             <source src="/videos/edge-bg.mp4" type="video/mp4" />
-          </video>
-        ) : null}
+          </video> :
+        null}
         {/* Cloud image fallback (always rendered, behind video on desktop) */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(0.75) saturate(1.2)" }}
-        />
+          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(0.75) saturate(1.2)" }} />
+        
         {/* Gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
       </div>
@@ -45,23 +45,23 @@ const Home = () => {
             className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80"
             loading="eager"
             decoding="sync"
-            fetchPriority="high"
-          />
+            fetchPriority="high" />
+          
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
             style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.4)" }}
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-          >
+            transition={{ duration: 1.2, ease: "easeOut" }}>
+            
             Vibe Code Residency
           </motion.h1>
           <motion.p
             className="mt-4 text-2xl md:text-4xl lg:text-5xl font-light tracking-wide opacity-80"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 1 }}
-          >
+            transition={{ delay: 0.3, duration: 1 }}>
+            
             at Edge Esmeralda
           </motion.p>
 
@@ -69,8 +69,8 @@ const Home = () => {
             className="mt-8 text-lg md:text-xl text-white/70 max-w-2xl font-medium"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1 }}
-          >
+            transition={{ delay: 0.6, duration: 1 }}>
+            
             Arrive with a dream, leave with something real.
           </motion.p>
 
@@ -78,8 +78,8 @@ const Home = () => {
             className="mt-3 text-base md:text-lg text-white/50 font-medium tracking-widest uppercase"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 1 }}
-          >
+            transition={{ delay: 0.8, duration: 1 }}>
+            
             May 30th - June 27th · Healdsburg, California
           </motion.p>
 
@@ -87,12 +87,12 @@ const Home = () => {
             className="mt-10 flex flex-wrap gap-4 justify-center"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 1 }}
-          >
+            transition={{ delay: 1.1, duration: 1 }}>
+            
             <Link
               to="/form"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all"
-            >
+              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">
+              
               Apply to Join
               <ArrowRight className="w-5 h-5" />
             </Link>
@@ -100,8 +100,8 @@ const Home = () => {
               href={TELEGRAM_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all"
-            >
+              className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
+              
               Join Community
             </a>
           </motion.div>
@@ -110,8 +110,8 @@ const Home = () => {
           <motion.div
             className="absolute bottom-10 left-1/2 -translate-x-1/2"
             animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-          >
+            transition={{ repeat: Infinity, duration: 2 }}>
+            
             <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
               <div className="w-1.5 h-3 bg-white/60 rounded-full" />
             </div>
@@ -130,12 +130,12 @@ const Home = () => {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-            >
+              transition={{ duration: 0.6 }}>
+              
               <a href="#os-builders" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
                 <Cpu className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
                 <h3 className="text-2xl font-black uppercase tracking-tight mb-2">OS Builders</h3>
-                <p className="text-white/50">Ship an AI-native company OS in a month. Sponsored builders, real businesses.</p>
+                <p className="text-white/50">Ship an AI-native company operating system in a month. Sponsored builders, real businesses.</p>
                 <span className="inline-flex items-center gap-1 mt-4 text-white/60 group-hover:text-white text-sm font-bold uppercase tracking-wide transition-colors">
                   Learn more <ArrowRight className="w-4 h-4" />
                 </span>
@@ -145,8 +145,8 @@ const Home = () => {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}
-            >
+              transition={{ duration: 0.6, delay: 0.15 }}>
+              
               <a href="#vibe-camp" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
                 <Sparkles className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
                 <h3 className="text-2xl font-black uppercase tracking-tight mb-2">Vibe Camp</h3>
@@ -166,8 +166,8 @@ const Home = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
+              transition={{ duration: 0.8 }}>
+              
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-8">
                 What We're Building
               </h2>
@@ -178,23 +178,23 @@ const Home = () => {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
                 {[
-                  { icon: Users, label: "Long-term games with long-term people", desc: "Trust compounds over time. Relationships over transactions." },
-                  { icon: Zap, label: "Everyone is a builder", desc: "Lower barriers to creation. Participation over consumption." },
-                  { icon: Sparkles, label: "Shared ownership", desc: "Aligned incentives. Collective upside." },
-                ].map((pillar, i) => (
-                  <motion.div
-                    key={i}
-                    className="border border-white/10 bg-white/5 backdrop-blur-sm p-6"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15, duration: 0.6 }}
-                  >
+                { icon: Users, label: "Long-term games with long-term people", desc: "Trust compounds over time. Relationships over transactions." },
+                { icon: Zap, label: "Everyone is a builder", desc: "Lower barriers to creation. Participation over consumption." },
+                { icon: Sparkles, label: "Shared ownership", desc: "Aligned incentives. Collective upside." }].
+                map((pillar, i) =>
+                <motion.div
+                  key={i}
+                  className="border border-white/10 bg-white/5 backdrop-blur-sm p-6"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.15, duration: 0.6 }}>
+                  
                     <pillar.icon className="w-8 h-8 mb-4 text-white/60" />
                     <h3 className="text-lg font-bold uppercase tracking-tight mb-2">{pillar.label}</h3>
                     <p className="text-white/50 text-sm">{pillar.desc}</p>
                   </motion.div>
-                ))}
+                )}
               </div>
             </motion.div>
           </div>
@@ -210,8 +210,8 @@ const Home = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
+              transition={{ duration: 0.8 }}>
+              
               <div className="flex items-center gap-3 mb-6">
                 <Cpu className="w-8 h-8" />
                 <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
@@ -247,8 +247,8 @@ const Home = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
+              transition={{ duration: 0.8 }}>
+              
               <div className="flex items-center gap-3 mb-6">
                 <Sparkles className="w-8 h-8" />
                 <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
@@ -287,8 +287,8 @@ const Home = () => {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
+              transition={{ duration: 0.8 }}>
+              
               <div className="flex items-center gap-3 mb-6">
                 <Calendar className="w-8 h-8" />
                 <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
@@ -297,24 +297,24 @@ const Home = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  { title: "Weekly Guest Workshops", desc: "Practitioners running hands-on sessions" },
-                  { title: "2x/week OS Build Sessions", desc: "Bring real businesses, build together" },
-                  { title: "2x/week Vibe Camp Crossover", desc: "Adult-kid collaborative creation" },
-                  { title: "Weekly Edge Theme Sync", desc: "Our cadence syncs with Esmeralda's arc" },
-                  { title: "End-of-Month Buildathon", desc: "Ship it. Demo day. Celebrate." },
-                ].map((item, i) => (
-                  <motion.div
-                    key={i}
-                    className="border border-white/10 bg-white/5 backdrop-blur-sm p-5"
-                    initial={{ opacity: 0, y: 15 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.5 }}
-                  >
+                { title: "Weekly Guest Workshops", desc: "Practitioners running hands-on sessions" },
+                { title: "2x/week OS Build Sessions", desc: "Bring real businesses, build together" },
+                { title: "2x/week Vibe Camp Crossover", desc: "Adult-kid collaborative creation" },
+                { title: "Weekly Edge Theme Sync", desc: "Our cadence syncs with Esmeralda's arc" },
+                { title: "End-of-Month Buildathon", desc: "Ship it. Demo day. Celebrate." }].
+                map((item, i) =>
+                <motion.div
+                  key={i}
+                  className="border border-white/10 bg-white/5 backdrop-blur-sm p-5"
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1, duration: 0.5 }}>
+                  
                     <h3 className="font-bold uppercase text-sm tracking-wide mb-1">{item.title}</h3>
                     <p className="text-white/50 text-sm">{item.desc}</p>
                   </motion.div>
-                ))}
+                )}
               </div>
             </motion.div>
           </div>
@@ -327,8 +327,8 @@ const Home = () => {
             className="max-w-2xl mx-auto"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
+            viewport={{ once: true }}>
+            
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6">
               Ready to build?
             </h2>
@@ -339,15 +339,15 @@ const Home = () => {
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 to="/form"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-xl uppercase tracking-wide hover:bg-white/90 transition-all"
-              >
+                className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-xl uppercase tracking-wide hover:bg-white/90 transition-all">
+                
                 Apply Now
                 <ArrowRight className="w-6 h-6" />
               </Link>
               <Link
                 to="/ventures"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-transparent text-white font-bold text-xl uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all"
-              >
+                className="inline-flex items-center gap-2 px-10 py-5 bg-transparent text-white font-bold text-xl uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
+                
                 Learn More
               </Link>
             </div>
@@ -367,8 +367,8 @@ const Home = () => {
           </div>
         </footer>
       </div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default Home;
