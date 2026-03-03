@@ -6,7 +6,7 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-black">
+    <div className="relative min-h-screen overflow-hidden bg-gradient-to-br from-gray-900 via-slate-800 to-black">
       {/* Video Background */}
       <video
         autoPlay
