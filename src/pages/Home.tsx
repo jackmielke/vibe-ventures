@@ -149,8 +149,8 @@ const Home = () => {
                 What We're Building
               </h2>
               <p className="text-xl md:text-2xl text-white/70 leading-relaxed mb-6">
-                A month-long build container inside Edge Esmeralda — a popup village 
-                where 10-20 core builders live, create, and ship together. Open doors 
+                A month-long build container inside Edge Esmeralda - a popup village 
+                where 15+ core builders live, create, and ship together. Open doors 
                 to the broader village. Two flagship tracks.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
@@ -193,14 +193,14 @@ const Home = () => {
                 </h2>
               </div>
               <p className="text-xl text-white/70 leading-relaxed mb-8">
-                5-10 builders, sponsored by their companies, each shipping an AI-native 
+                15+ builders, sponsored by their companies, each shipping an AI-native 
                 "company OS" on top of an already-profitable business. Think: Catering OS, 
                 VC Fund OS, Agency OS, Community Ops OS.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="border border-white/10 bg-white/5 backdrop-blur-sm p-6">
                   <h3 className="text-lg font-bold uppercase mb-3">What you ship</h3>
-                  <p className="text-white/60">A usable v1 of your company's AI-native operating system — dashboards, workflows, automations — built with tools like Lovable, in a month.</p>
+                  <p className="text-white/60">A usable v1 of your company's AI-native operating system - dashboards, agents, workflows, automations - built with tools like Lovable, in a month.</p>
                 </div>
                 <div className="border border-white/10 bg-white/5 backdrop-blur-sm p-6">
                   <h3 className="text-lg font-bold uppercase mb-3">What you leave with</h3>
@@ -230,7 +230,7 @@ const Home = () => {
                 This isn't school. It's a little school of magic.
               </p>
               <p className="text-lg text-white/50 leading-relaxed mb-8">
-                Kids are rocket fuel for creativity. Intergenerational building — adults build, 
+                Kids are rocket fuel for creativity. Intergenerational building - adults build, 
                 kids build, and together we create apps, games, and worlds. Curiosity is the 
                 only thing that gets hungrier the more you feed it.
               </p>
@@ -264,7 +264,6 @@ const Home = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {[
-                  { title: "Anchor Speaker", desc: "A high-profile guest to headline the month" },
                   { title: "Weekly Guest Workshops", desc: "Practitioners running hands-on sessions" },
                   { title: "2x/week OS Build Sessions", desc: "Bring real businesses, build together" },
                   { title: "2x/week Vibe Camp Crossover", desc: "Adult-kid collaborative creation" },
