@@ -20,6 +20,7 @@ const defaultImages = [
 interface VibeGalleryProps {
   images?: string[];
   residency?: string;
+  tag?: string;
 }
 
 // Optimized image component with loading state
@@ -52,7 +53,7 @@ const GalleryImage = ({
   );
 };
 
-export function VibeGallery({ images: propImages, residency }: VibeGalleryProps) {
+export function VibeGallery({ images: propImages, residency, tag }: VibeGalleryProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [dbImages, setDbImages] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -74,6 +75,10 @@ export function VibeGallery({ images: propImages, residency }: VibeGalleryProps)
           query = query.eq('residency_name', residency);
         }
 
+        if (tag) {
+          query = query.contains('tags', [tag]);
+        }
+
         const { data, error } = await query;
 
         if (error) {
@@ -93,7 +98,7 @@ export function VibeGallery({ images: propImages, residency }: VibeGalleryProps)
     };
 
     fetchGalleryPhotos();
-  }, [residency]);
+  }, [residency, tag]);
 
   // Use database images if available, otherwise fall back to prop images or defaults
   const images = propImages || (dbImages.length > 0 ? dbImages : defaultImages);
