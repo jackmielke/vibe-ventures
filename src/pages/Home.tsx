@@ -28,8 +28,10 @@ const Home = () => {
         {/* Cloud image fallback (always rendered, behind video on desktop) */}
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(0.45)" }}
+          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(0.75) saturate(1.2)" }}
         />
+        {/* Gradient overlay for text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
       </div>
 
       {/* Scrollable Content */}
