@@ -29,6 +29,14 @@ const Home = () => {
 
         {/* Hero Section */}
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+          <motion.img
+            src="/images/vibe-logo-smiley.png"
+            alt="Vibe Code Residency logo"
+            className="w-20 h-20 md:w-28 md:h-28 mb-6 invert opacity-80"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.8, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          />
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
             style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.4)" }}
@@ -62,7 +70,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 1 }}
           >
-            June 2026 · Healdsburg, California
+            May 30th - June 27th · Healdsburg, California
           </motion.p>
 
           <motion.div
@@ -316,7 +324,7 @@ const Home = () => {
             </h2>
             <p className="text-xl text-white/60 mb-10">
               Applications are open for the Vibe Code Residency at Edge Esmeralda. 
-              June 2026, Healdsburg, California.
+              May 30th - June 27th, Healdsburg, California.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
