@@ -29,7 +29,9 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.2, ease: "easeOut" }}
         >
-          Vibe Ventures
+          Vibe Code Residency
+          <br />
+          <span className="text-3xl md:text-5xl lg:text-6xl tracking-wide opacity-80">at Edge Esmeralda</span>
         </motion.h1>
 
         <motion.p
