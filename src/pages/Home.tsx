@@ -2,26 +2,31 @@ import { motion } from "framer-motion";
 import { ArrowRight, Cpu, Sparkles, Users, Calendar, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
+  const isMobile = useIsMobile();
+
   return (
     <div className="relative min-h-screen bg-black text-white">
-      {/* Fixed Video Background - always visible */}
+      {/* Fixed Background - video on desktop, CSS gradient on mobile */}
       <div className="fixed inset-0 z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "brightness(0.5)" }}
-        >
-          <source src="/videos/edge-bg.mp4" type="video/mp4" />
-        </video>
-        {/* Fallback gradient if video doesn't load */}
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-800 to-black -z-10" />
+        {!isMobile ? (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ filter: "brightness(0.5)" }}
+          >
+            <source src="/videos/edge-bg.mp4" type="video/mp4" />
+          </video>
+        ) : null}
+        {/* Gradient fallback (always rendered, behind video on desktop) */}
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-slate-800 to-black" style={{ filter: "brightness(0.7)" }} />
       </div>
 
       {/* Scrollable Content */}
@@ -29,13 +34,13 @@ const Home = () => {
 
         {/* Hero Section */}
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-          <motion.img
+          <img
             src="/images/vibe-logo-smiley.png"
             alt="Vibe Code Residency logo"
             className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 0.8, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
+            loading="eager"
+            decoding="sync"
+            fetchPriority="high"
           />
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
@@ -106,6 +111,11 @@ const Home = () => {
               <div className="w-1.5 h-3 bg-white/60 rounded-full" />
             </div>
           </motion.div>
+        </section>
+
+        {/* Sliding Photo Gallery - right under hero */}
+        <section className="-mt-16 relative z-10">
+          <VibeGallery />
         </section>
 
         {/* Track Quick Links */}
@@ -185,10 +195,8 @@ const Home = () => {
           </div>
         </section>
 
-        {/* Sliding Photo Gallery */}
-        <section className="py-16">
-          <VibeGallery />
-        </section>
+
+        {/* OS Builders Track */}
 
         {/* OS Builders Track */}
         <section id="os-builders" className="py-24 px-6 scroll-mt-8">
@@ -224,8 +232,8 @@ const Home = () => {
           </div>
         </section>
 
-        {/* OS Builders Photos */}
-        <VibeGallery tag="os-builders" />
+
+        {/* Vibe Camp (Kids) */}
 
         {/* Vibe Camp (Kids) */}
         <section id="vibe-camp" className="py-24 px-6 scroll-mt-8">
@@ -264,8 +272,8 @@ const Home = () => {
           </div>
         </section>
 
-        {/* Vibe Camp Photos */}
-        <VibeGallery tag="kids" />
+
+        {/* Monthly Rhythm */}
 
         {/* Monthly Rhythm */}
         <section className="py-24 px-6">
