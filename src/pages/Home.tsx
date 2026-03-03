@@ -185,6 +185,11 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Sliding Photo Gallery */}
+        <section className="py-16">
+          <VibeGallery />
+        </section>
+
         {/* OS Builders Track */}
         <section id="os-builders" className="py-24 px-6 scroll-mt-8">
           <div className="max-w-4xl mx-auto">
@@ -295,21 +300,6 @@ const Home = () => {
           </div>
         </section>
 
-        {/* Gallery Section */}
-        <section className="py-24">
-          <div className="max-w-4xl mx-auto px-6 mb-8">
-            <motion.h2
-              className="text-3xl md:text-5xl font-black uppercase tracking-tight"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              Past Residencies
-            </motion.h2>
-            <p className="text-white/50 mt-3 text-lg">Patagonia · Thailand · San Francisco</p>
-          </div>
-          <VibeGallery />
-        </section>
 
         {/* Apply CTA */}
         <section className="py-32 px-6 text-center">
