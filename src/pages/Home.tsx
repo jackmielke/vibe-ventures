@@ -178,7 +178,7 @@ const Home = () => {
         </section>
 
         {/* OS Builders Track */}
-        <section className="py-24 px-6">
+        <section id="os-builders" className="py-24 px-6 scroll-mt-8">
           <div className="max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -212,7 +212,7 @@ const Home = () => {
         </section>
 
         {/* Vibe Camp (Kids) */}
-        <section className="py-24 px-6">
+        <section id="vibe-camp" className="py-24 px-6 scroll-mt-8">
           <div className="max-w-4xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
