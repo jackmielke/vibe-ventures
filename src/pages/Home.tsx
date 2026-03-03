@@ -29,6 +29,14 @@ const Home = () => {
 
         {/* Hero Section */}
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+          <motion.img
+            src="/images/vibe-logo-smiley.png"
+            alt="Vibe Code Residency logo"
+            className="w-20 h-20 md:w-28 md:h-28 mb-6 invert opacity-80"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 0.8, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+          />
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
             style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.4)" }}
@@ -62,7 +70,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 1 }}
           >
-            June 2026 · Healdsburg, California
+            May 30th - June 27th · Healdsburg, California
           </motion.p>
 
           <motion.div
@@ -177,6 +185,11 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Sliding Photo Gallery */}
+        <section className="py-16">
+          <VibeGallery />
+        </section>
+
         {/* OS Builders Track */}
         <section id="os-builders" className="py-24 px-6 scroll-mt-8">
           <div className="max-w-4xl mx-auto">
@@ -287,21 +300,6 @@ const Home = () => {
           </div>
         </section>
 
-        {/* Gallery Section */}
-        <section className="py-24">
-          <div className="max-w-4xl mx-auto px-6 mb-8">
-            <motion.h2
-              className="text-3xl md:text-5xl font-black uppercase tracking-tight"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              Past Residencies
-            </motion.h2>
-            <p className="text-white/50 mt-3 text-lg">Patagonia · Thailand · San Francisco</p>
-          </div>
-          <VibeGallery />
-        </section>
 
         {/* Apply CTA */}
         <section className="py-32 px-6 text-center">
@@ -316,7 +314,7 @@ const Home = () => {
             </h2>
             <p className="text-xl text-white/60 mb-10">
               Applications are open for the Vibe Code Residency at Edge Esmeralda. 
-              June 2026, Healdsburg, California.
+              May 30th - June 27th, Healdsburg, California.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
