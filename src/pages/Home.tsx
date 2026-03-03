@@ -224,6 +224,9 @@ const Home = () => {
           </div>
         </section>
 
+        {/* OS Builders Photos */}
+        <VibeGallery tag="os-builders" />
+
         {/* Vibe Camp (Kids) */}
         <section id="vibe-camp" className="py-24 px-6 scroll-mt-8">
           <div className="max-w-4xl mx-auto">
@@ -260,6 +263,9 @@ const Home = () => {
             </motion.div>
           </div>
         </section>
+
+        {/* Vibe Camp Photos */}
+        <VibeGallery tag="kids" />
 
         {/* Monthly Rhythm */}
         <section className="py-24 px-6">
