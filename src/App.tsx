@@ -57,7 +57,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Routes>
-            <Route path="/" element={<VibeVentures />} />
+            <Route path="/" element={<Home />} />
           <Route path="/patagonia-home" element={<Index />} />
           <Route path="/patagonia" element={<Patagonia />} />
           <Route path="/thailand" element={<Thailand />} />
