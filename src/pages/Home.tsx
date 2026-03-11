@@ -171,12 +171,10 @@ const Home = () => {
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-8">
                 What We're Building
               </h2>
-               <p className="text-xl md:text-2xl text-white/70 leading-relaxed mb-6">
-                A month-long builder residency inside Edge Esmeralda — where 15+ 
-                resident builders live and work together to ship projects fast, with 
-                open doors to a broader village of 1,000 people. We're building 
-                AI-native apps, company operating systems, creative tools, and 
-                experiments that didn't exist before we arrived.
+              <p className="text-xl md:text-2xl text-white/70 leading-relaxed mb-6">
+                A month-long build container inside Edge Esmeralda - a popup village 
+                where 15+ core builders live, create, and ship together. Open doors 
+                to the broader village. Two flagship tracks.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
                 {[
