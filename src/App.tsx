@@ -97,6 +97,7 @@ const App = () => (
           <Route path="/store/product/:handle" element={<ProductDetail />} />
           <Route path="/sf" element={<SanFrancisco />} />
           <Route path="/docs" element={<VibeOSDocs />} />
+          <Route path="/backgrounds" element={<Backgrounds />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
