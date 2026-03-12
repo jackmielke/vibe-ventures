@@ -4,19 +4,39 @@ import { ArrowLeft } from "lucide-react";
 
 const Form = () => {
   return (
-    <div className="min-h-screen bg-gradient-hero">
-      <div className="fixed top-4 left-4 z-50">
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => window.location.href = '/'}
-          className="bg-card/80 backdrop-blur-sm border-primary/20 hover:bg-card/90"
-        >
-          <ArrowLeft size={16} className="mr-2" />
-          Back to Site
-        </Button>
+    <div className="relative min-h-screen bg-black text-white">
+      {/* Fixed Background - same as Home */}
+      <div className="fixed inset-0 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ filter: "brightness(0.9)" }}>
+            <source src="/videos/edge-bg.mp4" type="video/mp4" />
+        </video>
+        <div
+          className="absolute inset-0 bg-cover bg-center -z-10"
+          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(1) saturate(1.2)" }} />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
       </div>
-      <ApplicationForm />
+
+      {/* Content */}
+      <div className="relative z-10">
+        <div className="fixed top-4 left-4 z-50">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => window.location.href = '/'}
+            className="bg-white/5 backdrop-blur-md border-white/20 hover:bg-white/10 text-white"
+          >
+            <ArrowLeft size={16} className="mr-2" />
+            Back to Site
+          </Button>
+        </div>
+        <ApplicationForm />
+      </div>
     </div>
   );
 };

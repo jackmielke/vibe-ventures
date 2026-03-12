@@ -11,27 +11,24 @@ const Home = () => {
 
   return (
     <div className="relative min-h-screen bg-black text-white">
-      {/* Fixed Background - video on desktop, cloud image on mobile */}
+      {/* Fixed Background - moving clouds video */}
       <div className="fixed inset-0 z-0">
-        {!isMobile ?
         <video
           autoPlay
           loop
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "brightness(0.5)" }}>
-          
+          style={{ filter: "brightness(0.9)" }}>
             <source src="/videos/edge-bg.mp4" type="video/mp4" />
-          </video> :
-        null}
-        {/* Cloud image fallback (always rendered, behind video on desktop) */}
+        </video>
+        {/* Static fallback if video fails to load */}
         <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(0.75) saturate(1.2)" }} />
-        
+          className="absolute inset-0 bg-cover bg-center -z-10"
+          style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(1) saturate(1.2)" }} />
+
         {/* Gradient overlay for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
       </div>
 
       {/* Scrollable Content */}
@@ -57,15 +54,6 @@ const Home = () => {
             Vibe Code Residency
           </motion.h1>
           <motion.p
-            className="mt-4 text-2xl md:text-4xl lg:text-5xl font-light tracking-wide opacity-80"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 1 }}>
-            
-            at Edge Esmeralda
-          </motion.p>
-
-          <motion.p
             className="mt-8 text-lg md:text-xl text-white/70 max-w-2xl font-medium"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -80,7 +68,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 1 }}>
             
-            May 30th - June 27th · Healdsburg, California
+            May 30th - June 27th · Edge Esmeralda · Healdsburg, California
           </motion.p>
 
           <motion.div
@@ -135,7 +123,7 @@ const Home = () => {
               <a href="#os-builders" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
                 <Cpu className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
                 <h3 className="text-2xl font-black uppercase tracking-tight mb-2">OS Builders</h3>
-                <p className="text-white/50">Ship an AI-native company operating system in a month. Sponsored builders, real businesses.</p>
+                <p className="text-white/50">Ship an AI-native company operating system in a month. Real businesses, sponsored builders.</p>
                 <span className="inline-flex items-center gap-1 mt-4 text-white/60 group-hover:text-white text-sm font-bold uppercase tracking-wide transition-colors">
                   Learn more <ArrowRight className="w-4 h-4" />
                 </span>
@@ -161,13 +149,13 @@ const Home = () => {
 
         {/* What Is This Section */}
         <section className="py-24 px-6">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}>
-              
+
               <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-8">
                 What We're Building
               </h2>
@@ -184,7 +172,7 @@ const Home = () => {
                 map((pillar, i) =>
                 <motion.div
                   key={i}
-                  className="border border-white/10 bg-white/5 backdrop-blur-sm p-6"
+                  className="border border-white/10 bg-white/5 p-6"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -205,13 +193,13 @@ const Home = () => {
 
         {/* OS Builders Track */}
         <section id="os-builders" className="py-24 px-6 scroll-mt-8">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}>
-              
+
               <div className="flex items-center gap-3 mb-6">
                 <Cpu className="w-8 h-8" />
                 <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
@@ -224,11 +212,11 @@ const Home = () => {
                 VC Fund OS, Agency OS, Community Ops OS.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="border border-white/10 bg-white/5 backdrop-blur-sm p-6">
+                <div className="border border-white/10 bg-white/5 p-6">
                   <h3 className="text-lg font-bold uppercase mb-3">What you ship</h3>
                   <p className="text-white/60">A usable v1 of your company's AI-native operating system - dashboards, agents, workflows, automations - built with tools like Lovable, in a month.</p>
                 </div>
-                <div className="border border-white/10 bg-white/5 backdrop-blur-sm p-6">
+                <div className="border border-white/10 bg-white/5 p-6">
                   <h3 className="text-lg font-bold uppercase mb-3">What you leave with</h3>
                   <p className="text-white/60">A shipped product, a published case study, and a network of founders who've done the same transformation alongside you.</p>
                 </div>
@@ -242,13 +230,13 @@ const Home = () => {
 
         {/* Vibe Camp (Kids) */}
         <section id="vibe-camp" className="py-24 px-6 scroll-mt-8">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}>
-              
+
               <div className="flex items-center gap-3 mb-6">
                 <Sparkles className="w-8 h-8" />
                 <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
@@ -265,7 +253,7 @@ const Home = () => {
               <p className="text-lg text-white/50 leading-relaxed mb-8 italic">
                 Freedom is the starting point, not the reward.
               </p>
-              <div className="border border-white/10 bg-white/5 backdrop-blur-sm p-6">
+              <div className="border border-white/10 bg-white/5 p-6">
                 <h3 className="text-lg font-bold uppercase mb-3">The rhythm</h3>
                 <ul className="space-y-2 text-white/60">
                   <li>• 2x/week adult-kid crossover build sessions</li>
@@ -282,13 +270,13 @@ const Home = () => {
 
         {/* Monthly Rhythm */}
         <section className="py-24 px-6">
-          <div className="max-w-4xl mx-auto">
+          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}>
-              
+
               <div className="flex items-center gap-3 mb-6">
                 <Calendar className="w-8 h-8" />
                 <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
@@ -305,7 +293,7 @@ const Home = () => {
                 map((item, i) =>
                 <motion.div
                   key={i}
-                  className="border border-white/10 bg-white/5 backdrop-blur-sm p-5"
+                  className="border border-white/10 bg-white/5 p-5"
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
