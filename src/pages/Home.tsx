@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Cpu, Sparkles, Users, Calendar, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -8,6 +9,7 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   const isMobile = useIsMobile();
+  const [altBg, setAltBg] = useState(false);
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -18,9 +20,10 @@ const Home = () => {
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover"
+          key={altBg ? "slow-clouds" : "edge"}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
           style={{ filter: "brightness(0.9)" }}>
-            <source src="/videos/edge-bg.mp4" type="video/mp4" />
+            <source src={altBg ? "/videos/slow-clouds-bg.mp4" : "/videos/edge-bg.mp4"} type="video/mp4" />
         </video>
         {/* Static fallback if video fails to load */}
         <div
@@ -38,11 +41,12 @@ const Home = () => {
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
           <img
             src="/images/vibe-logo-smiley.png"
-            alt="Vibe Code Residency logo"
-            className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80"
+            alt="Vibe Code Residency logo — click to change background"
+            className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80 cursor-pointer hover:scale-110 transition-transform duration-300"
             loading="eager"
             decoding="sync"
-            fetchPriority="high" />
+            fetchPriority="high"
+            onClick={() => setAltBg(prev => !prev)} />
           
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
