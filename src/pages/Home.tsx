@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Cpu, Sparkles, Users, Calendar, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -9,21 +9,22 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   const isMobile = useIsMobile();
-  const [altBg, setAltBg] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
     <div className="relative min-h-screen bg-black text-white">
       {/* Fixed Background - moving clouds video */}
       <div className="fixed inset-0 z-0">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          key={altBg ? "slow-clouds" : "edge"}
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
           style={{ filter: "brightness(0.9)" }}>
-            <source src={altBg ? "/videos/slow-clouds-bg.mp4" : "/videos/edge-bg.mp4"} type="video/mp4" />
+            <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
         {/* Static fallback if video fails to load */}
         <div
@@ -46,7 +47,17 @@ const Home = () => {
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            onClick={() => setAltBg(prev => !prev)} />
+            onClick={() => {
+              if (videoRef.current) {
+                if (videoRef.current.paused) {
+                  videoRef.current.play();
+                  setPaused(false);
+                } else {
+                  videoRef.current.pause();
+                  setPaused(true);
+                }
+              }
+            }} />
           
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
