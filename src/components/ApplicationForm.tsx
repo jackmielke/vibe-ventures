@@ -15,8 +15,8 @@ const formSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
-  wantHouseAccommodation: z.boolean().optional(),
-  planningDevConnect: z.boolean().optional(),
+  housingSorted: z.boolean().optional(),
+  needHousing: z.boolean().optional(),
   anythingElse: z.string().optional()
 });
 type FormData = z.infer<typeof formSchema>;
