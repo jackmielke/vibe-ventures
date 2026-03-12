@@ -41,11 +41,12 @@ const Home = () => {
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
           <img
             src="/images/vibe-logo-smiley.png"
-            alt="Vibe Code Residency logo"
-            className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80"
+            alt="Vibe Code Residency logo — click to change background"
+            className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80 cursor-pointer hover:scale-110 transition-transform duration-300"
             loading="eager"
             decoding="sync"
-            fetchPriority="high" />
+            fetchPriority="high"
+            onClick={() => setAltBg(prev => !prev)} />
           
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
