@@ -366,8 +366,10 @@ export type Database = {
           full_name: string
           hotel_room: string | null
           housing_option: string | null
+          housing_sorted: boolean | null
           id: string
           media_release: boolean | null
+          need_housing: boolean | null
           payment_method: string | null
           planning_dev_connect: boolean | null
           residency_tier: string | null
@@ -392,8 +394,10 @@ export type Database = {
           full_name: string
           hotel_room?: string | null
           housing_option?: string | null
+          housing_sorted?: boolean | null
           id?: string
           media_release?: boolean | null
+          need_housing?: boolean | null
           payment_method?: string | null
           planning_dev_connect?: boolean | null
           residency_tier?: string | null
@@ -418,8 +422,10 @@ export type Database = {
           full_name?: string
           hotel_room?: string | null
           housing_option?: string | null
+          housing_sorted?: boolean | null
           id?: string
           media_release?: boolean | null
+          need_housing?: boolean | null
           payment_method?: string | null
           planning_dev_connect?: boolean | null
           residency_tier?: string | null
