@@ -66,8 +66,8 @@ export default function ApplicationForm() {
         email: sanitizeInput(data.email),
         excitedToBuild: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
-        wantHouseAccommodation: data.housingSorted || false,
-        planningDevConnect: data.needHousing || false,
+        housingSorted: data.housingSorted || false,
+        needHousing: data.needHousing || false,
         anythingElse: data.anythingElse ? sanitizeInput(data.anythingElse) : undefined
       };
 
@@ -97,10 +97,10 @@ export default function ApplicationForm() {
         email: sanitizedData.email,
         excited_to_build: sanitizedData.excitedToBuild,
         contribution: sanitizedData.contribution,
-        want_house_accommodation: sanitizedData.wantHouseAccommodation,
-        planning_dev_connect: sanitizedData.planningDevConnect,
+        housing_sorted: sanitizedData.housingSorted,
+        need_housing: sanitizedData.needHousing,
         anything_else: sanitizedData.anythingElse
-      });
+      } as any);
 
       if (error) {
         throw error;
