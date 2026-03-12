@@ -9,7 +9,8 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   const isMobile = useIsMobile();
-  const [altBg, setAltBg] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
     <div className="relative min-h-screen bg-black text-white">
