@@ -9,6 +9,7 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   const isMobile = useIsMobile();
+  const [altBg, setAltBg] = useState(false);
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -19,9 +20,10 @@ const Home = () => {
           loop
           muted
           playsInline
-          className="absolute inset-0 w-full h-full object-cover"
+          key={altBg ? "slow-clouds" : "edge"}
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
           style={{ filter: "brightness(0.9)" }}>
-            <source src="/videos/edge-bg.mp4" type="video/mp4" />
+            <source src={altBg ? "/videos/slow-clouds-bg.mp4" : "/videos/edge-bg.mp4"} type="video/mp4" />
         </video>
         {/* Static fallback if video fails to load */}
         <div
