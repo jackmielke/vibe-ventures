@@ -14,6 +14,126 @@ export type Database = {
   }
   public: {
     Tables: {
+      agent_chat_logs: {
+        Row: {
+          agent_id: string
+          agent_response: string
+          community_id: string
+          created_at: string | null
+          id: string
+          telegram_chat_id: number | null
+          telegram_user_id: number | null
+          telegram_username: string | null
+          tokens_used: number | null
+          user_message: string
+        }
+        Insert: {
+          agent_id: string
+          agent_response: string
+          community_id: string
+          created_at?: string | null
+          id?: string
+          telegram_chat_id?: number | null
+          telegram_user_id?: number | null
+          telegram_username?: string | null
+          tokens_used?: number | null
+          user_message: string
+        }
+        Update: {
+          agent_id?: string
+          agent_response?: string
+          community_id?: string
+          created_at?: string | null
+          id?: string
+          telegram_chat_id?: number | null
+          telegram_user_id?: number | null
+          telegram_username?: string | null
+          tokens_used?: number | null
+          user_message?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agent_chat_logs_agent_id_fkey"
+            columns: ["agent_id"]
+            isOneToOne: false
+            referencedRelation: "agents"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agent_chat_logs_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      agents: {
+        Row: {
+          avatar_url: string | null
+          community_id: string
+          created_at: string | null
+          created_by: string | null
+          id: string
+          is_active: boolean | null
+          max_tokens: number | null
+          model: string
+          name: string
+          skills: Json | null
+          system_prompt: string
+          telegram_enabled: boolean | null
+          temperature: number | null
+          updated_at: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          community_id: string
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          is_active?: boolean | null
+          max_tokens?: number | null
+          model?: string
+          name?: string
+          skills?: Json | null
+          system_prompt?: string
+          telegram_enabled?: boolean | null
+          temperature?: number | null
+          updated_at?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          community_id?: string
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          is_active?: boolean | null
+          max_tokens?: number | null
+          model?: string
+          name?: string
+          skills?: Json | null
+          system_prompt?: string
+          telegram_enabled?: boolean | null
+          temperature?: number | null
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "agents_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "agents_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_chat_sessions: {
         Row: {
           chat_type: string
@@ -826,6 +946,7 @@ export type Database = {
       community_members: {
         Row: {
           community_id: string
+          display_order: number | null
           group_name: string | null
           id: string
           joined_at: string
@@ -837,6 +958,7 @@ export type Database = {
         }
         Insert: {
           community_id: string
+          display_order?: number | null
           group_name?: string | null
           id?: string
           joined_at?: string
@@ -848,6 +970,7 @@ export type Database = {
         }
         Update: {
           community_id?: string
+          display_order?: number | null
           group_name?: string | null
           id?: string
           joined_at?: string

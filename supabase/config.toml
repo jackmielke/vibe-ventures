@@ -56,3 +56,6 @@ verify_jwt = false
 
 [functions.api-create-key]
 verify_jwt = true
+
+[functions.vibecoin-data]
+verify_jwt = false
