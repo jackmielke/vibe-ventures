@@ -47,7 +47,17 @@ const Home = () => {
             loading="eager"
             decoding="sync"
             fetchPriority="high"
-            onClick={() => setAltBg(prev => !prev)} />
+            onClick={() => {
+              if (videoRef.current) {
+                if (videoRef.current.paused) {
+                  videoRef.current.play();
+                  setPaused(false);
+                } else {
+                  videoRef.current.pause();
+                  setPaused(true);
+                }
+              }
+            }} />
           
           <motion.h1
             className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
