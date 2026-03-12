@@ -45,6 +45,7 @@ import Store from "./pages/Store";
 import ProductDetail from "./pages/ProductDetail";
 import SanFrancisco from "./pages/SanFrancisco";
 import VibeOSDocs from "./pages/VibeOSDocs";
+import Backgrounds from "./pages/Backgrounds";
 
 const queryClient = new QueryClient();
 
