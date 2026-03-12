@@ -40,8 +40,8 @@ export default function ApplicationForm() {
       email: "",
       excitedToBuild: "",
       contribution: "",
-      wantHouseAccommodation: undefined,
-      planningDevConnect: undefined,
+      housingSorted: undefined,
+      needHousing: undefined,
       anythingElse: ""
     }
   });
