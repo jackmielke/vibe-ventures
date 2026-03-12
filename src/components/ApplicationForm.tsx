@@ -193,7 +193,7 @@ export default function ApplicationForm() {
 
                 <FormField
                   control={form.control}
-                  name="wantHouseAccommodation"
+                  name="housingSorted"
                   render={({ field }) => (
                     <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-white/10 bg-white/5 p-4">
                       <FormControl>
@@ -205,10 +205,10 @@ export default function ApplicationForm() {
                       </FormControl>
                       <div className="space-y-1 leading-none">
                         <FormLabel className="text-white">
-                          I want to stay in the house (shared accommodation)
+                          I have housing sorted already
                         </FormLabel>
                         <p className="text-sm text-white/50">
-                          Check this if you prefer staying in our shared house rather than getting your own place
+                          Check this if you've already arranged your own accommodation
                         </p>
                       </div>
                     </FormItem>
@@ -217,7 +217,7 @@ export default function ApplicationForm() {
 
                 <FormField
                   control={form.control}
-                  name="planningDevConnect"
+                  name="needHousing"
                   render={({ field }) => (
                     <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-white/10 bg-white/5 p-4">
                       <FormControl>
@@ -229,10 +229,10 @@ export default function ApplicationForm() {
                       </FormControl>
                       <div className="space-y-1 leading-none">
                         <FormLabel className="text-white">
-                          I plan on going to DevConnect
+                          I need to find housing
                         </FormLabel>
                         <p className="text-sm text-white/50">
-                          Check this if you're planning to attend DevConnect
+                          Check this if you'd like help or suggestions for finding a place to stay
                         </p>
                       </div>
                     </FormItem>
