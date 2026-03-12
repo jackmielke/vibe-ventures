@@ -66,8 +66,8 @@ export default function ApplicationForm() {
         email: sanitizeInput(data.email),
         excitedToBuild: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
-        wantHouseAccommodation: data.housingSorted || false,
-        planningDevConnect: data.needHousing || false,
+        housingSorted: data.housingSorted || false,
+        needHousing: data.needHousing || false,
         anythingElse: data.anythingElse ? sanitizeInput(data.anythingElse) : undefined
       };
 
