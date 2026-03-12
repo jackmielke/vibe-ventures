@@ -17,14 +17,14 @@ const Home = () => {
       {/* Fixed Background - moving clouds video */}
       <div className="fixed inset-0 z-0">
         <video
+          ref={videoRef}
           autoPlay
           loop
           muted
           playsInline
-          key={altBg ? "slow-clouds" : "edge"}
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
           style={{ filter: "brightness(0.9)" }}>
-            <source src={altBg ? "/videos/slow-clouds-bg.mp4" : "/videos/edge-bg.mp4"} type="video/mp4" />
+            <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
         {/* Static fallback if video fails to load */}
         <div
