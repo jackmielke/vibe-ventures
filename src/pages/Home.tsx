@@ -9,7 +9,7 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   const isMobile = useIsMobile();
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
