@@ -18,7 +18,6 @@ const Home = () => {
       <div className="fixed inset-0 z-0">
         <video
           ref={videoRef}
-          autoPlay
           loop
           muted
           playsInline
