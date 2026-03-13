@@ -48,12 +48,12 @@ const Home = () => {
             fetchPriority="high"
             onClick={() => {
               if (videoRef.current) {
-                if (videoRef.current.paused) {
-                  videoRef.current.play();
-                  setPaused(false);
-                } else {
+                if (playing) {
                   videoRef.current.pause();
-                  setPaused(true);
+                  setPlaying(false);
+                } else {
+                  videoRef.current.play();
+                  setPlaying(true);
                 }
               }
             }} />
