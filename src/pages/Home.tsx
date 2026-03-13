@@ -73,7 +73,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 1 }}>
             
-            Arrive with a dream, leave with something real.
+            A month-long living lab for AI native builders, in community.
           </motion.p>
 
           <motion.p
