@@ -9,7 +9,7 @@ const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
 const Home = () => {
   const isMobile = useIsMobile();
-  const [paused, setPaused] = useState(false);
+  const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   return (
@@ -18,7 +18,6 @@ const Home = () => {
       <div className="fixed inset-0 z-0">
         <video
           ref={videoRef}
-          autoPlay
           loop
           muted
           playsInline
@@ -49,12 +48,12 @@ const Home = () => {
             fetchPriority="high"
             onClick={() => {
               if (videoRef.current) {
-                if (videoRef.current.paused) {
-                  videoRef.current.play();
-                  setPaused(false);
-                } else {
+                if (playing) {
                   videoRef.current.pause();
-                  setPaused(true);
+                  setPlaying(false);
+                } else {
+                  videoRef.current.play();
+                  setPlaying(true);
                 }
               }
             }} />
@@ -74,7 +73,7 @@ const Home = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 1 }}>
             
-            Arrive with a dream, leave with something real.
+            A month-long living lab for AI native builders, in community.
           </motion.p>
 
           <motion.p
