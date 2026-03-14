@@ -47,82 +47,122 @@ const Home = () => {
       <div className="relative z-10">
 
         {/* Hero Section */}
-        <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-          <img
-            src="/images/vibe-logo-smiley.png"
-            alt="Vibe Code Residency logo — click to change background"
-            className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80 cursor-pointer hover:scale-110 transition-transform duration-300"
-            loading="eager"
-            decoding="sync"
-            fetchPriority="high"
-            onClick={() => {
-              if (videoRef.current) {
-                if (playing) {
-                  videoRef.current.pause();
-                  setPlaying(false);
-                } else {
-                  videoRef.current.play();
-                  setPlaying(true);
-                }
-              }
-            }} />
+        <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center relative overflow-hidden">
           
-          <motion.h1
-            className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
-            style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.4)" }}
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}>
-            
-            Vibe Code Residency
-          </motion.h1>
-          <motion.p
-            className="mt-8 text-lg md:text-xl text-white/70 max-w-2xl font-medium"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1 }}>
-            
-            A month-long living lab for AI native builders, in community.
-          </motion.p>
+          {/* Photo layout layer */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={photoLayout}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <HeroPhotoLayout mode={photoLayout} />
+            </motion.div>
+          </AnimatePresence>
 
-          <motion.p
-            className="mt-3 text-base md:text-lg text-white/50 font-medium tracking-widest uppercase"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 1 }}>
+          {/* Content - above photos */}
+          <div className="relative z-10">
+            <img
+              src="/images/vibe-logo-smiley.png"
+              alt="Vibe Code Residency logo — click to animate background"
+              className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80 cursor-pointer hover:scale-110 transition-transform duration-300 mx-auto"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+              onClick={() => {
+                if (videoRef.current) {
+                  if (playing) {
+                    videoRef.current.pause();
+                    setPlaying(false);
+                  } else {
+                    videoRef.current.play();
+                    setPlaying(true);
+                  }
+                }
+              }} />
             
-            May 30th - June 27th · Edge Esmeralda · Healdsburg, California
-          </motion.p>
+            <motion.h1
+              className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-[0.85]"
+              style={{ textShadow: "4px 4px 0px rgba(0,0,0,0.4)" }}
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}>
+              Vibe Code Residency
+            </motion.h1>
 
-          <motion.div
-            className="mt-10 flex flex-wrap gap-4 justify-center"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.1, duration: 1 }}>
-            
-            <Link
-              to="/form"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">
-              
-              Apply to Join
-              <ArrowRight className="w-5 h-5" />
-            </Link>
-            <a
-              href={TELEGRAM_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
-              
-              Join Community
-            </a>
-          </motion.div>
+            {/* Frosted glass pill — subtext */}
+            <motion.div
+              className="mt-8 inline-block"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 1 }}>
+              <p className="text-lg md:text-xl text-white font-medium px-6 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg shadow-black/10">
+                A month-long living lab for AI native builders, in community.
+              </p>
+            </motion.div>
+
+            {/* Frosted glass pill — date & location */}
+            <motion.div
+              className="mt-4 inline-block"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.8, duration: 1 }}>
+              <p className="text-sm md:text-base text-white/90 font-medium tracking-widest uppercase px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
+                May 30th – June 27th · Edge Esmeralda · Healdsburg, California
+              </p>
+            </motion.div>
+
+            <motion.div
+              className="mt-10 flex flex-wrap gap-4 justify-center"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1, duration: 1 }}>
+              <Link
+                to="/form"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">
+                Apply to Join
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+              <a
+                href={TELEGRAM_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
+                Join Community
+              </a>
+            </motion.div>
+
+            {/* Layout toggle buttons */}
+            <motion.div
+              className="mt-8 flex gap-2 justify-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.5, duration: 1 }}>
+              {layoutOptions.map(({ mode, icon: Icon, label }) => (
+                <button
+                  key={mode}
+                  onClick={() => setPhotoLayout(mode)}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all ${
+                    photoLayout === mode
+                      ? "bg-white/25 backdrop-blur-md text-white border border-white/30"
+                      : "bg-white/5 backdrop-blur-sm text-white/50 border border-white/10 hover:bg-white/15 hover:text-white/80"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {label}
+                </button>
+              ))}
+            </motion.div>
+          </div>
 
           {/* Scroll indicator */}
           <motion.div
-            className="absolute bottom-10 left-1/2 -translate-x-1/2"
+            className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 2 }}>
-            
             <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
               <div className="w-1.5 h-3 bg-white/60 rounded-full" />
             </div>
