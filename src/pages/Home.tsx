@@ -395,6 +395,11 @@ const Home = () => {
           </motion.div>
         </section>
 
+        {/* Sliding Photo Gallery — bottom */}
+        <section className="relative z-10 py-8">
+          <VibeGallery />
+        </section>
+
         {/* Footer */}
         <footer className="py-12 px-6 border-t border-white/10">
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
