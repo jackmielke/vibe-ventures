@@ -106,31 +106,268 @@ function CinematicFrame({ images }: { images: string[] }) {
   );
 }
 
+// ─── HOVER EFFECT TYPES ─────────────────────────────────────────────
+type HoverEffect = "code" | "glitch" | "scale" | "tilt";
+const hoverEffects: HoverEffect[] = ["code", "glitch", "scale", "tilt"];
+
+// Captions for photos (fallbacks when DB doesn't have them)
+const defaultCaptions = [
+  "const vibes = await createCommunity();",
+  "// building the future, together",
+  "npx create-vibe-app --mode=irl",
+  "git commit -m 'shipped from paradise'",
+  "import { magic } from '@vibe/residency';",
+  "sudo apt-get install good-vibes",
+  "while(alive) { build(); connect(); }",
+  "export default function Dream() { }",
+];
+
+// ─── CODE REVEAL POLAROID ───────────────────────────────────────────
+function CodeRevealPolaroid({ img, caption }: { img: string; caption: string }) {
+  const [hovered, setHovered] = useState(false);
+  const [typedText, setTypedText] = useState("");
+
+  useEffect(() => {
+    if (!hovered) { setTypedText(""); return; }
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i <= caption.length) { setTypedText(caption.slice(0, i)); i++; }
+      else clearInterval(interval);
+    }, 40);
+    return () => clearInterval(interval);
+  }, [hovered, caption]);
+
+  return (
+    <div
+      className="relative w-32 md:w-44 h-24 md:h-32 cursor-pointer"
+      style={{ perspective: "600px" }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <motion.div
+        className="relative w-full h-full"
+        style={{ transformStyle: "preserve-3d" }}
+        animate={{ rotateY: hovered ? 180 : 0 }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+      >
+        {/* Front */}
+        <div className="absolute inset-0 backface-hidden">
+          <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
+        </div>
+        {/* Back - terminal */}
+        <div
+          className="absolute inset-0 backface-hidden bg-black flex flex-col justify-center p-3"
+          style={{ transform: "rotateY(180deg)" }}
+        >
+          <div className="flex gap-1.5 mb-2">
+            <span className="w-2 h-2 rounded-full bg-red-500" />
+            <span className="w-2 h-2 rounded-full bg-yellow-500" />
+            <span className="w-2 h-2 rounded-full bg-green-500" />
+          </div>
+          <p className="font-mono text-[10px] md:text-xs text-green-400 leading-relaxed break-all">
+            <span className="text-green-600">$</span> {typedText}
+            <span className="animate-pulse">▊</span>
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+// ─── GLITCH POLAROID ────────────────────────────────────────────────
+function GlitchPolaroid({ img, caption }: { img: string; caption: string }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      className="relative w-32 md:w-44 h-24 md:h-32 cursor-pointer overflow-hidden"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <img
+        src={img}
+        alt=""
+        className="w-full h-full object-cover transition-all duration-300"
+        loading="lazy"
+        style={hovered ? {
+          filter: "hue-rotate(90deg) saturate(2) contrast(1.5)",
+          clipPath: "inset(0)",
+        } : {}}
+      />
+      {/* Glitch lines */}
+      {hovered && (
+        <>
+          <div className="absolute inset-0 mix-blend-screen opacity-60" style={{
+            background: "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,255,128,0.1) 2px, rgba(0,255,128,0.1) 4px)"
+          }} />
+          <motion.div
+            className="absolute left-0 right-0 h-1 bg-cyan-400/40"
+            animate={{ top: ["0%", "100%", "0%"] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+          />
+        </>
+      )}
+      {/* Caption */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 bg-black/80 px-2 py-1.5"
+        initial={{ y: "100%" }}
+        animate={{ y: hovered ? 0 : "100%" }}
+        transition={{ duration: 0.25 }}
+      >
+        <p className="font-mono text-[9px] md:text-[10px] text-cyan-300 truncate">{caption}</p>
+      </motion.div>
+    </div>
+  );
+}
+
+// ─── SCALE + SPOTLIGHT POLAROID ─────────────────────────────────────
+function ScalePolaroid({
+  img,
+  caption,
+  onHover,
+  dimmed,
+}: { img: string; caption: string; onHover: (h: boolean) => void; dimmed: boolean }) {
+  const [hovered, setHovered] = useState(false);
+  const [typedCaption, setTypedCaption] = useState("");
+
+  useEffect(() => {
+    if (!hovered) { setTypedCaption(""); return; }
+    let i = 0;
+    const interval = setInterval(() => {
+      if (i <= caption.length) { setTypedCaption(caption.slice(0, i)); i++; }
+      else clearInterval(interval);
+    }, 50);
+    return () => clearInterval(interval);
+  }, [hovered, caption]);
+
+  return (
+    <motion.div
+      className="relative cursor-pointer"
+      animate={{
+        scale: hovered ? 1.5 : 1,
+        zIndex: hovered ? 50 : 0,
+        opacity: dimmed && !hovered ? 0.25 : 1,
+      }}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      onMouseEnter={() => { setHovered(true); onHover(true); }}
+      onMouseLeave={() => { setHovered(false); onHover(false); }}
+    >
+      <div className="w-32 md:w-44 h-24 md:h-32 overflow-hidden">
+        <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
+      </div>
+      {hovered && (
+        <motion.p
+          className="absolute -bottom-5 left-0 right-0 text-center text-[9px] md:text-[10px] text-white/90 font-light italic"
+          initial={{ opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          {typedCaption}<span className="animate-pulse">|</span>
+        </motion.p>
+      )}
+    </motion.div>
+  );
+}
+
+// ─── 3D TILT POLAROID ───────────────────────────────────────────────
+function TiltPolaroid({ img, caption }: { img: string; caption: string }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [hovered, setHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 20;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * -20;
+    setTilt({ x: y, y: x });
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      className="relative cursor-pointer"
+      style={{ perspective: "500px" }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => { setHovered(false); setTilt({ x: 0, y: 0 }); }}
+      onMouseMove={handleMouseMove}
+    >
+      <motion.div
+        className="w-32 md:w-44 h-24 md:h-32 overflow-hidden"
+        animate={{
+          rotateX: tilt.x,
+          rotateY: tilt.y,
+          boxShadow: hovered
+            ? "0 0 20px rgba(255,255,255,0.25), 0 8px 32px rgba(0,0,0,0.4)"
+            : "0 4px 12px rgba(0,0,0,0.3)",
+        }}
+        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+      >
+        <img src={img} alt="" className="w-full h-full object-cover" loading="lazy" />
+      </motion.div>
+      {hovered && (
+        <motion.p
+          className="absolute -bottom-6 left-1 right-1 text-[9px] md:text-[10px] text-white/80 italic text-center"
+          style={{ fontFamily: "'Caveat', cursive" }}
+          initial={{ opacity: 0, y: -3 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15 }}
+        >
+          {caption}
+        </motion.p>
+      )}
+    </div>
+  );
+}
+
 // ─── FLOATING POLAROIDS ─────────────────────────────────────────────
-// Photos scattered at angles, floating gently
+// Photos scattered at angles, floating gently — each with a unique hover effect
 function FloatingPolaroids({ images }: { images: string[] }) {
-  const positions = useMemo(() => {
-    const placements = [
-      { top: "5%", left: "3%", rotate: -12, scale: 0.9 },
-      { top: "8%", right: "5%", rotate: 8, scale: 0.85 },
-      { top: "55%", left: "2%", rotate: 6, scale: 0.8 },
-      { top: "60%", right: "3%", rotate: -9, scale: 0.85 },
-      { top: "25%", left: "8%", rotate: -4, scale: 0.75 },
-      { top: "30%", right: "7%", rotate: 15, scale: 0.7 },
-      { top: "75%", left: "10%", rotate: 10, scale: 0.75 },
-      { top: "70%", right: "8%", rotate: -6, scale: 0.8 },
-    ];
-    return placements;
-  }, []);
+  const [anySpotlight, setAnySpotlight] = useState(false);
+
+  const positions = useMemo(() => [
+    { top: "5%", left: "3%", rotate: -12, scale: 0.9 },
+    { top: "8%", right: "5%", rotate: 8, scale: 0.85 },
+    { top: "55%", left: "2%", rotate: 6, scale: 0.8 },
+    { top: "60%", right: "3%", rotate: -9, scale: 0.85 },
+    { top: "25%", left: "8%", rotate: -4, scale: 0.75 },
+    { top: "30%", right: "7%", rotate: 15, scale: 0.7 },
+    { top: "75%", left: "10%", rotate: 10, scale: 0.75 },
+    { top: "70%", right: "8%", rotate: -6, scale: 0.8 },
+  ], []);
+
+  const renderPolaroidContent = (img: string, i: number, effect: HoverEffect) => {
+    const caption = defaultCaptions[i % defaultCaptions.length];
+    switch (effect) {
+      case "code":
+        return <CodeRevealPolaroid img={img} caption={caption} />;
+      case "glitch":
+        return <GlitchPolaroid img={img} caption={caption} />;
+      case "scale":
+        return (
+          <ScalePolaroid
+            img={img}
+            caption={caption}
+            onHover={setAnySpotlight}
+            dimmed={anySpotlight}
+          />
+        );
+      case "tilt":
+        return <TiltPolaroid img={img} caption={caption} />;
+    }
+  };
 
   return (
     <>
+      <style>{`
+        .backface-hidden { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+      `}</style>
       {images.slice(0, positions.length).map((img, i) => {
         const pos = positions[i];
+        const effect = hoverEffects[i % hoverEffects.length];
         return (
           <motion.div
             key={i}
-            className="absolute z-0 pointer-events-none"
+            className="absolute z-10"
             style={{
               top: pos.top,
               left: (pos as any).left,
@@ -138,7 +375,7 @@ function FloatingPolaroids({ images }: { images: string[] }) {
             }}
             initial={{ opacity: 0, scale: 0.6, rotate: pos.rotate }}
             animate={{
-              opacity: 0.55,
+              opacity: 0.75,
               scale: pos.scale,
               rotate: pos.rotate,
               y: [0, -8, 0, 6, 0],
@@ -153,13 +390,8 @@ function FloatingPolaroids({ images }: { images: string[] }) {
               },
             }}
           >
-            <div className="bg-white p-2 shadow-2xl shadow-black/40 rotate-0">
-              <img
-                src={img}
-                alt=""
-                className="w-32 md:w-44 h-24 md:h-32 object-cover"
-                loading="lazy"
-              />
+            <div className="bg-white p-2 shadow-2xl shadow-black/40">
+              {renderPolaroidContent(img, i, effect)}
             </div>
           </motion.div>
         );
