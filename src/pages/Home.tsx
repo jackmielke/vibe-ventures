@@ -5,6 +5,9 @@ import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { HeroPhotoLayout, type PhotoLayoutMode } from "@/components/HeroPhotoLayouts";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { DayInLifeTimeline } from "@/components/DayInLifeTimeline";
+import { DayInLifeFilmStrip } from "@/components/DayInLifeFilmStrip";
+import { DayInLifeStoryCards } from "@/components/DayInLifeStoryCards";
 
 const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
