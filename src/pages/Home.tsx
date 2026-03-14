@@ -12,6 +12,14 @@ const Home = () => {
   const isMobile = useIsMobile();
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [photoLayout, setPhotoLayout] = useState<PhotoLayoutMode>("cinematic");
+
+  const layoutOptions: { mode: PhotoLayoutMode; icon: typeof Film; label: string }[] = [
+    { mode: "cinematic", icon: Film, label: "Cinematic" },
+    { mode: "polaroids", icon: Image, label: "Polaroids" },
+    { mode: "columns", icon: Columns, label: "Columns" },
+    { mode: "mosaic", icon: LayoutGrid, label: "Mosaic" },
+  ];
 
   return (
     <div className="relative min-h-screen bg-black text-white">
