@@ -1,8 +1,9 @@
 import { useState, useRef } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Cpu, Sparkles, Users, Calendar, Zap } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, Cpu, Sparkles, Users, Calendar, Zap, Film, Image, Columns, LayoutGrid } from "lucide-react";
 import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
+import { HeroPhotoLayout, type PhotoLayoutMode } from "@/components/HeroPhotoLayouts";
 import { useIsMobile } from "@/hooks/use-mobile";
 
 const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
