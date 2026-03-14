@@ -5,6 +5,9 @@ import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { HeroPhotoLayout, type PhotoLayoutMode } from "@/components/HeroPhotoLayouts";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { DayInLifeTimeline } from "@/components/DayInLifeTimeline";
+import { DayInLifeFilmStrip } from "@/components/DayInLifeFilmStrip";
+import { DayInLifeStoryCards } from "@/components/DayInLifeStoryCards";
 
 const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
@@ -242,124 +245,14 @@ const Home = () => {
         </section>
 
 
-        {/* OS Builders Track */}
+        {/* Day in the Life — Vertical Timeline */}
+        <DayInLifeTimeline />
 
-        {/* OS Builders Track */}
-        <section id="os-builders" className="py-24 px-6 scroll-mt-8">
-          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}>
+        {/* Day in the Life — Horizontal Film Strip */}
+        <DayInLifeFilmStrip />
 
-              <div className="flex items-center gap-3 mb-6">
-                <Cpu className="w-8 h-8" />
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
-                  OS Builders
-                </h2>
-              </div>
-              <p className="text-xl text-white/70 leading-relaxed mb-8">
-                15+ builders, sponsored by their companies, each shipping an AI-native 
-                "company OS" on top of an already-profitable business. Think: Catering OS, 
-                VC Fund OS, Agency OS, Community Ops OS.
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="border border-white/10 bg-white/5 p-6">
-                  <h3 className="text-lg font-bold uppercase mb-3">What you ship</h3>
-                  <p className="text-white/60">A usable v1 of your company's AI-native operating system - dashboards, agents, workflows, automations - built with tools like Lovable, in a month.</p>
-                </div>
-                <div className="border border-white/10 bg-white/5 p-6">
-                  <h3 className="text-lg font-bold uppercase mb-3">What you leave with</h3>
-                  <p className="text-white/60">A shipped product, a published case study, and a network of founders who've done the same transformation alongside you.</p>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-
-        {/* Vibe Camp (Kids) */}
-
-        {/* Vibe Camp (Kids) */}
-        <section id="vibe-camp" className="py-24 px-6 scroll-mt-8">
-          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}>
-
-              <div className="flex items-center gap-3 mb-6">
-                <Sparkles className="w-8 h-8" />
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
-                  Vibe Camp
-                </h2>
-              </div>
-              <p className="text-2xl md:text-3xl text-white font-bold leading-tight mb-4">
-                This isn't school.
-              </p>
-              <p className="text-xl text-white/70 leading-relaxed mb-4">
-                We take children and their creativity seriously. Together we create 
-                completely new types of apps, games, and worlds.
-              </p>
-              <p className="text-lg text-white/50 leading-relaxed mb-8 italic">
-                Freedom is the starting point, not the reward.
-              </p>
-              <div className="border border-white/10 bg-white/5 p-6">
-                <h3 className="text-lg font-bold uppercase mb-3">The rhythm</h3>
-                <ul className="space-y-2 text-white/60">
-                  <li>• 2x/week adult-kid crossover build sessions</li>
-                  <li>• Studios: Build, Art + Story, Nature + Wonder, Game + Logic, Vibe Coding</li>
-                  <li>• A simple arc that produces a demo day</li>
-                </ul>
-              </div>
-            </motion.div>
-          </div>
-        </section>
-
-
-        {/* Monthly Rhythm */}
-
-        {/* Monthly Rhythm */}
-        <section className="py-24 px-6">
-          <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}>
-
-              <div className="flex items-center gap-3 mb-6">
-                <Calendar className="w-8 h-8" />
-                <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight">
-                  The Month
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                { title: "Weekly Guest Workshops", desc: "Practitioners running hands-on sessions" },
-                { title: "2x/week OS Build Sessions", desc: "Bring real businesses, build together" },
-                { title: "2x/week Vibe Camp Crossover", desc: "Adult-kid collaborative creation" },
-                { title: "Weekly Edge Theme Sync", desc: "Our cadence syncs with Esmeralda's arc" },
-                { title: "End-of-Month Buildathon", desc: "Ship it. Demo day. Celebrate." }].
-                map((item, i) =>
-                <motion.div
-                  key={i}
-                  className="border border-white/10 bg-white/5 p-5"
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}>
-                  
-                    <h3 className="font-bold uppercase text-sm tracking-wide mb-1">{item.title}</h3>
-                    <p className="text-white/50 text-sm">{item.desc}</p>
-                  </motion.div>
-                )}
-              </div>
-            </motion.div>
-          </div>
-        </section>
+        {/* Day in the Life — Full-Bleed Story Cards */}
+        <DayInLifeStoryCards />
 
 
         {/* Apply CTA */}
