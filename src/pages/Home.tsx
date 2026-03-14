@@ -12,12 +12,10 @@ const Home = () => {
   const isMobile = useIsMobile();
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [photoLayout, setPhotoLayout] = useState<PhotoLayoutMode>("cinematic");
+  const [photoLayout, setPhotoLayout] = useState<PhotoLayoutMode>("polaroids");
 
   const layoutOptions: { mode: PhotoLayoutMode; icon: typeof Film; label: string }[] = [
-    { mode: "cinematic", icon: Film, label: "Cinematic" },
     { mode: "polaroids", icon: Image, label: "Polaroids" },
-    { mode: "columns", icon: Columns, label: "Columns" },
     { mode: "mosaic", icon: LayoutGrid, label: "Mosaic" },
   ];
 
@@ -93,27 +91,24 @@ const Home = () => {
               Vibe Code Residency
             </motion.h1>
 
-            {/* Frosted glass pill — subtext */}
-            <motion.div
-              className="mt-8 inline-block"
+            {/* Stacked subtext — clean, bold, no pills */}
+            <motion.p
+              className="mt-8 text-xl md:text-2xl text-white font-semibold leading-relaxed max-w-2xl mx-auto"
+              style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.6)" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 1 }}>
-              <p className="text-lg md:text-xl text-white font-medium px-6 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-lg shadow-black/10">
-                A month-long living lab for AI native builders, in community.
-              </p>
-            </motion.div>
+              A month-long living lab for AI native builders, in community.
+            </motion.p>
 
-            {/* Frosted glass pill — date & location */}
-            <motion.div
-              className="mt-4 inline-block"
+            <motion.p
+              className="mt-3 text-sm md:text-base text-white/80 font-bold tracking-[0.2em] uppercase"
+              style={{ textShadow: "1px 1px 6px rgba(0,0,0,0.7)" }}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 1 }}>
-              <p className="text-sm md:text-base text-white/90 font-medium tracking-widest uppercase px-5 py-2.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15">
-                May 30th – June 27th · Edge Esmeralda · Healdsburg, California
-              </p>
-            </motion.div>
+              May 30 – June 27 · Edge Esmeralda · Healdsburg, CA
+            </motion.p>
 
             <motion.div
               className="mt-10 flex flex-wrap gap-4 justify-center"
@@ -167,11 +162,6 @@ const Home = () => {
               <div className="w-1.5 h-3 bg-white/60 rounded-full" />
             </div>
           </motion.div>
-        </section>
-
-        {/* Sliding Photo Gallery - right under hero */}
-        <section className="-mt-16 relative z-10">
-          <VibeGallery />
         </section>
 
         {/* Track Quick Links */}
@@ -403,6 +393,11 @@ const Home = () => {
               </Link>
             </div>
           </motion.div>
+        </section>
+
+        {/* Sliding Photo Gallery — bottom */}
+        <section className="relative z-10 py-8">
+          <VibeGallery />
         </section>
 
         {/* Footer */}
