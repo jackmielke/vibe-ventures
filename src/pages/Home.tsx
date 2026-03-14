@@ -164,11 +164,6 @@ const Home = () => {
           </motion.div>
         </section>
 
-        {/* Sliding Photo Gallery - right under hero */}
-        <section className="-mt-16 relative z-10">
-          <VibeGallery />
-        </section>
-
         {/* Track Quick Links */}
         <section className="py-16 px-6">
           <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
