@@ -17,10 +17,10 @@ const Home = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [photoLayout, setPhotoLayout] = useState<PhotoLayoutMode>("polaroids");
 
-  const layoutOptions: { mode: PhotoLayoutMode; icon: typeof Film; label: string }[] = [
-    { mode: "polaroids", icon: Image, label: "Polaroids" },
-    { mode: "mosaic", icon: LayoutGrid, label: "Mosaic" },
-  ];
+  const layoutOptions: {mode: PhotoLayoutMode;icon: typeof Film;label: string;}[] = [
+  { mode: "polaroids", icon: Image, label: "Polaroids" },
+  { mode: "mosaic", icon: LayoutGrid, label: "Mosaic" }];
+
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -58,8 +58,8 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+              transition={{ duration: 0.8 }}>
+              
               <HeroPhotoLayout mode={photoLayout} />
             </motion.div>
           </AnimatePresence>
@@ -101,7 +101,7 @@ const Home = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 1 }}>
-              A month-long living lab for AI native builders, in community.
+              A month-long living lab for AI-native builders, in community.
             </motion.p>
 
             <motion.p
@@ -139,20 +139,20 @@ const Home = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5, duration: 1 }}>
-              {layoutOptions.map(({ mode, icon: Icon, label }) => (
-                <button
-                  key={mode}
-                  onClick={() => setPhotoLayout(mode)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all ${
-                    photoLayout === mode
-                      ? "bg-white/25 backdrop-blur-md text-white border border-white/30"
-                      : "bg-white/5 backdrop-blur-sm text-white/50 border border-white/10 hover:bg-white/15 hover:text-white/80"
-                  }`}
-                >
+              {layoutOptions.map(({ mode, icon: Icon, label }) =>
+              <button
+                key={mode}
+                onClick={() => setPhotoLayout(mode)}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all ${
+                photoLayout === mode ?
+                "bg-white/25 backdrop-blur-md text-white border border-white/30" :
+                "bg-white/5 backdrop-blur-sm text-white/50 border border-white/10 hover:bg-white/15 hover:text-white/80"}`
+                }>
+                
                   <Icon className="w-3.5 h-3.5" />
                   {label}
                 </button>
-              ))}
+              )}
             </motion.div>
           </div>
 
