@@ -49,13 +49,7 @@ function CinematicFrame({ images }: { images: string[] }) {
   return (
     <>
       <div className="absolute top-0 left-0 right-0 h-44 md:h-56 overflow-hidden z-0 opacity-70">
-        <div
-          className="flex gap-3 h-full"
-          style={{
-            animation: `cinematic-scroll-left ${durTop}s linear infinite`,
-            width: "max-content",
-          }}
-        >
+        <div className="flex gap-3 h-full" style={{ animation: `cinematic-scroll-left ${durTop}s linear infinite`, width: "max-content" }}>
           {[...top, ...top].map((img, i) => (
             <img key={i} src={img} alt="" className="h-full w-auto object-cover rounded-b-lg" loading="lazy" />
           ))}
@@ -63,13 +57,7 @@ function CinematicFrame({ images }: { images: string[] }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-44 md:h-56 overflow-hidden z-0 opacity-70">
-        <div
-          className="flex gap-3 h-full"
-          style={{
-            animation: `cinematic-scroll-right ${durBottom}s linear infinite`,
-            width: "max-content",
-          }}
-        >
+        <div className="flex gap-3 h-full" style={{ animation: `cinematic-scroll-right ${durBottom}s linear infinite`, width: "max-content" }}>
           {[...bottom, ...bottom].map((img, i) => (
             <img key={i} src={img} alt="" className="h-full w-auto object-cover rounded-t-lg" loading="lazy" />
           ))}
@@ -127,298 +115,260 @@ function ClickOverlay({ children, onClose }: { children: React.ReactNode; onClos
   );
 }
 
-// ─── MATRIX RAIN TAKEOVER (Code Reveal click) ───────────────────────
+// ─── SVG GLASS FILTER ───────────────────────────────────────────────
+function LiquidGlassFilter() {
+  return (
+    <svg style={{ position: "absolute", width: 0, height: 0 }}>
+      <defs>
+        <filter id="hero-glass-distortion" x="0%" y="0%" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.015 0.02" numOctaves="2" seed="5" result="turbulence" />
+          <feGaussianBlur in="turbulence" stdDeviation="4" result="softMap" />
+          <feSpecularLighting in="softMap" surfaceScale="4" specularConstant="0.8" specularExponent="80" lightingColor="white" result="specLight">
+            <fePointLight x="-150" y="-150" z="250" />
+          </feSpecularLighting>
+          <feComposite in="specLight" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="litImage" />
+          <feDisplacementMap in="SourceGraphic" in2="softMap" scale="30" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+  );
+}
+
+// ─── LIQUID GLASS LIGHTBOX (Code click) ─────────────────────────────
 function MatrixTakeover({ img, onClose }: { img: string; onClose: () => void }) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [showPhoto, setShowPhoto] = useState(false);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    const chars = "VibeCode01アイウエオカキクケコ{}[]();=>".split("");
-    const fontSize = 14;
-    const columns = Math.floor(canvas.width / fontSize);
-    const drops = Array(columns).fill(1);
-
-    let frame = 0;
-    const interval = setInterval(() => {
-      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#0f0";
-      ctx.font = `${fontSize}px monospace`;
-
-      for (let i = 0; i < drops.length; i++) {
-        const text = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillStyle = `hsl(${120 + Math.random() * 40}, 100%, ${50 + Math.random() * 30}%)`;
-        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      }
-      frame++;
-      if (frame > 40) setShowPhoto(true);
-    }, 33);
-
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <ClickOverlay onClose={onClose}>
-      <canvas ref={canvasRef} className="absolute inset-0" />
-      <AnimatePresence>
-        {showPhoto && (
-          <motion.div
-            className="relative z-10 max-w-[80vw] max-h-[80vh]"
-            initial={{ scale: 0, opacity: 0, rotateZ: -10 }}
-            animate={{ scale: 1, opacity: 1, rotateZ: 0 }}
-            transition={{ type: "spring", damping: 20, stiffness: 200 }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-white p-3 shadow-2xl shadow-green-500/30">
-              <img src={img} alt="" className="max-w-[75vw] max-h-[70vh] object-contain" />
-              <p className="font-mono text-xs text-green-500 mt-2 text-center animate-pulse">
-                {'>'} file decoded successfully_
-              </p>
+      <LiquidGlassFilter />
+      <motion.div
+        className="absolute inset-0"
+        style={{ backdropFilter: "blur(40px) saturate(1.8)", WebkitBackdropFilter: "blur(40px) saturate(1.8)" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      />
+      <div className="absolute inset-0 bg-black/30" />
+      <motion.div
+        className="relative z-10"
+        initial={{ scale: 0.7, opacity: 0, y: 40 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        transition={{ type: "spring", damping: 22, stiffness: 180, delay: 0.1 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="relative rounded-3xl overflow-hidden" style={{ width: "min(85vw, 560px)" }}>
+          <div className="absolute inset-0 z-0 rounded-3xl overflow-hidden"
+            style={{ backdropFilter: "blur(3px)", filter: "url(#hero-glass-distortion)", isolation: "isolate" }} />
+          <div className="absolute inset-0 z-10 rounded-3xl" style={{ background: "rgba(255,255,255,0.18)" }} />
+          <div className="absolute inset-0 z-20 rounded-3xl overflow-hidden"
+            style={{ boxShadow: "inset 2px 2px 1px 0 rgba(255,255,255,0.5), inset -1px -1px 1px 1px rgba(255,255,255,0.4), 0 8px 32px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1)" }} />
+          <div className="relative z-30 p-4">
+            <div className="rounded-2xl overflow-hidden shadow-lg">
+              <img src={img} alt="" className="w-full aspect-[4/3] object-cover" />
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <div className="mt-3 flex items-center justify-between px-1">
+              <p className="text-white/90 text-sm font-medium tracking-wide">Vibe Residency</p>
+              <div className="flex gap-1.5">
+                <div className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                  <span className="text-white/80 text-xs">♡</span>
+                </div>
+                <div className="w-7 h-7 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center">
+                  <span className="text-white/80 text-xs">↗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
     </ClickOverlay>
   );
 }
 
-// ─── SHATTER TAKEOVER (Glitch click) ────────────────────────────────
+// ─── LIQUID GLASS SHATTER (Glitch click) ────────────────────────────
 function ShatterTakeover({ img, onClose }: { img: string; onClose: () => void }) {
-  const [phase, setPhase] = useState<"explode" | "reassemble">("explode");
   const fragments = useMemo(() => {
     const frags: { x: number; y: number; w: number; h: number; dx: number; dy: number; rot: number }[] = [];
-    const cols = 5, rows = 4;
+    const cols = 4, rows = 3;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         frags.push({
-          x: (c / cols) * 100,
-          y: (r / rows) * 100,
-          w: 100 / cols,
-          h: 100 / rows,
-          dx: (Math.random() - 0.5) * 200,
-          dy: (Math.random() - 0.5) * 200,
-          rot: (Math.random() - 0.5) * 360,
+          x: (c / cols) * 100, y: (r / rows) * 100,
+          w: 100 / cols, h: 100 / rows,
+          dx: (Math.random() - 0.5) * 120,
+          dy: (Math.random() - 0.5) * 120,
+          rot: (Math.random() - 0.5) * 45,
         });
       }
     }
     return frags;
   }, []);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setPhase("reassemble"), 600);
-    return () => clearTimeout(timer);
-  }, []);
+  const [assembled, setAssembled] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setAssembled(true), 400); return () => clearTimeout(t); }, []);
 
   return (
     <ClickOverlay onClose={onClose}>
-      <div className="absolute inset-0 bg-black/90" />
-      <div
-        className="relative w-[70vw] max-w-[600px] aspect-[4/3]"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <LiquidGlassFilter />
+      <motion.div className="absolute inset-0" style={{ backdropFilter: "blur(50px) saturate(2)", WebkitBackdropFilter: "blur(50px) saturate(2)" }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
+      <div className="absolute inset-0 bg-black/20" />
+      <div className="relative w-[70vw] max-w-[500px] aspect-[4/3] z-10" onClick={(e) => e.stopPropagation()}>
         {fragments.map((frag, i) => (
           <motion.div
             key={i}
-            className="absolute overflow-hidden"
+            className="absolute overflow-hidden rounded-xl"
             style={{
-              left: `${frag.x}%`,
-              top: `${frag.y}%`,
-              width: `${frag.w}%`,
-              height: `${frag.h}%`,
+              left: `${frag.x}%`, top: `${frag.y}%`,
+              width: `${frag.w}%`, height: `${frag.h}%`,
+              boxShadow: assembled ? "inset 1px 1px 0 rgba(255,255,255,0.4), inset -1px -1px 0 rgba(255,255,255,0.3), 0 4px 16px rgba(0,0,0,0.2)" : "none",
             }}
-            initial={{
-              x: frag.dx * 3,
-              y: frag.dy * 3,
-              rotate: frag.rot,
-              opacity: 0,
-              scale: 0.5,
-            }}
-            animate={phase === "reassemble" ? {
-              x: 0,
-              y: 0,
-              rotate: 0,
-              opacity: 1,
-              scale: 1,
-            } : {
-              x: frag.dx,
-              y: frag.dy,
-              rotate: frag.rot * 0.5,
-              opacity: 0.7,
-              scale: 0.8,
-            }}
+            initial={{ x: frag.dx * 4, y: frag.dy * 4, rotate: frag.rot * 3, opacity: 0, scale: 0.6 }}
+            animate={assembled
+              ? { x: 0, y: 0, rotate: 0, opacity: 1, scale: 1 }
+              : { x: frag.dx, y: frag.dy, rotate: frag.rot, opacity: 0.6, scale: 0.85 }
+            }
             transition={{
-              duration: phase === "reassemble" ? 0.8 : 0.4,
-              delay: phase === "reassemble" ? i * 0.02 : 0,
-              ease: phase === "reassemble" ? "easeOut" : "easeIn",
+              duration: assembled ? 0.9 : 0.3,
+              delay: assembled ? i * 0.03 : 0,
+              ease: assembled ? [0.16, 1, 0.3, 1] : "easeIn",
             }}
           >
-            <div
-              className="w-full h-full"
+            <div className="absolute inset-0 z-10" style={{ background: "rgba(255,255,255,0.15)" }} />
+            <div className="w-full h-full"
               style={{
                 backgroundImage: `url(${img})`,
                 backgroundSize: `${100 / (frag.w / 100)}% ${100 / (frag.h / 100)}%`,
                 backgroundPosition: `${frag.x}% ${frag.y}%`,
-                filter: phase === "explode" ? "hue-rotate(90deg) saturate(3)" : "none",
-                transition: "filter 0.5s",
-              }}
-            />
+              }} />
           </motion.div>
         ))}
-        {phase === "reassemble" && (
-          <motion.div
-            className="absolute inset-0 pointer-events-none"
+        {assembled && (
+          <motion.div className="absolute inset-0 rounded-2xl pointer-events-none z-20"
             style={{
-              background: "repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,255,200,0.03) 3px, rgba(0,255,200,0.03) 4px)",
+              boxShadow: "inset 2px 2px 1px rgba(255,255,255,0.5), inset -1px -1px 1px rgba(255,255,255,0.4), 0 12px 40px rgba(0,0,0,0.3)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 50%, rgba(255,255,255,0.08) 100%)",
             }}
-            initial={{ opacity: 1 }}
-            animate={{ opacity: 0 }}
-            transition={{ duration: 2, delay: 1 }}
-          />
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5, duration: 0.6 }} />
         )}
       </div>
-      <motion.p
-        className="absolute bottom-12 left-0 right-0 text-center font-mono text-sm text-cyan-400/80"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-      >
-        [ fragment_recovery: complete ]
-      </motion.p>
     </ClickOverlay>
   );
 }
 
-// ─── CINEMATIC LIGHTBOX (Scale click) ───────────────────────────────
+// ─── LIQUID GLASS GALLERY (Scale click) ─────────────────────────────
 function CinematicLightbox({ img, onClose }: { img: string; onClose: () => void }) {
   return (
     <ClickOverlay onClose={onClose}>
+      <LiquidGlassFilter />
+      <motion.div className="absolute inset-0"
+        style={{ backdropFilter: "blur(60px) saturate(1.6) brightness(0.7)", WebkitBackdropFilter: "blur(60px) saturate(1.6) brightness(0.7)" }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} />
       <motion.div
-        className="absolute inset-0 bg-black"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-      />
-      {/* Film grain overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.04] z-20"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")`,
-        }}
-      />
-      {/* Letterbox bars */}
-      <div className="absolute top-0 left-0 right-0 h-[12vh] bg-black z-30" />
-      <div className="absolute bottom-0 left-0 right-0 h-[12vh] bg-black z-30" />
-
-      <motion.div
-        className="relative z-10 w-[85vw] max-w-[900px] aspect-video overflow-hidden"
-        initial={{ scale: 0.3, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10"
+        initial={{ scale: 0.5, opacity: 0, rotateX: 15 }}
+        animate={{ scale: 1, opacity: 1, rotateX: 0 }}
+        transition={{ type: "spring", damping: 25, stiffness: 150, delay: 0.15 }}
         onClick={(e) => e.stopPropagation()}
+        style={{ perspective: "1200px" }}
       >
-        <motion.img
-          src={img}
-          alt=""
-          className="w-full h-full object-cover"
-          animate={{ scale: [1, 1.08] }}
-          transition={{ duration: 8, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
-        />
-        {/* Vignette */}
-        <div className="absolute inset-0 shadow-[inset_0_0_120px_40px_rgba(0,0,0,0.6)]" />
+        <div className="relative rounded-[2rem] overflow-hidden" style={{ width: "min(88vw, 700px)" }}>
+          <div className="absolute inset-0 z-0 rounded-[2rem]" style={{ backdropFilter: "blur(4px)", filter: "url(#hero-glass-distortion)" }} />
+          <div className="absolute inset-0 z-10" style={{ background: "rgba(255,255,255,0.12)" }} />
+          <div className="absolute inset-0 z-20 rounded-[2rem]"
+            style={{ boxShadow: "inset 2px 2px 2px rgba(255,255,255,0.6), inset -2px -2px 2px rgba(255,255,255,0.3), 0 20px 60px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,255,255,0.15)" }} />
+          <div className="absolute top-0 left-0 right-0 h-1/3 z-20 rounded-t-[2rem]"
+            style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.2) 0%, transparent 100%)" }} />
+          <div className="relative z-30 p-5">
+            <motion.div className="rounded-2xl overflow-hidden"
+              animate={{ scale: [1, 1.02, 1] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}>
+              <img src={img} alt="" className="w-full aspect-video object-cover" />
+            </motion.div>
+            <div className="mt-4 flex items-center justify-between">
+              <div className="flex gap-2">
+                {["☀️", "🌊", "🏗️"].map((e, i) => (
+                  <motion.div key={i} className="px-3 py-1.5 rounded-full text-xs"
+                    style={{
+                      background: "rgba(255,255,255,0.15)",
+                      backdropFilter: "blur(10px)",
+                      boxShadow: "inset 1px 1px 0 rgba(255,255,255,0.3), 0 2px 8px rgba(0,0,0,0.1)",
+                    }}
+                    initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 + i * 0.1 }}>
+                    {e}
+                  </motion.div>
+                ))}
+              </div>
+              <motion.p className="text-white/60 text-xs tracking-widest uppercase"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
+                Edge Esmeralda · 2025
+              </motion.p>
+            </div>
+          </div>
+        </div>
       </motion.div>
-
-      <motion.p
-        className="absolute bottom-[14vh] left-0 right-0 text-center text-white/60 text-sm tracking-[0.3em] uppercase z-40"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.8 }}
-      >
-        edge esmeralda · 2025
-      </motion.p>
     </ClickOverlay>
   );
 }
 
-// ─── POLAROID DEVELOP (Tilt click) ──────────────────────────────────
+// ─── LIQUID GLASS POLAROID DEVELOP (Tilt click) ─────────────────────
 function PolaroidDevelop({ img, onClose }: { img: string; onClose: () => void }) {
   const [developProgress, setDevelopProgress] = useState(0);
-
   useEffect(() => {
     let frame = 0;
     const interval = setInterval(() => {
       frame++;
-      setDevelopProgress(Math.min(frame / 60, 1));
-      if (frame >= 60) clearInterval(interval);
+      setDevelopProgress(Math.min(frame / 50, 1));
+      if (frame >= 50) clearInterval(interval);
     }, 50);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <ClickOverlay onClose={onClose}>
-      <div className="absolute inset-0 bg-black/85" />
+      <LiquidGlassFilter />
+      <motion.div className="absolute inset-0"
+        style={{ backdropFilter: "blur(30px) saturate(1.5)", WebkitBackdropFilter: "blur(30px) saturate(1.5)" }}
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} />
+      <div className="absolute inset-0 bg-black/25" />
       <motion.div
         className="relative z-10"
-        initial={{ y: -100, rotate: -5, opacity: 0 }}
-        animate={{ y: 0, rotate: 2, opacity: 1 }}
-        transition={{ type: "spring", damping: 15, stiffness: 100 }}
+        initial={{ y: -80, rotate: -8, opacity: 0, scale: 0.8 }}
+        animate={{ y: 0, rotate: 2, opacity: 1, scale: 1 }}
+        transition={{ type: "spring", damping: 18, stiffness: 120 }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Polaroid frame */}
-        <div className="bg-white p-4 pb-16 shadow-2xl shadow-black/50" style={{ width: "min(80vw, 420px)" }}>
-          <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
-            <img
-              src={img}
-              alt=""
-              className="w-full h-full object-cover transition-all duration-300"
-              style={{
-                filter: `saturate(${developProgress}) brightness(${0.3 + developProgress * 0.7}) contrast(${0.7 + developProgress * 0.3})`,
-                opacity: 0.15 + developProgress * 0.85,
-              }}
-            />
-            {/* Chemical developing overlay */}
-            <motion.div
-              className="absolute inset-0"
-              style={{
-                background: `radial-gradient(ellipse at center, transparent ${developProgress * 120}%, rgba(255,250,240,0.9) ${developProgress * 120 + 30}%)`,
-              }}
-            />
-            {developProgress < 0.5 && (
-              <div
-                className="absolute inset-0"
+        <div className="relative rounded-3xl overflow-hidden" style={{ width: "min(80vw, 400px)" }}>
+          <div className="absolute inset-0 z-0 rounded-3xl" style={{ backdropFilter: "blur(3px)", filter: "url(#hero-glass-distortion)" }} />
+          <div className="absolute inset-0 z-10" style={{ background: "rgba(255,255,255,0.22)" }} />
+          <div className="absolute inset-0 z-20 rounded-3xl"
+            style={{ boxShadow: "inset 2px 2px 1px rgba(255,255,255,0.6), inset -1px -1px 1px rgba(255,255,255,0.4), 0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.12)" }} />
+          <div className="absolute top-0 left-0 right-0 h-1/4 z-20 rounded-t-3xl"
+            style={{ background: "linear-gradient(180deg, rgba(255,255,255,0.25) 0%, transparent 100%)" }} />
+          <div className="relative z-30 p-5 pb-14">
+            <div className="rounded-2xl overflow-hidden relative aspect-[4/3] bg-white/10">
+              <img src={img} alt="" className="w-full h-full object-cover transition-all duration-500"
                 style={{
-                  background: "linear-gradient(180deg, rgba(180,160,100,0.3) 0%, rgba(100,80,50,0.2) 100%)",
-                  mixBlendMode: "overlay",
-                }}
-              />
-            )}
+                  filter: `saturate(${developProgress}) brightness(${0.4 + developProgress * 0.6}) contrast(${0.8 + developProgress * 0.2})`,
+                  opacity: 0.2 + developProgress * 0.8,
+                }} />
+              <motion.div className="absolute inset-0"
+                style={{ background: `radial-gradient(ellipse at center, transparent ${developProgress * 130}%, rgba(255,255,255,0.7) ${developProgress * 130 + 40}%)` }} />
+            </div>
+            <motion.div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full"
+              style={{
+                background: "rgba(255,255,255,0.15)",
+                backdropFilter: "blur(12px)",
+                boxShadow: "inset 1px 1px 0 rgba(255,255,255,0.3), 0 4px 12px rgba(0,0,0,0.15)",
+              }}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: developProgress > 0.6 ? 1 : 0, y: developProgress > 0.6 ? 0 : 8 }}>
+              <p className="text-white/80 text-xs italic tracking-wide">a moment worth remembering ✦</p>
+            </motion.div>
           </div>
-          {/* Bottom strip with handwritten text */}
-          <motion.p
-            className="mt-3 text-center text-sm text-neutral-500 italic"
-            style={{ fontFamily: "'Caveat', cursive" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: developProgress > 0.7 ? 1 : 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            a moment worth remembering ✦
-          </motion.p>
         </div>
-        {/* Shake instruction */}
-        <motion.p
-          className="text-center text-white/40 text-xs mt-4 tracking-wider"
-          animate={{ opacity: [0.3, 0.7, 0.3] }}
-          transition={{ duration: 2, repeat: Infinity }}
-        >
-          {developProgress < 1 ? "developing..." : "click anywhere to close"}
+        <motion.p className="text-center text-white/30 text-xs mt-4 tracking-wider"
+          animate={{ opacity: [0.2, 0.5, 0.2] }}
+          transition={{ duration: 2, repeat: Infinity }}>
+          {developProgress < 1 ? "developing..." : "tap to close"}
         </motion.p>
       </motion.div>
     </ClickOverlay>
@@ -523,11 +473,7 @@ function GlitchPolaroid({ img, caption, onClickPhoto }: { img: string; caption: 
 
 // ─── SCALE + SPOTLIGHT POLAROID ─────────────────────────────────────
 function ScalePolaroid({
-  img,
-  caption,
-  onHover,
-  dimmed,
-  onClickPhoto,
+  img, caption, onHover, dimmed, onClickPhoto,
 }: { img: string; caption: string; onHover: (h: boolean) => void; dimmed: boolean; onClickPhoto: () => void }) {
   const [hovered, setHovered] = useState(false);
   const [typedCaption, setTypedCaption] = useState("");
