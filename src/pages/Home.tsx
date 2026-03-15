@@ -110,7 +110,7 @@ const Home = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 1 }}>
-              May 30 – June 27 · Edge Esmeralda · Healdsburg, CA
+              May 30 – June 27 · <a href="https://www.edgeesmeralda.com" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white transition-colors">Edge Esmeralda</a> · Healdsburg, CA
             </motion.p>
 
             <motion.div

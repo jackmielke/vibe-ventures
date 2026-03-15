@@ -576,7 +576,15 @@ function FloatingPolaroids({ images }: { images: string[] }) {
 
   const handleClose = useCallback(() => setClickedPhoto(null), []);
 
-  const positions = useMemo(() => [
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+
+  // Desktop: 8 photos spread across hero. Mobile: 4 photos, tighter to corners
+  const positions = useMemo(() => isMobile ? [
+    { top: "2%", left: "2%", rotate: -10, scale: 0.85 },
+    { top: "3%", right: "2%", rotate: 7, scale: 0.8 },
+    { top: "62%", left: "1%", rotate: 8, scale: 0.75 },
+    { top: "65%", right: "1%", rotate: -7, scale: 0.78 },
+  ] : [
     { top: "5%", left: "3%", rotate: -12, scale: 0.9 },
     { top: "8%", right: "5%", rotate: 8, scale: 0.85 },
     { top: "55%", left: "2%", rotate: 6, scale: 0.8 },
@@ -585,7 +593,7 @@ function FloatingPolaroids({ images }: { images: string[] }) {
     { top: "30%", right: "7%", rotate: 15, scale: 0.7 },
     { top: "75%", left: "10%", rotate: 10, scale: 0.75 },
     { top: "70%", right: "8%", rotate: -6, scale: 0.8 },
-  ], []);
+  ], [isMobile]);
 
   const renderPolaroidContent = (img: string, i: number, effect: HoverEffect) => {
     const caption = defaultCaptions[i % defaultCaptions.length];
