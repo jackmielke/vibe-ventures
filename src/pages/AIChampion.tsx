@@ -136,7 +136,7 @@ export default function AIChampion() {
             <p>
               The <span className="text-white font-semibold">OS Builders Track</span> is a focused track where 1–2 of your best people
               come to design and build a unified operating system for your company: the workflows, tools,
-              and internal apps that tie your business together.
+              and internal apps that tie your business together and solve key problems.
             </p>
           </div>
         </GlassCard>
