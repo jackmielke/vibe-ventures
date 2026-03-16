@@ -46,6 +46,7 @@ import ProductDetail from "./pages/ProductDetail";
 import SanFrancisco from "./pages/SanFrancisco";
 import VibeOSDocs from "./pages/VibeOSDocs";
 import Backgrounds from "./pages/Backgrounds";
+import AIChampion from "./pages/AIChampion";
 
 const queryClient = new QueryClient();
 
