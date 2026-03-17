@@ -108,11 +108,6 @@ const Home = () => {
                 Join Us
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link
-                to="/ventures"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
-                Learn More
-              </Link>
             </motion.div>
 
           </div>
@@ -233,12 +228,6 @@ const Home = () => {
                 Apply Now
                 <ArrowRight className="w-6 h-6" />
               </Link>
-              <Link
-                to="/ventures"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-transparent text-white font-bold text-xl uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
-                
-                Learn More
-              </Link>
             </div>
           </motion.div>
         </section>
@@ -253,7 +242,7 @@ const Home = () => {
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/40 text-sm">© 2026 Vibe Ventures</p>
             <div className="flex gap-6">
-              <Link to="/ventures" className="text-white/40 hover:text-white transition-colors text-sm">About</Link>
+              <Link to="/form" className="text-white/40 hover:text-white transition-colors text-sm">Apply</Link>
               <Link to="/gallery" className="text-white/40 hover:text-white transition-colors text-sm">Gallery</Link>
               <Link to="/blog" className="text-white/40 hover:text-white transition-colors text-sm">Blog</Link>
             </div>
