@@ -294,7 +294,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="websiteUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Globe size={16} className="text-white/40 shrink-0" />
+                        <Globe size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://yoursite.com" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -304,7 +304,9 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="xHandle" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <span className="text-white/40 shrink-0 text-sm font-bold">𝕏</span>
+                        <svg className="text-white/40 shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
                         <FormControl><Input placeholder="@yourhandle" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -314,7 +316,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="instagramHandle" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Instagram size={16} className="text-white/40 shrink-0" />
+                        <Instagram size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="@yourhandle" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -324,7 +326,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="linkedinUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Linkedin size={16} className="text-white/40 shrink-0" />
+                        <Linkedin size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://linkedin.com/in/you" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -334,8 +336,18 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="githubUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Github size={16} className="text-white/40 shrink-0" />
+                        <Github size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://github.com/you" {...field} className={inputClass} /></FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+
+                  <FormField control={form.control} name="substackUrl" render={({ field }) => (
+                    <FormItem>
+                      <div className="flex items-center gap-3">
+                        <BookOpen size={16} className="text-white/40 shrink-0 w-4" />
+                        <FormControl><Input placeholder="https://yourname.substack.com" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
                     </FormItem>
@@ -344,7 +356,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="portfolioUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Link2 size={16} className="text-white/40 shrink-0" />
+                        <Link2 size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://portfolio-or-demo.com" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
