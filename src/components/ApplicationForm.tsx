@@ -220,20 +220,7 @@ export default function ApplicationForm() {
   };
 
   if (submitted) {
-    return (
-      <section className="py-20 px-4">
-        <div className="max-w-2xl mx-auto">
-          <div className="border border-white/10 bg-white/5 backdrop-blur-md p-8 text-center rounded-2xl">
-            <h3 className="text-2xl font-bold mb-2">Application received</h3>
-            <p className="text-white/60">Thanks for applying! We'll be in touch soon.</p>
-            <div className="mt-6 flex justify-center gap-3">
-              <Button onClick={() => (window.location.href = "/")} className="bg-white text-black font-bold hover:bg-white/90">Back to site</Button>
-              <Button variant="outline" onClick={() => setSubmitted(false)} className="border-white/20 text-white hover:bg-white/10">Submit another</Button>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
+    return <SuccessAnimation onBack={() => (window.location.href = "/")} onSubmitAnother={() => setSubmitted(false)} />;
   }
 
   return (
