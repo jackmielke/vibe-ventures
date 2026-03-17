@@ -7,7 +7,7 @@ import { HeroPhotoLayout } from "@/components/HeroPhotoLayouts";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { DayInLifeTimeline } from "@/components/DayInLifeTimeline";
 
-const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
+
 
 const Home = () => {
   const isMobile = useIsMobile();
