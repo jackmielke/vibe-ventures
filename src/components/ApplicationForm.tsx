@@ -25,6 +25,7 @@ const BACKGROUND_OPTIONS = [
   "Filmmaker",
   "Non-technical but AI-curious",
   "Student",
+  "Other",
 ] as const;
 
 const REFERRAL_OPTIONS = [
