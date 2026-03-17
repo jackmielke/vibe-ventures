@@ -242,7 +242,7 @@ const Home = () => {
           <div className="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-white/40 text-sm">© 2026 Vibe Ventures</p>
             <div className="flex gap-6">
-              <Link to="/ventures" className="text-white/40 hover:text-white transition-colors text-sm">About</Link>
+              <Link to="/form" className="text-white/40 hover:text-white transition-colors text-sm">Apply</Link>
               <Link to="/gallery" className="text-white/40 hover:text-white transition-colors text-sm">Gallery</Link>
               <Link to="/blog" className="text-white/40 hover:text-white transition-colors text-sm">Blog</Link>
             </div>
