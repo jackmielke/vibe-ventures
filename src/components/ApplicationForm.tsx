@@ -40,6 +40,7 @@ const REFERRAL_OPTIONS = [
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
+  telegramHandle: z.string().optional(),
   backgroundExperience: z.array(z.string()).min(1, "Please select at least one option"),
   backgroundOther: z.string().optional(),
   company: z.string().optional(),
@@ -90,6 +91,7 @@ export default function ApplicationForm() {
     defaultValues: {
       fullName: "",
       email: "",
+      telegramHandle: "",
       backgroundExperience: [],
       backgroundOther: "",
       company: "",
@@ -126,6 +128,7 @@ export default function ApplicationForm() {
         community_id: communityId,
         full_name: sanitizeInput(data.fullName),
         email: sanitizeInput(data.email),
+        telegram_handle: data.telegramHandle ? sanitizeInput(data.telegramHandle) : null,
         background_experience: data.backgroundExperience,
         excited_to_build: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
@@ -201,6 +204,14 @@ export default function ApplicationForm() {
                   <FormItem>
                     <FormLabel className={labelClass}>Email</FormLabel>
                     <FormControl><Input type="email" placeholder="your@email.com" {...field} className={inputClass} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+
+                <FormField control={form.control} name="telegramHandle" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>Telegram Handle</FormLabel>
+                    <FormControl><Input placeholder="@yourtelegram" {...field} className={inputClass} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />

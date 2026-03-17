@@ -383,6 +383,7 @@ export type Database = {
           residency_tier: string | null
           seeking_experiences: string[] | null
           suggested_experience: string | null
+          telegram_handle: string | null
           updated_at: string
           want_house_accommodation: boolean | null
           website_url: string | null
@@ -421,6 +422,7 @@ export type Database = {
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
+          telegram_handle?: string | null
           updated_at?: string
           want_house_accommodation?: boolean | null
           website_url?: string | null
@@ -459,6 +461,7 @@ export type Database = {
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
+          telegram_handle?: string | null
           updated_at?: string
           want_house_accommodation?: boolean | null
           website_url?: string | null
