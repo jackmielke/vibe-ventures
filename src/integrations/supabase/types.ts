@@ -353,6 +353,9 @@ export type Database = {
         Row: {
           accept_invitation: boolean | null
           anything_else: string | null
+          available_from: string | null
+          available_to: string | null
+          background_experience: string[] | null
           cancellation_policy: boolean | null
           community_id: string | null
           confirmation_status: string | null
@@ -364,23 +367,33 @@ export type Database = {
           excited_to_build: string | null
           food_preferences: string | null
           full_name: string
+          github_url: string | null
           hotel_room: string | null
           housing_option: string | null
           housing_sorted: boolean | null
           id: string
+          instagram_handle: string | null
+          linkedin_url: string | null
           media_release: boolean | null
           need_housing: boolean | null
           payment_method: string | null
           planning_dev_connect: boolean | null
+          portfolio_url: string | null
+          referral_source: string | null
           residency_tier: string | null
           seeking_experiences: string[] | null
           suggested_experience: string | null
           updated_at: string
           want_house_accommodation: boolean | null
+          website_url: string | null
+          x_handle: string | null
         }
         Insert: {
           accept_invitation?: boolean | null
           anything_else?: string | null
+          available_from?: string | null
+          available_to?: string | null
+          background_experience?: string[] | null
           cancellation_policy?: boolean | null
           community_id?: string | null
           confirmation_status?: string | null
@@ -392,23 +405,33 @@ export type Database = {
           excited_to_build?: string | null
           food_preferences?: string | null
           full_name: string
+          github_url?: string | null
           hotel_room?: string | null
           housing_option?: string | null
           housing_sorted?: boolean | null
           id?: string
+          instagram_handle?: string | null
+          linkedin_url?: string | null
           media_release?: boolean | null
           need_housing?: boolean | null
           payment_method?: string | null
           planning_dev_connect?: boolean | null
+          portfolio_url?: string | null
+          referral_source?: string | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
           updated_at?: string
           want_house_accommodation?: boolean | null
+          website_url?: string | null
+          x_handle?: string | null
         }
         Update: {
           accept_invitation?: boolean | null
           anything_else?: string | null
+          available_from?: string | null
+          available_to?: string | null
+          background_experience?: string[] | null
           cancellation_policy?: boolean | null
           community_id?: string | null
           confirmation_status?: string | null
@@ -420,19 +443,26 @@ export type Database = {
           excited_to_build?: string | null
           food_preferences?: string | null
           full_name?: string
+          github_url?: string | null
           hotel_room?: string | null
           housing_option?: string | null
           housing_sorted?: boolean | null
           id?: string
+          instagram_handle?: string | null
+          linkedin_url?: string | null
           media_release?: boolean | null
           need_housing?: boolean | null
           payment_method?: string | null
           planning_dev_connect?: boolean | null
+          portfolio_url?: string | null
+          referral_source?: string | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
           updated_at?: string
           want_house_accommodation?: boolean | null
+          website_url?: string | null
+          x_handle?: string | null
         }
         Relationships: [
           {
