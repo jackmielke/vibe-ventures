@@ -65,6 +65,17 @@ type FormData = z.infer<typeof formSchema>;
 const inputClass = "bg-white/5 border-white/20 text-white placeholder:text-white/30 focus:border-white/40";
 const labelClass = "text-white font-bold uppercase tracking-wide text-sm";
 
+const calendarClassNames = {
+  caption_label: "text-white text-sm font-medium",
+  nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
+  head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
+  day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
+  day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
+  day_today: "bg-white/20 text-white",
+  day_outside: "text-white/20 opacity-50",
+  day_disabled: "text-white/20 opacity-50",
+};
+
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
@@ -108,18 +119,11 @@ export default function ApplicationForm() {
     setLastSubmitTime(now);
 
     try {
-      let communityId: string | null = null;
-      try {
-        const { data: community } = await supabase
-          .from("communities").select("id").eq("name", "Vibe Code Residency")
-          .order("created_at", { ascending: false }).limit(1).maybeSingle();
-        if (community?.id) communityId = community.id;
-      } catch (e) {
-        console.warn("Community lookup failed:", e);
-      }
+      // Edge Esmeralda community
+      const communityId = "bb93af8f-3d13-458e-a580-207d374bbe39";
 
       const { error } = await supabase.from("applications").insert({
-        community_id: communityId ?? undefined,
+        community_id: communityId,
         full_name: sanitizeInput(data.fullName),
         email: sanitizeInput(data.email),
         background_experience: data.backgroundExperience,
@@ -285,7 +289,113 @@ export default function ApplicationForm() {
                 )} />
               </div>
 
-              {/* ── Social Links ── */}
+              {/* ── Availability ── */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Availability</h3>
+                <p className="text-sm text-white/40">When are you available to attend? (optional)</p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField control={form.control} name="availableFrom" render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel className={labelClass}>From</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
+                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              {field.value ? format(field.value, "PPP") : "Start date"}
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
+                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" classNames={calendarClassNames} />
+                        </PopoverContent>
+                      </Popover>
+                    </FormItem>
+                  )} />
+
+                  <FormField control={form.control} name="availableTo" render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel className={labelClass}>To</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
+                              <CalendarIcon className="mr-2 h-4 w-4" />
+                              {field.value ? format(field.value, "PPP") : "End date"}
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
+                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" classNames={calendarClassNames} />
+                        </PopoverContent>
+                      </Popover>
+                    </FormItem>
+                  )} />
+                </div>
+              </div>
+
+              {/* ── Referral ── */}
+              <FormField control={form.control} name="referralSource" render={({ field }) => (
+                <FormItem>
+                  <FormLabel className={labelClass}>How did you hear about us?</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className={inputClass}>
+                        <SelectValue placeholder="Select one..." />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent className="bg-black/95 border-white/20 text-white">
+                      {REFERRAL_OPTIONS.map((opt) => (
+                        <SelectItem key={opt} value={opt} className="focus:bg-white/10 focus:text-white">{opt}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )} />
+
+              {/* ── Housing ── */}
+              <div className="space-y-4">
+                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Housing</h3>
+
+                <FormField control={form.control} name="housingSorted" render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-white/10 bg-white/5 p-4 rounded-lg">
+                    <FormControl>
+                      <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-white/30 data-[state=checked]:bg-white data-[state=checked]:text-black" />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel className="text-white">I have housing sorted already</FormLabel>
+                      <p className="text-sm text-white/50">Check this if you've already arranged your own accommodation</p>
+                    </div>
+                  </FormItem>
+                )} />
+
+                <FormField control={form.control} name="needHousing" render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-white/10 bg-white/5 p-4 rounded-lg">
+                    <FormControl>
+                      <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-white/30 data-[state=checked]:bg-white data-[state=checked]:text-black" />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel className="text-white">I need to find housing</FormLabel>
+                      <p className="text-sm text-white/50">Check this if you'd like help or suggestions for finding a place to stay</p>
+                    </div>
+                  </FormItem>
+                )} />
+              </div>
+
+              {/* ── Anything Else ── */}
+              <FormField control={form.control} name="anythingElse" render={({ field }) => (
+                <FormItem>
+                  <FormLabel className={labelClass}>Anything else?</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Tell us anything else you'd like to manifest or experience..." className={cn("min-h-[80px]", inputClass)} {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )} />
+
+              {/* ── Social Links (at the bottom) ── */}
               <div className="space-y-4">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Links & Socials</h3>
                 <p className="text-sm text-white/40">Share any profiles so we can learn more about you. All optional.</p>
@@ -364,134 +474,6 @@ export default function ApplicationForm() {
                   )} />
                 </div>
               </div>
-
-              {/* ── Availability ── */}
-              <div className="space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Availability</h3>
-                <p className="text-sm text-white/40">When are you available to attend? (optional)</p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormField control={form.control} name="availableFrom" render={({ field }) => (
-                    <FormItem className="flex flex-col">
-                      <FormLabel className={labelClass}>From</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {field.value ? format(field.value, "PPP") : "Start date"}
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto"
-                            classNames={{
-                              caption_label: "text-white text-sm font-medium",
-                              nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
-                              head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
-                              day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
-                              day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
-                              day_today: "bg-white/20 text-white",
-                              day_outside: "text-white/20 opacity-50",
-                              day_disabled: "text-white/20 opacity-50",
-                            }}
-                          />
-                        </PopoverContent>
-                      </Popover>
-                    </FormItem>
-                  )} />
-
-                  <FormField control={form.control} name="availableTo" render={({ field }) => (
-                    <FormItem className="flex flex-col">
-                      <FormLabel className={labelClass}>To</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {field.value ? format(field.value, "PPP") : "End date"}
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto"
-                            classNames={{
-                              caption_label: "text-white text-sm font-medium",
-                              nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
-                              head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
-                              day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
-                              day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
-                              day_today: "bg-white/20 text-white",
-                              day_outside: "text-white/20 opacity-50",
-                              day_disabled: "text-white/20 opacity-50",
-                            }}
-                          />
-                        </PopoverContent>
-                      </Popover>
-                    </FormItem>
-                  )} />
-                </div>
-              </div>
-
-              {/* ── Referral ── */}
-              <FormField control={form.control} name="referralSource" render={({ field }) => (
-                <FormItem>
-                  <FormLabel className={labelClass}>How did you hear about us?</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger className={inputClass}>
-                        <SelectValue placeholder="Select one..." />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent className="bg-black/95 border-white/20 text-white">
-                      {REFERRAL_OPTIONS.map((opt) => (
-                        <SelectItem key={opt} value={opt} className="focus:bg-white/10 focus:text-white">{opt}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )} />
-
-              {/* ── Housing ── */}
-              <div className="space-y-4">
-                <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Housing</h3>
-
-                <FormField control={form.control} name="housingSorted" render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-white/10 bg-white/5 p-4 rounded-lg">
-                    <FormControl>
-                      <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-white/30 data-[state=checked]:bg-white data-[state=checked]:text-black" />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel className="text-white">I have housing sorted already</FormLabel>
-                      <p className="text-sm text-white/50">Check this if you've already arranged your own accommodation</p>
-                    </div>
-                  </FormItem>
-                )} />
-
-                <FormField control={form.control} name="needHousing" render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 border border-white/10 bg-white/5 p-4 rounded-lg">
-                    <FormControl>
-                      <Checkbox checked={field.value} onCheckedChange={field.onChange} className="border-white/30 data-[state=checked]:bg-white data-[state=checked]:text-black" />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel className="text-white">I need to find housing</FormLabel>
-                      <p className="text-sm text-white/50">Check this if you'd like help or suggestions for finding a place to stay</p>
-                    </div>
-                  </FormItem>
-                )} />
-              </div>
-
-              {/* ── Anything Else ── */}
-              <FormField control={form.control} name="anythingElse" render={({ field }) => (
-                <FormItem>
-                  <FormLabel className={labelClass}>Anything else?</FormLabel>
-                  <FormControl>
-                    <Textarea placeholder="Tell us anything else you'd like to manifest or experience..." className={cn("min-h-[80px]", inputClass)} {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
 
               <Button type="submit" className="w-full bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 py-6" disabled={isSubmitting} size="lg">
                 {isSubmitting ? "Submitting..." : "Submit Application"}
