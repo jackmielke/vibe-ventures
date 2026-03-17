@@ -128,6 +128,7 @@ export default function ApplicationForm() {
         community_id: communityId,
         full_name: sanitizeInput(data.fullName),
         email: sanitizeInput(data.email),
+        telegram_handle: data.telegramHandle ? sanitizeInput(data.telegramHandle) : null,
         background_experience: data.backgroundExperience,
         excited_to_build: sanitizeInput(data.excitedToBuild),
         contribution: sanitizeInput(data.contribution),
