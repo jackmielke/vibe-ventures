@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -10,8 +10,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Globe, Github, Linkedin, Instagram, Link2, BookOpen, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
+import { Globe, Github, Linkedin, Instagram, Link2, BookOpen, ExternalLink, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
+import astronautImg from "@/assets/astronaut-balloon.png";
 
 const WEEKS = [
   {
@@ -61,6 +62,21 @@ const REFERRAL_OPTIONS = [
   "Other",
 ] as const;
 
+// Allow URLs with or without protocol
+const optionalUrl = z.string()
+  .optional()
+  .or(z.literal(""))
+  .transform((val) => {
+    if (!val || val.trim() === "") return "";
+    const trimmed = val.trim();
+    // If it looks like a domain but has no protocol, add https://
+    if (trimmed && !trimmed.startsWith("http://") && !trimmed.startsWith("https://") && trimmed.includes(".")) {
+      return `https://${trimmed}`;
+    }
+    return trimmed;
+  })
+  .pipe(z.string().url("Please enter a valid URL (e.g. yoursite.com)").optional().or(z.literal("")));
+
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
@@ -68,15 +84,15 @@ const formSchema = z.object({
   backgroundExperience: z.array(z.string()).min(1, "Please select at least one option"),
   backgroundOther: z.string().optional(),
   company: z.string().optional(),
-  excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
-  contribution: z.string().min(10, "Please share at least 10 characters"),
-  websiteUrl: z.string().url().optional().or(z.literal("")),
+  excitedToBuild: z.string().min(10, "Please write at least 10 characters"),
+  contribution: z.string().min(10, "Please write at least 10 characters"),
+  websiteUrl: optionalUrl,
   xHandle: z.string().optional(),
   instagramHandle: z.string().optional(),
-  linkedinUrl: z.string().url().optional().or(z.literal("")),
-  githubUrl: z.string().url().optional().or(z.literal("")),
-  portfolioUrl: z.string().url().optional().or(z.literal("")),
-  substackUrl: z.string().url().optional().or(z.literal("")),
+  linkedinUrl: optionalUrl,
+  githubUrl: optionalUrl,
+  portfolioUrl: optionalUrl,
+  substackUrl: optionalUrl,
   availableWeeks: z.array(z.string()).optional(),
   referralSource: z.string().optional(),
   housingSorted: z.boolean().optional(),
@@ -120,6 +136,105 @@ function WeekCard({ week, isSelected, onToggle }: { week: typeof WEEKS[number]; 
   );
 }
 
+function SuccessAnimation({ onBack, onSubmitAnother }: { onBack: () => void; onSubmitAnother: () => void }) {
+  const [phase, setPhase] = useState(0);
+
+  useEffect(() => {
+    const t1 = setTimeout(() => setPhase(1), 300);
+    const t2 = setTimeout(() => setPhase(2), 1200);
+    const t3 = setTimeout(() => setPhase(3), 2200);
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+  }, []);
+
+  return (
+    <section className="py-20 px-4 min-h-[80vh] flex items-center justify-center">
+      <div className="max-w-lg mx-auto text-center relative">
+        {/* Floating astronaut */}
+        <div
+          className={cn(
+            "transition-all duration-[2000ms] ease-out",
+            phase >= 1 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+          )}
+        >
+          <img
+            src={astronautImg}
+            alt="Astronaut floating with a heart balloon"
+            className="w-48 md:w-56 mx-auto mb-8 drop-shadow-[0_0_40px_rgba(255,100,100,0.3)]"
+            style={{
+              animation: "float-astronaut 6s ease-in-out infinite",
+            }}
+          />
+        </div>
+
+        {/* Sparkle particles */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-white rounded-full"
+              style={{
+                left: `${15 + Math.random() * 70}%`,
+                top: `${10 + Math.random() * 80}%`,
+                animation: `sparkle-float ${3 + Math.random() * 4}s ease-in-out infinite`,
+                animationDelay: `${Math.random() * 3}s`,
+                opacity: 0.4 + Math.random() * 0.5,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Main text */}
+        <div
+          className={cn(
+            "transition-all duration-1000 ease-out",
+            phase >= 2 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          )}
+        >
+          <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
+            <Sparkles size={14} className="text-amber-400" />
+            <span className="text-sm text-white/80 font-medium">Application received</span>
+          </div>
+          <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-3">
+            You're in the queue, explorer
+          </h3>
+          <p className="text-lg text-white/50 mb-2">
+            Something extraordinary is being prepared for you.
+          </p>
+          <p className="text-sm text-white/30">
+            We'll be in touch soon — keep your eyes on the stars.
+          </p>
+        </div>
+
+        {/* Buttons */}
+        <div
+          className={cn(
+            "mt-10 flex justify-center gap-3 transition-all duration-700 ease-out",
+            phase >= 3 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          )}
+        >
+          <Button onClick={onBack} className="bg-white text-black font-bold hover:bg-white/90">
+            Back to site
+          </Button>
+          <Button variant="outline" onClick={onSubmitAnother} className="border-white/20 text-white hover:bg-white/10">
+            Submit another
+          </Button>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes float-astronaut {
+          0%, 100% { transform: translateY(0px) rotate(-2deg); }
+          33% { transform: translateY(-18px) rotate(1deg); }
+          66% { transform: translateY(-8px) rotate(-1deg); }
+        }
+        @keyframes sparkle-float {
+          0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+          50% { transform: translateY(-20px) scale(1.8); opacity: 0.8; }
+        }
+      `}</style>
+    </section>
+  );
+}
 
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -204,20 +319,7 @@ export default function ApplicationForm() {
   };
 
   if (submitted) {
-    return (
-      <section className="py-20 px-4">
-        <div className="max-w-2xl mx-auto">
-          <div className="border border-white/10 bg-white/5 backdrop-blur-md p-8 text-center rounded-2xl">
-            <h3 className="text-2xl font-bold mb-2">Application received</h3>
-            <p className="text-white/60">Thanks for applying! We'll be in touch soon.</p>
-            <div className="mt-6 flex justify-center gap-3">
-              <Button onClick={() => (window.location.href = "/")} className="bg-white text-black font-bold hover:bg-white/90">Back to site</Button>
-              <Button variant="outline" onClick={() => setSubmitted(false)} className="border-white/20 text-white hover:bg-white/10">Submit another</Button>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
+    return <SuccessAnimation onBack={() => (window.location.href = "/")} onSubmitAnother={() => setSubmitted(false)} />;
   }
 
   return (
@@ -323,25 +425,37 @@ export default function ApplicationForm() {
               <div className="space-y-6">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Your Vision</h3>
 
-                <FormField control={form.control} name="excitedToBuild" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className={labelClass}>What are you most excited to build?</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className={cn("min-h-[100px]", inputClass)} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+                <FormField control={form.control} name="excitedToBuild" render={({ field }) => {
+                  const charCount = field.value?.length || 0;
+                  return (
+                    <FormItem>
+                      <FormLabel className={labelClass}>What are you most excited to build?</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className={cn("min-h-[100px]", inputClass)} {...field} />
+                      </FormControl>
+                      {charCount > 0 && charCount < 10 && (
+                        <p className="text-xs text-amber-400/80">{10 - charCount} more character{10 - charCount !== 1 ? 's' : ''} needed (minimum 10)</p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  );
+                }} />
 
-                <FormField control={form.control} name="contribution" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className={labelClass}>How would you love to contribute to this community?</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className={cn("min-h-[100px]", inputClass)} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+                <FormField control={form.control} name="contribution" render={({ field }) => {
+                  const charCount = field.value?.length || 0;
+                  return (
+                    <FormItem>
+                      <FormLabel className={labelClass}>How would you love to contribute to this community?</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className={cn("min-h-[100px]", inputClass)} {...field} />
+                      </FormControl>
+                      {charCount > 0 && charCount < 10 && (
+                        <p className="text-xs text-amber-400/80">{10 - charCount} more character{10 - charCount !== 1 ? 's' : ''} needed (minimum 10)</p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  );
+                }} />
               </div>
 
               {/* ── Availability ── */}
