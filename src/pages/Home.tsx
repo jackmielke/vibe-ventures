@@ -46,7 +46,8 @@ const Home = () => {
               className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80 cursor-pointer hover:scale-110 transition-transform duration-300 mx-auto"
               loading="eager"
               decoding="sync"
-              fetchPriority="high"
+              // @ts-ignore - fetchpriority is valid HTML but React types lag behind
+              fetchpriority="high"
               onClick={() => {
                 if (videoRef.current) {
                   if (playing) {
