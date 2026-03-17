@@ -236,7 +236,7 @@ function SuccessAnimation({ onBack, onSubmitAnother }: { onBack: () => void; onS
   );
 }
 
-
+export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
   const [submitted, setSubmitted] = useState(false);
