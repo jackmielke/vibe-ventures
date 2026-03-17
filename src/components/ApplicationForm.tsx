@@ -206,6 +206,14 @@ export default function ApplicationForm() {
                     <FormMessage />
                   </FormItem>
                 )} />
+
+                <FormField control={form.control} name="telegramHandle" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>Telegram Handle</FormLabel>
+                    <FormControl><Input placeholder="@yourtelegram" {...field} className={inputClass} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
               </div>
 
               {/* ── Background Multi-Select ── */}
