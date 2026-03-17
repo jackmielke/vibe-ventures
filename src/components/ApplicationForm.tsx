@@ -136,8 +136,107 @@ function WeekCard({ week, isSelected, onToggle }: { week: typeof WEEKS[number]; 
   );
 }
 
+function SuccessAnimation({ onBack, onSubmitAnother }: { onBack: () => void; onSubmitAnother: () => void }) {
+  const [phase, setPhase] = useState(0);
 
-export default function ApplicationForm() {
+  useEffect(() => {
+    const t1 = setTimeout(() => setPhase(1), 300);
+    const t2 = setTimeout(() => setPhase(2), 1200);
+    const t3 = setTimeout(() => setPhase(3), 2200);
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); };
+  }, []);
+
+  return (
+    <section className="py-20 px-4 min-h-[80vh] flex items-center justify-center">
+      <div className="max-w-lg mx-auto text-center relative">
+        {/* Floating astronaut */}
+        <div
+          className={cn(
+            "transition-all duration-[2000ms] ease-out",
+            phase >= 1 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-20"
+          )}
+        >
+          <img
+            src={astronautImg}
+            alt="Astronaut floating with a heart balloon"
+            className="w-48 md:w-56 mx-auto mb-8 drop-shadow-[0_0_40px_rgba(255,100,100,0.3)]"
+            style={{
+              animation: "float-astronaut 6s ease-in-out infinite",
+            }}
+          />
+        </div>
+
+        {/* Sparkle particles */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-white rounded-full"
+              style={{
+                left: `${15 + Math.random() * 70}%`,
+                top: `${10 + Math.random() * 80}%`,
+                animation: `sparkle-float ${3 + Math.random() * 4}s ease-in-out infinite`,
+                animationDelay: `${Math.random() * 3}s`,
+                opacity: 0.4 + Math.random() * 0.5,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Main text */}
+        <div
+          className={cn(
+            "transition-all duration-1000 ease-out",
+            phase >= 2 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          )}
+        >
+          <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm">
+            <Sparkles size={14} className="text-amber-400" />
+            <span className="text-sm text-white/80 font-medium">Application received</span>
+          </div>
+          <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-3">
+            You're in the queue, explorer
+          </h3>
+          <p className="text-lg text-white/50 mb-2">
+            Something extraordinary is being prepared for you.
+          </p>
+          <p className="text-sm text-white/30">
+            We'll be in touch soon — keep your eyes on the stars.
+          </p>
+        </div>
+
+        {/* Buttons */}
+        <div
+          className={cn(
+            "mt-10 flex justify-center gap-3 transition-all duration-700 ease-out",
+            phase >= 3 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+          )}
+        >
+          <Button onClick={onBack} className="bg-white text-black font-bold hover:bg-white/90">
+            Back to site
+          </Button>
+          <Button variant="outline" onClick={onSubmitAnother} className="border-white/20 text-white hover:bg-white/10">
+            Submit another
+          </Button>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes float-astronaut {
+          0%, 100% { transform: translateY(0px) rotate(-2deg); }
+          33% { transform: translateY(-18px) rotate(1deg); }
+          66% { transform: translateY(-8px) rotate(-1deg); }
+        }
+        @keyframes sparkle-float {
+          0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+          50% { transform: translateY(-20px) scale(1.8); opacity: 0.8; }
+        }
+      `}</style>
+    </section>
+  );
+}
+
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lastSubmitTime, setLastSubmitTime] = useState<number>(0);
   const [submitted, setSubmitted] = useState(false);
