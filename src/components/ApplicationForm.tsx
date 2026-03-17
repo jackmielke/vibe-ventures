@@ -339,25 +339,37 @@ export default function ApplicationForm() {
               <div className="space-y-6">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Your Vision</h3>
 
-                <FormField control={form.control} name="excitedToBuild" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className={labelClass}>What are you most excited to build?</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className={cn("min-h-[100px]", inputClass)} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+                <FormField control={form.control} name="excitedToBuild" render={({ field }) => {
+                  const charCount = field.value?.length || 0;
+                  return (
+                    <FormItem>
+                      <FormLabel className={labelClass}>What are you most excited to build?</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Tell us about the project or idea that gets you most excited..." className={cn("min-h-[100px]", inputClass)} {...field} />
+                      </FormControl>
+                      {charCount > 0 && charCount < 10 && (
+                        <p className="text-xs text-amber-400/80">{10 - charCount} more character{10 - charCount !== 1 ? 's' : ''} needed (minimum 10)</p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  );
+                }} />
 
-                <FormField control={form.control} name="contribution" render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className={labelClass}>How would you love to contribute to this community?</FormLabel>
-                    <FormControl>
-                      <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className={cn("min-h-[100px]", inputClass)} {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )} />
+                <FormField control={form.control} name="contribution" render={({ field }) => {
+                  const charCount = field.value?.length || 0;
+                  return (
+                    <FormItem>
+                      <FormLabel className={labelClass}>How would you love to contribute to this community?</FormLabel>
+                      <FormControl>
+                        <Textarea placeholder="Share your skills, expertise, or unique perspective you'd bring..." className={cn("min-h-[100px]", inputClass)} {...field} />
+                      </FormControl>
+                      {charCount > 0 && charCount < 10 && (
+                        <p className="text-xs text-amber-400/80">{10 - charCount} more character{10 - charCount !== 1 ? 's' : ''} needed (minimum 10)</p>
+                      )}
+                      <FormMessage />
+                    </FormItem>
+                  );
+                }} />
               </div>
 
               {/* ── Availability ── */}
