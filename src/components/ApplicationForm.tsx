@@ -89,16 +89,7 @@ type FormData = z.infer<typeof formSchema>;
 const inputClass = "bg-white/5 border-white/20 text-white placeholder:text-white/30 focus:border-white/40";
 const labelClass = "text-white font-bold uppercase tracking-wide text-sm";
 
-const calendarClassNames = {
-  caption_label: "text-white text-sm font-medium",
-  nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
-  head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
-  day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
-  day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
-  day_today: "bg-white/20 text-white",
-  day_outside: "text-white/20 opacity-50",
-  day_disabled: "text-white/20 opacity-50",
-};
+const calendarClassNames = {};
 
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
