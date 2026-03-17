@@ -9,12 +9,36 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CalendarIcon, Globe, Github, Linkedin, Instagram, Link2, BookOpen } from "lucide-react";
-import { format } from "date-fns";
+import { Globe, Github, Linkedin, Instagram, Link2, BookOpen, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const WEEKS = [
+  {
+    id: "week1",
+    label: "Week 1: June 1-7",
+    title: "Protocols for Flourishing",
+    topics: "Health & Longevity, Consciousness, Wellbeing, Bio & Neuro",
+  },
+  {
+    id: "week2",
+    label: "Week 2: June 8-14",
+    title: "Intelligence and Autonomy",
+    topics: "AI, Governance & Coordination, Hard Tech, Privacy, d/acc",
+  },
+  {
+    id: "week3",
+    label: "Week 3: June 15-21",
+    title: "Emergent Futures & World Building",
+    topics: "Art & Culture, Decentralized Tech, Creative AI & Technologies, Spatial Computing",
+  },
+  {
+    id: "week4",
+    label: "Week 4: June 22-27",
+    title: "Environments of Tomorrow",
+    topics: "New Urbanism, Education, Energy & Climate, Food Systems",
+  },
+] as const;
 
 const BACKGROUND_OPTIONS = [
   "Solopreneur",
@@ -53,8 +77,7 @@ const formSchema = z.object({
   githubUrl: z.string().url().optional().or(z.literal("")),
   portfolioUrl: z.string().url().optional().or(z.literal("")),
   substackUrl: z.string().url().optional().or(z.literal("")),
-  availableFrom: z.date().optional(),
-  availableTo: z.date().optional(),
+  availableWeeks: z.array(z.string()).optional(),
   referralSource: z.string().optional(),
   housingSorted: z.boolean().optional(),
   needHousing: z.boolean().optional(),
@@ -66,16 +89,37 @@ type FormData = z.infer<typeof formSchema>;
 const inputClass = "bg-white/5 border-white/20 text-white placeholder:text-white/30 focus:border-white/40";
 const labelClass = "text-white font-bold uppercase tracking-wide text-sm";
 
-const calendarClassNames = {
-  caption_label: "text-white text-sm font-medium",
-  nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
-  head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
-  day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
-  day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
-  day_today: "bg-white/20 text-white",
-  day_outside: "text-white/20 opacity-50",
-  day_disabled: "text-white/20 opacity-50",
-};
+function WeekCard({ week, isSelected, onToggle }: { week: typeof WEEKS[number]; isSelected: boolean; onToggle: () => void }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className={cn(
+      "rounded-lg border transition-all duration-150",
+      isSelected ? "border-white/40 bg-white/15" : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20"
+    )}>
+      <button type="button" onClick={onToggle} className="w-full px-4 py-3 text-left">
+        <div className="flex items-center justify-between">
+          <div>
+            <span className={cn("font-bold text-sm", isSelected ? "text-white" : "text-white/60")}>{week.label}</span>
+            <span className={cn("ml-2 text-sm", isSelected ? "text-white/70" : "text-white/40")}>{week.title}</span>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }}
+            className="text-white/40 hover:text-white/70 p-1"
+          >
+            {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+        </div>
+      </button>
+      {expanded && (
+        <div className="px-4 pb-3 text-sm text-white/50 border-t border-white/5 pt-2">
+          {week.topics}
+        </div>
+      )}
+    </div>
+  );
+}
+
 
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -138,8 +182,8 @@ export default function ApplicationForm() {
         linkedin_url: data.linkedinUrl || null,
         github_url: data.githubUrl || null,
         portfolio_url: data.portfolioUrl || null,
-        available_from: data.availableFrom ? format(data.availableFrom, "yyyy-MM-dd") : null,
-        available_to: data.availableTo ? format(data.availableTo, "yyyy-MM-dd") : null,
+        available_from: data.availableWeeks?.length ? data.availableWeeks.join(", ") : null,
+        available_to: null,
         referral_source: data.referralSource || null,
         housing_sorted: data.housingSorted || false,
         need_housing: data.needHousing || false,
@@ -303,47 +347,56 @@ export default function ApplicationForm() {
               {/* ── Availability ── */}
               <div className="space-y-4">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Availability</h3>
-                <p className="text-sm text-white/40">When are you available to attend? (optional)</p>
+                <p className="text-sm text-white/40">
+                  Which weeks are you interested in attending?{" "}
+                  <a href="https://www.edgeesmeralda.com/blog/edge-esmeralda-2025-weekly-themes" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white underline inline-flex items-center gap-1">
+                    Read more about the weekly themes <ExternalLink size={12} />
+                  </a>
+                </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormField control={form.control} name="availableFrom" render={({ field }) => (
-                    <FormItem className="flex flex-col">
-                      <FormLabel className={labelClass}>From</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {field.value ? format(field.value, "PPP") : "Start date"}
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" classNames={calendarClassNames} />
-                        </PopoverContent>
-                      </Popover>
-                    </FormItem>
-                  )} />
+                <FormField control={form.control} name="availableWeeks" render={({ field }) => (
+                  <FormItem>
+                    <div className="space-y-2">
+                      {/* Full Month option */}
+                      {(() => {
+                        const allSelected = WEEKS.every(w => field.value?.includes(w.id));
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => field.onChange(allSelected ? [] : WEEKS.map(w => w.id))}
+                            className={cn(
+                              "w-full px-4 py-3 rounded-lg border text-left transition-all duration-150",
+                              allSelected
+                                ? "border-white/40 bg-white/15 text-white font-medium"
+                                : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:border-white/20"
+                            )}
+                          >
+                            <span className="font-bold">Full Month</span>
+                            <span className="text-white/40 ml-2 text-sm">June 1-27</span>
+                          </button>
+                        );
+                      })()}
 
-                  <FormField control={form.control} name="availableTo" render={({ field }) => (
-                    <FormItem className="flex flex-col">
-                      <FormLabel className={labelClass}>To</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {field.value ? format(field.value, "PPP") : "End date"}
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" classNames={calendarClassNames} />
-                        </PopoverContent>
-                      </Popover>
-                    </FormItem>
-                  )} />
-                </div>
+                      {WEEKS.map((week) => {
+                        const isSelected = field.value?.includes(week.id) || false;
+                        return (
+                          <WeekCard
+                            key={week.id}
+                            week={week}
+                            isSelected={isSelected}
+                            onToggle={() => {
+                              const next = isSelected
+                                ? (field.value || []).filter((v) => v !== week.id)
+                                : [...(field.value || []), week.id];
+                              field.onChange(next);
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )} />
               </div>
 
               {/* ── Referral ── */}
