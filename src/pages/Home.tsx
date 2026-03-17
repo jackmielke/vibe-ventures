@@ -105,16 +105,14 @@ const Home = () => {
               <Link
                 to="/form"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">
-                Apply to Join
+                Join Us
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <a
-                href={TELEGRAM_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/ventures"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
-                Join Community
-              </a>
+                Learn More
+              </Link>
             </motion.div>
 
           </div>
