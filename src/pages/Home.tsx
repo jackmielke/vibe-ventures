@@ -104,8 +104,8 @@ const Home = () => {
               transition={{ delay: 1.1, duration: 1 }}>
               <Link
                 to="/form"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">
-                Join Us
+                className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">JOIN US!
+
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </motion.div>
