@@ -154,19 +154,16 @@ const VibeVentures = () => {
                 </Link>
                 
                 <div className="mt-8 pt-8 border-t border-white/20 flex flex-col gap-4">
-                  <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
-                    Join Community
+                  <Link to="/form" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
+                    Join Us
                     <ArrowRight className="w-5 h-5" />
-                  </a>
-                  
+                  </Link>
+                   
                   <div className="flex items-center gap-4 mt-4">
                     <a href={TWITTER_LINK} target="_blank" rel="noopener noreferrer" className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors" aria-label="Follow us on X">
                       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                       </svg>
-                    </a>
-                    <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors" aria-label="Join our Telegram">
-                      <MessageCircle className="w-6 h-6" />
                     </a>
                   </div>
                 </div>
