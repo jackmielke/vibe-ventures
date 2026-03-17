@@ -11,7 +11,7 @@ const moments = [
   {
     time: "9:00 AM",
     title: "Check the Community Calendar",
-    description: "The broader village is buzzing. Anyone can post an event — a breathwork session, a founder fireside, a foraging walk. You want to go to everything. You pick two.",
+    description: "The broader village is buzzing. Anyone can post an event - a breathwork session, a founder fireside, a foraging walk. You want to go to everything. You pick two.",
     emoji: "📅",
     side: "right" as const,
   },
