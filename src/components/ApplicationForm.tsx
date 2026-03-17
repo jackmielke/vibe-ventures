@@ -174,7 +174,7 @@ export default function ApplicationForm() {
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4">Join Us</h2>
-          <p className="text-lg text-white/60">Ready to push the boundaries of what's possible? Tell us about yourself.</p>
+          <p className="text-lg text-white/60">Ready to push the boundaries of what's possible? Let's build together.<br />Tell us about yourself.</p>
         </div>
 
         <div className="border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12 rounded-2xl">
