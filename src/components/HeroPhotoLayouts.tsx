@@ -576,24 +576,41 @@ function FloatingPolaroids({ images }: { images: string[] }) {
 
   const handleClose = useCallback(() => setClickedPhoto(null), []);
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  const [viewportSize, setViewportSize] = useState<"mobile" | "medium" | "desktop">(() => {
+    if (typeof window === "undefined") return "desktop";
+    if (window.innerWidth < 768) return "mobile";
+    if (window.innerWidth < 1280) return "medium";
+    return "desktop";
+  });
 
-  // Desktop: 8 photos spread across hero. Mobile: 4 photos, tighter to corners
-  const positions = useMemo(() => isMobile ? [
-    { top: "2%", left: "2%", rotate: -10, scale: 0.85 },
-    { top: "3%", right: "2%", rotate: 7, scale: 0.8 },
-    { top: "62%", left: "1%", rotate: 8, scale: 0.75 },
-    { top: "65%", right: "1%", rotate: -7, scale: 0.78 },
-  ] : [
-    { top: "5%", left: "3%", rotate: -12, scale: 0.9 },
-    { top: "8%", right: "5%", rotate: 8, scale: 0.85 },
-    { top: "55%", left: "2%", rotate: 6, scale: 0.8 },
-    { top: "60%", right: "3%", rotate: -9, scale: 0.85 },
-    { top: "25%", left: "8%", rotate: -4, scale: 0.75 },
-    { top: "30%", right: "7%", rotate: 15, scale: 0.7 },
-    { top: "75%", left: "10%", rotate: 10, scale: 0.75 },
-    { top: "70%", right: "8%", rotate: -6, scale: 0.8 },
-  ], [isMobile]);
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 768) setViewportSize("mobile");
+      else if (window.innerWidth < 1280) setViewportSize("medium");
+      else setViewportSize("desktop");
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Mobile: top 2 polaroids only. Medium/tablet: hidden. Desktop: all 8.
+  const positions = useMemo(() => {
+    if (viewportSize === "medium") return [];
+    if (viewportSize === "mobile") return [
+      { top: "2%", left: "2%", rotate: -10, scale: 0.85 },
+      { top: "3%", right: "2%", rotate: 7, scale: 0.8 },
+    ];
+    return [
+      { top: "5%", left: "3%", rotate: -12, scale: 0.9 },
+      { top: "8%", right: "5%", rotate: 8, scale: 0.85 },
+      { top: "55%", left: "2%", rotate: 6, scale: 0.8 },
+      { top: "60%", right: "3%", rotate: -9, scale: 0.85 },
+      { top: "25%", left: "8%", rotate: -4, scale: 0.75 },
+      { top: "30%", right: "7%", rotate: 15, scale: 0.7 },
+      { top: "75%", left: "10%", rotate: 10, scale: 0.75 },
+      { top: "70%", right: "8%", rotate: -6, scale: 0.8 },
+    ];
+  }, [viewportSize]);
 
   const renderPolaroidContent = (img: string, i: number, effect: HoverEffect) => {
     const caption = defaultCaptions[i % defaultCaptions.length];

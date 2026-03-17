@@ -1,13 +1,11 @@
 import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Cpu, Sparkles, Users, Calendar, Zap, Film, Image, Columns, LayoutGrid } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Cpu, Sparkles, Users, Zap } from "lucide-react";
 import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
-import { HeroPhotoLayout, type PhotoLayoutMode } from "@/components/HeroPhotoLayouts";
+import { HeroPhotoLayout } from "@/components/HeroPhotoLayouts";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { DayInLifeTimeline } from "@/components/DayInLifeTimeline";
-import { DayInLifeFilmStrip } from "@/components/DayInLifeFilmStrip";
-import { DayInLifeStoryCards } from "@/components/DayInLifeStoryCards";
 
 const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
 
@@ -15,11 +13,6 @@ const Home = () => {
   const isMobile = useIsMobile();
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [photoLayout, setPhotoLayout] = useState<PhotoLayoutMode>("polaroids");
-
-  const layoutOptions: {mode: PhotoLayoutMode;icon: typeof Film;label: string;}[] = [
-  { mode: "polaroids", icon: Image, label: "Polaroids" },
-  { mode: "mosaic", icon: LayoutGrid, label: "Mosaic" }];
 
 
   return (
@@ -51,18 +44,9 @@ const Home = () => {
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center relative overflow-hidden">
           
           {/* Photo layout layer */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={photoLayout}
-              className="absolute inset-0"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.8 }}>
-              
-              <HeroPhotoLayout mode={photoLayout} />
-            </motion.div>
-          </AnimatePresence>
+          <div className="absolute inset-0">
+              <HeroPhotoLayout mode="polaroids" />
+            </div>
 
           {/* Content - above photos */}
           <div className="relative z-10">
@@ -133,27 +117,6 @@ const Home = () => {
               </a>
             </motion.div>
 
-            {/* Layout toggle buttons */}
-            <motion.div
-              className="mt-8 flex gap-2 justify-center"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 1.5, duration: 1 }}>
-              {layoutOptions.map(({ mode, icon: Icon, label }) =>
-              <button
-                key={mode}
-                onClick={() => setPhotoLayout(mode)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wide transition-all ${
-                photoLayout === mode ?
-                "bg-white/25 backdrop-blur-md text-white border border-white/30" :
-                "bg-white/5 backdrop-blur-sm text-white/50 border border-white/10 hover:bg-white/15 hover:text-white/80"}`
-                }>
-                
-                  <Icon className="w-3.5 h-3.5" />
-                  {label}
-                </button>
-              )}
-            </motion.div>
           </div>
 
           {/* Scroll indicator */}
@@ -247,12 +210,6 @@ const Home = () => {
 
         {/* Day in the Life — Vertical Timeline */}
         <DayInLifeTimeline />
-
-        {/* Day in the Life — Horizontal Film Strip */}
-        <DayInLifeFilmStrip />
-
-        {/* Day in the Life — Full-Bleed Story Cards */}
-        <DayInLifeStoryCards />
 
 
         {/* Apply CTA */}
