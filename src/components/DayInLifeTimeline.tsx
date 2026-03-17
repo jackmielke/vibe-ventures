@@ -11,14 +11,14 @@ const moments = [
   {
     time: "9:00 AM",
     title: "Check the Community Calendar",
-    description: "The broader village is buzzing. Anyone can post an event — a breathwork session, a founder fireside, a foraging walk. You want to go to everything. You pick two.",
+    description: "The broader village is buzzing. Anyone can post an event - a breathwork session, a founder fireside, a foraging walk. You want to go to everything. You pick two.",
     emoji: "📅",
     side: "right" as const,
   },
   {
     time: "10:30 AM",
     title: "Deep Work at the Vibe House",
-    description: "Open your laptop. The person next to you is building a catering OS. You're in flow — agents running, dashboards taking shape. This is what you came for.",
+    description: "Open your laptop. The person next to you is building a catering OS. You're in flow - agents running, dashboards taking shape. This is what you came for.",
     emoji: "💻",
     side: "left" as const,
   },
@@ -136,7 +136,7 @@ export function DayInLifeTimeline() {
             transition={{ delay: 0.3 }}
           >
             <p className="text-white/30 text-sm font-mono italic">
-              And you think — how was that just one day?
+              And you think - how was that just one day?
             </p>
           </motion.div>
         </div>
