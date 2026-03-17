@@ -317,47 +317,56 @@ export default function ApplicationForm() {
               {/* ── Availability ── */}
               <div className="space-y-4">
                 <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 border-b border-white/10 pb-2">Availability</h3>
-                <p className="text-sm text-white/40">When are you available to attend? (optional)</p>
+                <p className="text-sm text-white/40">
+                  Which weeks are you interested in attending?{" "}
+                  <a href="https://www.edgeesmeralda.com/blog/edge-esmeralda-2025-weekly-themes" target="_blank" rel="noopener noreferrer" className="text-white/60 hover:text-white underline inline-flex items-center gap-1">
+                    Read more about the weekly themes <ExternalLink size={12} />
+                  </a>
+                </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FormField control={form.control} name="availableFrom" render={({ field }) => (
-                    <FormItem className="flex flex-col">
-                      <FormLabel className={labelClass}>From</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {field.value ? format(field.value, "PPP") : "Start date"}
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" classNames={calendarClassNames} />
-                        </PopoverContent>
-                      </Popover>
-                    </FormItem>
-                  )} />
+                <FormField control={form.control} name="availableWeeks" render={({ field }) => (
+                  <FormItem>
+                    <div className="space-y-2">
+                      {/* Full Month option */}
+                      {(() => {
+                        const allSelected = WEEKS.every(w => field.value?.includes(w.id));
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => field.onChange(allSelected ? [] : WEEKS.map(w => w.id))}
+                            className={cn(
+                              "w-full px-4 py-3 rounded-lg border text-left transition-all duration-150",
+                              allSelected
+                                ? "border-white/40 bg-white/15 text-white font-medium"
+                                : "border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:border-white/20"
+                            )}
+                          >
+                            <span className="font-bold">Full Month</span>
+                            <span className="text-white/40 ml-2 text-sm">June 1-27</span>
+                          </button>
+                        );
+                      })()}
 
-                  <FormField control={form.control} name="availableTo" render={({ field }) => (
-                    <FormItem className="flex flex-col">
-                      <FormLabel className={labelClass}>To</FormLabel>
-                      <Popover>
-                        <PopoverTrigger asChild>
-                          <FormControl>
-                            <Button variant="outline" className={cn("justify-start text-left font-normal", inputClass, !field.value && "text-white/30")}>
-                              <CalendarIcon className="mr-2 h-4 w-4" />
-                              {field.value ? format(field.value, "PPP") : "End date"}
-                            </Button>
-                          </FormControl>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" classNames={calendarClassNames} />
-                        </PopoverContent>
-                      </Popover>
-                    </FormItem>
-                  )} />
-                </div>
+                      {WEEKS.map((week) => {
+                        const isSelected = field.value?.includes(week.id) || false;
+                        return (
+                          <WeekCard
+                            key={week.id}
+                            week={week}
+                            isSelected={isSelected}
+                            onToggle={() => {
+                              const next = isSelected
+                                ? (field.value || []).filter((v) => v !== week.id)
+                                : [...(field.value || []), week.id];
+                              field.onChange(next);
+                            }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <FormMessage />
+                  </FormItem>
+                )} />
               </div>
 
               {/* ── Referral ── */}
