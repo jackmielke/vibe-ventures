@@ -396,6 +396,7 @@ export default function ApplicationForm() {
                               day_disabled: "text-white/20 opacity-50",
                             }}
                           />
+                        </PopoverContent>
                       </Popover>
                     </FormItem>
                   )} />
