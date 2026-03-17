@@ -89,7 +89,37 @@ type FormData = z.infer<typeof formSchema>;
 const inputClass = "bg-white/5 border-white/20 text-white placeholder:text-white/30 focus:border-white/40";
 const labelClass = "text-white font-bold uppercase tracking-wide text-sm";
 
-const calendarClassNames = {};
+function WeekCard({ week, isSelected, onToggle }: { week: typeof WEEKS[number]; isSelected: boolean; onToggle: () => void }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div className={cn(
+      "rounded-lg border transition-all duration-150",
+      isSelected ? "border-white/40 bg-white/15" : "border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20"
+    )}>
+      <button type="button" onClick={onToggle} className="w-full px-4 py-3 text-left">
+        <div className="flex items-center justify-between">
+          <div>
+            <span className={cn("font-bold text-sm", isSelected ? "text-white" : "text-white/60")}>{week.label}</span>
+            <span className={cn("ml-2 text-sm", isSelected ? "text-white/70" : "text-white/40")}>{week.title}</span>
+          </div>
+          <button
+            type="button"
+            onClick={(e) => { e.stopPropagation(); setExpanded(!expanded); }}
+            className="text-white/40 hover:text-white/70 p-1"
+          >
+            {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+        </div>
+      </button>
+      {expanded && (
+        <div className="px-4 pb-3 text-sm text-white/50 border-t border-white/5 pt-2">
+          {week.topics}
+        </div>
+      )}
+    </div>
+  );
+}
+
 
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
