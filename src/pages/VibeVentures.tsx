@@ -284,10 +284,10 @@ const VibeVentures = () => {
             delay: 0.4,
             duration: 0.8
           }}>
-              <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
-                Join Community
+              <Link to="/form" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
+                Join Us
                 <ArrowRight className="w-5 h-5" />
-              </a>
+              </Link>
               <a href="#about" className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-foreground font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-foreground hover:text-background transition-all">
                 Learn More
               </a>
