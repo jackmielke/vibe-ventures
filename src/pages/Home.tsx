@@ -228,12 +228,6 @@ const Home = () => {
                 Apply Now
                 <ArrowRight className="w-6 h-6" />
               </Link>
-              <Link
-                to="/ventures"
-                className="inline-flex items-center gap-2 px-10 py-5 bg-transparent text-white font-bold text-xl uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
-                
-                Learn More
-              </Link>
             </div>
           </motion.div>
         </section>
