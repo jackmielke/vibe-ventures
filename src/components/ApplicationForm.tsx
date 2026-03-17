@@ -112,7 +112,7 @@ export default function ApplicationForm() {
       const communityId = "bb93af8f-3d13-458e-a580-207d374bbe39";
 
       const { error } = await supabase.from("applications").insert({
-        community_id: communityId ?? undefined,
+        community_id: communityId,
         full_name: sanitizeInput(data.fullName),
         email: sanitizeInput(data.email),
         background_experience: data.backgroundExperience,
