@@ -108,11 +108,6 @@ const Home = () => {
                 Join Us
                 <ArrowRight className="w-5 h-5" />
               </Link>
-              <Link
-                to="/ventures"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-white font-bold text-lg uppercase tracking-wide border-2 border-white/40 hover:border-white hover:bg-white/10 transition-all">
-                Learn More
-              </Link>
             </motion.div>
 
           </div>
