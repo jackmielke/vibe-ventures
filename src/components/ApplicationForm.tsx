@@ -12,7 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CalendarIcon, Globe, Github, Linkedin, Instagram, Link2 } from "lucide-react";
+import { CalendarIcon, Globe, Github, Linkedin, Instagram, Link2, BookOpen } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +25,7 @@ const BACKGROUND_OPTIONS = [
   "Filmmaker",
   "Non-technical but AI-curious",
   "Student",
+  "Other",
 ] as const;
 
 const REFERRAL_OPTIONS = [
@@ -40,6 +41,8 @@ const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
   backgroundExperience: z.array(z.string()).min(1, "Please select at least one option"),
+  backgroundOther: z.string().optional(),
+  company: z.string().optional(),
   excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
   contribution: z.string().min(10, "Please share at least 10 characters"),
   websiteUrl: z.string().url().optional().or(z.literal("")),
@@ -48,6 +51,7 @@ const formSchema = z.object({
   linkedinUrl: z.string().url().optional().or(z.literal("")),
   githubUrl: z.string().url().optional().or(z.literal("")),
   portfolioUrl: z.string().url().optional().or(z.literal("")),
+  substackUrl: z.string().url().optional().or(z.literal("")),
   availableFrom: z.date().optional(),
   availableTo: z.date().optional(),
   referralSource: z.string().optional(),
@@ -76,6 +80,8 @@ export default function ApplicationForm() {
       fullName: "",
       email: "",
       backgroundExperience: [],
+      backgroundOther: "",
+      company: "",
       excitedToBuild: "",
       contribution: "",
       websiteUrl: "",
@@ -84,6 +90,7 @@ export default function ApplicationForm() {
       linkedinUrl: "",
       githubUrl: "",
       portfolioUrl: "",
+      substackUrl: "",
       referralSource: "",
       housingSorted: undefined,
       needHousing: undefined,
@@ -229,6 +236,28 @@ export default function ApplicationForm() {
                     <FormMessage />
                   </FormItem>
                 )} />
+
+                {form.watch("backgroundExperience").includes("Other") && (
+                  <FormField control={form.control} name="backgroundOther" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>Tell us more about what you do</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Describe your background..." {...field} className={inputClass} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                )}
+
+                <FormField control={form.control} name="company" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>Company / Organization <span className="font-normal normal-case text-white/40">(optional)</span></FormLabel>
+                    <FormControl>
+                      <Input placeholder="Where do you work?" {...field} className={inputClass} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
               </div>
 
               {/* ── What are you building ── */}
@@ -265,7 +294,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="websiteUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Globe size={16} className="text-white/40 shrink-0" />
+                        <Globe size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://yoursite.com" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -275,7 +304,9 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="xHandle" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <span className="text-white/40 shrink-0 text-sm font-bold">𝕏</span>
+                        <svg className="text-white/40 shrink-0 w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
                         <FormControl><Input placeholder="@yourhandle" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -285,7 +316,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="instagramHandle" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Instagram size={16} className="text-white/40 shrink-0" />
+                        <Instagram size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="@yourhandle" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -295,7 +326,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="linkedinUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Linkedin size={16} className="text-white/40 shrink-0" />
+                        <Linkedin size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://linkedin.com/in/you" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -305,8 +336,18 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="githubUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Github size={16} className="text-white/40 shrink-0" />
+                        <Github size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://github.com/you" {...field} className={inputClass} /></FormControl>
+                      </div>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+
+                  <FormField control={form.control} name="substackUrl" render={({ field }) => (
+                    <FormItem>
+                      <div className="flex items-center gap-3">
+                        <BookOpen size={16} className="text-white/40 shrink-0 w-4" />
+                        <FormControl><Input placeholder="https://yourname.substack.com" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
                     </FormItem>
@@ -315,7 +356,7 @@ export default function ApplicationForm() {
                   <FormField control={form.control} name="portfolioUrl" render={({ field }) => (
                     <FormItem>
                       <div className="flex items-center gap-3">
-                        <Link2 size={16} className="text-white/40 shrink-0" />
+                        <Link2 size={16} className="text-white/40 shrink-0 w-4" />
                         <FormControl><Input placeholder="https://portfolio-or-demo.com" {...field} className={inputClass} /></FormControl>
                       </div>
                       <FormMessage />
@@ -343,7 +384,18 @@ export default function ApplicationForm() {
                           </FormControl>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" />
+                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto"
+                            classNames={{
+                              caption_label: "text-white text-sm font-medium",
+                              nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
+                              head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
+                              day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
+                              day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
+                              day_today: "bg-white/20 text-white",
+                              day_outside: "text-white/20 opacity-50",
+                              day_disabled: "text-white/20 opacity-50",
+                            }}
+                          />
                         </PopoverContent>
                       </Popover>
                     </FormItem>
@@ -362,7 +414,18 @@ export default function ApplicationForm() {
                           </FormControl>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" />
+                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto"
+                            classNames={{
+                              caption_label: "text-white text-sm font-medium",
+                              nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
+                              head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
+                              day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
+                              day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
+                              day_today: "bg-white/20 text-white",
+                              day_outside: "text-white/20 opacity-50",
+                              day_disabled: "text-white/20 opacity-50",
+                            }}
+                          />
                         </PopoverContent>
                       </Popover>
                     </FormItem>
