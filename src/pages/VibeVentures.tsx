@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X as CloseIcon, ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowRight, Menu, X as CloseIcon, ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import venturesBg from "@/assets/ventures-bg.png";
@@ -8,7 +8,7 @@ import { VibeGallery } from "@/components/VibeGallery";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
 import { supabase } from "@/integrations/supabase/client";
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
-const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
+
 const TWITTER_LINK = "https://x.com/VibeResidency";
 const VibeVentures = () => {
   const navigate = useNavigate();
@@ -106,9 +106,9 @@ const VibeVentures = () => {
           
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <a href="https://t.me/+1nl8VxnwNONkOGIx" target="_blank" rel="noopener noreferrer" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all text-sm">
-              JOIN
-            </a>
+            <Link to="/form" className="px-6 py-2 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all text-sm">
+              JOIN US
+            </Link>
           </div>
           
           {/* Mobile Menu Button */}
@@ -154,19 +154,16 @@ const VibeVentures = () => {
                 </Link>
                 
                 <div className="mt-8 pt-8 border-t border-white/20 flex flex-col gap-4">
-                  <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
-                    Join Community
+                  <Link to="/form" onClick={() => setIsMobileMenuOpen(false)} className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black uppercase tracking-wide border-4 border-white hover:bg-transparent hover:text-white transition-all">
+                    Join Us
                     <ArrowRight className="w-5 h-5" />
-                  </a>
-                  
+                  </Link>
+                   
                   <div className="flex items-center gap-4 mt-4">
                     <a href={TWITTER_LINK} target="_blank" rel="noopener noreferrer" className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors" aria-label="Follow us on X">
                       <svg className="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                       </svg>
-                    </a>
-                    <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="p-3 border-2 border-white/30 hover:border-white text-white transition-colors" aria-label="Join our Telegram">
-                      <MessageCircle className="w-6 h-6" />
                     </a>
                   </div>
                 </div>
@@ -287,10 +284,10 @@ const VibeVentures = () => {
             delay: 0.4,
             duration: 0.8
           }}>
-              <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
-                Join Community
+              <Link to="/form" className="inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-transparent hover:text-foreground transition-all">
+                Join Us
                 <ArrowRight className="w-5 h-5" />
-              </a>
+              </Link>
               <a href="#about" className="inline-flex items-center gap-2 px-8 py-4 bg-transparent text-foreground font-black text-lg uppercase tracking-wide border-4 border-foreground hover:bg-foreground hover:text-background transition-all">
                 Learn More
               </a>
@@ -564,12 +561,12 @@ const VibeVentures = () => {
               Ready to Build?
             </h2>
             <p className="text-xl text-black/80 max-w-xl mx-auto mb-10">
-              Join our community of builders, creators, and dreamers. Connect with us on Telegram.
+              Join our community of builders, creators, and dreamers.
             </p>
-            <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all">
-              Join Community
+            <Link to="/form" className="inline-flex items-center gap-3 px-10 py-5 bg-black text-white font-black text-xl uppercase tracking-wide border-4 border-black hover:bg-transparent hover:text-black transition-all">
+              Join Us
               <ArrowRight className="w-6 h-6" />
-            </a>
+            </Link>
           </motion.div>
         </div>
       </section>
@@ -591,18 +588,15 @@ const VibeVentures = () => {
               <Link to="/events" className="hover:text-background transition-colors">
                 Events
               </Link>
-              <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-background transition-colors">
-                Join
-              </a>
+              <Link to="/form" className="hover:text-background transition-colors">
+                Join Us
+              </Link>
             </div>
             <div className="flex items-center gap-4">
               <a href={TWITTER_LINK} target="_blank" rel="noopener noreferrer" className="p-2 hover:text-accent transition-colors" aria-label="Follow us on X">
                 <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
                 </svg>
-              </a>
-              <a href={TELEGRAM_LINK} target="_blank" rel="noopener noreferrer" className="p-2 hover:text-accent transition-colors" aria-label="Join our Telegram">
-                <MessageCircle className="w-5 h-5" />
               </a>
             </div>
           </div>

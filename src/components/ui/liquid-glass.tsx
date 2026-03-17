@@ -122,10 +122,6 @@ export const Component = () => {
   }, {
     src: "https://parsefiles.back4app.com/JPaQcFfEEQ1ePBxbf6wvzkPMEqKYHhPYv8boI1Rc/b7f24edc7183f63dbe34c1943bef2967_low_res_Steam___Liquid_Glass__Default_.png",
     alt: "Steam"
-  }, {
-    src: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/240px-Telegram_logo.svg.png",
-    alt: "Telegram",
-    onClick: () => window.open("https://t.me/+yjwxvderAC5hN2Ux", "_blank")
   }];
   return <div className="h-[450px] flex items-center justify-center font-light relative overflow-hidden w-full" style={{
     background: `url("https://images.unsplash.com/photo-1432251407527-504a6b4174a2?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D") center center`,

@@ -93,10 +93,10 @@ export function Hero() {
             borderRadius="0.75rem"
             shimmerDuration="2.5s"
             className="text-lg md:text-xl px-10 md:px-12 py-4 md:py-5 h-auto shadow-2xl shadow-blue-500/30 hover:shadow-blue-500/50 transition-all duration-300" 
-            onClick={() => window.open('https://t.me/+1nl8VxnwNONkOGIx', '_blank')}
+            onClick={() => window.location.href = '/form'}
           >
             <span className="relative z-10 whitespace-pre-wrap text-center font-semibold leading-none tracking-wide text-white drop-shadow-lg">
-              Join the Community
+              Join Us
             </span>
           </ShimmerButton>
         </motion.div>

@@ -98,14 +98,12 @@ const SanFrancisco = () => {
               transition={{ duration: 0.8, delay: 0.5 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
-              <a
-                href="https://t.me/+1nl8VxnwNONkOGIx"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                to="/form"
                 className="px-8 py-4 bg-white text-black font-bold rounded-lg hover:bg-white/90 transition-colors"
               >
-                Join the Community
-              </a>
+                Join Us
+              </Link>
               <Link
                 to="/form"
                 className="px-8 py-4 border-2 border-white/30 text-white font-bold rounded-lg hover:bg-white/10 transition-colors"
