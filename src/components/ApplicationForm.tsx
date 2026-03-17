@@ -108,15 +108,8 @@ export default function ApplicationForm() {
     setLastSubmitTime(now);
 
     try {
-      let communityId: string | null = null;
-      try {
-        const { data: community } = await supabase
-          .from("communities").select("id").eq("name", "Vibe Code Residency")
-          .order("created_at", { ascending: false }).limit(1).maybeSingle();
-        if (community?.id) communityId = community.id;
-      } catch (e) {
-        console.warn("Community lookup failed:", e);
-      }
+      // Edge Esmeralda community
+      const communityId = "bb93af8f-3d13-458e-a580-207d374bbe39";
 
       const { error } = await supabase.from("applications").insert({
         community_id: communityId ?? undefined,
