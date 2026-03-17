@@ -413,8 +413,18 @@ export default function ApplicationForm() {
                           </FormControl>
                         </PopoverTrigger>
                         <PopoverContent className="w-auto p-0 bg-black/90 border-white/20" align="start">
-                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto" />
-                        </PopoverContent>
+                          <Calendar mode="single" selected={field.value} onSelect={field.onChange} initialFocus className="p-3 pointer-events-auto"
+                            classNames={{
+                              caption_label: "text-white text-sm font-medium",
+                              nav_button: "h-7 w-7 bg-transparent p-0 text-white/60 hover:text-white border border-white/20 hover:bg-white/10",
+                              head_cell: "text-white/50 rounded-md w-9 font-normal text-[0.8rem]",
+                              day: "h-9 w-9 p-0 font-normal text-white/80 hover:bg-white/10 hover:text-white rounded-md",
+                              day_selected: "bg-white text-black hover:bg-white/90 hover:text-black focus:bg-white focus:text-black",
+                              day_today: "bg-white/20 text-white",
+                              day_outside: "text-white/20 opacity-50",
+                              day_disabled: "text-white/20 opacity-50",
+                            }}
+                          />
                       </Popover>
                     </FormItem>
                   )} />
