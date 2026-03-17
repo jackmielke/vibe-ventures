@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Menu, X as CloseIcon, ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowRight, Menu, X as CloseIcon, ExternalLink } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import venturesBg from "@/assets/ventures-bg.png";
