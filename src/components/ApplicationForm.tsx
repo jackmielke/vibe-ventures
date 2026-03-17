@@ -9,12 +9,36 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
-import { Calendar } from "@/components/ui/calendar";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { CalendarIcon, Globe, Github, Linkedin, Instagram, Link2, BookOpen } from "lucide-react";
-import { format } from "date-fns";
+import { Globe, Github, Linkedin, Instagram, Link2, BookOpen, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const WEEKS = [
+  {
+    id: "week1",
+    label: "Week 1: June 1-7",
+    title: "Protocols for Flourishing",
+    topics: "Health & Longevity, Consciousness, Wellbeing, Bio & Neuro",
+  },
+  {
+    id: "week2",
+    label: "Week 2: June 8-14",
+    title: "Intelligence and Autonomy",
+    topics: "AI, Governance & Coordination, Hard Tech, Privacy, d/acc",
+  },
+  {
+    id: "week3",
+    label: "Week 3: June 15-21",
+    title: "Emergent Futures & World Building",
+    topics: "Art & Culture, Decentralized Tech, Creative AI & Technologies, Spatial Computing",
+  },
+  {
+    id: "week4",
+    label: "Week 4: June 22-27",
+    title: "Environments of Tomorrow",
+    topics: "New Urbanism, Education, Energy & Climate, Food Systems",
+  },
+] as const;
 
 const BACKGROUND_OPTIONS = [
   "Solopreneur",
