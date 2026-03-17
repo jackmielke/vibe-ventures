@@ -91,6 +91,7 @@ export default function ApplicationForm() {
     defaultValues: {
       fullName: "",
       email: "",
+      telegramHandle: "",
       backgroundExperience: [],
       backgroundOther: "",
       company: "",
