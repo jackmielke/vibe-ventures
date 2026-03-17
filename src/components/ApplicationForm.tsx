@@ -40,6 +40,7 @@ const REFERRAL_OPTIONS = [
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
+  telegramHandle: z.string().optional(),
   backgroundExperience: z.array(z.string()).min(1, "Please select at least one option"),
   backgroundOther: z.string().optional(),
   company: z.string().optional(),
