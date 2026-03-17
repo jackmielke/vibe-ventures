@@ -236,6 +236,28 @@ export default function ApplicationForm() {
                     <FormMessage />
                   </FormItem>
                 )} />
+
+                {form.watch("backgroundExperience").includes("Other") && (
+                  <FormField control={form.control} name="backgroundOther" render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>Tell us more about what you do</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Describe your background..." {...field} className={inputClass} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )} />
+                )}
+
+                <FormField control={form.control} name="company" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>Company / Organization <span className="font-normal normal-case text-white/40">(optional)</span></FormLabel>
+                    <FormControl>
+                      <Input placeholder="Where do you work?" {...field} className={inputClass} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
               </div>
 
               {/* ── What are you building ── */}
