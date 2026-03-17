@@ -62,6 +62,21 @@ const REFERRAL_OPTIONS = [
   "Other",
 ] as const;
 
+// Allow URLs with or without protocol
+const optionalUrl = z.string()
+  .optional()
+  .or(z.literal(""))
+  .transform((val) => {
+    if (!val || val.trim() === "") return "";
+    const trimmed = val.trim();
+    // If it looks like a domain but has no protocol, add https://
+    if (trimmed && !trimmed.startsWith("http://") && !trimmed.startsWith("https://") && trimmed.includes(".")) {
+      return `https://${trimmed}`;
+    }
+    return trimmed;
+  })
+  .pipe(z.string().url("Please enter a valid URL (e.g. yoursite.com)").optional().or(z.literal("")));
+
 const formSchema = z.object({
   fullName: z.string().min(2, "Full name must be at least 2 characters"),
   email: z.string().email("Please enter a valid email address"),
@@ -69,15 +84,15 @@ const formSchema = z.object({
   backgroundExperience: z.array(z.string()).min(1, "Please select at least one option"),
   backgroundOther: z.string().optional(),
   company: z.string().optional(),
-  excitedToBuild: z.string().min(10, "Please share at least 10 characters"),
-  contribution: z.string().min(10, "Please share at least 10 characters"),
-  websiteUrl: z.string().url().optional().or(z.literal("")),
+  excitedToBuild: z.string().min(10, "Please write at least 10 characters"),
+  contribution: z.string().min(10, "Please write at least 10 characters"),
+  websiteUrl: optionalUrl,
   xHandle: z.string().optional(),
   instagramHandle: z.string().optional(),
-  linkedinUrl: z.string().url().optional().or(z.literal("")),
-  githubUrl: z.string().url().optional().or(z.literal("")),
-  portfolioUrl: z.string().url().optional().or(z.literal("")),
-  substackUrl: z.string().url().optional().or(z.literal("")),
+  linkedinUrl: optionalUrl,
+  githubUrl: optionalUrl,
+  portfolioUrl: optionalUrl,
+  substackUrl: optionalUrl,
   availableWeeks: z.array(z.string()).optional(),
   referralSource: z.string().optional(),
   housingSorted: z.boolean().optional(),
