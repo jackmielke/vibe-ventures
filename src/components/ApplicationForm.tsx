@@ -166,7 +166,7 @@ export default function ApplicationForm() {
     <section className="py-20 px-4">
       <div className="max-w-2xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4">Apply to Join</h2>
+          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4">Join Us</h2>
           <p className="text-lg text-white/60">Ready to push the boundaries of what's possible? Tell us about yourself.</p>
         </div>
 
