@@ -8,7 +8,7 @@ import { VibeGallery } from "@/components/VibeGallery";
 import { StarCursorTrail } from "@/components/ui/star-cursor-trail";
 import { supabase } from "@/integrations/supabase/client";
 const COMMUNITY_ID = "4202857f-13fd-4407-8906-3f8ffe63e510";
-const TELEGRAM_LINK = "https://t.me/+1nl8VxnwNONkOGIx";
+
 const TWITTER_LINK = "https://x.com/VibeResidency";
 const VibeVentures = () => {
   const navigate = useNavigate();
