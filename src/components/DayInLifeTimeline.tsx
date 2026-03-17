@@ -136,7 +136,7 @@ export function DayInLifeTimeline() {
             transition={{ delay: 0.3 }}
           >
             <p className="text-white/30 text-sm font-mono italic">
-              And you think — how was that just one day?
+              And you think - how was that just one day?
             </p>
           </motion.div>
         </div>

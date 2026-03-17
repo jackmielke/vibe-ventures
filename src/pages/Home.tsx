@@ -1,19 +1,14 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Cpu, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowRight, Users, Zap, Sparkles } from "lucide-react";
 import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { HeroPhotoLayout } from "@/components/HeroPhotoLayouts";
-import { useIsMobile } from "@/hooks/use-mobile";
 import { DayInLifeTimeline } from "@/components/DayInLifeTimeline";
 
-
-
 const Home = () => {
-  const isMobile = useIsMobile();
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-
 
   return (
     <div className="relative min-h-screen bg-black text-white">
@@ -28,12 +23,9 @@ const Home = () => {
           style={{ filter: "brightness(0.9)" }}>
             <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
-        {/* Static fallback if video fails to load */}
         <div
           className="absolute inset-0 bg-cover bg-center -z-10"
           style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(1) saturate(1.2)" }} />
-
-        {/* Gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
       </div>
 
@@ -43,16 +35,14 @@ const Home = () => {
         {/* Hero Section */}
         <section className="min-h-screen flex flex-col items-center justify-center px-6 text-center relative overflow-hidden">
           
-          {/* Photo layout layer */}
           <div className="absolute inset-0">
-              <HeroPhotoLayout mode="polaroids" />
-            </div>
+            <HeroPhotoLayout mode="polaroids" />
+          </div>
 
-          {/* Content - above photos */}
           <div className="relative z-10">
             <img
               src="/images/vibe-logo-smiley.png"
-              alt="Vibe Code Residency logo — click to animate background"
+              alt="Vibe Code Residency logo - click to animate background"
               className="w-20 h-20 md:w-28 md:h-28 mb-6 opacity-80 cursor-pointer hover:scale-110 transition-transform duration-300 mx-auto"
               loading="eager"
               decoding="sync"
@@ -78,7 +68,6 @@ const Home = () => {
               Vibe Code Residency
             </motion.h1>
 
-            {/* Stacked subtext — clean, bold, no pills */}
             <motion.p
               className="mt-8 text-xl md:text-2xl text-white font-semibold leading-relaxed max-w-2xl mx-auto"
               style={{ textShadow: "2px 2px 8px rgba(0,0,0,0.6)" }}
@@ -94,7 +83,7 @@ const Home = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.8, duration: 1 }}>
-              May 30 – June 27 · <a href="https://www.edgeesmeralda.com" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white transition-colors">Edge Esmeralda</a> · Healdsburg, CA
+              May 30 - June 27 · <a href="https://www.edgeesmeralda.com" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white transition-colors">Edge Esmeralda</a> · Healdsburg, CA
             </motion.p>
 
             <motion.div
@@ -105,11 +94,9 @@ const Home = () => {
               <Link
                 to="/form"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-white text-black font-black text-lg uppercase tracking-wide hover:bg-white/90 transition-all">JOIN US!
-
                 <ArrowRight className="w-5 h-5" />
               </Link>
             </motion.div>
-
           </div>
 
           {/* Scroll indicator */}
@@ -123,43 +110,10 @@ const Home = () => {
           </motion.div>
         </section>
 
-        {/* Track Quick Links */}
-        <section className="py-16 px-6">
-          <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}>
-              
-              <a href="#os-builders" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
-                <Cpu className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
-                <h3 className="text-2xl font-black uppercase tracking-tight mb-2">OS Builders</h3>
-                <p className="text-white/50">Ship an AI-native company operating system in a month. Real businesses, sponsored builders.</p>
-                <span className="inline-flex items-center gap-1 mt-4 text-white/60 group-hover:text-white text-sm font-bold uppercase tracking-wide transition-colors">
-                  Learn more <ArrowRight className="w-4 h-4" />
-                </span>
-              </a>
-            </motion.div>
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.15 }}>
-              
-              <a href="#vibe-camp" className="block border border-white/10 bg-white/5 backdrop-blur-sm p-8 hover:bg-white/10 transition-all group">
-                <Sparkles className="w-10 h-10 mb-4 text-white/70 group-hover:text-white transition-colors" />
-                <h3 className="text-2xl font-black uppercase tracking-tight mb-2">Vibe Camp</h3>
-                <p className="text-white/50">A little school of magic. Kids and adults building apps, games, and worlds together.</p>
-                <span className="inline-flex items-center gap-1 mt-4 text-white/60 group-hover:text-white text-sm font-bold uppercase tracking-wide transition-colors">
-                  Learn more <ArrowRight className="w-4 h-4" />
-                </span>
-              </a>
-            </motion.div>
-          </div>
-        </section>
+        {/* Day in the Life - right after hero */}
+        <DayInLifeTimeline />
 
-        {/* What Is This Section */}
+        {/* What We're Building - lower on the page */}
         <section className="py-24 px-6">
           <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
             <motion.div
@@ -172,9 +126,9 @@ const Home = () => {
                 What We're Building
               </h2>
               <p className="text-xl md:text-2xl text-white/70 leading-relaxed mb-6">
-                A month-long build container inside Edge Esmeralda - a popup village 
-                where 15+ core builders live, create, and ship together. Open doors 
-                to the broader village. Two flagship tracks.
+                A month-long living lab inside Edge Esmeralda - gathering 15+ AI-native 
+                builders in a popup village to live, create, and ship together. Open doors 
+                to the broader village. Real projects, real community.
               </p>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
                 {[
@@ -200,11 +154,6 @@ const Home = () => {
           </div>
         </section>
 
-
-        {/* Day in the Life — Vertical Timeline */}
-        <DayInLifeTimeline />
-
-
         {/* Apply CTA */}
         <section className="py-32 px-6 text-center">
           <motion.div
@@ -218,13 +167,12 @@ const Home = () => {
             </h2>
             <p className="text-xl text-white/60 mb-10">
               Applications are open for the Vibe Code Residency at Edge Esmeralda. 
-              May 30th - June 27th, Healdsburg, California.
+              May 30 - June 27, Healdsburg, California.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
                 to="/form"
                 className="inline-flex items-center gap-2 px-10 py-5 bg-white text-black font-black text-xl uppercase tracking-wide hover:bg-white/90 transition-all">
-                
                 Apply Now
                 <ArrowRight className="w-6 h-6" />
               </Link>
@@ -232,7 +180,7 @@ const Home = () => {
           </motion.div>
         </section>
 
-        {/* Sliding Photo Gallery — bottom */}
+        {/* Sliding Photo Gallery */}
         <section className="relative z-10 py-8">
           <VibeGallery />
         </section>
@@ -250,7 +198,6 @@ const Home = () => {
         </footer>
       </div>
     </div>);
-
 };
 
 export default Home;
