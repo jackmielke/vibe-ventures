@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const moments = [
   {
     time: "7:30 AM",
-    title: "Sunrise Yoga",
+    title: "Sunrise Movement",
     description: "In the backyard, the morning is still cool. A trail run through the vineyards if that's more your speed. Your body wakes up before your mind does.",
     emoji: "🧘",
     side: "left" as const,
@@ -18,7 +18,7 @@ const moments = [
   {
     time: "10:30 AM",
     title: "Deep Work at the Vibe House",
-    description: "Open your laptop. The person next to you is building a catering OS. You're in flow - agents running, dashboards taking shape. This is what you came for.",
+    description: "Open your laptop. The person next to you is building a community OS. You're in flow - agents running, dashboards taking shape. This is what you came for.",
     emoji: "💻",
     side: "left" as const,
   },
@@ -62,7 +62,7 @@ const moments = [
 export function DayInLifeTimeline() {
   return (
     <section className="py-24 px-6">
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-4xl mx-auto border border-white/10 bg-white/5 backdrop-blur-md p-8 md:p-12">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
