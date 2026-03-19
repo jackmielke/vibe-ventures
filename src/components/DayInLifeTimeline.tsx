@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 const moments = [
   {
     time: "7:30 AM",
-    title: "Sunrise Yoga",
+    title: "Sunrise Movement",
     description: "In the backyard, the morning is still cool. A trail run through the vineyards if that's more your speed. Your body wakes up before your mind does.",
     emoji: "🧘",
     side: "left" as const,
