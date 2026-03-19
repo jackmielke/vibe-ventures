@@ -62,6 +62,7 @@ const moments = [
 export function DayInLifeTimeline() {
   return (
     <section className="py-24 px-6">
+      <div className="absolute inset-0 mx-4 md:mx-auto md:max-w-4xl border border-white/10 bg-white/5 backdrop-blur-md rounded-none" style={{ top: 0, bottom: 0 }} />
       <div className="max-w-4xl mx-auto">
         <motion.div
           className="text-center mb-16"
