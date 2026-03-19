@@ -18,7 +18,7 @@ const moments = [
   {
     time: "10:30 AM",
     title: "Deep Work at the Vibe House",
-    description: "Open your laptop. The person next to you is building a catering OS. You're in flow - agents running, dashboards taking shape. This is what you came for.",
+    description: "Open your laptop. The person next to you is building a community OS. You're in flow - agents running, dashboards taking shape. This is what you came for.",
     emoji: "💻",
     side: "left" as const,
   },
