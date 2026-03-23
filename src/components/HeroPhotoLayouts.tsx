@@ -22,21 +22,27 @@ export type PhotoLayoutMode = "cinematic" | "polaroids" | "columns" | "mosaic";
 
 function useGalleryImages() {
   const [images, setImages] = useState<string[]>(defaultImages);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const fetch = async () => {
+    let cancelled = false;
+    const fetchImages = async () => {
       const { data } = await supabase
         .from("gallery_photos")
         .select("image_url")
         .eq("community_id", COMMUNITY_ID)
         .eq("is_visible", true)
         .order("display_order", { ascending: true });
-      if (data && data.length > 0) setImages(data.map((p) => p.image_url));
+      if (!cancelled && data && data.length > 0) {
+        setImages(data.map((p) => p.image_url));
+      }
+      if (!cancelled) setLoaded(true);
     };
-    fetch();
+    fetchImages();
+    return () => { cancelled = true; };
   }, []);
 
-  return images;
+  return { images, loaded };
 }
 
 // ─── CINEMATIC FRAME ────────────────────────────────────────────────
