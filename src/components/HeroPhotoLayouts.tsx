@@ -305,7 +305,7 @@ function CinematicLightbox({ img, onClose }: { img: string; onClose: () => void 
               </div>
               <motion.p className="text-white/60 text-xs tracking-widest uppercase"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
-                Edge Esmeralda · 2025
+                Edge City Patagonia · 2025
               </motion.p>
             </div>
           </div>
