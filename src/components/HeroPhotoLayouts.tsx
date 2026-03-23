@@ -755,7 +755,7 @@ function FullBleedMosaic({ images }: { images: string[] }) {
 
 // ─── MAIN EXPORT ────────────────────────────────────────────────────
 export function HeroPhotoLayout({ mode }: { mode: PhotoLayoutMode }) {
-  const images = useGalleryImages();
+  const { images } = useGalleryImages();
 
   switch (mode) {
     case "cinematic":
