@@ -20,7 +20,7 @@ const Home = () => {
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
-          style={{ filter: "brightness(0.9)" }}>
+          style={{ filter: "brightness(1)" }}>
             <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
         <div
