@@ -22,21 +22,27 @@ export type PhotoLayoutMode = "cinematic" | "polaroids" | "columns" | "mosaic";
 
 function useGalleryImages() {
   const [images, setImages] = useState<string[]>(defaultImages);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    const fetch = async () => {
+    let cancelled = false;
+    const fetchImages = async () => {
       const { data } = await supabase
         .from("gallery_photos")
         .select("image_url")
         .eq("community_id", COMMUNITY_ID)
         .eq("is_visible", true)
         .order("display_order", { ascending: true });
-      if (data && data.length > 0) setImages(data.map((p) => p.image_url));
+      if (!cancelled && data && data.length > 0) {
+        setImages(data.map((p) => p.image_url));
+      }
+      if (!cancelled) setLoaded(true);
     };
-    fetch();
+    fetchImages();
+    return () => { cancelled = true; };
   }, []);
 
-  return images;
+  return { images, loaded };
 }
 
 // ─── CINEMATIC FRAME ────────────────────────────────────────────────
@@ -299,7 +305,7 @@ function CinematicLightbox({ img, onClose }: { img: string; onClose: () => void 
               </div>
               <motion.p className="text-white/60 text-xs tracking-widest uppercase"
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
-                Edge Esmeralda · 2025
+                Edge City Patagonia · 2025
               </motion.p>
             </div>
           </div>
@@ -361,7 +367,7 @@ function PolaroidDevelop({ img, onClose }: { img: string; onClose: () => void })
               }}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: developProgress > 0.6 ? 1 : 0, y: developProgress > 0.6 ? 0 : 8 }}>
-              <p className="text-white/80 text-xs italic tracking-wide">a moment worth remembering ✦</p>
+              <p className="text-white/80 text-xs italic tracking-wide">moments worth remembering ✦</p>
             </motion.div>
           </div>
         </div>
@@ -749,7 +755,7 @@ function FullBleedMosaic({ images }: { images: string[] }) {
 
 // ─── MAIN EXPORT ────────────────────────────────────────────────────
 export function HeroPhotoLayout({ mode }: { mode: PhotoLayoutMode }) {
-  const images = useGalleryImages();
+  const { images } = useGalleryImages();
 
   switch (mode) {
     case "cinematic":

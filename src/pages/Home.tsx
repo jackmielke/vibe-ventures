@@ -20,13 +20,13 @@ const Home = () => {
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
-          style={{ filter: "brightness(0.9)" }}>
+          style={{ filter: "brightness(1)" }}>
             <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
         <div
           className="absolute inset-0 bg-cover bg-center -z-10"
           style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(1) saturate(1.2)" }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/5 via-transparent to-black/15" />
       </div>
 
       {/* Scrollable Content */}

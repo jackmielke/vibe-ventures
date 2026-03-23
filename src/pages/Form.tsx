@@ -21,7 +21,7 @@ const Form = () => {
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "brightness(0.7) saturate(1.1)" }}
+          style={{ filter: "brightness(0.9) saturate(1.1)" }}
         >
           <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
@@ -29,7 +29,7 @@ const Form = () => {
           className="absolute inset-0 bg-cover bg-center -z-10"
           style={{ backgroundImage: "url('/images/cloud-bg.png')", filter: "brightness(1) saturate(1.2)" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/20" />
       </div>
 
       {/* Content */}
