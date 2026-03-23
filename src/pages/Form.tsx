@@ -21,7 +21,7 @@ const Form = () => {
           muted
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "brightness(0.7) saturate(1.1)" }}
+          style={{ filter: "brightness(0.9) saturate(1.1)" }}
         >
           <source src="/videos/edge-bg.mp4" type="video/mp4" />
         </video>
