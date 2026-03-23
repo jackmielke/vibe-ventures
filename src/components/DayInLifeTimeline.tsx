@@ -25,7 +25,7 @@ const moments = [
   {
     time: "12:30 PM",
     title: "Community Lunch",
-    description: "Someone pitches an idea on a napkin. Three people want to help. This is how projects start here.",
+    description: "Someone pitches an idea on a napkin. Granola Notes is listening. Three people want to help. This is how projects start here.",
     emoji: "🍽️",
     side: "right" as const,
   },
