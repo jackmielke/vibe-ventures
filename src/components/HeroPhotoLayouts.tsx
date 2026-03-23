@@ -367,7 +367,7 @@ function PolaroidDevelop({ img, onClose }: { img: string; onClose: () => void })
               }}
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: developProgress > 0.6 ? 1 : 0, y: developProgress > 0.6 ? 0 : 8 }}>
-              <p className="text-white/80 text-xs italic tracking-wide">a moment worth remembering ✦</p>
+              <p className="text-white/80 text-xs italic tracking-wide">moments worth remembering ✦</p>
             </motion.div>
           </div>
         </div>
