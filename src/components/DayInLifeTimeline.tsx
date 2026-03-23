@@ -39,7 +39,7 @@ const moments = [
   {
     time: "3:30 PM",
     title: "A Kid Teaches You Something",
-    description: "A 12-year-old from Vibe Camp shows you the AI agent she just built. It's better than your first prototype. She asks if you want to collaborate. You say yes.",
+    description: "A 12-year-old from Vibe Camp shows you the AI agent he just built. It's better than your first prototype. He asks if you want to collaborate. You say yes.",
     emoji: "✨",
     side: "right" as const,
   },
