@@ -26,7 +26,7 @@ export function PatagoniaProof() {
             Where it started
           </p>
           <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4">
-            Patagonia Was the Proof
+            Patagonia: Our Proof of Vibes
           </h2>
           <p className="text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl mb-10">
             Vibe Code Residency v1 in Edge City Patagonia - 16 builders embedded in a popup village
