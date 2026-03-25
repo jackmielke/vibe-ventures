@@ -38,7 +38,7 @@ export function PatagoniaProof() {
               rel="noopener noreferrer"
               className="text-white underline underline-offset-4 hover:text-white/80 transition-colors"
             >
-              Aqua0
+              Aqua0..
             </a>
             .
           </p>
