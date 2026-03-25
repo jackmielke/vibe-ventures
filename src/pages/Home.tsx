@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { VibeGallery } from "@/components/VibeGallery";
 import { HeroPhotoLayout } from "@/components/HeroPhotoLayouts";
 import { DayInLifeTimeline } from "@/components/DayInLifeTimeline";
+import { PatagoniaProof } from "@/components/PatagoniaProof";
 
 const Home = () => {
   const [playing, setPlaying] = useState(false);
