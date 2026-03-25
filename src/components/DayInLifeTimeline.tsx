@@ -100,7 +100,7 @@ export function DayInLifeTimeline() {
               >
                 {/* Content */}
                 <div className={`md:w-[calc(50%-2rem)] ${moment.side === "left" ? "md:text-right md:pr-8" : "md:text-left md:pl-8"}`}>
-                  <div className={`border border-white/10 bg-white/5 backdrop-blur-sm p-6 hover:bg-white/10 transition-all duration-300`}>
+                  <div className={`border border-white/20 bg-black/60 backdrop-blur-xl p-6 hover:bg-black/70 transition-all duration-300`}>
                     <div className={`flex items-center gap-3 mb-2 ${moment.side === "left" ? "md:justify-end" : ""}`}>
                       <span className="text-2xl">{moment.emoji}</span>
                       <span className="text-xs font-mono font-bold text-white/40 uppercase tracking-widest">
