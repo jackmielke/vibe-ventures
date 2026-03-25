@@ -156,6 +156,9 @@ const Home = () => {
           </div>
         </section>
 
+        {/* Patagonia Proof of Concept */}
+        <PatagoniaProof />
+
         {/* Apply CTA */}
         <section className="py-32 px-6 text-center">
           <motion.div
