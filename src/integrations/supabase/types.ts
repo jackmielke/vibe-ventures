@@ -1829,6 +1829,131 @@ export type Database = {
           },
         ]
       }
+      partner_deliverables: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          description: string | null
+          display_order: number | null
+          due_date: string | null
+          id: string
+          partner_id: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          due_date?: string | null
+          id?: string
+          partner_id: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          display_order?: number | null
+          due_date?: string | null
+          id?: string
+          partner_id?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partner_deliverables_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "partners"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      partners: {
+        Row: {
+          amount_paid: number | null
+          community_id: string
+          contact_email: string | null
+          contact_name: string | null
+          contract_value: number | null
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          is_active: boolean
+          logo_url: string | null
+          name: string
+          notes: string | null
+          partner_type: string
+          payment_status: string
+          residency_id: string | null
+          updated_at: string
+          website_url: string | null
+        }
+        Insert: {
+          amount_paid?: number | null
+          community_id: string
+          contact_email?: string | null
+          contact_name?: string | null
+          contract_value?: number | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          logo_url?: string | null
+          name: string
+          notes?: string | null
+          partner_type?: string
+          payment_status?: string
+          residency_id?: string | null
+          updated_at?: string
+          website_url?: string | null
+        }
+        Update: {
+          amount_paid?: number | null
+          community_id?: string
+          contact_email?: string | null
+          contact_name?: string | null
+          contract_value?: number | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          is_active?: boolean
+          logo_url?: string | null
+          name?: string
+          notes?: string | null
+          partner_type?: string
+          payment_status?: string
+          residency_id?: string | null
+          updated_at?: string
+          website_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "partners_community_id_fkey"
+            columns: ["community_id"]
+            isOneToOne: false
+            referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "partners_residency_id_fkey"
+            columns: ["residency_id"]
+            isOneToOne: false
+            referencedRelation: "residencies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       player_positions: {
         Row: {
           character_glb_url: string | null
@@ -2151,6 +2276,7 @@ export type Database = {
           community_id: string | null
           country: string | null
           created_at: string
+          currency: string | null
           description: string | null
           display_order: number | null
           end_date: string | null
@@ -2164,6 +2290,9 @@ export type Database = {
           name: string
           start_date: string | null
           status: string
+          total_budget: number | null
+          total_expenses: number | null
+          total_revenue: number | null
           updated_at: string
         }
         Insert: {
@@ -2171,6 +2300,7 @@ export type Database = {
           community_id?: string | null
           country?: string | null
           created_at?: string
+          currency?: string | null
           description?: string | null
           display_order?: number | null
           end_date?: string | null
@@ -2184,6 +2314,9 @@ export type Database = {
           name: string
           start_date?: string | null
           status?: string
+          total_budget?: number | null
+          total_expenses?: number | null
+          total_revenue?: number | null
           updated_at?: string
         }
         Update: {
@@ -2191,6 +2324,7 @@ export type Database = {
           community_id?: string | null
           country?: string | null
           created_at?: string
+          currency?: string | null
           description?: string | null
           display_order?: number | null
           end_date?: string | null
@@ -2204,6 +2338,9 @@ export type Database = {
           name?: string
           start_date?: string | null
           status?: string
+          total_budget?: number | null
+          total_expenses?: number | null
+          total_revenue?: number | null
           updated_at?: string
         }
         Relationships: [
