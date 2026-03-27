@@ -47,6 +47,7 @@ import SanFrancisco from "./pages/SanFrancisco";
 import VibeOSDocs from "./pages/VibeOSDocs";
 import Backgrounds from "./pages/Backgrounds";
 import AIChampion from "./pages/AIChampion";
+import Viby from "./pages/Viby";
 
 const queryClient = new QueryClient();
 
@@ -100,6 +101,7 @@ const App = () => (
           <Route path="/docs" element={<VibeOSDocs />} />
            <Route path="/backgrounds" element={<Backgrounds />} />
            <Route path="/ai-champion" element={<AIChampion />} />
+           <Route path="/viby" element={<Viby />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
