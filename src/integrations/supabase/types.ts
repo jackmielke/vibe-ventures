@@ -380,6 +380,7 @@ export type Database = {
           planning_dev_connect: boolean | null
           portfolio_url: string | null
           referral_source: string | null
+          residency_id: string | null
           residency_tier: string | null
           seeking_experiences: string[] | null
           suggested_experience: string | null
@@ -419,6 +420,7 @@ export type Database = {
           planning_dev_connect?: boolean | null
           portfolio_url?: string | null
           referral_source?: string | null
+          residency_id?: string | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
@@ -458,6 +460,7 @@ export type Database = {
           planning_dev_connect?: boolean | null
           portfolio_url?: string | null
           referral_source?: string | null
+          residency_id?: string | null
           residency_tier?: string | null
           seeking_experiences?: string[] | null
           suggested_experience?: string | null
@@ -473,6 +476,13 @@ export type Database = {
             columns: ["community_id"]
             isOneToOne: false
             referencedRelation: "communities"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "applications_residency_id_fkey"
+            columns: ["residency_id"]
+            isOneToOne: false
+            referencedRelation: "residencies"
             referencedColumns: ["id"]
           },
         ]
@@ -1886,6 +1896,7 @@ export type Database = {
           created_at: string
           currency: string
           description: string | null
+          display_order: number | null
           id: string
           is_active: boolean
           logo_url: string | null
@@ -1906,6 +1917,7 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          display_order?: number | null
           id?: string
           is_active?: boolean
           logo_url?: string | null
@@ -1926,6 +1938,7 @@ export type Database = {
           created_at?: string
           currency?: string
           description?: string | null
+          display_order?: number | null
           id?: string
           is_active?: boolean
           logo_url?: string | null
