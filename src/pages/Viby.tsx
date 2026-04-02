@@ -269,7 +269,7 @@ export default function Vibey() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              Viby × Edge Esmeralda
+              Vibey × Edge Esmeralda
             </motion.p>
             <h1 className="text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">
               {currentDemo.title}
