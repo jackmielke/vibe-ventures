@@ -131,17 +131,17 @@ const DEMOS = [
     id: "hero",
     label: "Centerpiece",
     icon: "🌟",
-    title: "Meet Viby",
+    title: "Meet Vibey",
     subtitle: "Our AI community companion. Always watching, always vibing.",
-    description: "Viby lives at the heart of Edge Esmeralda - a symbol of what happens when builders, AI, and nature come together.",
+    description: "Vibey lives at the heart of Edge Esmeralda - a symbol of what happens when builders, AI, and nature come together.",
     bg: "from-emerald-950/80 via-black to-black",
   },
   {
     id: "companion",
     label: "Companion",
     icon: "🫧",
-    title: "Viby Follows You",
-    subtitle: "Scroll down. Viby comes along for the ride.",
+    title: "Vibey Follows You",
+    subtitle: "Scroll down. Vibey comes along for the ride.",
     description: "Imagine an AI companion that follows your journey through the village - from morning breathwork to midnight demos.",
     bg: "from-blue-950/80 via-black to-black",
   },
@@ -150,7 +150,7 @@ const DEMOS = [
     label: "Interactive",
     icon: "✨",
     title: "Move Your Mouse",
-    subtitle: "Viby tracks your every move. Try it.",
+    subtitle: "Vibey tracks your every move. Try it.",
     description: "Reactive, responsive, alive. This is what AI feels like when it's designed to connect, not just compute.",
     bg: "from-amber-950/80 via-black to-black",
   },
@@ -159,7 +159,7 @@ const DEMOS = [
     label: "Easter Egg",
     icon: "🥚",
     title: "Shhh...",
-    subtitle: "You found Viby's secret mode.",
+    subtitle: "You found Vibey's secret mode.",
     description: "Some things at Edge Esmeralda you have to discover for yourself. This is one of them.",
     bg: "from-purple-950/80 via-black to-black",
   },
@@ -199,7 +199,7 @@ function CompanionContent() {
 }
 
 // ─── Main Page ───
-export default function Viby() {
+export default function Vibey() {
   const [activeDemo, setActiveDemo] = useState("hero");
   const mouseRef = useRef({ x: 0, y: 0 });
   const [scrollY, setScrollY] = useState(0);
@@ -269,7 +269,7 @@ export default function Viby() {
               animate={{ opacity: 1 }}
               transition={{ delay: 0.3 }}
             >
-              Viby × Edge Esmeralda
+              Vibey × Edge Esmeralda
             </motion.p>
             <h1 className="text-4xl md:text-6xl font-black text-white mb-3 tracking-tight">
               {currentDemo.title}
@@ -325,9 +325,14 @@ export default function Viby() {
               ← Back to Vibe Code
             </a>
             <span className="text-white/10">|</span>
-            <span className="text-xs text-white/20 font-mono">
-              AI chat coming soon
-            </span>
+            <a
+              href="https://t.me/vibey_ai_bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/30 hover:text-white/60 transition-colors font-mono uppercase tracking-wider"
+            >
+              Chat with Vibey on Telegram
+            </a>
           </div>
         </div>
       </div>
