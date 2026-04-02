@@ -114,6 +114,9 @@ const Home = () => {
         <DayInLifeTimeline />
       </div>
 
+      {/* ===== VIBEY - Dark Section ===== */}
+      <VibeyTeaser />
+
       {/* ===== WHAT WE'RE BUILDING - Soft Sage ===== */}
       <section className="py-24 px-6 bg-[#E8EDE5] text-[#2A2A2A]">
         <div className="max-w-4xl mx-auto border border-[#2A2A2A]/10 bg-white/60 backdrop-blur-sm p-8 md:p-12 rounded-sm">
