@@ -332,7 +332,7 @@ export default function Vibey() {
               className="text-xs text-white/30 hover:text-white/60 transition-colors font-mono uppercase tracking-wider"
             >
               Chat with Vibey on Telegram
-            </span>
+            </a>
           </div>
         </div>
       </div>
