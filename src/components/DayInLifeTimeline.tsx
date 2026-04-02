@@ -62,7 +62,7 @@ const moments = [
 export function DayInLifeTimeline() {
   return (
     <section className="py-24 px-6">
-      <div className="max-w-4xl mx-auto border border-[#2A2A2A]/10 bg-white/60 backdrop-blur-sm p-8 md:p-12 rounded-sm">
+      <div className="max-w-4xl mx-auto border border-[#1a1a2e]/8 bg-[#F6F9FC]/60 backdrop-blur-sm p-8 md:p-12 rounded-sm">
         <motion.div
           className="text-center mb-16"
           initial={{ opacity: 0, y: 30 }}
@@ -70,13 +70,13 @@ export function DayInLifeTimeline() {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#2A2A2A]/40 mb-3">
+          <p className="text-sm font-bold uppercase tracking-[0.3em] text-blue-500/50 mb-3">
             Experience
           </p>
-          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight">
+          <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-[#1a1a2e]">
             A Day in the Life
           </h2>
-          <p className="mt-4 text-lg text-[#2A2A2A]/50 max-w-xl mx-auto">
+          <p className="mt-4 text-lg text-[#1a1a2e]/50 max-w-xl mx-auto">
             Every day is impossibly full. Here's what just one looks like.
           </p>
         </motion.div>
@@ -84,7 +84,7 @@ export function DayInLifeTimeline() {
         {/* Timeline */}
         <div className="relative">
           {/* Center line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-[#2A2A2A]/10 -translate-x-1/2 hidden md:block" />
+          <div className="absolute left-1/2 top-0 bottom-0 w-px bg-blue-200 -translate-x-1/2 hidden md:block" />
 
           <div className="space-y-12 md:space-y-0">
             {moments.map((moment, i) => (
@@ -100,25 +100,25 @@ export function DayInLifeTimeline() {
               >
                 {/* Content */}
                 <div className={`md:w-[calc(50%-2rem)] ${moment.side === "left" ? "md:text-right md:pr-8" : "md:text-left md:pl-8"}`}>
-                  <div className="border border-[#2A2A2A]/10 bg-white/70 backdrop-blur-sm p-6 hover:bg-white/90 transition-all duration-300 rounded-sm">
+                  <div className="border border-[#1a1a2e]/8 bg-white/80 backdrop-blur-sm p-6 hover:bg-white transition-all duration-300 rounded-sm">
                     <div className={`flex items-center gap-3 mb-2 ${moment.side === "left" ? "md:justify-end" : ""}`}>
                       <span className="text-2xl">{moment.emoji}</span>
-                      <span className="text-xs font-mono font-bold text-[#2A2A2A]/40 uppercase tracking-widest">
+                      <span className="text-xs font-mono font-bold text-[#1a1a2e]/35 uppercase tracking-widest">
                         {moment.time}
                       </span>
                     </div>
-                    <h3 className="text-lg font-black uppercase tracking-tight mb-1">
+                    <h3 className="text-lg font-black uppercase tracking-tight mb-1 text-[#1a1a2e]">
                       {moment.title}
                     </h3>
-                    <p className="text-[#2A2A2A]/60 text-sm leading-relaxed">
+                    <p className="text-[#1a1a2e]/55 text-sm leading-relaxed">
                       {moment.description}
                     </p>
                   </div>
                 </div>
 
                 {/* Center dot */}
-                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 border-[#2A2A2A]/20 bg-[#F5F0E8] z-10 items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-[#2A2A2A]/40" />
+                <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 border-blue-300 bg-white z-10 items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-blue-400" />
                 </div>
 
                 {/* Spacer for the other side */}
@@ -135,7 +135,7 @@ export function DayInLifeTimeline() {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
-            <p className="text-[#2A2A2A]/30 text-sm font-mono italic">
+            <p className="text-[#1a1a2e]/30 text-sm font-mono italic">
               And you think - how was that just one day?
             </p>
           </motion.div>

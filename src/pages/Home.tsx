@@ -16,7 +16,6 @@ const Home = () => {
     <div className="relative min-h-screen">
       {/* ===== HERO SECTION - Clouds Background ===== */}
       <section className="relative min-h-screen flex flex-col items-center justify-center px-6 text-center overflow-hidden bg-black text-white">
-        {/* Cloud background - only for hero */}
         <div className="absolute inset-0 z-0">
           <video
             ref={videoRef}
@@ -98,7 +97,6 @@ const Home = () => {
           </motion.div>
         </div>
 
-        {/* Scroll indicator */}
         <motion.div
           className="absolute bottom-10 left-1/2 -translate-x-1/2 z-10"
           animate={{ y: [0, 10, 0] }}
@@ -109,17 +107,17 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* ===== DAY IN THE LIFE - Warm Sand ===== */}
-      <div className="bg-[#F5F0E8] text-[#2A2A2A]">
+      {/* ===== DAY IN THE LIFE - White ===== */}
+      <div className="bg-white text-[#1a1a2e]">
         <DayInLifeTimeline />
       </div>
 
-      {/* ===== VIBEY - Dark Section ===== */}
+      {/* ===== VIBEY - Deep Space ===== */}
       <VibeyTeaser />
 
-      {/* ===== WHAT WE'RE BUILDING - Soft Sage ===== */}
-      <section className="py-24 px-6 bg-[#E8EDE5] text-[#2A2A2A]">
-        <div className="max-w-4xl mx-auto border border-[#2A2A2A]/10 bg-white/60 backdrop-blur-sm p-8 md:p-12 rounded-sm">
+      {/* ===== WHAT WE'RE BUILDING - Soft Blue ===== */}
+      <section className="py-24 px-6 bg-[#EEF2F7] text-[#1a1a2e]">
+        <div className="max-w-4xl mx-auto border border-[#1a1a2e]/8 bg-white/70 backdrop-blur-sm p-8 md:p-12 rounded-sm">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +127,7 @@ const Home = () => {
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-8">
               What We're Building
             </h2>
-            <p className="text-xl md:text-2xl text-[#2A2A2A]/70 leading-relaxed mb-6">
+            <p className="text-xl md:text-2xl text-[#1a1a2e]/60 leading-relaxed mb-6">
               A month-long living lab inside Edge Esmeralda - gathering 15+ AI-native 
               builders in a popup village to live, create, and ship together. Open doors 
               to the broader village. Real projects, real community.
@@ -142,15 +140,15 @@ const Home = () => {
               map((pillar, i) =>
               <motion.div
                 key={i}
-                className="border border-[#2A2A2A]/10 bg-white/50 p-6 rounded-sm"
+                className="border border-[#1a1a2e]/8 bg-white/60 p-6 rounded-sm"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.15, duration: 0.6 }}>
                 
-                  <pillar.icon className="w-8 h-8 mb-4 text-[#2A2A2A]/40" />
+                  <pillar.icon className="w-8 h-8 mb-4 text-blue-500/60" />
                   <h3 className="text-lg font-bold uppercase tracking-tight mb-2">{pillar.label}</h3>
-                  <p className="text-[#2A2A2A]/50 text-sm">{pillar.desc}</p>
+                  <p className="text-[#1a1a2e]/50 text-sm">{pillar.desc}</p>
                 </motion.div>
               )}
             </div>
@@ -158,12 +156,12 @@ const Home = () => {
         </div>
       </section>
 
-      {/* ===== PATAGONIA PROOF - Warm Cream ===== */}
-      <div className="bg-[#FAF7F2] text-[#2A2A2A]">
+      {/* ===== PATAGONIA PROOF - Light Blue-White ===== */}
+      <div className="bg-[#F6F9FC] text-[#1a1a2e]">
         <PatagoniaProof />
       </div>
 
-      {/* ===== CTA - Back to Black ===== */}
+      {/* ===== CTA - Black ===== */}
       <section className="py-32 px-6 text-center bg-black text-white">
         <motion.div
           className="max-w-2xl mx-auto"
@@ -189,8 +187,8 @@ const Home = () => {
         </motion.div>
       </section>
 
-      {/* ===== Gallery - Soft Beige ===== */}
-      <section className="py-8 bg-[#F5F0E8]">
+      {/* ===== Gallery - White ===== */}
+      <section className="py-8 bg-white">
         <VibeGallery />
       </section>
 
