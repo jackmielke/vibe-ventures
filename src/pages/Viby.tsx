@@ -325,8 +325,13 @@ export default function Vibey() {
               ← Back to Vibe Code
             </a>
             <span className="text-white/10">|</span>
-            <span className="text-xs text-white/20 font-mono">
-              AI chat coming soon
+            <a
+              href="https://t.me/vibey_ai_bot"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-white/30 hover:text-white/60 transition-colors font-mono uppercase tracking-wider"
+            >
+              Chat with Vibey on Telegram
             </span>
           </div>
         </div>

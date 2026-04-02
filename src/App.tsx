@@ -101,7 +101,8 @@ const App = () => (
           <Route path="/docs" element={<VibeOSDocs />} />
            <Route path="/backgrounds" element={<Backgrounds />} />
            <Route path="/ai-champion" element={<AIChampion />} />
-           <Route path="/viby" element={<Viby />} />
+           <Route path="/vibey" element={<Vibey />} />
+           <Route path="/viby" element={<Vibey />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
