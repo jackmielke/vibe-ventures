@@ -47,7 +47,7 @@ import SanFrancisco from "./pages/SanFrancisco";
 import VibeOSDocs from "./pages/VibeOSDocs";
 import Backgrounds from "./pages/Backgrounds";
 import AIChampion from "./pages/AIChampion";
-import Viby from "./pages/Viby";
+import Vibey from "./pages/Viby";
 
 const queryClient = new QueryClient();
 
