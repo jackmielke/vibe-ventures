@@ -199,7 +199,7 @@ function CompanionContent() {
 }
 
 // ─── Main Page ───
-export default function Viby() {
+export default function Vibey() {
   const [activeDemo, setActiveDemo] = useState("hero");
   const mouseRef = useRef({ x: 0, y: 0 });
   const [scrollY, setScrollY] = useState(0);
